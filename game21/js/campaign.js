@@ -1,4 +1,4 @@
-// だれと行く？ — ギルドでの進み具合（ランク・報酬・仲間・鍛冶屋）。描画に依存しない
+// だれと行く？ — ギルドでの進み具合(ランク・報酬・仲間・鍛冶屋)。描画に依存しない
 (function (root) {
   'use strict';
   const D = root.D21;
@@ -56,7 +56,7 @@
     rec.party = st.party.slice(1);
     rec.turns = st.stats.turns + st.stats.fights;
     p.done[reqId] = rec;
-    // 編成ごとの達成記録（別の仲間でも攻略してみたい、の手がかり）
+    // 編成ごとの達成記録(別の仲間でも攻略してみたい、の手がかり)
     const key = st.party.slice(1).sort().join('+');
     p.partyLog[reqId] = p.partyLog[reqId] || [];
     if (!p.partyLog[reqId].includes(key)) p.partyLog[reqId].push(key);
@@ -82,9 +82,9 @@
   function shop(p) { return D.SHOP.filter(s => s.when(p)).map(s => ({ s, owned: !!p.up[s.id], afford: p.coins >= s.cost, member: s.who === 'riko' || p.roster.includes(s.who) })); }
   function buy(p, id) {
     const s = D.SHOP.find(q => q.id === id);
-    if (!s || !s.when(p)) return { ok: false, why: 'まだ店にない' };
-    if (p.up[id]) return { ok: false, why: 'もう持っている' };
-    if (p.coins < s.cost) return { ok: false, why: '銀貨が足りない（あと ' + (s.cost - p.coins) + '）' };
+    if (!s || !s.when(p)) return { ok: false, why: '아직 가게에 없다' };
+    if (p.up[id]) return { ok: false, why: '이미 가지고 있다' };
+    if (p.coins < s.cost) return { ok: false, why: '은화가 부족하다(앞으로 ' + (s.cost - p.coins) + ')' };
     p.coins -= s.cost; p.up[id] = true;
     return { ok: true, item: s };
   }

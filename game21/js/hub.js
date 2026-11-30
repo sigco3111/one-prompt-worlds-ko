@@ -1,4 +1,4 @@
-// だれと行く？ — ギルド「風見鶏」の広間（拠点）。依頼板・編成・鍛冶屋・記録・帰還の場面・第一章の結末
+// だれと行く？ — ギルド「風見鶏」の広間(拠点)。依頼板・編成・鍛冶屋・記録・帰還の場面・第一章の結末
 (function () {
   'use strict';
   const H = {
@@ -53,8 +53,8 @@
       if (res.chapter) H.seq.push({ k: 'ending' });
       else if (res.newReqs.length || res.shopNew.length) H.seq.push({ k: 'news', res });
     } else if (first) {
-      H.seq.push({ k: 'talk', who: 'dora', lines: ['リコ、今日から正式な冒険者だね。おめでとう', '三人一組がうちの決まりさ。ガルドとセナが、ちょうど手が空いてる'] });
-      H.seq.push({ k: 'talk', who: 'mimoza', lines: ['はじめての依頼は、うしろの依頼板に貼ってあるわ。押してみて！', '広間の人に話しかけると、いろいろ教えてもらえるわよ'] });
+      H.seq.push({ k: 'talk', who: 'dora', lines: ['리코, 오늘부터 정식 모험가네. 축하해', '세 명이 한 조가 우리 규칙이야. 갈드와 세나가 마침 손이 비어 있어'] });
+      H.seq.push({ k: 'talk', who: 'mimoza', lines: ['첫 의뢰는 뒤쪽 의뢰 게시판에 붙어 있어. 눌러 봐!', '홀에 있는 사람에게 말을 걸면 여러 가지를 알려 줄 거야'] });
     }
     nextStep();
   };
@@ -176,9 +176,9 @@
     if (id === 'shelf') { H.panel = 'records'; return; }
     if (id === 'anvil' || id === 'tonbo') return talkTo('tonbo', () => { H.panel = 'shop'; H.shopMsg = null; });
     if (id === 'desk') return talkTo('dora');
-    if (id === 'hearth') return talkTo('narr', null, ['暖炉の火が、ぱちぱちとはぜている。棚の上の品が、火に照らされて光っている']);
-    if (id === 'banner') return talkTo('narr', null, ['ギルドの旗。リコの札の星の数だけ、金の星が縫いつけてある']);
-    if (id === 'barrel') return talkTo('narr', null, ['りんご酒の樽。冒険の前に飲むのは、ドーラに禁止されている']);
+    if (id === 'hearth') return talkTo('narr', null, ['벽난로 불이 탁탁 튄다. 선반 위의 물건이 불빛에 반짝인다']);
+    if (id === 'banner') return talkTo('narr', null, ['길드의 깃발. 리코 패의 별 수만큼 금별이 수놓여 있다']);
+    if (id === 'barrel') return talkTo('narr', null, ['사과술 통. 모험 전에 마시는 건 도라가 금지했다']);
     if (id === 'mimoza') return talkTo('mimoza', () => openBoard());
     const P = D.PEOPLE.find(p => p.id === id);
     if (P) return talkTo(P.hero || P.id);
@@ -232,12 +232,12 @@
     if (H.hoverId) { const u = S.unitById(G.vs, H.hoverId); if (u) { const d = G.disp[u.id] || (G.disp[u.id] = { x: u.x, y: u.y, z: u.z, tmp: true }); d.ring = '#ffffff'; } }
     a.drawWorld(G.vs, a.D.HUB, { hi, focus: null });
     for (const id in G.disp) { if (G.disp[id].tmp) delete G.disp[id]; else delete G.disp[id].ring; }
-    // 人の名前（指しているとき）
+    // 人の名前(指しているとき)
     if (H.hoverId && !H.panel) {
       const u = S.unitById(G.vs, H.hoverId), o = u ? null : S.objById(G.vs, H.hoverId);
       const ent = u || o;
       if (ent) {
-        const label = u ? (u.name + (personRole(u.id) ? '（' + personRole(u.id) + '）' : '')) : objLabel(o);
+        const label = u ? (u.name + (personRole(u.id) ? ' (' + personRole(u.id) + ')' : '')) : objLabel(o);
         const [sx, sy] = a.toScreen(ent.x, ent.y, (ent.z || 1) + (u ? 3.6 : 4.2));
         const w = label.length * 17 + 24;
         a.panel(sx - w / 2, sy - 34, w, 34, 0.9);
@@ -249,15 +249,15 @@
       const o = S.objById(G.vs, 'board');
       const [sx, sy] = a.toScreen(o.x, o.y, 6.2);
       txt('！', sx, sy - 14 + Math.sin(G.t * 6) * 5, 34, '#ffe680', 'center');
-      txt('新しい依頼 ' + C.freshCount(G.prof), sx + 76, sy + 10, 15, '#ffe680', 'center');
+      txt('새 의뢰 ' + C.freshCount(G.prof), sx + 76, sy + 10, 15, '#ffe680', 'center');
     }
     drawTopBar();
     if (!H.panel || H.panel === 'menu') {
       const fresh = C.freshCount(G.prof);
-      button('h_board', '依頼板 B', 1280 - 16 - 150, 76, 150, 46, openBoard, { pulse: fresh > 0, size: 18 });
-      button('h_shop', '鍛冶屋', 1280 - 16 - 150, 130, 150, 46, () => talkTo('tonbo', () => { H.panel = 'shop'; H.shopMsg = null; }), { size: 18 });
-      button('h_rec', '記録', 1280 - 16 - 150, 184, 150, 46, () => { H.panel = 'records'; }, { size: 18 });
-      txt('人や依頼板を押すと、そばへ行って話す', 24, 700, 15, '#a8a0c8', 'left', 'normal');
+      button('h_board', '의뢰 게시판 B', 1280 - 16 - 150, 76, 150, 46, openBoard, { pulse: fresh > 0, size: 18 });
+      button('h_shop', '대장장이', 1280 - 16 - 150, 130, 150, 46, () => talkTo('tonbo', () => { H.panel = 'shop'; H.shopMsg = null; }), { size: 18 });
+      button('h_rec', '기록', 1280 - 16 - 150, 184, 150, 46, () => { H.panel = 'records'; }, { size: 18 });
+      txt('사람이나 의뢰 게시판을 누르면 곁으로 가서 이야기한다', 24, 700, 15, '#a8a0c8', 'left', 'normal');
     }
     if (H.panel === 'board') drawBoard();
     if (H.panel === 'party') drawParty();
@@ -273,23 +273,23 @@
     for (const c of H.confetti) { ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.r); ctx.fillStyle = c.col; ctx.fillRect(-4, -2, 8, 4); ctx.restore(); }
   };
   function personRole(id) { const P = app().D.PEOPLE.find(p => p.id === id); return P && P.role; }
-  function objLabel(o) { return { board: '依頼板', shelf: '飾り棚（記録）', counter: '受付', desk: 'ギルドマスターの机', hearth: '暖炉', anvil: '鍛冶場', banner: 'ギルドの旗', barrel: '樽', table: 'テーブル', flagdeco: '旗' }[o.sub] || ''; }
+  function objLabel(o) { return { board: '의뢰 게시판', shelf: '장식 선반(기록)', counter: '접수대', desk: '길드 마스터의 책상', hearth: '벽난로', anvil: '대장간', banner: '길드의 깃발', barrel: '통', table: '탁자', flagdeco: '깃발' }[o.sub] || ''; }
 
   function drawTopBar() {
     const a = app(); const { G, txt, C, ctx } = a;
     const p = G.prof;
-    txt('風見鶏ギルド', 22, 38, 24, '#f4ecd8');
+    txt('바람개비 길드', 22, 38, 24, '#f4ecd8');
     const rk = C.rankInfo(p), nx = C.nextRank(p);
     txt('★'.repeat(rk.star) + '☆'.repeat(Math.max(0, 4 - rk.star)) + '　' + rk.name, 24, 66, 18, '#e8c860', 'left');
     if (nx) {
       const prev = rk.merit, frac = Math.min(1, (p.merit - prev) / (nx.merit - prev));
       ctx.fillStyle = 'rgba(0,0,0,0.5)'; ctx.fillRect(220, 54, 160, 12);
       ctx.fillStyle = '#e8c860'; ctx.fillRect(220, 54, 160 * frac, 12);
-      txt('次の星まで 功績 ' + (nx.merit - p.merit), 390, 66, 14, '#c8c0e0', 'left', 'normal');
+      txt('다음 별까지 공적 ' + (nx.merit - p.merit), 390, 66, 14, '#c8c0e0', 'left', 'normal');
     }
-    txt('銀貨 ' + p.coins, 24, 94, 18, '#ffe6a0', 'left');
+    txt('은화 ' + p.coins, 24, 94, 18, '#ffe6a0', 'left');
     const mm = Math.floor(p.time / 60);
-    txt('仲間 ' + (p.roster.length + 1) + '人　ここまで ' + mm + '分', 140, 94, 14, '#a8a0c8', 'left', 'normal');
+    txt('동료 ' + (p.roster.length + 1) + '명　지금까지 ' + mm + '분', 140, 94, 14, '#a8a0c8', 'left', 'normal');
     const bx = 1280 - 16;
     a.button('h_menu', '≡', bx - 44, 12, 44, 40, () => { H.panel = H.panel === 'menu' ? null : 'menu'; });
     a.button('h_sound', G.opt.on ? '♪' : '×', bx - 96, 12, 44, 40, () => { G.opt.on = !G.opt.on; a.A.setOn(G.opt.on); a.saveOpt(); });
@@ -300,8 +300,8 @@
     const a = app(); const { G, txt, panel, button, wrap, C, D, ctx, S } = a;
     ctx.fillStyle = 'rgba(4,3,12,0.55)'; ctx.fillRect(0, 0, 1280, 720);
     panel(60, 60, 1160, 610, 0.95, '#b88a5a');
-    txt('依頼板', 100, 104, 28, '#f4ecd8');
-    txt('依頼を選んで「だれと行く？」で同行する二人を決める', 220, 102, 15, '#c8c0e0', 'left', 'normal');
+    txt('의뢰 게시판', 100, 104, 28, '#f4ecd8');
+    txt('의뢰를 고르고 "누구와 갈까?"에서 동행할 둘을 정한다', 220, 102, 15, '#c8c0e0', 'left', 'normal');
     const list = C.board(G.prof);
     let y = 128;
     for (const it of list) {
@@ -312,9 +312,9 @@
       ctx.strokeStyle = sel ? '#e8c860' : '#8a6a4a'; ctx.lineWidth = sel ? 3 : 1; ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
       ctx.fillStyle = '#c03a2a'; ctx.fillRect(x + w / 2 - 3, y - 3, 6, 6);
       ctx.font = 'bold 19px ' + a.FONT; ctx.textAlign = 'left'; ctx.fillStyle = '#2a2236'; ctx.fillText(r.title, x + 14, y + 26);
-      ctx.font = '14px ' + a.FONT; ctx.fillStyle = '#5a4a3a'; ctx.fillText(r.kind + '　' + '★'.repeat(r.stars) + '　依頼人：' + r.client, x + 14, y + 50);
+      ctx.font = '14px ' + a.FONT; ctx.fillStyle = '#5a4a3a'; ctx.fillText(r.kind + '　' + '★'.repeat(r.stars) + '　의뢰인: ' + r.client, x + 14, y + 50);
       if (it.fresh) { ctx.fillStyle = '#c03a2a'; ctx.fillRect(x + w - 64, y + 8, 54, 22); ctx.font = 'bold 14px ' + a.FONT; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.fillText('NEW', x + w - 37, y + 24); }
-      if (it.state === 'done') { ctx.font = 'bold 16px ' + a.FONT; ctx.fillStyle = '#3a7a4a'; ctx.textAlign = 'right'; ctx.fillText('済', x + w - 14, y + 26); }
+      if (it.state === 'done') { ctx.font = 'bold 16px ' + a.FONT; ctx.fillStyle = '#3a7a4a'; ctx.textAlign = 'right'; ctx.fillText('완료', x + w - 14, y + 26); }
       G.buttons.push({ key: 'req_' + r.id, label: r.title, x, y, w, h, fn: () => { H.selReq = r.id; } });
       y += h + 10;
     }
@@ -323,7 +323,7 @@
       ctx.fillStyle = 'rgba(120,110,140,0.6)'; ctx.fillRect(x, y, w, h);
       ctx.strokeStyle = '#a89cc8'; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1); ctx.setLineDash([]);
       ctx.font = 'bold 19px ' + a.FONT; ctx.textAlign = 'left'; ctx.fillStyle = '#e8e0f8'; ctx.fillText(T.title, x + 14, y + 26);
-      ctx.font = '14px ' + a.FONT; ctx.fillStyle = '#d0c8e8'; ctx.fillText(T.kind + '　（準備中）', x + 14, y + 50);
+      ctx.font = '14px ' + a.FONT; ctx.fillStyle = '#d0c8e8'; ctx.fillText(T.kind + '　(준비 중)', x + 14, y + 50);
       G.buttons.push({ key: 'req_ch2', label: T.title, x, y, w, h, fn: () => { H.selReq = 'ch2'; } });
     }
     // 詳しく
@@ -340,15 +340,15 @@
       let yy = 222;
       wrap('「' + r.text + '」', 36).forEach((l, k) => { txt(l, dx, yy, 17, '#e8e0f8', 'left', 'normal'); yy += 24; });
       yy += 10;
-      txt('目的', dx, yy, 16, '#ffe08a'); txt(r.goal, dx + 60, yy, 16, '#f4ecd8', 'left', 'normal'); yy += 28;
-      txt('見どころ', dx, yy, 16, '#ffe08a'); txt(r.features.join('・'), dx + 80, yy, 16, '#f4ecd8', 'left', 'normal'); yy += 28;
-      txt('手がかり', dx, yy, 16, '#ffe08a'); txt(r.need, dx + 80, yy, 16, '#bfe0ff', 'left', 'normal'); yy += 28;
+      txt('목적', dx, yy, 16, '#ffe08a'); txt(r.goal, dx + 60, yy, 16, '#f4ecd8', 'left', 'normal'); yy += 28;
+      txt('볼거리', dx, yy, 16, '#ffe08a'); txt(r.features.join(', '), dx + 80, yy, 16, '#f4ecd8', 'left', 'normal'); yy += 28;
+      txt('단서', dx, yy, 16, '#ffe08a'); txt(r.need, dx + 80, yy, 16, '#bfe0ff', 'left', 'normal'); yy += 28;
       const rw = r.reward;
-      txt('報酬', dx, yy, 16, '#ffe08a');
-      txt(state === 'done' ? '銀貨 ' + Math.round(rw.coins / 4) + '（2回目からは少なめ。功績はなし）' : '銀貨 ' + rw.coins + (rw.perSack ? '（＋守った米俵ひと俵ごとに ' + rw.perSack + '）' : '') + '　功績 +' + rw.merit + (rw.item ? '　' + D.ITEM[rw.item] : ''), dx + 60, yy, 16, '#ffe6a0', 'left', 'normal'); yy += 32;
+      txt('보상', dx, yy, 16, '#ffe08a');
+      txt(state === 'done' ? '은화 ' + Math.round(rw.coins / 4) + '(2회째부터는 적음. 공적 없음)' : '은화 ' + rw.coins + (rw.perSack ? '(+지킨 쌀가마 한 가마마다 ' + rw.perSack + ')' : '') + '　공적 +' + rw.merit + (rw.item ? '　' + D.ITEM[rw.item] : ''), dx + 60, yy, 16, '#ffe6a0', 'left', 'normal'); yy += 32;
       // 編成の記録
       if (!r.fixed) {
-        txt('攻略した編成', dx, yy, 16, '#ffe08a');
+        txt('공략한 편성', dx, yy, 16, '#ffe08a');
         const log = G.prof.partyLog[r.id] || [];
         const combos = [['gard', 'sena'], ['gard', 'tobi'], ['sena', 'tobi']].filter(c => c.every(id => G.prof.roster.includes(id)));
         let xx = dx + 120;
@@ -361,10 +361,10 @@
         }
         yy += 28;
       }
-      const lab = state === 'done' ? 'もう一度受ける（だれと行く？）' : 'この依頼を受ける（だれと行く？）';
+      const lab = state === 'done' ? '다시 받기(누구와 갈까?)' : '이 의뢰 받기(누구와 갈까?)';
       button('take', lab, dx, 590, 400, 54, () => openParty(r.id), { pulse: state !== 'done', size: 19, bg: 'rgba(110,80,30,0.95)' });
     }
-    button('closeboard', '閉じる', 1050, 590, 140, 54, () => { H.panel = null; });
+    button('closeboard', '닫기', 1050, 590, 140, 54, () => { H.panel = null; });
   }
 
   // ---------- だれと行く？ ----------
@@ -392,9 +392,9 @@
     const r = D.req(H.selReq);
     ctx.fillStyle = 'rgba(4,3,12,0.6)'; ctx.fillRect(0, 0, 1280, 720);
     panel(60, 50, 1160, 630, 0.95, '#8fd45e');
-    txt('だれと行く？', 100, 100, 32, '#f6eed8');
+    txt('누구와 갈까?', 100, 100, 32, '#f6eed8');
     txt(r.title + '　―　' + r.goal, 330, 98, 17, '#e8c860', 'left', 'normal');
-    // リコ（いつも行く）
+    // リコ(いつも行く)
     const card = (id, x, y, on, lock, fixed) => {
       const w = 250, h = 300;
       const col = S.HERO[id].color;
@@ -407,15 +407,15 @@
       txt(S.HERO[id].name, x + w / 2, y + 152, 24, on ? '#fff' : '#cfc8e8', 'center');
       txt(S.HERO[id].role + '　「' + S.HERO[id].verbName + '」', x + w / 2, y + 178, 15, col, 'center');
       const hpb = a.C.rankIndex(G.prof.merit);
-      txt('体力 ' + (S.HERO[id].hp + hpb) + '　移動 ' + S.HERO[id].mov, x + w / 2, y + 200, 14, '#c8c0e0', 'center', 'normal');
-      const gear = D.SHOP.filter(s => s.who === id && G.prof.up[s.id]).map(s => s.name).concat(id === 'riko' && G.prof.up.rope2 ? ['長い鉤縄'] : []);
-      if (gear.length) txt(gear.join('・'), x + w / 2, y + 220, 13, '#ffe6a0', 'center', 'normal');
-      const say = id === 'riko' ? (fixed ? 'あたしは、いつも行くよ！' : '') : (r.say && r.say[id]) || '';
+      txt('체력 ' + (S.HERO[id].hp + hpb) + '　이동 ' + S.HERO[id].mov, x + w / 2, y + 200, 14, '#c8c0e0', 'center', 'normal');
+      const gear = D.SHOP.filter(s => s.who === id && G.prof.up[s.id]).map(s => s.name).concat(id === 'riko' && G.prof.up.rope2 ? ['긴 갈고리 밧줄'] : []);
+      if (gear.length) txt(gear.join(', '), x + w / 2, y + 220, 13, '#ffe6a0', 'center', 'normal');
+      const say = id === 'riko' ? (fixed ? '나는 언제나 가!' : '') : (r.say && r.say[id]) || '';
       if (say && (on || id !== 'riko')) {
         const ls = wrap(say, 13);
         ls.slice(0, 3).forEach((l, k) => txt(l, x + 14, y + 246 + k * 19, 14, on ? '#f4ecd8' : '#a8a0c8', 'left', 'normal'));
       }
-      if (fixed) txt('主人公・いつも行く', x + w / 2, y + h - 10, 13, '#8fd45e', 'center', 'normal');
+      if (fixed) txt('주인공·언제나 동행', x + w / 2, y + h - 10, 13, '#8fd45e', 'center', 'normal');
     };
     card('riko', 90, 130, true, false, true);
     const all = ['gard', 'sena', 'tobi'];
@@ -426,7 +426,7 @@
         ctx.fillStyle = 'rgba(20,18,34,0.85)'; ctx.fillRect(x, y, 250, 300);
         ctx.strokeStyle = 'rgba(170,160,210,0.25)'; ctx.lineWidth = 2; ctx.setLineDash([6, 4]); ctx.strokeRect(x + 1, y + 1, 248, 298); ctx.setLineDash([]);
         txt('？', x + 125, y + 150, 60, '#4a4468', 'center');
-        txt('まだ出会っていない', x + 125, y + 200, 15, '#6a6488', 'center', 'normal');
+        txt('아직 만나지 못함', x + 125, y + 200, 15, '#6a6488', 'center', 'normal');
         return;
       }
       const on = H.pick.includes(id);
@@ -435,21 +435,21 @@
     });
     // この編成でできること
     const v = a.C.verbsOf(H.pick);
-    const names = { push: '押す', freeze: '凍らせる', blast: '発破', shoot: '射る', rope: '鉤縄' };
+    const names = { push: '밀기', freeze: '얼리기', blast: '발파', shoot: '쏘기', rope: '갈고리 밧줄' };
     const can = ['shoot', 'rope', 'push', 'freeze', 'blast'].filter(k => v.has(k)).map(k => names[k]);
     const cant = ['push', 'freeze', 'blast'].filter(k => !v.has(k)).map(k => names[k]);
-    txt('この三人でできること：' + can.join('・'), 90, 470, 18, '#a8ffb0', 'left');
-    if (cant.length && G.prof.roster.length > 2) txt('できないこと：' + cant.join('・'), 90, 498, 16, '#ffb0a0', 'left', 'normal');
-    txt('手がかり：' + r.need, 90, 526, 16, '#bfe0ff', 'left', 'normal');
-    if (r.fixed) txt('この依頼は、いまギルドで手の空いている二人が同行する（仲間が増えると、ここで選べるようになる）', 90, 554, 15, '#a8a0c8', 'left', 'normal');
-    else if (G.prof.roster.length > 2) txt('札を押して、同行する二人を選ぶ（いま ' + H.pick.length + ' / 2 人）', 90, 554, 15, '#c8c0e0', 'left', 'normal');
-    button('depart', '出発！', 840, 600, 220, 60, () => {
+    txt('이 셋이 할 수 있는 일:' + can.join(', '), 90, 470, 18, '#a8ffb0', 'left');
+    if (cant.length && G.prof.roster.length > 2) txt('할 수 없는 일:' + cant.join(', '), 90, 498, 16, '#ffb0a0', 'left', 'normal');
+    txt('단서:' + r.need, 90, 526, 16, '#bfe0ff', 'left', 'normal');
+    if (r.fixed) txt('이 의뢰는 지금 길드에서 손이 빈 둘이 동행한다(동료가 늘면 여기서 고를 수 있다)', 90, 554, 15, '#a8a0c8', 'left', 'normal');
+    else if (G.prof.roster.length > 2) txt('카드를 눌러 동행할 둘을 고른다(현재 ' + H.pick.length + ' / 2명)', 90, 554, 15, '#c8c0e0', 'left', 'normal');
+    button('depart', '출발!', 840, 600, 220, 60, () => {
       if (H.pick.length !== 2) return;
       G.prof.lastParty = H.pick.slice();
       H.panel = null;
       a.startMission(H.selReq, H.pick.slice());
     }, { pulse: H.pick.length === 2, size: 24, bg: 'rgba(60,110,50,0.95)', off: H.pick.length !== 2 });
-    button('backboard', 'もどる', 1080, 600, 120, 60, () => { H.panel = 'board'; });
+    button('backboard', '돌아가기', 1080, 600, 120, 60, () => { H.panel = 'board'; });
   }
 
   // ---------- 鍛冶屋 ----------
@@ -457,11 +457,11 @@
     const a = app(); const { G, txt, panel, button, wrap, C, S, SP, ctx, A } = a;
     ctx.fillStyle = 'rgba(4,3,12,0.55)'; ctx.fillRect(0, 0, 1280, 720);
     panel(140, 70, 1000, 580, 0.95, '#9aa6ba');
-    txt('トンボの鍛冶場', 180, 116, 28, '#f4ecd8');
-    txt('銀貨 ' + G.prof.coins, 1100, 116, 22, '#ffe6a0', 'right');
+    txt('톤보의 대장간', 180, 116, 28, '#f4ecd8');
+    txt('은화 ' + G.prof.coins, 1100, 116, 22, '#ffe6a0', 'right');
     const list = C.shop(G.prof);
     let y = 150;
-    if (!list.length) txt('「まだ打てる品がないな。依頼をこなして、また来な」', 180, 200, 18, '#e8e0f8', 'left', 'normal');
+    if (!list.length) txt('"아직 만들 수 있는 물건이 없군. 의뢰를 해내고 다시 와"', 180, 200, 18, '#e8e0f8', 'left', 'normal');
     for (const it of list) {
       const s = it.s, x = 180, w = 920, h = 92;
       ctx.fillStyle = it.owned ? 'rgba(40,60,44,0.9)' : 'rgba(34,30,54,0.92)'; ctx.fillRect(x, y, w, h);
@@ -469,60 +469,60 @@
       const fr = SP.frame(s.who, 0, 'idle');
       if (fr) { ctx.imageSmoothingEnabled = false; ctx.drawImage(fr.c, x + 14, y + 10, fr.w * 3, Math.min(72, fr.h * 3)); }
       txt(s.name, x + 80, y + 32, 21, '#f4ecd8');
-      txt(S.HERO[s.who].name + 'の道具', x + 80 + s.name.length * 22 + 14, y + 31, 15, S.HERO[s.who].color, 'left', 'normal');
+      txt(S.HERO[s.who].name + '의 도구', x + 80 + s.name.length * 22 + 14, y + 31, 15, S.HERO[s.who].color, 'left', 'normal');
       wrap(s.text, 40).slice(0, 2).forEach((l, k) => txt(l, x + 80, y + 58 + k * 21, 16, '#d8d0f0', 'left', 'normal'));
-      if (it.owned) txt('鍛えずみ', x + w - 24, y + 52, 18, '#a8ffb0', 'right');
-      else button('buy_' + s.id, '銀貨 ' + s.cost + ' で鍛える', x + w - 230, y + 22, 210, 48, () => {
+      if (it.owned) txt('단련 완료', x + w - 24, y + 52, 18, '#a8ffb0', 'right');
+      else button('buy_' + s.id, '은화 ' + s.cost + ' 들여 단련', x + w - 230, y + 22, 210, 48, () => {
         const r = C.buy(G.prof, s.id);
-        if (r.ok) { A.sfx('rank'); H.shopMsg = { text: '「' + s.name + '、仕上がったぜ！ ' + S.HERO[s.who].name + 'に渡しておく」', t: G.t }; a.save(); }
+        if (r.ok) { A.sfx('rank'); H.shopMsg = { text: '「' + s.name + ', 완성됐다! ' + S.HERO[s.who].name + '에게 건네 두지」', t: G.t }; a.save(); }
         else { A.sfx('deny'); H.shopMsg = { text: r.why, t: G.t }; }
       }, { off: !it.afford, size: 17 });
-      if (!it.member && !it.owned) txt('（まだ仲間にいない）', x + w - 240, y + 84, 13, '#a8a0c8', 'left', 'normal');
+      if (!it.member && !it.owned) txt('(아직 동료가 아님)', x + w - 240, y + 84, 13, '#a8a0c8', 'left', 'normal');
       y += h + 12;
     }
     if (H.shopMsg && G.t - H.shopMsg.t < 4) txt(H.shopMsg.text, 640, 600, 18, '#ffe9a0', 'center');
-    else txt('鍛えた道具は、次の依頼からすぐ使える。銀貨は依頼の報酬と、地図の宝箱で手に入る', 640, 600, 15, '#a8a0c8', 'center', 'normal');
-    button('closeshop', '閉じる', 980, 612, 140, 30, () => { H.panel = null; }, { size: 16 });
+    else txt('단련한 도구는 다음 의뢰부터 바로 쓸 수 있다. 은화는 의뢰 보상과 지도의 보물 상자에서 얻는다', 640, 600, 15, '#a8a0c8', 'center', 'normal');
+    button('closeshop', '닫기', 980, 612, 140, 30, () => { H.panel = null; }, { size: 16 });
   }
 
-  // ---------- 記録（飾り棚） ----------
+  // ---------- 記録(飾り棚) ----------
   function drawRecords() {
     const a = app(); const { G, txt, panel, button, D, S, SP, ctx } = a;
     ctx.fillStyle = 'rgba(4,3,12,0.55)'; ctx.fillRect(0, 0, 1280, 720);
     panel(100, 50, 1080, 620, 0.95, '#e8c860');
-    txt('リコの依頼帳', 140, 96, 28, '#f4ecd8');
+    txt('리코의 의뢰첩', 140, 96, 28, '#f4ecd8');
     const p = G.prof;
-    txt('達成した依頼 ' + Object.keys(p.done).length + ' / ' + D.REQUESTS.length + '　戦い ' + p.stats.fights + '回　連携 ' + p.stats.combos + '回', 140, 130, 16, '#d8d0f0', 'left', 'normal');
+    txt('달성한 의뢰 ' + Object.keys(p.done).length + ' / ' + D.REQUESTS.length + '　전투 ' + p.stats.fights + '회　연계 ' + p.stats.combos + '회', 140, 130, 16, '#d8d0f0', 'left', 'normal');
     // 飾り棚
-    txt('飾り棚', 140, 170, 18, '#ffe08a');
+    txt('장식 선반', 140, 170, 18, '#ffe08a');
     const tr = Object.keys(D.TROPHY);
     tr.forEach((id, k) => {
       const have = p.trophies.includes(id);
       const x = 140 + (k % 3) * 330, y = 196 + ((k / 3) | 0) * 34;
-      txt((have ? '◆ ' : '◇ ') + (have ? D.TROPHY[id].name : '？？？'), x, y, 16, have ? '#ffe6a0' : '#6a6488', 'left', have ? 'bold' : 'normal');
+      txt((have ? '◆ ' : '◇ ') + (have ? D.TROPHY[id].name : '???'), x, y, 16, have ? '#ffe6a0' : '#6a6488', 'left', have ? 'bold' : 'normal');
       if (have) txt(D.TROPHY[id].from, x + 22, y + 17, 12, '#a8a0c8', 'left', 'normal');
     });
     // 仲間ごとの働き
-    txt('仲間の働き', 140, 290, 18, '#ffe08a');
+    txt('동료의 활약', 140, 290, 18, '#ffe08a');
     ['riko'].concat(p.roster).forEach((id, k) => {
       const x = 140 + k * 250, y = 310;
       const fr = SP.frame(id, 0, 'idle');
       if (fr) { ctx.imageSmoothingEnabled = false; ctx.drawImage(fr.c, x, y, fr.w * 3, Math.min(66, fr.h * 3)); }
       txt(S.HERO[id].name, x + 54, y + 22, 18, S.HERO[id].color);
-      txt(S.HERO[id].verbName + ' ' + (p.stats.acts[id] || 0) + '回', x + 54, y + 44, 14, '#ddd', 'left', 'normal');
-      txt('倒した敵 ' + (p.stats.kills[id] || 0), x + 54, y + 64, 14, '#ddd', 'left', 'normal');
+      txt(S.HERO[id].verbName + ' ' + (p.stats.acts[id] || 0) + '회', x + 54, y + 44, 14, '#ddd', 'left', 'normal');
+      txt('쓰러뜨린 적 ' + (p.stats.kills[id] || 0), x + 54, y + 64, 14, '#ddd', 'left', 'normal');
     });
-    txt('名場面', 140, 420, 18, '#ffe08a');
+    txt('명장면', 140, 420, 18, '#ffe08a');
     const ms = (p.moments || []).slice(0, 5);
-    if (!ms.length) txt('（依頼をこなすと、ここに残る）', 160, 446, 15, '#8a84a8', 'left', 'normal');
+    if (!ms.length) txt('(의뢰를 해내면 여기에 남는다)', 160, 446, 15, '#8a84a8', 'left', 'normal');
     ms.forEach((m, k) => {
       const r = D.req(m.req);
       let xx = 160;
       for (const id of m.who) { ctx.fillStyle = (S.HERO[id] || { color: '#bbb' }).color; ctx.fillRect(xx, 436 + k * 40, 12, 12); xx += 16; }
-      txt((r ? r.title : '') + '：' + m.who.map(w => (S.HERO[w] || {}).name || '').join('と') + (m.who.length > 1 ? 'の連携' : ''), xx + 6, 448 + k * 40, 15, '#e8e0f8', 'left', 'bold');
-      txt('　' + m.text + (m.cells ? '（' + m.cells + 'マスの道）' : '') + (m.kills ? '（' + m.kills + '体）' : ''), 170, 467 + k * 40, 14, '#cfc8e8', 'left', 'normal');
+      txt((r ? r.title : '') + '：' + m.who.map(w => (S.HERO[w] || {}).name || '').join(', ') + (m.who.length > 1 ? ' 연계' : ''), xx + 6, 448 + k * 40, 15, '#e8e0f8', 'left', 'bold');
+      txt('　' + m.text + (m.cells ? ' (' + m.cells + '칸 길)' : '') + (m.kills ? ' (' + m.kills + '마리)' : ''), 170, 467 + k * 40, 14, '#cfc8e8', 'left', 'normal');
     });
-    button('closerec', '閉じる', 1020, 620, 140, 40, () => { H.panel = null; });
+    button('closerec', '닫기', 1020, 620, 140, 40, () => { H.panel = null; });
   }
 
   // ---------- 話す ----------
@@ -547,7 +547,7 @@
     const vis = Math.floor(Math.min(1, t.t * 3) * 999);
     let n = 0;
     lines.forEach((l, k) => { const s = l.slice(0, Math.max(0, vis - n)); n += l.length; txt(s, tx, y + 84 + k * 30, 20, '#f4ecd8', 'left', 'normal'); });
-    txt((t.k + 1) + ' / ' + t.lines.length + '　クリックで次へ ▶', x + w - 20, y + h - 16, 14, '#a8a0c8', 'right', 'normal');
+    txt((t.k + 1) + ' / ' + t.lines.length + '　클릭하면 다음으로 ▶', x + w - 20, y + h - 16, 14, '#a8a0c8', 'right', 'normal');
     void G;
   }
 
@@ -557,22 +557,22 @@
     const r = H.res;
     ctx.fillStyle = 'rgba(4,3,12,0.55)'; ctx.fillRect(0, 0, 1280, 720);
     panel(290, 90, 700, 520, 0.96, '#e8c860');
-    txt(r.first ? '依頼達成！' : '依頼達成（2回目）', 640, 150, 38, '#ffe08a', 'center');
+    txt(r.first ? '의뢰 달성!' : '의뢰 달성(2회째)', 640, 150, 38, '#ffe08a', 'center');
     txt(r.req.title + '　―　' + r.req.client, 640, 186, 18, '#e8e0f8', 'center', 'normal');
     const c = H.count;
     let y = 240;
     const row = (label, val, col) => { txt(label, 360, y, 20, '#e8e0f8', 'left', 'normal'); txt(val, 920, y, 22, col || '#ffe6a0', 'right'); y += 40; };
-    row('報酬', '銀貨 ' + Math.round(r.coins * c));
-    if (r.found) row('地図で見つけた銀貨', '銀貨 ' + Math.round(r.found * c));
-    if (r.sackBonus) row('守った米俵のお礼', '銀貨 ' + Math.round(r.sackBonus * c));
-    if (r.merit) row('功績', '+' + r.merit, '#e8c860');
-    for (const it of r.items) row('手に入れた', D.ITEM[it] || it, '#bfe0ff');
-    if (r.trophy) row('ギルドの飾り棚に', D.TROPHY[r.trophy].name, '#ffd0a0');
+    row('보상', '은화 ' + Math.round(r.coins * c));
+    if (r.found) row('지도에서 찾은 은화', '은화 ' + Math.round(r.found * c));
+    if (r.sackBonus) row('지킨 쌀가마 사례', '은화 ' + Math.round(r.sackBonus * c));
+    if (r.merit) row('공적', '+' + r.merit, '#e8c860');
+    for (const it of r.items) row('손에 넣음', D.ITEM[it] || it, '#bfe0ff');
+    if (r.trophy) row('길드 장식 선반에', D.TROPHY[r.trophy].name, '#ffd0a0');
     ctx.fillStyle = 'rgba(232,200,96,0.4)'; ctx.fillRect(360, y - 22, 560, 1);
-    txt('いまの銀貨', 360, y + 14, 18, '#c8c0e0', 'left', 'normal'); txt(String(G.prof.coins - Math.round((r.coins + r.found + r.sackBonus) * (1 - c))), 920, y + 14, 24, '#ffe6a0', 'right');
+    txt('현재 은화', 360, y + 14, 18, '#c8c0e0', 'left', 'normal'); txt(String(G.prof.coins - Math.round((r.coins + r.found + r.sackBonus) * (1 - c))), 920, y + 14, 24, '#ffe6a0', 'right');
     const party = (G.prof.done[r.req.id] || {}).party || [];
-    txt('同行：リコ・' + party.map(id => S.HERO[id].name).join('・'), 640, 560, 16, '#a8a0c8', 'center', 'normal');
-    if (c >= 1) button('resnext', 'つぎへ', 560, 580, 160, 44, nextStep, { pulse: true });
+    txt('동행: 리코, ' + party.map(id => S.HERO[id].name).join(', '), 640, 560, 16, '#a8a0c8', 'center', 'normal');
+    if (c >= 1) button('resnext', '다음으로', 560, 580, 160, 44, nextStep, { pulse: true });
   }
   function drawRank() {
     const a = app(); const { txt, panel, button, ctx } = a;
@@ -580,51 +580,51 @@
     ctx.fillStyle = 'rgba(4,3,12,0.6)'; ctx.fillRect(0, 0, 1280, 720);
     const p = Math.min(1, H.rankT * 2);
     panel(340, 170, 600, 360, 0.96, '#e8c860');
-    txt('ランクが上がった！', 640, 230, 34, '#ffe08a', 'center');
+    txt('랭크가 올랐다!', 640, 230, 34, '#ffe08a', 'center');
     ctx.globalAlpha = p;
     txt('★'.repeat(r.to.star), 640, 310, 54 + Math.round(Math.sin(H.rankT * 6) * 2), '#e8c860', 'center');
     ctx.globalAlpha = 1;
-    txt('「' + r.from.name + '」から「' + r.to.name + '」へ', 640, 368, 22, '#f4ecd8', 'center', 'normal');
-    txt('仲間みんなの体力 +1。むずかしい依頼が届くようになる', 640, 410, 17, '#a8ffb0', 'center', 'normal');
-    txt('ギルドの旗に、星がひとつ縫いつけられた', 640, 440, 16, '#c8c0e0', 'center', 'normal');
-    if (H.rankT > 0.8) button('ranknext', 'つぎへ', 560, 470, 160, 44, nextStep, { pulse: true });
+    txt('「' + r.from.name + '」에서 「' + r.to.name + '」(으)로', 640, 368, 22, '#f4ecd8', 'center', 'normal');
+    txt('동료 모두의 체력 +1. 어려운 의뢰가 들어오게 된다', 640, 410, 17, '#a8ffb0', 'center', 'normal');
+    txt('길드의 깃발에 별이 하나 수놓였다', 640, 440, 16, '#c8c0e0', 'center', 'normal');
+    if (H.rankT > 0.8) button('ranknext', '다음으로', 560, 470, 160, 44, nextStep, { pulse: true });
   }
   function drawJoin() {
     const a = app(); const { txt, panel, button, ctx, S, SP } = a;
     const id = H.joinWho;
     ctx.fillStyle = 'rgba(4,3,12,0.6)'; ctx.fillRect(0, 0, 1280, 720);
     panel(300, 120, 680, 470, 0.96, S.HERO[id].color);
-    txt(S.HERO[id].name + 'が、ギルドの仲間になった！', 640, 176, 30, '#ffe08a', 'center');
+    txt(S.HERO[id].name + '(이)가 길드의 동료가 되었다!', 640, 176, 30, '#ffe08a', 'center');
     const fr = SP.frame(id, Math.floor(H.joinT * 1.2) % 2 ? 0 : 1, H.joinT % 1 < 0.5 ? 'idle' : 'act');
     if (fr) { ctx.imageSmoothingEnabled = false; ctx.drawImage(fr.c, 640 - fr.w * 3.5, 200, fr.w * 7, fr.h * 7); }
     txt(S.HERO[id].role + '　「' + S.HERO[id].verbName + '」', 640, 372, 20, S.HERO[id].color, 'center');
-    const L = ['ひび割れた岩や封印石を、発破で砕く。がれきは足場になる', '敵や物のとなりで発破すると、上下左右のものが外へ吹き飛ぶ', '重くて押せない相手（岩人形など）も、爆風なら動かせる', 'これからは、依頼ごとに「だれと行く？」を選べる'];
+    const L = ['갈라진 바위나 봉인석을 발파로 부순다. 잔해는 발판이 된다', '적이나 물건 옆에서 발파하면 상하좌우의 것이 바깥으로 날아간다', '무거워서 못 미는 상대(바위 인형 등)도 폭풍으로는 움직일 수 있다', '이제부터는 의뢰마다 "누구와 갈까?"를 고를 수 있다'];
     L.forEach((l, k) => txt('・' + l, 380, 410 + k * 28, 17, '#e8e0f8', 'left', 'normal'));
-    if (H.joinT > 0.8) button('joinnext', 'つぎへ', 560, 530, 160, 44, nextStep, { pulse: true });
+    if (H.joinT > 0.8) button('joinnext', '다음으로', 560, 530, 160, 44, nextStep, { pulse: true });
   }
   function drawNews() {
     const a = app(); const { txt, panel, button, ctx, D } = a;
     const r = H.res;
     ctx.fillStyle = 'rgba(4,3,12,0.5)'; ctx.fillRect(0, 0, 1280, 720);
     panel(340, 190, 600, 320, 0.96, '#b88a5a');
-    txt('ギルドの知らせ', 640, 240, 28, '#f4ecd8', 'center');
+    txt('길드 소식', 640, 240, 28, '#f4ecd8', 'center');
     let y = 290;
-    if (r.newReqs.length) { txt('依頼板に、新しい依頼が ' + r.newReqs.length + ' 件', 640, y, 22, '#ffe08a', 'center'); y += 34; for (const id of r.newReqs) { txt('・' + D.req(id).title + '（' + D.req(id).kind + '）', 640, y, 18, '#e8e0f8', 'center', 'normal'); y += 28; } }
-    if (r.shopNew.length) { y += 6; txt('鍛冶屋に新しい品：' + r.shopNew.map(id => D.SHOP.find(s => s.id === id).name).join('・'), 640, y, 17, '#bfe0ff', 'center', 'normal'); y += 30; }
-    if (H.newsT > 0.5) button('newsnext', 'わかった', 560, 450, 160, 44, nextStep, { pulse: true });
+    if (r.newReqs.length) { txt('의뢰 게시판에 새 의뢰가 ' + r.newReqs.length + ' 건', 640, y, 22, '#ffe08a', 'center'); y += 34; for (const id of r.newReqs) { txt('・' + D.req(id).title + '(' + D.req(id).kind + ')', 640, y, 18, '#e8e0f8', 'center', 'normal'); y += 28; } }
+    if (r.shopNew.length) { y += 6; txt('대장간에 새 물건:' + r.shopNew.map(id => D.SHOP.find(s => s.id === id).name).join(', '), 640, y, 17, '#bfe0ff', 'center', 'normal'); y += 30; }
+    if (H.newsT > 0.5) button('newsnext', '알겠어', 560, 450, 160, 44, nextStep, { pulse: true });
   }
   function drawMenu() {
     const a = app(); const { G, txt, panel, button, ctx, A } = a;
     ctx.fillStyle = 'rgba(4,3,12,0.6)'; ctx.fillRect(0, 0, 1280, 720);
     panel(440, 160, 400, 380);
-    txt('メニュー', 640, 206, 26, '#f4ecd8', 'center');
+    txt('메뉴', 640, 206, 26, '#f4ecd8', 'center');
     let y = 236;
     const b = (k, l, fn) => { button(k, l, 470, y, 340, 46, fn); y += 56; };
-    b('hm_resume', '続ける', () => { H.panel = null; });
-    b('hm_fast', '演出：' + (G.opt.fast ? 'はやい' : 'ふつう'), () => { G.opt.fast = !G.opt.fast; a.saveOpt(); });
-    b('hm_vol', '音量：' + Math.round(G.opt.vol * 10) + '　（押すと変わる）', () => { G.opt.vol = G.opt.vol >= 1 ? 0.2 : Math.round((G.opt.vol + 0.2) * 10) / 10; A.setVol(G.opt.vol); A.sfx('select'); a.saveOpt(); });
-    b('hm_help', 'ギルドでの遊びかた', () => talkTo('mimoza', null, ['依頼板で依頼を選んで、「だれと行く？」で同行する二人を決めて出発よ', '依頼を達成すると、銀貨と功績がもらえるわ。功績がたまると、ランクが上がるの', '銀貨は鍛冶屋のトンボさんへ。道具を鍛えると、次の依頼からすぐ使えるわ', '一度こなした依頼も、別の仲間と受けなおせるわよ。依頼板に「攻略した編成」が残るの']));
-    b('hm_title', 'タイトルへ（保存ずみ）', () => { a.save(); H.panel = null; a.endingDone(); });
+    b('hm_resume', '계속하기', () => { H.panel = null; });
+    b('hm_fast', '연출: ' + (G.opt.fast ? '빠름' : '보통'), () => { G.opt.fast = !G.opt.fast; a.saveOpt(); });
+    b('hm_vol', '음량: ' + Math.round(G.opt.vol * 10) + '　(누르면 바뀜)', () => { G.opt.vol = G.opt.vol >= 1 ? 0.2 : Math.round((G.opt.vol + 0.2) * 10) / 10; A.setVol(G.opt.vol); A.sfx('select'); a.saveOpt(); });
+    b('hm_help', '길드 이용 방법', () => talkTo('mimoza', null, ['의뢰 게시판에서 의뢰를 고르고, "누구와 갈까?"에서 동행할 둘을 정해 출발해', '의뢰를 달성하면 은화와 공적을 받아. 공적이 쌓이면 랭크가 올라', '은화는 대장장이 톤보 씨에게. 도구를 단련하면 다음 의뢰부터 바로 쓸 수 있어', '한 번 해낸 의뢰도 다른 동료와 다시 받을 수 있어. 의뢰 게시판에 "공략한 편성"이 남아']));
+    b('hm_title', '타이틀로(저장 완료)', () => { a.save(); H.panel = null; a.endingDone(); });
   }
 
   // ---------- 第一章の結末 ----------
@@ -643,21 +643,21 @@
       const lines = wrap(D.EPILOGUE[e.k], 34);
       lines.forEach((l, k) => txt(l, 640, 574 + k * 38 - (lines.length - 1) * 19, 26, '#f6eed8', 'center', 'normal'));
       ctx.globalAlpha = 1;
-      txt('クリックで次へ', 1240, 668, 15, '#9a94b8', 'right', 'normal');
+      txt('클릭하면 다음으로', 1240, 668, 15, '#9a94b8', 'right', 'normal');
       return;
     }
     ctx.fillStyle = 'rgba(4,3,12,0.7)'; ctx.fillRect(0, 0, 1280, 720);
     const p = Math.min(1, e.t * 1.5);
     ctx.globalAlpha = p;
-    txt('第一章　おわり', 640, 250, 52, '#ffe08a', 'center');
-    txt('― 依頼帳は、まだつづく ―', 640, 310, 26, '#e8e0f8', 'center', 'normal');
+    txt('제1장 끝', 640, 250, 52, '#ffe08a', 'center');
+    txt('― 의뢰첩은 아직 계속된다 ―', 640, 310, 26, '#e8e0f8', 'center', 'normal');
     const t = G.prof;
-    txt('ここまでの時間 ' + Math.floor(t.time / 60) + '分　達成した依頼 ' + Object.keys(t.done).length + '　連携 ' + t.stats.combos + '回', 640, 370, 18, '#c8c0e0', 'center', 'normal');
-    txt('ギルドにもどると、ほかの仲間と依頼を受けなおしたり、第二章の予告を見たりできる', 640, 410, 16, '#a8a0c8', 'center', 'normal');
+    txt('지금까지의 시간 ' + Math.floor(t.time / 60) + '분　달성한 의뢰 ' + Object.keys(t.done).length + '　연계 ' + t.stats.combos + '회', 640, 370, 18, '#c8c0e0', 'center', 'normal');
+    txt('길드로 돌아가면 다른 동료와 의뢰를 다시 받거나 제2장 예고를 볼 수 있다', 640, 410, 16, '#a8a0c8', 'center', 'normal');
     ctx.globalAlpha = 1;
     if (e.t > 1) {
-      button('end_guild', 'ギルドにもどる', 420, 460, 210, 54, () => { H.ending = null; H.panel = null; HUB.enter(null); }, { pulse: true, size: 19 });
-      button('end_title', 'タイトルへ', 650, 460, 210, 54, () => { H.ending = null; H.panel = null; a.save(); a.endingDone(); }, { size: 19 });
+      button('end_guild', '길드로 돌아가기', 420, 460, 210, 54, () => { H.ending = null; H.panel = null; HUB.enter(null); }, { pulse: true, size: 19 });
+      button('end_title', '타이틀로', 650, 460, 210, 54, () => { H.ending = null; H.panel = null; a.save(); a.endingDone(); }, { size: 19 });
     }
   }
 
