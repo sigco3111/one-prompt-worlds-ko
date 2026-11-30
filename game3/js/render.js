@@ -50,9 +50,9 @@
         burst(e.x, e.y, e.boss ? 60 : 10, '#c9b8ff', e.boss ? 8 : 4, 0.6, { size: 4 });
         R.flashes.push({ x: e.x, y: e.y, r: e.boss ? 9 : 2.5, life: 0.35, max: 0.35 });
         R.shake = Math.max(R.shake, e.boss ? 16 : 4); break;
-      case 'pitfall': burst(e.x, e.y, 10, INK2, 2, 0.6, { add: false, size: 5 }); R.nums.push({ x: e.x, y: e.y - 0.4, text: '落下！', t: 0, col: '#ffd27a', big: true }); break;
-      case 'clang': burst(e.x, e.y, 10, '#ffffff', 7, 0.25, { a: e.a + Math.PI, spread: 2, size: 3 }); R.nums.push({ x: e.x, y: e.y - 0.6, text: 'ガキン', t: 0, col: '#cfd6e6' }); R.shake = Math.max(R.shake, 3); break;
-      case 'guardbreak': burst(e.x, e.y, 16, '#fff', 7, 0.4, { size: 4 }); R.nums.push({ x: e.x, y: e.y - 0.7, text: '殻割り！', t: 0, col: '#ffd27a', big: true }); break;
+      case 'pitfall': burst(e.x, e.y, 10, INK2, 2, 0.6, { add: false, size: 5 }); R.nums.push({ x: e.x, y: e.y - 0.4, text: '추락!', t: 0, col: '#ffd27a', big: true }); break;
+      case 'clang': burst(e.x, e.y, 10, '#ffffff', 7, 0.25, { a: e.a + Math.PI, spread: 2, size: 3 }); R.nums.push({ x: e.x, y: e.y - 0.6, text: '깡!', t: 0, col: '#cfd6e6' }); R.shake = Math.max(R.shake, 3); break;
+      case 'guardbreak': burst(e.x, e.y, 16, '#fff', 7, 0.4, { size: 4 }); R.nums.push({ x: e.x, y: e.y - 0.7, text: '껍질 깨기!', t: 0, col: '#ffd27a', big: true }); break;
       case 'ignite':
         R.flashes.push({ x: e.x, y: e.y, r: 7, life: 0.5, max: 0.5 }); R.rings.push({ x: e.x, y: e.y, r: 0.3, max: 2.5, life: 0.35, max0: 0.35, col: '#ffb347' });
         burst(e.x, e.y - 0.3, 26, '#ffcf6b', 6, 0.7, { size: 4, grav: -3 }); R.shake = Math.max(R.shake, 4); break;
@@ -80,7 +80,7 @@
         burst(e.x, e.y, 70, '#ffb347', 13, 0.6, { size: 6 }); R.shake = Math.max(R.shake, 12); break;
       case 'retort': R.rings.push({ x: e.x, y: e.y, r: 0.3, max: 2.4, life: 0.25, max0: 0.25, col: '#ff8a4a', fill: true }); break;
       case 'slam': R.shake = Math.max(R.shake, 16); burst(e.x, e.y, 30, '#9b8f88', 7, 0.6, { add: false, size: 8 }); break;
-      case 'crash': R.shake = Math.max(R.shake, 10); burst(e.x, e.y, 16, '#cfc6c0', 6, 0.5, { add: false, size: 6 }); R.nums.push({ x: e.x, y: e.y - 0.7, text: '激突！', t: 0, col: '#ffd27a', big: true }); break;
+      case 'crash': R.shake = Math.max(R.shake, 10); burst(e.x, e.y, 16, '#cfc6c0', 6, 0.5, { add: false, size: 6 }); R.nums.push({ x: e.x, y: e.y - 0.7, text: '격돌!', t: 0, col: '#ffd27a', big: true }); break;
       case 'splash': burst(e.x, e.y, 22, '#b06bff', 5, 0.5, { size: 5 }); R.rings.push({ x: e.x, y: e.y, r: 0.2, max: e.r, life: 0.25, max0: 0.25, col: DANGER, fill: true }); R.shake = Math.max(R.shake, 3); break;
       case 'snuff': burst(e.x, e.y, 20, '#3a2a6a', 3, 0.9, { add: false, size: 8, grav: -2 }); break;
       case 'scorch': R.flashes.push({ x: e.x, y: e.y, r: 14, life: 1, max: 1 }); R.shake = Math.max(R.shake, 12); burst(e.x, e.y, 50, '#ffd98a', 8, 0.9, { size: 5 }); break;

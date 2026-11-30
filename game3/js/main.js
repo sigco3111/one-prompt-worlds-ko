@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   const EMB = window.EMB, R = EMB.R, A = EMB.A, W = R.W, H = R.H, TAU = Math.PI * 2;
-  const FONT = '"Yu Gothic UI","Hiragino Sans","Meiryo","Segoe UI",sans-serif';
+  const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Yu Gothic UI","Hiragino Sans","Meiryo","Segoe UI",sans-serif';
   const SAVE_KEY = 'emberdeep.save.v1';
   const cv = document.getElementById('game'), ctx = cv.getContext('2d');
   let scale = 1;
@@ -52,17 +52,17 @@
       switch (e.t) {
         case 'msg': toast(e.text); break;
         case 'item': S.cards.push(e.item); dirty = true; break;
-        case 'lamp': banner('大燈が灯った', e.name, '#ffd98a'); dirty = true; break;
+        case 'lamp': banner('큰 등불이 켜졌다', e.name, '#ffd98a'); dirty = true; break;
         case 'zone': banner(g.z.def.name, '', '#d8d4f0'); S.fade = 1; break;
         case 'rest': if (e.menu) S.pendingLamp = true; dirty = true; break;
-        case 'respawn': S.fade = 1; toast('大燈のそばで目を覚ました'); break;
+        case 'respawn': S.fade = 1; toast('큰 등불 곁에서 눈을 떴다'); break;
         case 'warp': S.fade = 1; break;
-        case 'boss': S.bossName = EMB.ENEMIES[e.type].name; banner(S.bossName, e.type === 'eater' ? '大燈を喰らったもの' : '坑道の主', '#ff7aa8'); break;
-        case 'arena': if (!e.boss) toast('カゲの気配 ― 扉が閉ざされた！'); break;
-        case 'cleared': if (e.boss) banner('討伐', S.bossName, '#ffe27a'); else toast('カゲを退けた。扉が開く'); dirty = true; break;
-        case 'roomlit': toast('この部屋の火鉢がすべて灯った ― カゲはもう戻らない', true); dirty = true; break;
-        case 'crack': toast('壁が崩れた！ 奥に何かある', true); dirty = true; break;
-        case 'door': if (e.open && e.mode === 'seal') toast('封じられた扉が開いた', true); if (e.open && e.mode === 'gate') banner('炉心への門が開いた', '', '#ffd98a'); break;
+        case 'boss': S.bossName = EMB.ENEMIES[e.type].name; banner(S.bossName, e.type === 'eater' ? '큰 등불을 먹어 치운 것' : '갱도의 주인', '#ff7aa8'); break;
+        case 'arena': if (!e.boss) toast('그림자의 기척 ― 문이 닫혔다!'); break;
+        case 'cleared': if (e.boss) banner('토벌', S.bossName, '#ffe27a'); else toast('그림자를 물리쳤다. 문이 열린다'); dirty = true; break;
+        case 'roomlit': toast('이 방의 화로가 모두 밝혀졌다 ― 그림자는 더 이상 돌아오지 않는다', true); dirty = true; break;
+        case 'crack': toast('벽이 무너졌다! 안쪽에 무언가 있다', true); dirty = true; break;
+        case 'door': if (e.open && e.mode === 'seal') toast('봉인된 문이 열렸다', true); if (e.open && e.mode === 'gate') banner('노심으로 가는 문이 열렸다', '', '#ffd98a'); break;
         case 'forge': case 'chest': dirty = true; break;
         case 'roll': g.flags.hints.roll = 1; break;
         case 'heal': g.flags.hints.flask = 1; break;
@@ -82,37 +82,37 @@
       const items = [];
       for (const k of ['blade', 'cloak']) {
         const f = EMB.FORGE[k], lv = p.forge[k], max = lv >= f.cost.length, c = max ? 0 : f.cost[lv];
-        items.push({ label: f.name + '  ' + '◆'.repeat(lv) + '◇'.repeat(f.cost.length - lv), right: max ? '最大' : '鉱晶 ' + c, enabled: !max && p.cry >= c, desc: f.desc + (max ? '' : p.cry >= c ? '' : '（鉱晶が足りない）'), act: () => { if (g.buy(k)) { drain(); S.menu.items = build(); } } });
+        items.push({ label: f.name + '  ' + '◆'.repeat(lv) + '◇'.repeat(f.cost.length - lv), right: max ? '최대' : '광정 ' + c, enabled: !max && p.cry >= c, desc: f.desc + (max ? '' : p.cry >= c ? '' : '(광정이 부족하다)'), act: () => { if (g.buy(k)) { drain(); S.menu.items = build(); } } });
       }
-      items.push({ label: '装備・護符を見直す', right: 'Tab', enabled: true, desc: '武器と護符（2 つまで）を付け替える。', act: () => openEquip(true) });
+      items.push({ label: '장비·부적 점검', right: 'Tab', enabled: true, desc: '무기와 부적(2개까지)을 바꿔 낀다.', act: () => openEquip(true) });
       const lamps = EMB.LAMP_ORDER.filter(l => g.flags.lamps[l] && l !== p.lamp);
-      for (const l of lamps) { const lp = g.lampPos(l); items.push({ label: '転移 ― ' + lp.name, right: '', enabled: true, desc: '灯した大燈へ火を渡って移動する。', act: () => { S.menu = null; S.mode = 'play'; g.warp(l); drain(); S.pendingLamp = false; } }); }
-      items.push({ label: '立ち去る', right: 'Esc', enabled: true, desc: '', act: closeMenu });
+      for (const l of lamps) { const lp = g.lampPos(l); items.push({ label: '전이 ― ' + lp.name, right: '', enabled: true, desc: '밝혀 둔 큰 등불로 불을 타고 이동한다.', act: () => { S.menu = null; S.mode = 'play'; g.warp(l); drain(); S.pendingLamp = false; } }); }
+      items.push({ label: '떠난다', right: 'Esc', enabled: true, desc: '', act: closeMenu });
       return items;
     }
-    S.menu = { title: '大燈 ― ' + g.lampPos(p.lamp).name, sub: '体力と油瓶が満ちた。倒したカゲは戻ってくる（すべての火鉢を灯した部屋を除く）。', items: build(), sel: 0, kind: 'lamp' };
+    S.menu = { title: '큰 등불 ― ' + g.lampPos(p.lamp).name, sub: '체력과 기름병이 가득 찼다. 쓰러뜨린 그림자는 돌아온다 (모든 화로를 밝힌 방은 제외).', items: build(), sel: 0, kind: 'lamp' };
     S.mode = 'menu';
   }
   function openEquip(fromLamp) {
     const g = S.g, p = g.p; g.flags.hints.charm = 1;
     function build() {
       const items = [];
-      p.weapons.forEach((w, i) => { const d = EMB.WEAPONS[w]; items.push({ label: (p.wi === i ? '● ' : '○ ') + d.name, right: '武器', enabled: true, desc: d.desc, act: () => { p.wi = i; p.combo = 0; S.menu.items = build(); } }); });
-      p.charms.forEach(c => { const d = EMB.CHARMS[c], on = p.equipped.indexOf(c) >= 0; items.push({ label: (on ? '■ ' : '□ ') + d.name, right: '護符', enabled: on || p.equipped.length < 2, desc: d.desc + (!on && p.equipped.length >= 2 ? '（先に 1 つ外す）' : ''), act: () => { g.toggleCharm(c); S.menu.items = build(); save(); } }); });
-      if (!p.charms.length) items.push({ label: '（護符はまだ持っていない）', right: '', enabled: false, desc: '宝箱を探そう。', act: () => { } });
-      items.push({ label: '閉じる', right: 'Esc', enabled: true, desc: '', act: () => { if (fromLamp) openLamp(); else closeMenu(); } });
+      p.weapons.forEach((w, i) => { const d = EMB.WEAPONS[w]; items.push({ label: (p.wi === i ? '● ' : '○ ') + d.name, right: '무기', enabled: true, desc: d.desc, act: () => { p.wi = i; p.combo = 0; S.menu.items = build(); } }); });
+      p.charms.forEach(c => { const d = EMB.CHARMS[c], on = p.equipped.indexOf(c) >= 0; items.push({ label: (on ? '■ ' : '□ ') + d.name, right: '부적', enabled: on || p.equipped.length < 2, desc: d.desc + (!on && p.equipped.length >= 2 ? '(먼저 1개를 벗는다)' : ''), act: () => { g.toggleCharm(c); S.menu.items = build(); save(); } }); });
+      if (!p.charms.length) items.push({ label: '(아직 부적이 없다)', right: '', enabled: false, desc: '보물 상자를 찾아보자.', act: () => { } });
+      items.push({ label: '닫기', right: 'Esc', enabled: true, desc: '', act: () => { if (fromLamp) openLamp(); else closeMenu(); } });
       return items;
     }
-    S.menu = { title: '装備', sub: '攻撃力 ' + g.atk() + '　最大HP ' + g.maxhp() + '　Lv ' + p.lvl + '　護符は 2 つまで', items: build(), sel: 0, kind: 'equip', back: () => { if (fromLamp) openLamp(); else closeMenu(); } };
+    S.menu = { title: '장비', sub: '공격력 ' + g.atk() + '　최대 HP ' + g.maxhp() + '　Lv ' + p.lvl + '　부적은 2개까지', items: build(), sel: 0, kind: 'equip', back: () => { if (fromLamp) openLamp(); else closeMenu(); } };
     S.mode = 'menu';
   }
   function openPause() {
     S.menu = {
-      title: 'ポーズ', sub: '', kind: 'pause', sel: 0, items: [
-        { label: 'ゲームに戻る', right: 'Esc', enabled: true, desc: '', act: closeMenu },
-        { label: '効果音　' + (A.sfx ? 'ON' : 'OFF'), right: '', enabled: true, desc: '', act: () => { A.setSfx(!A.sfx); openPause(); S.menu.sel = 1; } },
-        { label: '音楽　' + (A.bgm ? 'ON' : 'OFF'), right: '', enabled: true, desc: '', act: () => { A.setBgm(!A.bgm); openPause(); S.menu.sel = 2; } },
-        { label: 'タイトルへ戻る', right: '', enabled: true, desc: '進行は最後に休んだ大燈から再開できる。', act: () => { S.menu = null; S.mode = 'title'; S.titleSel = hasSave() ? 1 : 0; } }]
+      title: '일시정지', sub: '', kind: 'pause', sel: 0, items: [
+        { label: '게임으로 돌아가기', right: 'Esc', enabled: true, desc: '', act: closeMenu },
+        { label: '효과음　' + (A.sfx ? 'ON' : 'OFF'), right: '', enabled: true, desc: '', act: () => { A.setSfx(!A.sfx); openPause(); S.menu.sel = 1; } },
+        { label: '음악　' + (A.bgm ? 'ON' : 'OFF'), right: '', enabled: true, desc: '', act: () => { A.setBgm(!A.bgm); openPause(); S.menu.sel = 2; } },
+        { label: '타이틀로 돌아가기', right: '', enabled: true, desc: '진행은 마지막으로 쉰 큰 등불에서 다시 시작할 수 있다.', act: () => { S.menu = null; S.mode = 'title'; S.titleSel = hasSave() ? 1 : 0; } }]
     };
     S.mode = 'menu';
   }
@@ -142,7 +142,7 @@
       ctx.textAlign = 'right'; ctx.font = '500 17px ' + FONT; ctx.fillStyle = it.enabled ? '#9fe4ff' : '#6e6880'; ctx.fillText(it.right || '', MENU_X + MENU_W - 40, y + 30);
     });
     const d = m.items[m.sel].desc; ctx.textAlign = 'left'; ctx.fillStyle = '#d8d0b8'; ctx.font = '500 17px ' + FONT; wrap(d || '', MENU_X + 30, y0 + m.items.length * ROW + 34, MENU_W - 60, 22);
-    ctx.fillStyle = '#7e7892'; ctx.font = '500 14px ' + FONT; ctx.textAlign = 'right'; ctx.fillText('W/S・↑↓ 選ぶ　E・Enter・クリック 決定', MENU_X + MENU_W - 24, MENU_Y + h - 14);
+    ctx.fillStyle = '#7e7892'; ctx.font = '500 14px ' + FONT; ctx.textAlign = 'right'; ctx.fillText('W/S·↑↓ 선택　E·Enter·클릭 결정', MENU_X + MENU_W - 24, MENU_Y + h - 14);
   }
   function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
   function panel(x, y, w, h) { ctx.fillStyle = 'rgba(22,16,36,0.96)'; rr(x, y, w, h, 14); ctx.fill(); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 2.5; ctx.stroke(); ctx.strokeStyle = 'rgba(255,200,120,0.18)'; ctx.lineWidth = 1; rr(x + 6, y + 6, w - 12, h - 12, 10); ctx.stroke(); }
@@ -151,9 +151,9 @@
   // ------------------------------------------------------------ item card
   function cardInfo(it) {
     const i = it.indexOf(':'), k = i < 0 ? it : it.slice(0, i), v = it.slice(i + 1);
-    if (k === 'weapon') return { kind: '新しい武器', name: EMB.WEAPONS[v].name, desc: EMB.WEAPONS[v].desc, foot: 'Q でいつでも持ち替えられる', icon: v };
-    if (k === 'charm') return { kind: '護符', name: EMB.CHARMS[v].name, desc: EMB.CHARMS[v].desc, foot: S.g.p.equipped.indexOf(v) >= 0 ? '身に着けた（Tab で付け替え）' : 'Tab で付け替えられる（2 つまで）', icon: 'charm' };
-    return { kind: k === 'flare' ? '新しい力' : '宝物', name: EMB.ITEMS[k].name, desc: EMB.ITEMS[k].desc, foot: k === 'flare' ? 'L / C / Shift で放つ' : '', icon: k };
+    if (k === 'weapon') return { kind: '새 무기', name: EMB.WEAPONS[v].name, desc: EMB.WEAPONS[v].desc, foot: 'Q로 언제든 교체할 수 있다', icon: v };
+    if (k === 'charm') return { kind: '부적', name: EMB.CHARMS[v].name, desc: EMB.CHARMS[v].desc, foot: S.g.p.equipped.indexOf(v) >= 0 ? '착용했다 (Tab으로 교체)' : 'Tab으로 교체할 수 있다 (2개까지)', icon: 'charm' };
+    return { kind: k === 'flare' ? '새로운 힘' : '보물', name: EMB.ITEMS[k].name, desc: EMB.ITEMS[k].desc, foot: k === 'flare' ? 'L / C / Shift로 발사' : '', icon: k };
   }
   function drawCard() {
     const c = cardInfo(S.cards[0]), t = S.cardT, k = Math.min(1, t / 0.25), e = 1 - Math.pow(1 - k, 3);
@@ -169,7 +169,7 @@
     ctx.fillStyle = '#fff4d8'; ctx.font = '700 34px ' + FONT; ctx.fillText(c.name, cx, y + 222);
     ctx.fillStyle = '#d8d0e8'; ctx.font = '500 19px ' + FONT; ctx.fillText(c.desc, cx, y + 258);
     ctx.fillStyle = '#9fe4ff'; ctx.font = '500 16px ' + FONT; ctx.fillText(c.foot, cx, y + 288);
-    if (t > 0.5) { ctx.fillStyle = 'rgba(200,190,220,' + (0.6 + 0.4 * Math.sin(S.t * 5)) + ')'; ctx.font = '500 15px ' + FONT; ctx.fillText('J / E / クリック で閉じる', cx, y + h - 14); }
+    if (t > 0.5) { ctx.fillStyle = 'rgba(200,190,220,' + (0.6 + 0.4 * Math.sin(S.t * 5)) + ')'; ctx.font = '500 15px ' + FONT; ctx.fillText('J / E / 클릭으로 닫기', cx, y + h - 14); }
     ctx.globalAlpha = 1;
   }
   function icon(k, x, y, s) {
@@ -187,17 +187,17 @@
   function hint() {
     const g = S.g, p = g.p, hf = g.flags.hints, z = g.z;
     const near = (k, d, f) => z.objs.some(o => o.k === k && Math.hypot(o.cx - p.x, o.cy - p.y) < d && (!f || f(o)));
-    if (!hf.move) { if (Math.hypot(p.x - EMB.START.x, p.y - EMB.START.y) > 2.5) hf.move = 1; else return ['WASD / 矢印キー', '移動']; }
-    if (!hf.attack) { if (Object.keys(g.flags.crates).length || Object.keys(g.flags.lit).length) hf.attack = 1; else if (near('crate', 4.5)) return ['J / 左クリック', '攻撃 ― 木箱を壊してみよう']; }
-    if (!hf.brazier) { if (Object.keys(g.flags.lit).length) hf.brazier = 1; else if (near('brazier', 5, o => !o.lit)) return ['J / 左クリック', '火鉢を叩いて灯そう。火は周りのカゲを焼き、怯ませる']; }
-    if (!hf.roll && z.enemies.some(e => e.aggro)) return ['Space / 右クリック', '回避（一瞬無敵）。敵が赤く光ったら攻撃の合図'];
-    if (!hf.pit && z.i === 0 && hf.roll) { const r = g.roomOf(p.x, p.y); if (r && r.id === 'rs') { if (p.x > 45.2) hf.pit = 1; else if (g.nearPit(p.x, p.y) || p.x > 41) return ['Space', '回避で 1 マス幅の穴を飛び越えられる']; } }
-    if (!hf.flask && p.hp < g.maxhp() * 0.5 && p.flasks > 0) return ['F', '油瓶を飲んで回復（大燈で休むと満ちる）'];
-    if (!hf.flare && p.hasFlare && p.flare >= 100) return ['L / C / Shift', '閃火 ― 溜めた火を放ち、周囲を焼き払う'];
+    if (!hf.move) { if (Math.hypot(p.x - EMB.START.x, p.y - EMB.START.y) > 2.5) hf.move = 1; else return ['WASD / 방향키', '이동']; }
+    if (!hf.attack) { if (Object.keys(g.flags.crates).length || Object.keys(g.flags.lit).length) hf.attack = 1; else if (near('crate', 4.5)) return ['J / 좌클릭', '공격 ― 나무 상자를 부숴 보자']; }
+    if (!hf.brazier) { if (Object.keys(g.flags.lit).length) hf.brazier = 1; else if (near('brazier', 5, o => !o.lit)) return ['J / 좌클릭', '화로를 쳐서 불을 붙이자. 불은 주변의 그림자를 태우고 움츠러들게 한다']; }
+    if (!hf.roll && z.enemies.some(e => e.aggro)) return ['Space / 우클릭', '회피 (순간 무적). 적이 붉게 빛나면 공격 신호'];
+    if (!hf.pit && z.i === 0 && hf.roll) { const r = g.roomOf(p.x, p.y); if (r && r.id === 'rs') { if (p.x > 45.2) hf.pit = 1; else if (g.nearPit(p.x, p.y) || p.x > 41) return ['Space', '회피로 1칸 폭의 구멍을 뛰어넘을 수 있다']; } }
+    if (!hf.flask && p.hp < g.maxhp() * 0.5 && p.flasks > 0) return ['F', '기름병을 마셔 회복 (큰 등불에서 쉬면 가득 찬다)'];
+    if (!hf.flare && p.hasFlare && p.flare >= 100) return ['L / C / Shift', '섬화 ― 모은 불을 쏘아 주변을 불태운다'];
     if (g.arena || z.enemies.some(e => e.aggro)) return null;
-    if (!hf.swap && p.weapons.length > 1) return ['Q', '武器を持ち替える'];
-    if (!hf.charm && p.charms.length > 2) return ['Tab', '護符を付け替える（2 つまで）'];
-    if (!hf.map && Object.keys(g.flags.lamps).length > 1) { if (pressed.map) hf.map = 1; return ['M', '地図を開く']; }
+    if (!hf.swap && p.weapons.length > 1) return ['Q', '무기를 교체한다'];
+    if (!hf.charm && p.charms.length > 2) return ['Tab', '부적을 교체한다 (2개까지)'];
+    if (!hf.map && Object.keys(g.flags.lamps).length > 1) { if (pressed.map) hf.map = 1; return ['M', '지도를 연다']; }
     return null;
   }
 
@@ -227,7 +227,7 @@
     ctx.save(); ctx.beginPath(); ctx.rect(x, y, vw, vh); ctx.clip();
     const ox = x + vw / 2 - g.p.x * s, oy = y + vh / 2 - g.p.y * s;
     drawMap(g, g.z.i, ox, oy, s, false, true); ctx.restore();
-    ctx.textAlign = 'right'; ctx.fillStyle = '#b8b0cc'; ctx.font = '500 13px ' + FONT; ctx.fillText(def.name + '　M: 地図', W - 20, y + vh + 24);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#b8b0cc'; ctx.font = '500 13px ' + FONT; ctx.fillText(def.name + '　M: 지도', W - 20, y + vh + 24);
   }
   function drawFullMap(g) {
     ctx.fillStyle = 'rgba(6,4,14,0.88)'; ctx.fillRect(0, 0, W, H);
@@ -237,7 +237,7 @@
     ctx.font = '500 14px ' + FONT; ctx.fillStyle = '#fff2b0';
     for (const sp of def.spawns) if (sp.k === 'lamp' && g.seen[g.z.i][sp.y * def.w + sp.x]) ctx.fillText(sp.name, ox + (sp.x + 0.5) * s, oy + sp.y * s - 8);
     ctx.fillStyle = '#b8b0cc'; ctx.font = '500 15px ' + FONT;
-    ctx.fillText('明るい色：大燈が灯った区画　／　青い色：まだ闇の中　／　◯：大燈　□：階段　赤：閉じた扉　　M / Esc で閉じる', W / 2, H - 28);
+    ctx.fillText('밝은 색: 큰 등불이 켜진 구역　/　파란색: 아직 어둠 속　/　◯: 큰 등불　□: 계단　빨강: 닫힌 문　　M / Esc로 닫기', W / 2, H - 28);
   }
 
   // ------------------------------------------------------------ HUD
@@ -262,7 +262,7 @@
     // flare
     if (p.hasFlare) {
       const full = p.flare >= 100, fw = 220; ctx.fillStyle = 'rgba(10,8,22,0.7)'; rr(x - 4, y + 58, fw + 70, 22, 6); ctx.fill();
-      ctx.fillStyle = full ? (Math.sin(S.t * 10) > 0 ? '#fff2b0' : '#ffb347') : '#c88a50'; ctx.font = '700 14px ' + FONT; ctx.fillText('閃火', x + 4, y + 74);
+      ctx.fillStyle = full ? (Math.sin(S.t * 10) > 0 ? '#fff2b0' : '#ffb347') : '#c88a50'; ctx.font = '700 14px ' + FONT; ctx.fillText('섬화', x + 4, y + 74);
       ctx.fillStyle = '#3a2418'; ctx.fillRect(x + 58, y + 65, fw, 8); ctx.fillStyle = full ? '#fff2b0' : '#ff8a3a'; ctx.fillRect(x + 58, y + 65, fw * p.flare / 100, 8);
       if (full) { ctx.fillStyle = '#fff2b0'; ctx.font = '700 13px ' + FONT; ctx.fillText('L / Shift', x + fw + 76, y + 74); }
     }
@@ -270,15 +270,15 @@
     const w = g.weapon(); ctx.fillStyle = 'rgba(10,8,22,0.7)'; rr(20, H - 84, 250, 64, 10); ctx.fill(); ctx.strokeStyle = 'rgba(180,150,100,0.5)'; ctx.lineWidth = 1.5; ctx.stroke();
     icon(w.id, 54, H - 52, 0.9);
     ctx.textAlign = 'left'; ctx.fillStyle = '#fff4d8'; ctx.font = '700 17px ' + FONT; ctx.fillText(w.name, 90, H - 56);
-    ctx.fillStyle = '#9a94ac'; ctx.font = '500 13px ' + FONT; ctx.fillText('攻撃力 ' + Math.round(g.atk() * w.mult) + (p.weapons.length > 1 ? '　Q: 持ち替え' : ''), 90, H - 36);
-    if (p.equipped.length) { ctx.fillStyle = '#c8b48a'; ctx.font = '500 13px ' + FONT; ctx.fillText(p.equipped.map(c => EMB.CHARMS[c].name.replace('の護符', '')).join('・'), 24, H - 94); }
+    ctx.fillStyle = '#9a94ac'; ctx.font = '500 13px ' + FONT; ctx.fillText('공격력 ' + Math.round(g.atk() * w.mult) + (p.weapons.length > 1 ? '　Q: 교체' : ''), 90, H - 36);
+    if (p.equipped.length) { ctx.fillStyle = '#c8b48a'; ctx.font = '500 13px ' + FONT; ctx.fillText(p.equipped.map(c => EMB.CHARMS[c].name.replace(' 부적', '')).join('·'), 24, H - 94); }
     drawMini(g);
     // boss bar
     const boss = g.z.enemies.find(e => e.d.boss && !e.dead);
     if (boss) {
       const bw2 = 560, bx = W / 2 - bw2 / 2, by = H - 64;
       ctx.fillStyle = 'rgba(10,8,22,0.75)'; rr(bx - 6, by - 26, bw2 + 12, 50, 8); ctx.fill();
-      ctx.textAlign = 'center'; ctx.fillStyle = '#ffd0e0'; ctx.font = '700 16px ' + FONT; ctx.fillText(boss.d.name + (boss.type === 'eater' ? (boss.state === 'scorch' ? '　― 灼かれて動けない。今だ！' : boss.shroud ? '　― 闇の衣（火鉢を 2 つ以上灯せ）' : '　― 衣が剥がれた！ 四つ灯せば動きを止められる') : ''), W / 2, by - 8);
+      ctx.textAlign = 'center'; ctx.fillStyle = '#ffd0e0'; ctx.font = '700 16px ' + FONT; ctx.fillText(boss.d.name + (boss.type === 'eater' ? (boss.state === 'scorch' ? '　― 불에 타서 움직일 수 없다. 지금이다!' : boss.shroud ? '　― 어둠의 옷 (화로를 2개 이상 밝혀라)' : '　― 옷이 벗겨졌다! 네 개를 밝히면 움직임을 멈출 수 있다') : ''), W / 2, by - 8);
       ctx.fillStyle = '#3a1830'; ctx.fillRect(bx, by, bw2, 14); ctx.fillStyle = boss.type === 'eater' && boss.shroud ? '#6a5a9a' : '#ff5a8e'; ctx.fillRect(bx, by, bw2 * Math.max(0, boss.hp / boss.maxhp), 14);
       if (boss.type === 'eater') for (let i = 0; i < 4; i++) { ctx.fillStyle = i < (boss.lit || 0) ? '#ffb347' : '#3d3846'; ctx.beginPath(); ctx.arc(W / 2 - 30 + i * 20, by + 28, 6, 0, TAU); ctx.fill(); }
     }
@@ -314,7 +314,7 @@
       if (b.small) { ctx.fillStyle = '#e0dcec'; ctx.font = '500 20px ' + FONT; ctx.fillText(b.small, W / 2, 178); }
       ctx.globalAlpha = 1;
     }
-    if (p.state === 'dead') { const a = Math.min(1, p.t / 1.2); ctx.fillStyle = 'rgba(10,2,10,' + a * 0.75 + ')'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = a; ctx.fillStyle = '#ff8aa0'; ctx.font = '700 46px ' + FONT; ctx.fillText('灯が消えた……', W / 2, H / 2); ctx.fillStyle = '#d8d0e8'; ctx.font = '500 18px ' + FONT; ctx.fillText('最後に休んだ大燈から、やり直す（成長と持ち物はそのまま）', W / 2, H / 2 + 44); ctx.globalAlpha = 1; }
+    if (p.state === 'dead') { const a = Math.min(1, p.t / 1.2); ctx.fillStyle = 'rgba(10,2,10,' + a * 0.75 + ')'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = a; ctx.fillStyle = '#ff8aa0'; ctx.font = '700 46px ' + FONT; ctx.fillText('불이 꺼졌다……', W / 2, H / 2); ctx.fillStyle = '#d8d0e8'; ctx.font = '500 18px ' + FONT; ctx.fillText('마지막으로 쉰 큰 등불에서 다시 시작한다 (성장과 소지품은 그대로)', W / 2, H / 2 + 44); ctx.globalAlpha = 1; }
   }
 
   // ------------------------------------------------------------ title / intro / ending
@@ -334,22 +334,22 @@
     ctx.strokeStyle = '#3a2c20'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy + 8, 20, Math.PI, 0); ctx.stroke();
     R.flame(ctx, cx, cy + 82, 13, S.t);
     ctx.textAlign = 'center'; ctx.fillStyle = '#ffe2a0'; ctx.font = '900 92px "Segoe UI",' + FONT; ctx.shadowColor = '#ff8a3a'; ctx.shadowBlur = 30; ctx.fillText('EMBERDEEP', cx, 170); ctx.shadowBlur = 0;
-    ctx.fillStyle = '#d8d0e8'; ctx.font = '600 26px ' + FONT; ctx.fillText('― 燈守りの坑道 ―', cx, 216);
-    const items = ['はじめから', 'つづきから'], has = hasSave();
+    ctx.fillStyle = '#d8d0e8'; ctx.font = '600 26px ' + FONT; ctx.fillText('― 등불지기의 갱도 ―', cx, 216);
+    const items = ['처음부터', '이어하기'], has = hasSave();
     items.forEach((it, i) => {
       const y = 470 + i * 56, sel = S.titleSel === i, en = i === 0 || has;
       if (sel) { ctx.fillStyle = 'rgba(255,190,100,0.16)'; rr(cx - 170, y - 34, 340, 48, 10); ctx.fill(); ctx.strokeStyle = '#ffb347'; ctx.lineWidth = 2; ctx.stroke(); }
       ctx.fillStyle = en ? (sel ? '#fff4d8' : '#c8c0d8') : '#5e586e'; ctx.font = (sel ? '700 ' : '500 ') + '26px ' + FONT; ctx.fillText(it, cx, y);
     });
     ctx.fillStyle = '#9a94ac'; ctx.font = '500 16px ' + FONT;
-    ctx.fillText('移動 WASD / 矢印　　攻撃 J・左クリック　　回避 Space・右クリック　　調べる E　　回復 F　　地図 M　　装備 Tab　　ポーズ Esc', cx, 640);
-    ctx.fillStyle = '#6e6880'; ctx.fillText('Enter / クリックで決定　・　音が出ます', cx, 668);
+    ctx.fillText('이동 WASD / 방향키　　공격 J·좌클릭　　회피 Space·우클릭　　살펴보기 E　　회복 F　　지도 M　　장비 Tab　　일시정지 Esc', cx, 640);
+    ctx.fillStyle = '#6e6880'; ctx.fillText('Enter / 클릭으로 결정　·　소리가 납니다', cx, 668);
   }
-  const INTRO = ['山の灯は、ある夜いっせいに消えた。', '坑道の底から這い出た〈カゲ〉が、大燈の火を喰らったのだ。', '残った火種は、ただひとつ。', '燈守り見習いのきみが提げる、小さなランタンだけ。', '', '潜れ。火鉢を叩き、大燈を灯し、炉心に火を返せ。'];
+  const INTRO = ['산의 불빛은 어느 날 밤 일제히 꺼졌다.', '갱도 바닥에서 기어 나온 〈그림자〉가 큰 등불의 불을 먹어 치운 것이다.', '남은 불씨는 단 하나.', '등불지기 견습생인 네가 든 작은 랜턴뿐.', '', '내려가라. 화로를 치고, 큰 등불을 밝히고, 노심에 불을 돌려주어라.'];
   function drawIntro() {
     drawBackdrop(false); ctx.textAlign = 'center';
     INTRO.forEach((l, i) => { const a = Math.max(0, Math.min(1, S.introT * 1.1 - i * 0.9)); ctx.globalAlpha = a; ctx.fillStyle = i === 5 ? '#ffe2a0' : '#e0dcec'; ctx.font = (i === 5 ? '700 28px ' : '500 24px ') + FONT; ctx.fillText(l, W / 2, 210 + i * 52); });
-    ctx.globalAlpha = 1; if (S.introT > 1.2) { ctx.fillStyle = 'rgba(200,190,220,' + (0.6 + 0.4 * Math.sin(S.t * 5)) + ')'; ctx.font = '500 17px ' + FONT; ctx.fillText('Enter / クリック で始める', W / 2, 620); }
+    ctx.globalAlpha = 1; if (S.introT > 1.2) { ctx.fillStyle = 'rgba(200,190,220,' + (0.6 + 0.4 * Math.sin(S.t * 5)) + ')'; ctx.font = '500 17px ' + FONT; ctx.fillText('Enter / 클릭으로 시작', W / 2, 620); }
   }
   function drawEnding() {
     const g = S.g, t = S.endT;
@@ -364,15 +364,15 @@
       for (let y = 0; y < def.h; y++) for (let x = 0; x < def.w; x++) if (def.tiles[y * def.w + x]) { if (y < y0) y0 = y; if (y > y1) y1 = y; if (x < x0) x0 = x; if (x > x1) x1 = x; }
       drawMap(g, zi, 320 - (x0 + x1 + 1) / 2 * s, my - y0 * s, s, true, false); my += (y1 - y0 + 1) * s + 22;
     }
-    ctx.textAlign = 'left'; const x = 660; ctx.fillStyle = '#ffe2a0'; ctx.font = '700 40px ' + FONT; ctx.fillText('炉心に、火が戻った。', x, 150);
-    const lines = ['大燈は坑道の底から山の頂までを照らし、', 'カゲは影へ、影はただの影へと還っていった。', '', '見習いの仕事は、これでおしまい。', '今日からきみは ― 一人前の燈守りだ。'];
+    ctx.textAlign = 'left'; const x = 660; ctx.fillStyle = '#ffe2a0'; ctx.font = '700 40px ' + FONT; ctx.fillText('노심에 불이 돌아왔다.', x, 150);
+    const lines = ['큰 등불은 갱도 바닥에서 산꼭대기까지를 비추고,', '그림자는 그늘로, 그늘은 그저 그늘로 돌아갔다.', '', '견습생의 일은 이것으로 끝.', '오늘부터 너는 ― 어엿한 등불지기다.'];
     ctx.fillStyle = '#f0e8d8'; ctx.font = '500 22px ' + FONT; lines.forEach((l, i) => { ctx.globalAlpha = a0 * Math.max(0, Math.min(1, (t - 4.5) * 0.9 - i * 0.7)); ctx.fillText(l, x, 205 + i * 38); });
     const sa = Math.max(0, Math.min(1, (t - 9) / 1)); ctx.globalAlpha = sa;
     panel(x - 10, 410, 540, 190); const st = g.stats, mm = Math.floor(st.time / 60), ss = Math.floor(st.time % 60);
-    const rows = [['冒険の時間', mm + ' 分 ' + ss + ' 秒'], ['レベル', 'Lv ' + g.p.lvl], ['倒したカゲ', st.kills + ' 体'], ['倒れた回数', st.deaths + ' 回'], ['見つけた隠し部屋', st.secrets + ' / 5']];
+    const rows = [['모험 시간', mm + ' 분 ' + ss + ' 초'], ['레벨', 'Lv ' + g.p.lvl], ['쓰러뜨린 그림자', st.kills + ' 마리'], ['쓰러진 횟수', st.deaths + ' 회'], ['찾은 비밀 방', st.secrets + ' / 5']];
     rows.forEach((r, i) => { ctx.textAlign = 'left'; ctx.fillStyle = '#b8b0cc'; ctx.font = '500 19px ' + FONT; ctx.fillText(r[0], x + 20, 448 + i * 32); ctx.textAlign = 'right'; ctx.fillStyle = '#fff4d8'; ctx.font = '700 20px ' + FONT; ctx.fillText(r[1], x + 500, 448 + i * 32); });
-    ctx.textAlign = 'center'; ctx.fillStyle = '#d8d0e8'; ctx.font = '500 16px ' + FONT; ctx.fillText(st.secrets < 5 ? '「つづきから」で、見落とした隠し部屋を探しに戻れる。' : 'すべての隠し部屋を見つけた！', x + 260, 632);
-    if (t > 10.5) { ctx.fillStyle = 'rgba(255,240,200,' + (0.6 + 0.4 * Math.sin(S.t * 5)) + ')'; ctx.font = '600 18px ' + FONT; ctx.fillText('Enter / クリック でタイトルへ', x + 260, 670); }
+    ctx.textAlign = 'center'; ctx.fillStyle = '#d8d0e8'; ctx.font = '500 16px ' + FONT; ctx.fillText(st.secrets < 5 ? '「이어하기」로 놓친 비밀 방을 찾으러 돌아갈 수 있다.' : '모든 비밀 방을 찾았다!', x + 260, 632);
+    if (t > 10.5) { ctx.fillStyle = 'rgba(255,240,200,' + (0.6 + 0.4 * Math.sin(S.t * 5)) + ')'; ctx.font = '600 18px ' + FONT; ctx.fillText('Enter / 클릭으로 타이틀로', x + 260, 670); }
     ctx.globalAlpha = 1;
   }
 

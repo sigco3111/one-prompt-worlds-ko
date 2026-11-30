@@ -2,7 +2,7 @@
 (() => {
   const cv = document.getElementById('c'), ctx = cv.getContext('2d');
   const VW = 1280, VH = 720, S = 5, JX = 220, JY = 118, JW = W * S, JH = H * S;
-  const FONT = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif';
+  const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif';
   let K = 1;
   function resize() {
     const dpr = window.devicePixelRatio || 1, sc = Math.min(innerWidth / VW, innerHeight / VH);

@@ -5,41 +5,41 @@
   const T = EMB.T = { ROCK: 0, FLOOR: 1, PIT: 2, SHELF: 3 };
 
   EMB.WEAPONS = {
-    sword: { id: 'sword', name: '見習いの剣', desc: '素早い三連撃。三撃目は強く弾き飛ばす。', mult: 1, range: 1.55, arc: 1.95, wu: 0.08, rc: 0.3, cancel: 0.2, combo: 3, kb: 5, lunge: 2.2, power: 1 },
-    spear: { id: 'spear', name: '火かき槍', desc: '細く長い二連突き。列の敵を貫き、離れた火鉢にも届く。', mult: 1.25, range: 2.65, arc: 0.5, wu: 0.12, rc: 0.36, cancel: 0.26, combo: 2, kb: 4, lunge: 3.2, power: 1, pierce: true },
-    hammer: { id: 'hammer', name: '坑夫の大槌', desc: '遅いが重い一撃。盾を割り、ひび割れた壁を砕く。', mult: 2.3, range: 1.75, arc: 2.7, wu: 0.3, rc: 0.4, cancel: 0.3, combo: 1, kb: 13, lunge: 1.2, power: 3, hammer: true }
+    sword: { id: 'sword', name: '견습생의 검', desc: '빠른 3연타. 세 번째 타격은 세게 튕겨 낸다.', mult: 1, range: 1.55, arc: 1.95, wu: 0.08, rc: 0.3, cancel: 0.2, combo: 3, kb: 5, lunge: 2.2, power: 1 },
+    spear: { id: 'spear', name: '부지깽이 창', desc: '가늘고 긴 2연속 찌르기. 줄지은 적을 꿰뚫고 떨어진 화로에도 닿는다.', mult: 1.25, range: 2.65, arc: 0.5, wu: 0.12, rc: 0.36, cancel: 0.26, combo: 2, kb: 4, lunge: 3.2, power: 1, pierce: true },
+    hammer: { id: 'hammer', name: '광부의 큰 망치', desc: '느리지만 묵직한 일격. 방패를 깨고 금 간 벽을 부순다.', mult: 2.3, range: 1.75, arc: 2.7, wu: 0.3, rc: 0.4, cancel: 0.3, combo: 1, kb: 13, lunge: 1.2, power: 3, hammer: true }
   };
 
   EMB.CHARMS = {
-    magnet: { id: 'magnet', name: '集め火の護符', desc: '火の粉と鉱晶を遠くから引き寄せる。鉱晶 +25%。' },
-    leech: { id: 'leech', name: '吸い火の護符', desc: 'カゲを倒すたびに HP が 1 回復する。' },
-    iron: { id: 'iron', name: '鉄芯の護符', desc: '受けるダメージを 1 減らす。' },
-    tempo: { id: 'tempo', name: '早鐘の護符', desc: '閃火のゲージが 1.6 倍速く溜まる。' },
-    trail: { id: 'trail', name: '追い火の護符', desc: '回避の軌跡に火が残り、触れたカゲを焼く。' },
-    retort: { id: 'retort', name: '返し火の護符', desc: '攻撃を受けると周囲に火が爆ぜ、カゲを吹き飛ばす。' }
+    magnet: { id: 'magnet', name: '모음불 부적', desc: '불티와 광정을 멀리서 끌어당긴다. 광정 +25%.' },
+    leech: { id: 'leech', name: '빨아들이는 불 부적', desc: '그림자를 쓰러뜨릴 때마다 HP가 1 회복된다.' },
+    iron: { id: 'iron', name: '철심 부적', desc: '받는 피해를 1 줄인다.' },
+    tempo: { id: 'tempo', name: '경종 부적', desc: '섬화 게이지가 1.6배 빨리 찬다.' },
+    trail: { id: 'trail', name: '쫓는 불 부적', desc: '회피한 궤적에 불이 남아, 닿은 그림자를 태운다.' },
+    retort: { id: 'retort', name: '되받는 불 부적', desc: '공격을 받으면 주변에 불이 터져 그림자를 날려 버린다.' }
   };
 
   EMB.ITEMS = {
-    flask: { name: '癒やしの油瓶 +1', desc: '油瓶の所持数が 1 つ増える。大燈で休むと満たされる。' },
-    flare: { name: '灯の心臓', desc: '攻撃を当ててゲージを溜め、【閃火】で周囲を焼き払えるようになった。' }
+    flask: { name: '치유의 기름병 +1', desc: '기름병 보유 수가 1개 늘어난다. 큰 등불에서 쉬면 가득 찬다.' },
+    flare: { name: '등불의 심장', desc: '공격을 맞혀 게이지를 모으고 【섬화】로 주변을 불태울 수 있게 되었다.' }
   };
 
   // base stats (tier 1). hp/dmg scale with zone tier.
   EMB.ENEMIES = {
-    blob: { name: 'カゲダマ', hp: 10, dmg: 3, r: 0.36, speed: 2.3, xp: 4, cry: 2, mass: 1, poise: 0 },
-    flit: { name: 'ヒラカゲ', hp: 6, dmg: 2, r: 0.3, speed: 3.6, xp: 4, cry: 2, mass: 0.8, poise: 0, fly: true },
-    spitter: { name: 'ハキカゲ', hp: 12, dmg: 4, r: 0.38, speed: 1.9, xp: 6, cry: 3, mass: 1.2, poise: 0 },
-    shell: { name: 'カラカゲ', hp: 24, dmg: 5, r: 0.46, speed: 1.5, xp: 10, cry: 5, mass: 3, poise: 2 },
-    knight: { name: 'カゲ騎士', hp: 110, dmg: 5, r: 0.48, speed: 2.7, xp: 40, cry: 25, mass: 4, poise: 2, elite: true },
-    brood: { name: 'カゲヌシ', hp: 320, dmg: 4, r: 1.1, speed: 2.0, xp: 60, cry: 50, mass: 30, poise: 9, boss: true, abs: true },
-    eater: { name: '灯喰い', hp: 900, dmg: 9, r: 0.95, speed: 2.9, xp: 0, cry: 0, mass: 30, poise: 9, boss: true, abs: true }
+    blob: { name: '그림자덩이', hp: 10, dmg: 3, r: 0.36, speed: 2.3, xp: 4, cry: 2, mass: 1, poise: 0 },
+    flit: { name: '팔랑그림자', hp: 6, dmg: 2, r: 0.3, speed: 3.6, xp: 4, cry: 2, mass: 0.8, poise: 0, fly: true },
+    spitter: { name: '뱉는그림자', hp: 12, dmg: 4, r: 0.38, speed: 1.9, xp: 6, cry: 3, mass: 1.2, poise: 0 },
+    shell: { name: '껍질그림자', hp: 24, dmg: 5, r: 0.46, speed: 1.5, xp: 10, cry: 5, mass: 3, poise: 2 },
+    knight: { name: '그림자 기사', hp: 110, dmg: 5, r: 0.48, speed: 2.7, xp: 40, cry: 25, mass: 4, poise: 2, elite: true },
+    brood: { name: '그림자주인', hp: 320, dmg: 4, r: 1.1, speed: 2.0, xp: 60, cry: 50, mass: 30, poise: 9, boss: true, abs: true },
+    eater: { name: '등불먹이', hp: 900, dmg: 9, r: 0.95, speed: 2.9, xp: 0, cry: 0, mass: 30, poise: 9, boss: true, abs: true }
   };
   EMB.TIER_HP = [1, 3.4, 5.4];
   EMB.TIER_DMG = [1, 1.7, 2.4];
 
   EMB.FORGE = {
-    blade: { name: '刃を鍛える', desc: '攻撃力 +2', cost: [40, 90, 160, 250] },
-    cloak: { name: '外套を繕う', desc: '最大HP +4', cost: [35, 80, 140, 220] }
+    blade: { name: '칼날 단련', desc: '공격력 +2', cost: [40, 90, 160, 250] },
+    cloak: { name: '외투 수선', desc: '최대 HP +4', cost: [35, 80, 140, 220] }
   };
 
   EMB.xpNeed = function (lvl) { return 16 + (lvl - 1) * 14; };
@@ -83,9 +83,9 @@
 
   EMB.buildZones = function () {
     // ============================ ZONE 0: 上層・廃坑道
-    const a = new MB('z0', '上層 ― 廃坑道', 94, 46, 0);
-    a.room('camp', 2, 18, 11, 9, { group: 'camp', name: '入口の野営' });
-    a.put('lamp', 7, 21, { lamp: 'L1', name: '入口の野営', lit: true, group: 'camp' });
+    const a = new MB('z0', '상층 ― 폐갱도', 94, 46, 0);
+    a.room('camp', 2, 18, 11, 9, { group: 'camp', name: '입구의 야영지' });
+    a.put('lamp', 7, 21, { lamp: 'L1', name: '입구의 야영지', lit: true, group: 'camp' });
     a.put('crate', 11, 25).put('crate', 12, 25).put('crate', 12, 24);
     a.hall(13, 21, 5, 2);
     a.room('r1', 18, 16, 15, 12, { group: 'upper' });
@@ -128,14 +128,14 @@
     a.put('chest', 63, 35, { item: 'charm:leech', hidden: 'clear:ra' });
     a.hall(62, 27, 2, 2);
     a.door([[62, 29], [63, 29]], 'arena', { arena: 'ra' });
-    a.room('rl', 55, 18, 11, 9, { group: 'upper', name: '上層の大燈' });
-    a.put('lamp', 60, 21, { lamp: 'L2', name: '上層の大燈', group: 'upper' });
+    a.room('rl', 55, 18, 11, 9, { group: 'upper', name: '상층의 큰 등불' });
+    a.put('lamp', 60, 21, { lamp: 'L2', name: '상층의 큰 등불', group: 'upper' });
     a.put('crate', 55, 18).put('crate', 56, 18).put('crate', 65, 26);
     a.hall(50, 21, 2, 2); a.hall(53, 21, 2, 2);
     a.door([[52, 21], [52, 22]], 'oneway', { side: 'e' });
     a.hall(66, 21, 2, 2);
     a.door([[68, 21], [68, 22]], 'arena', { arena: 'boss1' });
-    a.room('boss1', 69, 14, 17, 16, { group: 'upper', arena: true, boss: true, waves: [[['brood', 77, 21]]], name: 'カゲヌシの広間' });
+    a.room('boss1', 69, 14, 17, 16, { group: 'upper', arena: true, boss: true, waves: [[['brood', 77, 21]]], name: '그림자주인의 홀' });
     a.put('brazier', 72, 17).put('brazier', 82, 17).put('brazier', 72, 26).put('brazier', 82, 26);
     a.hall(87, 21, 2, 2);
     a.door([[86, 21], [86, 22]], 'seal', { cond: 'clear:boss1' });
@@ -144,10 +144,10 @@
     a.done();
 
     // ============================ ZONE 1: 中層
-    const b = new MB('z1', '中層 ― 茸の洞と沈黙の書庫', 100, 54, 1);
-    b.room('hub', 42, 24, 15, 11, { group: 'hub', name: '中層の大燈' });
+    const b = new MB('z1', '중층 ― 버섯 동굴과 침묵의 서고', 100, 54, 1);
+    b.room('hub', 42, 24, 15, 11, { group: 'hub', name: '중층의 큰 등불' });
     b.put('stairs', 49, 24, { to: [0, 90.5, 21.5], down: false });
-    b.put('lamp', 49, 29, { lamp: 'L3', name: '中層の大燈', group: 'hub' });
+    b.put('lamp', 49, 29, { lamp: 'L3', name: '중층의 큰 등불', group: 'hub' });
     b.put('crate', 42, 34).put('crate', 43, 34).put('crate', 56, 24);
     // --- west: fungus caves
     b.hall(36, 28, 6, 2);
@@ -169,11 +169,11 @@
     b.room('sec2', 37, 7, 5, 5, { group: 'fungus', secret: true });
     b.put('chest', 39, 8, { item: 'charm:trail' }).put('crate', 41, 7).put('crate', 41, 11).put('crate', 40, 11);
     b.room('a3', 2, 22, 12, 14, {
-      group: 'fungus', arena: true, name: '茸の洞の大燈', waves: [
+      group: 'fungus', arena: true, name: '버섯 동굴의 큰 등불', waves: [
         [['shell', 4, 24], ['spitter', 11, 33], ['blob', 10, 24], ['blob', 4, 33]],
         [['shell', 3, 33], ['shell', 12, 24], ['flit', 7, 24], ['flit', 7, 33]]]
     });
-    b.put('lamp', 7, 28, { lamp: 'L4', name: '茸の洞の大燈', group: 'fungus' });
+    b.put('lamp', 7, 28, { lamp: 'L4', name: '버섯 동굴의 큰 등불', group: 'fungus' });
     b.put('brazier', 4, 29).put('brazier', 11, 27);
     b.put('chest', 7, 31, { item: 'charm:tempo', hidden: 'clear:a3' });
     // --- east: archive
@@ -196,8 +196,8 @@
     b.put('chest', 79, 40, { item: 'crystal:50' });
     b.hall(79, 28, 2, 2); b.hall(82, 28, 2, 2);
     b.rect(81, 28, 1, 2); b.put('crack', 81, 28).put('crack', 81, 29);
-    b.room('b3', 84, 22, 13, 14, { group: 'archive', arena: true, name: '書庫の大燈', waves: [[['knight', 90, 25]]] });
-    b.put('lamp', 90, 29, { lamp: 'L5', name: '書庫の大燈', group: 'archive' });
+    b.room('b3', 84, 22, 13, 14, { group: 'archive', arena: true, name: '서고의 큰 등불', waves: [[['knight', 90, 25]]] });
+    b.put('lamp', 90, 29, { lamp: 'L5', name: '서고의 큰 등불', group: 'archive' });
     b.put('brazier', 86, 24).put('brazier', 94, 33);
     b.put('chest', 90, 32, { item: 'flask', hidden: 'clear:b3' });
     // --- south: gate
@@ -209,9 +209,9 @@
     b.done();
 
     // ============================ ZONE 2: 炉心
-    const c = new MB('z2', '深層 ― 炉心', 60, 56, 2);
-    c.room('top', 24, 2, 12, 7, { group: 'coretop', name: '深層の入口' });
-    c.put('lamp', 27, 5, { lamp: 'L6', name: '深層の入口', group: 'coretop' });
+    const c = new MB('z2', '심층 ― 노심', 60, 56, 2);
+    c.room('top', 24, 2, 12, 7, { group: 'coretop', name: '심층 입구' });
+    c.put('lamp', 27, 5, { lamp: 'L6', name: '심층 입구', group: 'coretop' });
     c.put('stairs', 30, 2, { to: [1, 49.5, 44.5], down: false });
     c.hall(29, 9, 2, 4);
     c.room('g1', 20, 13, 20, 12, { group: 'core' });
@@ -220,12 +220,12 @@
     c.en('knight', 30, 20).en('spitter', 38, 23).en('shell', 36, 21).en('flit', 23, 23).en('flit', 28, 15);
     c.put('chest', 38, 14, { item: 'crystal:90' });
     c.hall(29, 25, 2, 3);
-    c.room('lr', 24, 28, 12, 7, { group: 'core', name: '炉心前の大燈' });
-    c.put('lamp', 30, 30, { lamp: 'L7', name: '炉心前の大燈', group: 'core' });
+    c.room('lr', 24, 28, 12, 7, { group: 'core', name: '노심 앞의 큰 등불' });
+    c.put('lamp', 30, 30, { lamp: 'L7', name: '노심 앞의 큰 등불', group: 'core' });
     c.put('crate', 24, 28).put('crate', 25, 28).put('crate', 35, 34).put('crate', 34, 34).put('crate', 24, 34);
     c.hall(29, 35, 2, 2);
     c.door([[29, 37], [30, 37]], 'arena', { arena: 'final' });
-    c.room('final', 18, 38, 24, 14, { group: 'final', arena: true, boss: true, waves: [[['eater', 30, 45]]], name: '炉心' });
+    c.room('final', 18, 38, 24, 14, { group: 'final', arena: true, boss: true, waves: [[['eater', 30, 45]]], name: '노심' });
     c.put('brazier', 22, 41, { relight: true }).put('brazier', 37, 41, { relight: true }).put('brazier', 22, 48, { relight: true }).put('brazier', 37, 48, { relight: true });
     c.put('heart', 30, 50);
     c.done();

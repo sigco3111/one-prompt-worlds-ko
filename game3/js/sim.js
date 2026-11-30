@@ -308,7 +308,7 @@
       else if (o.k === 'crack' && !o.dead) {
         if (this.inArc(o.cx, o.cy, 0.5, w)) {
           if (w.hammer) this.breakCrack(o);
-          else { this.emit('clink', { x: o.cx, y: o.cy }); this.say(p.weapons.indexOf('hammer') >= 0 ? 'ひび割れた壁だ。大槌なら砕けそうだ（Q で持ち替え）' : 'ひび割れた壁だ。もっと重い一撃が要る……'); }
+          else { this.emit('clink', { x: o.cx, y: o.cy }); this.say(p.weapons.indexOf('hammer') >= 0 ? '금 간 벽이다. 큰 망치라면 부술 수 있을 것 같다 (Q로 무기 교체)' : '금 간 벽이다. 더 묵직한 일격이 필요하다……'); }
         }
       } else if (o.k === 'door' && !o.open && o.s.mode === 'oneway') { if (this.inArc(o.cx, o.cy, 0.6, w)) this.tryDoor(o); }
     }
@@ -324,7 +324,7 @@
     o = o || {};
     e.aggro = true;
     if (e.type === 'shell' && o.melee && e.stun <= 0 && e.state !== 'rec' && Math.abs(angDiff(e.face, ang + Math.PI)) < 1.15) {
-      if (!o.hammer) { this.emit('clang', { x: e.x, y: e.y, a: ang }); if (!this.flags.seenTypes.guard) { this.flags.seenTypes.guard = 1; this.say('正面の殻に弾かれた！ 背後に回るか、突進を壁にぶつけさせよう'); } return 2; }
+      if (!o.hammer) { this.emit('clang', { x: e.x, y: e.y, a: ang }); if (!this.flags.seenTypes.guard) { this.flags.seenTypes.guard = 1; this.say('정면의 껍질에 튕겨 나갔다! 뒤로 돌아가거나, 돌진을 벽에 부딪치게 하자'); } return 2; }
       e.stun = 1.8; e.state = 'chase'; this.emit('guardbreak', { x: e.x, y: e.y });
     }
     let shroud = false;
@@ -442,8 +442,8 @@
   G.tryDoor = function (o) {
     const p = this.p, s = o.s.side;
     const ok = s === 'e' ? p.x > o.cx : s === 'w' ? p.x < o.cx : s === 'n' ? p.y < o.cy : p.y > o.cy;
-    if (ok) { this.flags.doors[o.id] = 1; this.refreshDoors(); this.say('閂を外した。近道が開いた'); }
-    else this.say('向こう側から閂がかかっている');
+    if (ok) { this.flags.doors[o.id] = 1; this.refreshDoors(); this.say('빗장을 풀었다. 지름길이 열렸다'); }
+    else this.say('반대편에서 빗장이 걸려 있다');
   };
   G.nearest = function () {
     const p = this.p; let best = null, bd = 1.55;
@@ -464,10 +464,10 @@
     const o = this.p.state === 'dead' ? null : this.nearest(); this.prompt = null;
     if (!o) return;
     let t = null;
-    if (o.k === 'lamp') t = this.arena ? null : o.lit ? '大燈で休む' : '大燈を灯す';
-    else if (o.k === 'chest') t = '開ける';
-    else if (o.k === 'door') t = '調べる';
-    else if (o.k === 'heart') t = this.flags.cleared['z2.final'] ? '炉心に火を入れる' : null;
+    if (o.k === 'lamp') t = this.arena ? null : o.lit ? '큰 등불에서 쉰다' : '큰 등불을 밝힌다';
+    else if (o.k === 'chest') t = '연다';
+    else if (o.k === 'door') t = '살펴본다';
+    else if (o.k === 'heart') t = this.flags.cleared['z2.final'] ? '노심에 불을 넣는다' : null;
     if (t) this.prompt = { text: t, x: o.cx, y: o.cy, o: o };
   };
   G.interact = function () {
@@ -480,9 +480,9 @@
     else if (o.k === 'door') {
       const m = o.s.mode;
       if (m === 'oneway') this.tryDoor(o);
-      else if (m === 'gate') this.say('二つの大燈 ― 茸の洞と書庫 ― が灯るとき、炉心への門は開く');
-      else if (o.s.cond.indexOf('lit') === 0) this.say('封じられた扉。この部屋の火鉢をすべて灯せば開きそうだ');
-      else this.say('封じられている');
+      else if (m === 'gate') this.say('두 큰 등불 ― 버섯 동굴과 서고 ― 이 켜질 때, 노심으로 가는 문이 열린다');
+      else if (o.s.cond.indexOf('lit') === 0) this.say('봉인된 문. 이 방의 화로를 모두 밝히면 열릴 것 같다');
+      else this.say('봉인되어 있다');
     } else if (o.k === 'heart') {
       if (this.flags.cleared['z2.final']) { this.ended = true; this.emit('ending'); }
     }
@@ -802,7 +802,7 @@
       }
       return;
     }
-    if (lit >= 4) { set(e, 'scorch', 4.6); e.stun = 0; this.emit('scorch', { x: e.x, y: e.y }); this.say('四つの火が灯喰いを灼く ― 今だ！'); return; }
+    if (lit >= 4) { set(e, 'scorch', 4.6); e.stun = 0; this.emit('scorch', { x: e.x, y: e.y }); this.say('네 개의 불이 등불먹이를 태운다 ― 지금이다!'); return; }
     e.snuffT = (e.snuffT === undefined ? 7 : e.snuffT) - dt;
     if (e.snuffT <= 0 && lit > 0) {
       const l = brs.filter(b => b.lit && b.snuff <= 0);
