@@ -14,10 +14,10 @@
   // 絵柄コード
   // . 空き床 / c 金貨 / m 魔物 / t 罠 / x 宝箱 / y 水晶 / p 薬 / u 上り階段 / d 下り階段
   var TILE_NAMES = {
-    '.': '空き床', c: '金貨', m: '魔物', t: '罠', x: '宝箱',
-    y: '水晶', p: '薬', u: '上り階段', d: '下り階段'
+    '.': '빈 바닥', c: '금화', m: '몬스터', t: '함정', x: '보물상자',
+    y: '수정', p: '물약', u: '올라가는 계단', d: '내려가는 계단'
   };
-  var HERO_NAMES = { K: '剣士', T: '盗賊', M: '魔導士' };
+  var HERO_NAMES = { K: '검사', T: '도적', M: '마법사' };
 
   // はじめの迷宮。金貨は左3本、魔物は右寄りに置いてあり、1階では3連までしか組めない。
   var START_REELS = [
@@ -243,18 +243,18 @@
 
   // ---- 野営（買い物） ----
   var ITEMS = {
-    plant_c: { name: '金貨の種', desc: '好きなマスに「金貨」を置く', plant: 'c', price: function () { return 4; } },
-    plant_x: { name: '宝箱', desc: '好きなマスに「宝箱」を置く', plant: 'x', price: function () { return 8; } },
-    plant_y: { name: '水晶', desc: '好きなマスに「水晶」を置く', plant: 'y', price: function () { return 6; } },
-    plant_p: { name: '薬', desc: '好きなマスに「薬」を置く', plant: 'p', price: function () { return 7; } },
-    plant_u: { name: '上り階段', desc: '好きなマスに「上り階段」を置く', plant: 'u', price: function () { return 5; } },
-    plant_d: { name: '下り階段', desc: '好きなマスに「下り階段」を置く', plant: 'd', price: function () { return 5; } },
-    up_sword: { name: '剣を研ぐ', desc: '剣士の魔物退治の報酬 +1', up: 'sword', max: 3, price: function (r) { return 14 + 8 * r.up.sword; } },
-    up_key: { name: '鍵開けの腕', desc: '盗賊の宝箱の報酬 +2', up: 'key', max: 3, price: function (r) { return 14 + 8 * r.up.key; } },
-    up_staff: { name: '杖の調律', desc: '魔導士が水晶から得る魔力 +1', up: 'staff', max: 2, price: function (r) { return 12 + 8 * r.up.staff; } },
-    up_hp: { name: '丈夫な鎧', desc: '体力の上限 +1（1回復）', up: 'hp', max: 3, price: function (r) { return 14 + 6 * r.up.hp; } },
-    up_brake: { name: 'ブレーキ油', desc: 'リールの回転がゆっくりになる', up: 'brake', max: 2, price: function (r) { return 10 + 6 * r.up.brake; } },
-    rest: { name: '焚き火で休む', desc: '体力を 1 回復（休むたび値上がり）', price: function (r) { return 5 + 3 * r.rests; } }
+    plant_c: { name: '금화 씨앗', desc: '원하는 칸에 「금화」를 놓는다', plant: 'c', price: function () { return 4; } },
+    plant_x: { name: '보물상자', desc: '원하는 칸에 「보물상자」를 놓는다', plant: 'x', price: function () { return 8; } },
+    plant_y: { name: '수정', desc: '원하는 칸에 「수정」을 놓는다', plant: 'y', price: function () { return 6; } },
+    plant_p: { name: '물약', desc: '원하는 칸에 「물약」을 놓는다', plant: 'p', price: function () { return 7; } },
+    plant_u: { name: '올라가는 계단', desc: '원하는 칸에 「올라가는 계단」을 놓는다', plant: 'u', price: function () { return 5; } },
+    plant_d: { name: '내려가는 계단', desc: '원하는 칸에 「내려가는 계단」을 놓는다', plant: 'd', price: function () { return 5; } },
+    up_sword: { name: '검 갈기', desc: '검사의 몬스터 퇴치 보상 +1', up: 'sword', max: 3, price: function (r) { return 14 + 8 * r.up.sword; } },
+    up_key: { name: '자물쇠 따는 솜씨', desc: '도적의 보물상자 보상 +2', up: 'key', max: 3, price: function (r) { return 14 + 8 * r.up.key; } },
+    up_staff: { name: '지팡이 조율', desc: '마법사가 수정에서 얻는 마력 +1', up: 'staff', max: 2, price: function (r) { return 12 + 8 * r.up.staff; } },
+    up_hp: { name: '튼튼한 갑옷', desc: '체력 상한 +1 (1 회복)', up: 'hp', max: 3, price: function (r) { return 14 + 6 * r.up.hp; } },
+    up_brake: { name: '브레이크 기름', desc: '릴의 회전이 느려진다', up: 'brake', max: 2, price: function (r) { return 10 + 6 * r.up.brake; } },
+    rest: { name: '모닥불에서 쉬기', desc: '체력 1 회복 (쉴 때마다 값이 오른다)', price: function (r) { return 5 + 3 * r.rests; } }
   };
   function itemAvailable(run, id) {
     var it = ITEMS[id];
@@ -313,10 +313,10 @@
     return b;
   }
   function rankOf(earned) {
-    if (earned >= 440) return { id: 'S', name: '竜王の客人' };
-    if (earned >= 340) return { id: 'A', name: '黄金の一行' };
-    if (earned >= 250) return { id: 'B', name: '腕利きの一行' };
-    return { id: 'C', name: '生還者' };
+    if (earned >= 440) return { id: 'S', name: '용왕의 손님' };
+    if (earned >= 340) return { id: 'A', name: '황금의 일행' };
+    if (earned >= 250) return { id: 'B', name: '노련한 일행' };
+    return { id: 'C', name: '생환자' };
   }
 
   return {

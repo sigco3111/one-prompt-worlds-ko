@@ -7,7 +7,7 @@
   var WIN_Y = Y0 + 3 * TH, WIN_H = 3 * TH;
   var ENTRY_X = 258, EXIT_X = 962;
   var PX = 1016, PW = 248; // 右パネル
-  var FONT = "'Hiragino Kaku Gothic ProN','Yu Gothic UI','Meiryo',sans-serif";
+  var FONT = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Hiragino Kaku Gothic ProN','Yu Gothic UI','Meiryo',sans-serif";
   var TAU = Math.PI * 2;
 
   var canvas = document.getElementById('c');
@@ -115,7 +115,7 @@
     rv.good = G.pos[c] === G.target[c];
     SND.play('stop', rv.good);
     burst(reelCX(c), WIN_Y + WIN_H / 2, rv.good ? C.gold : '#8892b0', rv.good ? 10 : 4, 120);
-    if (!rv.good) floatText(reelCX(c), WIN_Y - 12, 'ずれた', '#aab2cc', 16);
+    if (!rv.good) floatText(reelCX(c), WIN_Y - 12, '어긋남', '#aab2cc', 16);
     var left = 0; for (var k = 0; k < 5; k++) if (G.rv[k].spinning) left++;
     if (left === 1) {
       var allGood = true; for (k = 0; k < 5; k++) if (!G.rv[k].spinning && G.pos[k] !== G.target[k]) allGood = false;
@@ -128,7 +128,7 @@
       if (perfect) { // 5本とも狙いどおり
         var pb = R.perfectBonus(G.run); G.disp.gold = G.run.gold;
         later(0.25, function () { SND.play('hit'); });
-        G.banner = { text: 'ぴたり！', sub: '5本とも狙いどおり ― 金 +' + pb, c: C.gold, t: 0, dur: 1.3, small: true };
+        G.banner = { text: '딱 맞음!', sub: '5줄 모두 노린 대로 ― 금 +' + pb, c: C.gold, t: 0, dur: 1.3, small: true };
         for (k = 0; k < 5; k++) burst(reelCX(k), WIN_Y + WIN_H / 2, C.gold, 8, 200);
       }
     }
@@ -167,7 +167,7 @@
     if (k === 'pass') { SND.play('pass'); floatText(x, y - 26, '…', '#aab2cc', 18); return; }
     if (k === 'hurt') {
       SND.play('hurt'); G.disp.hp--; G.shake = 0.35; G.flash = { c: '255,60,60', a: 0.3 };
-      h.mood = 2; h.moodT = 0.6; floatText(x, y - 30, '体力 −1', C.bad, 22); burst(x, y, C.bad, 12, 200);
+      h.mood = 2; h.moodT = 0.6; floatText(x, y - 30, '체력 −1', C.bad, 22); burst(x, y, C.bad, 12, 200);
       return;
     }
     G.eaten[key] = G.t;
@@ -183,13 +183,13 @@
       G.disp.gold += ev.gold; G.floorGold += ev.gold;
       floatText(x, y - 30, '+' + ev.gold, C.gold, 20 + Math.min(12, ev.n * 3));
       for (var i = 0; i < Math.min(6, ev.gold); i++) G.fx.push({ type: 'fly', x0: x, y0: y, x1: 1068, y1: 42, t: -i * 0.04, dur: 0.5, c: C.gold });
-    } else if (ev.mana) floatText(x, y - 30, '魔力 +' + ev.mana, C.mana, 20);
-    else if (k === 'potion') floatText(x, y - 30, ev.heal ? '体力 +1' : '満タン', C.pot, 20);
-    if (ev.n >= 2) floatText(x, y + 34, ev.n + '連', '#fff', 16 + ev.n * 2, 0.9);
-    if (ev.hit === 3) { later(0.12, function () { SND.play('hit'); }); G.banner = { text: 'HIT!', sub: R.HERO_NAMES[ev.hero] + 'の3連', c: C[ev.hero], t: 0, dur: 1.0 }; burst(x, y, '#fff', 24, 320); }
+    } else if (ev.mana) floatText(x, y - 30, '마력 +' + ev.mana, C.mana, 20);
+    else if (k === 'potion') floatText(x, y - 30, ev.heal ? '체력 +1' : '가득 참', C.pot, 20);
+    if (ev.n >= 2) floatText(x, y + 34, ev.n + '연', '#fff', 16 + ev.n * 2, 0.9);
+    if (ev.hit === 3) { later(0.12, function () { SND.play('hit'); }); G.banner = { text: 'HIT!', sub: R.HERO_NAMES[ev.hero] + '의 3연', c: C[ev.hero], t: 0, dur: 1.0 }; burst(x, y, '#fff', 24, 320); }
     if (ev.hit === 5) {
       later(0.12, function () { SND.play('jackpot'); });
-      G.banner = { text: 'JACKPOT!!', sub: R.HERO_NAMES[ev.hero] + 'の5連', c: C.gold, t: 0, dur: 1.8 };
+      G.banner = { text: 'JACKPOT!!', sub: R.HERO_NAMES[ev.hero] + '의 5연', c: C.gold, t: 0, dur: 1.8 };
       G.shake = 0.6; G.flash = { c: '255,230,140', a: 0.5 };
       for (var j = 0; j < 5; j++) burst(reelCX(j), y, j % 2 ? C.gold : '#fff', 26, 380);
     }
@@ -206,11 +206,11 @@
       G.gateInfo = out; setPhase('gate');
       if (out.gateOpen) {
         SND.play('gateOpen'); G.shake = 0.5;
-        G.banner = { text: '門が開いた！', sub: gate + '連の封印を解いた', c: C.gold, t: 0, dur: 2.0 };
+        G.banner = { text: '문이 열렸다!', sub: gate + '연의 봉인을 풀었다', c: C.gold, t: 0, dur: 2.0 };
         G.disp.gold = G.run.gold; G.disp.hp = G.run.hp;
       } else {
         SND.play('gateFail'); G.shake = 0.4; G.flash = { c: '255,60,60', a: 0.3 };
-        G.banner = { text: '門は開かない…', sub: 'この階の稼ぎ ' + (out.forfeit || 0) + ' を没収・体力 −1', c: C.bad, t: 0, dur: 2.4 };
+        G.banner = { text: '문은 열리지 않는다…', sub: '이 층의 수입 ' + (out.forfeit || 0) + ' 몰수 · 체력 −1', c: C.bad, t: 0, dur: 2.4 };
         G.disp.gold = G.run.gold; G.disp.hp = G.run.hp;
       }
       return;
@@ -234,7 +234,7 @@
     });
     G.regrowDur = 0.3 + sp.length * 0.13 + 0.7; G.disp.mana = G.run.mana;
     setPhase('regrow');
-    G.banner = { text: weak ? '迷宮の脈が弱い' : '迷宮が脈打つ', sub: (weak ? '門の前では、ほとんど何も湧かない' : '空いた床に新しいものが湧いた') + ' ・ ひと休みで魔力 +1', c: '#b9a6ff', t: 0, dur: G.regrowDur, small: true };
+    G.banner = { text: weak ? '미궁의 맥박이 약하다' : '미궁이 맥박친다', sub: (weak ? '문 앞에서는 거의 아무것도 생기지 않는다' : '빈 바닥에 새로운 것이 생겼다') + ' · 한숨 돌리면 마력 +1', c: '#b9a6ff', t: 0, dur: G.regrowDur, small: true };
   }
   function enterCamp() {
     G.camp.offers = R.genOffers(G.run); G.camp.sel = null; setPhase('camp'); G.lampN = 0; G.viewFloor = G.run.floor;
@@ -246,7 +246,7 @@
     if (!R.itemAvailable(G.run, id)) { SND.play('deny'); return; }
     if (G.run.gold < R.priceOf(G.run, id)) { SND.play('deny'); G.goldFlash = 0.6; return; }
     if (it.plant) { G.camp.sel = G.camp.sel === id ? null : id; SND.play('select'); return; }
-    if (R.buy(G.run, id)) { SND.play('buy'); G.disp.gold = G.run.gold; G.disp.hp = G.run.hp; floatText(PX + PW / 2, 300, it.name + '！', C.gold, 20); }
+    if (R.buy(G.run, id)) { SND.play('buy'); G.disp.gold = G.run.gold; G.disp.hp = G.run.hp; floatText(PX + PW / 2, 300, it.name + '!', C.gold, 20); }
   }
   function campPlant(c, idx) {
     var id = G.camp.sel; if (!id) return;
@@ -350,7 +350,7 @@
         var cd = res.cols[w.col];
         if (res.dead && res.deadCol === w.col) { w.st = 'dead'; w.t = 0; return; }
         var real = cd.swaps.filter(function (s) { return !s.bump; });
-        cd.swaps.forEach(function (s) { if (s.bump) { SND.play('bump'); floatText(reelCX(w.col), laneCY(s.lane) - 26, '行き止まり', '#aab2cc', 14); } });
+        cd.swaps.forEach(function (s) { if (s.bump) { SND.play('bump'); floatText(reelCX(w.col), laneCY(s.lane) - 26, '막다른 길', '#aab2cc', 14); } });
         if (real.length) {
           w.st = 'swap'; w.t = 0; w.y0 = {}; w.y1 = {};
           hs.forEach(function (h) { w.y0[h] = G.heroes[h].y; });
@@ -588,7 +588,7 @@
       // ずらした量（調整中）
       if (G.phase === 'arrange' && !G.free && G.base) {
         var nc = R.nudgeCost(G.pos[c], G.base[c]);
-        if (nc) textO('魔力 −' + nc, x + RW / 2, Y0 + 9 * TH + 14, 15, C.mana);
+        if (nc) textO('마력 −' + nc, x + RW / 2, Y0 + 9 * TH + 14, 15, C.mana);
       }
     }
     // 窓の枠（真鍮）
@@ -617,7 +617,7 @@
       }
       ctx.restore();
       ctx.strokeStyle = C.brass; ctx.lineWidth = 3; A.rr(ctx, x, y, w, h, 8); ctx.stroke();
-      textO(need + '連の門', x + w / 2, y - 14, 15, C.gold);
+      textO(need + '연의 문', x + w / 2, y - 14, 15, C.gold);
     } else {
       ctx.fillStyle = '#05050a'; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(x, y + 30); ctx.quadraticCurveTo(x + w / 2, y - 14, x + w, y + 30); ctx.lineTo(x + w, y + h); ctx.closePath(); ctx.fill();
       ctx.strokeStyle = '#4a4f72'; ctx.lineWidth = 4; ctx.stroke();
@@ -650,11 +650,11 @@
         if (ev.kind === 'hurt') {
           var a = 0.55 + 0.45 * Math.sin(G.t * 7);
           ctx.strokeStyle = 'rgba(255,80,80,' + a + ')'; ctx.lineWidth = 4; A.rr(ctx, x + 4, y + 4, RW - 8, TH - 8, 8); ctx.stroke();
-          pill(x + RW - 8, y + 13, '体力−1', '#3a0d14', '#ff8a8a');
+          pill(x + RW - 8, y + 13, '체력−1', '#3a0d14', '#ff8a8a');
         } else if (ev.gold) pill(x + RW - 8, y + 13, '+' + ev.gold, '#3a2c08', C.gold);
-        else if (ev.mana) pill(x + RW - 8, y + 13, '魔力+' + ev.mana, '#0b2a3a', C.mana);
-        else if (ev.kind === 'potion') pill(x + RW - 8, y + 13, ev.heal ? '体力+1' : '満タン', '#3a0d24', C.pot);
-        if (ev.n >= 2) pill(x + 8, y + TH - 13, ev.n + '連', C[ev.hero], '#14101c', true);
+        else if (ev.mana) pill(x + RW - 8, y + 13, '마력+' + ev.mana, '#0b2a3a', C.mana);
+        else if (ev.kind === 'potion') pill(x + RW - 8, y + 13, ev.heal ? '체력+1' : '가득 참', '#3a0d24', C.pot);
+        if (ev.n >= 2) pill(x + 8, y + TH - 13, ev.n + '연', C[ev.hero], '#14101c', true);
         // 使える絵柄には、その人の色の下線
         if (ev.n >= 1) { ctx.fillStyle = C[ev.hero]; A.rr(ctx, x + 16, y + TH - 7, RW - 32, 3, 1.5); ctx.fill(); }
       });
@@ -686,7 +686,7 @@
     }
   }
 
-  var ROLE = { K: ['魔物を倒す', 'm'], T: ['宝箱・罠', 'x'], M: ['水晶で魔力', 'y'] };
+  var ROLE = { K: ['몬스터를 쓰러뜨림', 'm'], T: ['보물상자·함정', 'x'], M: ['수정으로 마력', 'y'] };
   function drawLeftPanel() {
     var arr = G.phase === 'arrange';
     for (var l = 0; l < 3; l++) {
@@ -711,8 +711,8 @@
         text('⇅', bx + 18, by + 14, 17, can ? C.mana : '#777c92', 'center', true);
       })(a);
     }
-    if (arr) text('⇅ 入れ替え（魔力1）', 94, WIN_Y + WIN_H + 26, 13, C.dim, 'center');
-    if (arr) text('W / S キーでも可', 94, WIN_Y + WIN_H + 44, 12, '#6f7590', 'center');
+    if (arr) text('⇅ 맞바꾸기 (마력 1)', 94, WIN_Y + WIN_H + 26, 13, C.dim, 'center');
+    if (arr) text('W / S 키로도 가능', 94, WIN_Y + WIN_H + 44, 12, '#6f7590', 'center');
   }
   function arrangeCostAfterSwap(a) { var no = G.order.slice(); var t = no[a]; no[a] = no[a + 1]; no[a + 1] = t; return arrangeCost(G.pos, no); }
 
@@ -724,7 +724,7 @@
     text('B' + vf + 'F', 22, 34, 40, C.text, 'left', true);
     ctx.font = 'bold 40px ' + FONT; var fw = ctx.measureText('B' + vf + 'F').width;
     text('/ ' + R.LAST_FLOOR, 30 + fw, 42, 16, C.dim);
-    text(['上層', '中層', '深層'][R.stratum(vf) - 1], 24, 66, 14, C.dim);
+    text(['상층', '중층', '심층'][R.stratum(vf) - 1], 24, 66, 14, C.dim);
     // 門の予告
     var g = R.nextGate(vf);
     if (g) {
@@ -732,15 +732,15 @@
       var gx = 190;
       ctx.fillStyle = here ? 'rgba(201,162,74,0.22)' : 'rgba(40,44,70,0.8)'; A.rr(ctx, gx, 16, 250, 48, 8); ctx.fill();
       if (here) { ctx.strokeStyle = C.gold; ctx.lineWidth = 2; ctx.stroke(); }
-      text(here ? 'この階に門がある' : '次の門：B' + g.floor + 'F（あと' + (g.floor - vf) + '階）', gx + 14, 30, 15, here ? C.gold : C.text, 'left', true);
-      text('同じ階で ' + g.need + '連 を出すと開く', gx + 14, 51, 14, C.dim);
+      text(here ? '이 층에 문이 있다' : '다음 문: B' + g.floor + 'F (' + (g.floor - vf) + '층 남음)', gx + 14, 30, 15, here ? C.gold : C.text, 'left', true);
+      text('같은 층에서 ' + g.need + '연을 내면 열린다', gx + 14, 51, 14, C.dim);
     }
     // 連鎖ランプ
     var need = R.gateNeed(vf);
     var n = G.phase === 'arrange' && G.preview ? G.preview.maxStreak : G.lampN;
     if (G.phase === 'spin' && G.target) n = 0;
     G.lampNShown = (G.phase === 'walk' || G.phase === 'gate' || G.phase === 'regrow') ? G.lampN : 0;
-    text('連鎖', 500, 40, 15, C.dim, 'right');
+    text('연쇄', 500, 40, 15, C.dim, 'right');
     for (var i = 0; i < 5; i++) {
       var lx = 530 + i * 44, ly = 40, lit = n > i;
       var prev = G.phase === 'arrange';
@@ -765,19 +765,19 @@
     var mf = G.manaFlash > 0 && Math.sin(G.t * 40) > 0;
     A.crystal(ctx, 1178, 40, 38, G.t);
     text(String(G.disp.mana), 1198, 41, 28, mf ? C.bad : C.mana, 'left', true);
-    text('金', 1068, 70, 12, C.dim, 'center'); text('魔力', 1178, 70, 12, C.dim, 'center');
+    text('금', 1068, 70, 12, C.dim, 'center'); text('마력', 1178, 70, 12, C.dim, 'center');
   }
 
   var INFO = {
-    '.': ['空き床', 'なにも起きない', '（連鎖はここで切れる）'],
-    c: ['金貨', 'だれでも拾える　金 +1', ''],
-    m: ['魔物', '剣士が踏むと退治して金に', 'ほかの2人は 体力 −1'],
-    t: ['罠', '盗賊が踏むと外して金に', 'ほかの2人は 体力 −1'],
-    x: ['宝箱', '盗賊だけが開けられる', 'ほかの2人は素通り'],
-    y: ['水晶', '魔導士だけが魔力に変える', 'ほかの2人は素通り'],
-    p: ['薬', 'だれでも飲める　体力 +1', ''],
-    u: ['上り階段', '踏んだ人が上の段へ', '上の段の人と入れ替わる'],
-    d: ['下り階段', '踏んだ人が下の段へ', '下の段の人と入れ替わる']
+    '.': ['빈 바닥', '아무 일도 일어나지 않는다', '(연쇄는 여기서 끊긴다)'],
+    c: ['금화', '누구든 주울 수 있다　금 +1', ''],
+    m: ['몬스터', '검사가 밟으면 퇴치해서 금으로', '나머지 2명은 체력 −1'],
+    t: ['함정', '도적이 밟으면 해제해서 금으로', '나머지 2명은 체력 −1'],
+    x: ['보물상자', '도적만 열 수 있다', '나머지 2명은 그냥 지나간다'],
+    y: ['수정', '마법사만 마력으로 바꾼다', '나머지 2명은 그냥 지나간다'],
+    p: ['물약', '누구든 마실 수 있다　체력 +1', ''],
+    u: ['올라가는 계단', '밟은 사람이 윗단으로', '윗단의 사람과 자리가 바뀐다'],
+    d: ['내려가는 계단', '밟은 사람이 아랫단으로', '아랫단의 사람과 자리가 바뀐다']
   };
   function panelBox(y, h) { ctx.fillStyle = 'rgba(20,22,38,0.92)'; A.rr(ctx, PX, y, PW, h, 10); ctx.fill(); ctx.strokeStyle = 'rgba(125,98,38,0.6)'; ctx.lineWidth = 1.5; ctx.stroke(); }
   function drawInfoBox(y) {
@@ -785,7 +785,7 @@
     var tl = null;
     if (G.hover && G.phase !== 'spin') tl = G.run.reels[G.hover.c][G.hover.idx];
     if (G.phase === 'camp' && G.camp.sel) tl = R.ITEMS[G.camp.sel].plant;
-    if (tl == null) { text('絵柄にカーソルを合わせると', PX + PW / 2, y + 46, 14, C.dim, 'center'); text('はたらきが分かる', PX + PW / 2, y + 68, 14, C.dim, 'center'); return; }
+    if (tl == null) { text('그림에 커서를 올리면', PX + PW / 2, y + 46, 14, C.dim, 'center'); text('기능을 알 수 있다', PX + PW / 2, y + 68, 14, C.dim, 'center'); return; }
     var inf = INFO[tl];
     if (tl !== '.') A.icon(ctx, tl, PX + 36, y + 34, 44, G.t);
     text(inf[0], PX + 68, y + 26, 19, C.text, 'left', true);
@@ -796,44 +796,44 @@
     if (G.phase === 'arrange') {
       var p = G.preview, cost = arrangeCost(G.pos, G.order);
       panelBox(96, 190);
-      text(G.free ? '下見' : '止まった！', PX + 16, 120, 20, C.gold, 'left', true);
-      text(G.free ? 'いくら回しても自由' : 'ずらすには魔力がいる', PX + PW - 14, 121, 13, C.dim, 'right');
+      text(G.free ? '미리보기' : '멈췄다!', PX + 16, 120, 20, C.gold, 'left', true);
+      text(G.free ? '얼마든지 돌려도 자유' : '밀려면 마력이 든다', PX + PW - 14, 121, 13, C.dim, 'right');
       if (p) {
-        var rows = [['金', '+' + p.gold, p.gold ? C.gold : C.dim], ['魔力', '+' + p.mana, p.mana ? C.mana : C.dim],
-          ['体力', (p.heal - p.dmg > 0 ? '+' : '') + (p.heal - p.dmg) + (p.dead ? '（全滅！）' : ''), p.dmg ? C.bad : (p.heal ? C.pot : C.dim)],
-          ['最大連鎖', p.maxStreak + '連', p.maxStreak >= 3 ? C.gold : C.text]];
+        var rows = [['금', '+' + p.gold, p.gold ? C.gold : C.dim], ['마력', '+' + p.mana, p.mana ? C.mana : C.dim],
+          ['체력', (p.heal - p.dmg > 0 ? '+' : '') + (p.heal - p.dmg) + (p.dead ? '(전멸!)' : ''), p.dmg ? C.bad : (p.heal ? C.pot : C.dim)],
+          ['최대 연쇄', p.maxStreak + '연', p.maxStreak >= 3 ? C.gold : C.text]];
         rows.forEach(function (r, i) { text(r[0], PX + 18, 154 + i * 27, 15, C.dim); text(r[1], PX + PW - 18, 154 + i * 27, 19, r[2], 'right', true); });
         var need = R.gateNeed(run.floor);
-        if (need) text(p.maxStreak >= need ? '門が開く並び！' : '門には ' + need + '連 が必要', PX + PW / 2, 268, 14, p.maxStreak >= need ? C.gold : C.bad, 'center', true);
+        if (need) text(p.maxStreak >= need ? '문이 열리는 배열!' : '문에는 ' + need + '연이 필요하다', PX + PW / 2, 268, 14, p.maxStreak >= need ? C.gold : C.bad, 'center', true);
       }
       drawInfoBox(298);
-      if (cost > 0) text('魔力を ' + cost + ' 使う（残り ' + (run.mana - cost) + '）', PX + PW / 2, 432, 14, C.mana, 'center');
-      if (G.free) button(PX, 452, PW, 74, 'レバーを引く', pullLever, true, 'main', 'SPACE ― ここから目押し');
-      else button(PX, 452, PW, 74, '出発！', go, true, 'main', 'SPACE');
+      if (cost > 0) text('마력을 ' + cost + ' 사용 (남음 ' + (run.mana - cost) + ')', PX + PW / 2, 432, 14, C.mana, 'center');
+      if (G.free) button(PX, 452, PW, 74, '레버 당기기', pullLever, true, 'main', 'SPACE ― 여기서부터 눈대중 정지');
+      else button(PX, 452, PW, 74, '출발!', go, true, 'main', 'SPACE');
       // 操作
       panelBox(546, 90);
-      text('ドラッグ / ホイール：リールを回す', PX + 14, 568, 13, C.dim);
-      text('← →：リール選択　↑ ↓：回す', PX + 14, 590, 13, C.dim);
-      text('M：音　R を2回：最初から', PX + 14, 612, 13, C.dim);
+      text('드래그 / 휠: 릴 돌리기', PX + 14, 568, 13, C.dim);
+      text('← →: 릴 선택　↑ ↓: 돌리기', PX + 14, 590, 13, C.dim);
+      text('M: 소리　R 두 번: 처음부터', PX + 14, 612, 13, C.dim);
     } else if (G.phase === 'spin') {
       panelBox(96, 190);
-      text('目押し', PX + 16, 120, 20, C.gold, 'left', true);
-      text('金の枠が下見した並び。', PX + 16, 156, 14, C.text);
-      text('枠が窓のひとつ上に来て', PX + 16, 180, 14, C.text);
-      text('白く光ったら止める。', PX + 16, 204, 14, C.text);
-      text('止めると次のコマでカチッと止まる', PX + 16, 240, 13, C.dim);
-      text('ずれても魔力で直せる', PX + 16, 262, 13, C.dim);
-      button(PX, 452, PW, 74, '止める', stopNext, true, 'main', 'SPACE（左から）/ リールをクリック / 1〜5');
+      text('눈대중 정지', PX + 16, 120, 20, C.gold, 'left', true);
+      text('금색 테두리가 미리 본 배열.', PX + 16, 156, 14, C.text);
+      text('테두리가 창 한 칸 위에 와서', PX + 16, 180, 14, C.text);
+      text('하얗게 빛나면 멈춘다.', PX + 16, 204, 14, C.text);
+      text('멈추면 다음 칸에서 딸깍 멈춘다', PX + 16, 240, 13, C.dim);
+      text('어긋나도 마력으로 고칠 수 있다', PX + 16, 262, 13, C.dim);
+      button(PX, 452, PW, 74, '멈추기', stopNext, true, 'main', 'SPACE (왼쪽부터) / 릴 클릭 / 1~5');
     } else if (G.phase === 'walk' || G.phase === 'gate' || G.phase === 'regrow' || G.phase === 'intro') {
       panelBox(96, 120);
-      text('この階の稼ぎ', PX + 16, 122, 16, C.dim);
+      text('이 층의 수입', PX + 16, 122, 16, C.dim);
       text('+' + G.floorGold, PX + PW - 18, 166, 44, C.gold, 'right', true);
       A.coin(ctx, PX + 40, 166, 44, G.t);
-      if (G.phase === 'walk') text('SPACE / クリック長押しで早送り', PX + PW / 2, 240, 13, C.dim, 'center');
+      if (G.phase === 'walk') text('SPACE / 클릭 길게 눌러 빨리 감기', PX + PW / 2, 240, 13, C.dim, 'center');
     } else if (G.phase === 'camp') {
       panelBox(96, 34);
-      text('野営', PX + 16, 113, 18, C.gold, 'left', true);
-      text('稼ぎでリールに手を入れる', PX + PW - 12, 114, 13, C.dim, 'right');
+      text('야영', PX + 16, 113, 18, C.gold, 'left', true);
+      text('수입으로 릴에 손을 댄다', PX + PW - 12, 114, 13, C.dim, 'right');
       y = 138;
       var list = G.camp.offers.concat(['rest']);
       list.forEach(function (id) {
@@ -847,35 +847,35 @@
         if (it.plant) A.icon(ctx, it.plant, bx + 30, y + bh / 2, 40, G.t);
         else if (id === 'rest') A.heart(ctx, bx + 30, y + bh / 2, 11, true);
         else { ctx.fillStyle = C.brass; ctx.beginPath(); for (var k = 0; k < 10; k++) { var a = -Math.PI / 2 + k * Math.PI / 5, rr2 = k % 2 ? 7 : 16; ctx.lineTo(bx + 30 + Math.cos(a) * rr2, y + bh / 2 + Math.sin(a) * rr2); } ctx.closePath(); ctx.fill(); }
-        var nm = it.name + (it.up && run.up[it.up] ? '（' + (run.up[it.up] + 1) + '段目）' : '');
-        text(avail ? nm : (id === 'rest' ? '体力は満タン' : it.name + '（済）'), bx + 58, y + 21, 16, C.text, 'left', true);
-        text(it.plant ? (sel ? 'リールのマスをクリック' : it.desc) : it.desc, bx + 58, y + 43, 12.5, sel ? C.gold : C.dim);
+        var nm = it.name + (it.up && run.up[it.up] ? ' (' + (run.up[it.up] + 1) + '단계)' : '');
+        text(avail ? nm : (id === 'rest' ? '체력은 가득 참' : it.name + ' (완료)'), bx + 58, y + 21, 16, C.text, 'left', true);
+        text(it.plant ? (sel ? '릴의 칸을 클릭' : it.desc) : it.desc, bx + 58, y + 43, 12.5, sel ? C.gold : C.dim);
         if (avail) { text(String(price), bx + bw - 12, y + 21, 18, run.gold >= price ? C.gold : C.bad, 'right', true); }
         ctx.restore();
         y += bh + 6;
       });
       drawInfoBox(y + 2 > 486 ? 486 : y + 2);
-      button(PX, 610, PW, 44, '次の階へ', nextFloor, true, 'main');
+      button(PX, 610, PW, 44, '다음 층으로', nextFloor, true, 'main');
     }
   }
 
   function hintText() {
     var run = G.run, f = run.floor;
-    if (G.restartArm > 0) return 'もう一度 R を押すと、最初からやり直す';
+    if (G.restartArm > 0) return 'R을 한 번 더 누르면 처음부터 다시 시작한다';
     if (G.phase === 'arrange' && G.free) {
-      if (f === 1) return 'リールをつかんで上下に回し、窓の3段 ＝ 3人の通り道を決めよう。剣士は魔物を倒せるが、ほかの2人はケガをする。';
-      if (f === 2) return '踏んだ絵柄は消え、避けた魔物はリールに残り続ける。同じ人が同じ絵柄を続けて踏むと「連鎖」で稼ぎが増える。';
-      if (f === 3) return '次の階は門。同じ階で3連を出さないと開かない。いま拾うか、門のために残しておくか。';
-      if (R.gateNeed(f)) return 'この階には門がある。' + R.gateNeed(f) + '連に届く並びを探そう。開けられないと、この階の稼ぎは没収される。';
-      return '下見：リールを回して、3人それぞれの通り道を決める。決まったらレバーを引く。';
+      if (f === 1) return '릴을 잡고 위아래로 돌려, 창의 3단 = 3명의 길을 정하자. 검사는 몬스터를 쓰러뜨릴 수 있지만 나머지 2명은 다친다.';
+      if (f === 2) return '밟은 그림은 사라지고, 피한 몬스터는 릴에 계속 남는다. 같은 사람이 같은 그림을 연속으로 밟으면 「연쇄」로 수입이 늘어난다.';
+      if (f === 3) return '다음 층은 문. 같은 층에서 3연을 내지 않으면 열리지 않는다. 지금 줍을까, 문을 위해 남겨 둘까.';
+      if (R.gateNeed(f)) return '이 층에는 문이 있다. ' + R.gateNeed(f) + '연에 이르는 배열을 찾자. 열지 못하면 이 층의 수입은 몰수된다.';
+      return '미리보기: 릴을 돌려 3명 각각의 길을 정한다. 정해지면 레버를 당긴다.';
     }
-    if (G.phase === 'arrange') return 'ずれたリールは、魔力1につき1コマずらして直せる。よければ出発！';
-    if (G.phase === 'spin') return '金の枠が窓のひとつ上で白く光った瞬間に止める。左から順に SPACE、または止めたいリールをクリック。';
+    if (G.phase === 'arrange') return '어긋난 릴은 마력 1당 1칸씩 밀어서 고칠 수 있다. 괜찮으면 출발!';
+    if (G.phase === 'spin') return '금색 테두리가 창 한 칸 위에서 하얗게 빛나는 순간에 멈춘다. 왼쪽부터 차례로 SPACE, 또는 멈출 릴을 클릭.';
     if (G.phase === 'camp') {
-      if (G.camp.sel) return '置きたいマスをクリック（魔物や罠の上に置けば、上書きして消せる）。ESC でやめる。';
-      if (G.weakCamp) return '門の前では迷宮がほとんど湧かない。連鎖の材料が足りないなら、「金貨の種」を隣り合うリールの同じ段にそろえて植えよう。';
-      if (f <= 2) return '野営：稼いだ金で、迷宮のリールそのものを作り変えられる。縦に並ぶ3マスが、次に3人が同時に踏む組になる。';
-      return '野営：買い物が済んだら次の階へ。';
+      if (G.camp.sel) return '놓을 칸을 클릭 (몬스터나 함정 위에 놓으면 덮어써서 지울 수 있다). ESC로 취소.';
+      if (G.weakCamp) return '문 앞에서는 미궁에 거의 아무것도 생기지 않는다. 연쇄 재료가 모자라면 「금화 씨앗」을 이웃한 릴의 같은 단에 맞춰 심자.';
+      if (f <= 2) return '야영: 번 돈으로 미궁의 릴 자체를 바꿀 수 있다. 세로로 늘어선 3칸이 다음에 3명이 동시에 밟는 조합이 된다.';
+      return '야영: 쇼핑이 끝나면 다음 층으로.';
     }
     return '';
   }
@@ -914,8 +914,8 @@
     ctx.globalAlpha = a;
     ctx.fillStyle = 'rgba(8,8,16,0.8)'; ctx.fillRect(176, 150, 830, 100);
     var need = R.gateNeed(G.run.floor);
-    textO('地下 ' + G.run.floor + ' 階', 591, need ? 188 : 200, 44, C.text);
-    if (need) textO('門の階 ― ' + need + '連で開く', 591, 228, 20, C.gold);
+    textO('지하 ' + G.run.floor + '층', 591, need ? 188 : 200, 44, C.text);
+    if (need) textO('문이 있는 층 ― ' + need + '연으로 열린다', 591, 228, 20, C.gold);
     ctx.globalAlpha = 1;
   }
 
@@ -926,39 +926,39 @@
     ctx.lineWidth = 12; ctx.strokeStyle = '#2a1c08'; ctx.strokeText('REEL DELVE', W / 2, 210);
     var g = ctx.createLinearGradient(0, 160, 0, 260); g.addColorStop(0, '#fff3b8'); g.addColorStop(0.5, C.gold); g.addColorStop(1, '#b97f1c');
     ctx.fillStyle = g; ctx.fillText('REEL DELVE', W / 2, 210);
-    text('まわる迷宮と三人の旅', W / 2, 286, 28, C.text, 'center', true);
+    text('도는 미궁과 세 사람의 여행', W / 2, 286, 28, C.text, 'center', true);
     ['K', 'T', 'M'].forEach(function (h, i) { A.hero(ctx, h, W / 2 - 110 + i * 110, 430 + Math.sin(G.t * 3 + i) * 0, 96, G.t * 6 + i * 2, 0, G.t); });
-    text('止めたリールの3段が、そのまま3人の通り道になる。', W / 2, 486, 20, C.text, 'center');
-    text('下見して、目押しで止めて、12階の底をめざす。', W / 2, 516, 20, C.text, 'center');
+    text('멈춘 릴의 3단이 그대로 3명의 길이 된다.', W / 2, 486, 20, C.text, 'center');
+    text('미리 보고, 눈대중으로 멈추고, 12층 바닥을 향해 간다.', W / 2, 516, 20, C.text, 'center');
     var bl = 0.6 + 0.4 * Math.sin(G.t * 4);
-    ctx.globalAlpha = bl; text('クリック　または　SPACE　ではじめる', W / 2, 590, 24, C.gold, 'center', true); ctx.globalAlpha = 1;
-    if (G.best) text('これまでの最高：総獲得 ' + G.best.earned + '（評価 ' + G.best.rank + '）', W / 2, 640, 16, C.dim, 'center');
-    text('音が出ます（M で消音）', W / 2, 690, 14, C.dim, 'center');
+    ctx.globalAlpha = bl; text('클릭 또는 SPACE로 시작', W / 2, 590, 24, C.gold, 'center', true); ctx.globalAlpha = 1;
+    if (G.best) text('지금까지의 최고: 총 획득 ' + G.best.earned + ' (평가 ' + G.best.rank + ')', W / 2, 640, 16, C.dim, 'center');
+    text('소리가 납니다 (M으로 음소거)', W / 2, 690, 14, C.dim, 'center');
   }
   function statLines(y) {
     var s = G.run.stats;
-    var rows = [['稼いだ総額', s.earned], ['最大連鎖', s.best + '連'], ['HIT / JACKPOT', s.hits + ' / ' + s.jackpots], ['目押しぴたり', s.perfects + ' 回'], ['受けた被害', s.dmg], ['門での失敗', s.gateFails]];
+    var rows = [['번 총액', s.earned], ['최대 연쇄', s.best + '연'], ['HIT / JACKPOT', s.hits + ' / ' + s.jackpots], ['눈대중 정확', s.perfects + ' 회'], ['받은 피해', s.dmg], ['문에서의 실패', s.gateFails]];
     rows.forEach(function (r, i) { text(r[0], W / 2 - 150, y + i * 30, 19, C.dim); text(String(r[1]), W / 2 + 150, y + i * 30, 22, C.text, 'right', true); });
   }
   function drawOver() {
     overlay(clamp(G.pt * 1.5, 0, 0.8));
-    textO('全滅…', W / 2, 190, 70, C.bad);
-    text('地下 ' + G.run.floor + ' 階で力尽きた', W / 2, 262, 22, C.text, 'center');
+    textO('전멸…', W / 2, 190, 70, C.bad);
+    text('지하 ' + G.run.floor + '층에서 쓰러졌다', W / 2, 262, 22, C.text, 'center');
     statLines(316);
-    text('魔物は剣士の段へ、罠は盗賊の段へ。危ないマスは野営で上書きもできる。', W / 2, 520, 17, C.dim, 'center');
-    if (G.pt > 0.8) { ctx.globalAlpha = 0.6 + 0.4 * Math.sin(G.t * 4); text('クリック　または　SPACE　でもう一度', W / 2, 590, 24, C.gold, 'center', true); ctx.globalAlpha = 1; }
+    text('몬스터는 검사의 단으로, 함정은 도적의 단으로. 위험한 칸은 야영에서 덮어쓸 수도 있다.', W / 2, 520, 17, C.dim, 'center');
+    if (G.pt > 0.8) { ctx.globalAlpha = 0.6 + 0.4 * Math.sin(G.t * 4); text('클릭 또는 SPACE로 다시 도전', W / 2, 590, 24, C.gold, 'center', true); ctx.globalAlpha = 1; }
   }
   function drawWin() {
     overlay(clamp(G.pt * 1.5, 0, 0.82));
     if (Math.random() < 0.3) burst(Math.random() * W, 60 + Math.random() * 100, Math.random() < 0.5 ? C.gold : '#fff', 3, 140);
     var rk = R.rankOf(G.run.stats.earned);
-    textO('踏破！', W / 2, 130, 72, C.gold);
-    text('三人は最後の門を抜け、竜の眠る宝物庫にたどり着いた。', W / 2, 198, 20, C.text, 'center');
+    textO('답파!', W / 2, 130, 72, C.gold);
+    text('세 사람은 마지막 문을 지나 용이 잠든 보물고에 다다랐다.', W / 2, 198, 20, C.text, 'center');
     ['K', 'T', 'M'].forEach(function (h, i) { A.hero(ctx, h, W / 2 - 96 + i * 96, 300, 76, 0, 1, G.t + i * 0.3); });
-    textO('評価 ' + rk.id + ' ― ' + rk.name, W / 2, 346, 30, C.gold);
+    textO('평가 ' + rk.id + ' ― ' + rk.name, W / 2, 346, 30, C.gold);
     statLines(392);
-    if (G.newBest) textO('最高記録を更新！', W / 2, 578, 20, '#fff');
-    if (G.pt > 0.8) { ctx.globalAlpha = 0.6 + 0.4 * Math.sin(G.t * 4); text('クリック　または　SPACE　でもう一度（迷宮は毎回変わる）', W / 2, 620, 22, C.gold, 'center', true); ctx.globalAlpha = 1; }
+    if (G.newBest) textO('최고 기록 갱신!', W / 2, 578, 20, '#fff');
+    if (G.pt > 0.8) { ctx.globalAlpha = 0.6 + 0.4 * Math.sin(G.t * 4); text('클릭 또는 SPACE로 다시 도전 (미궁은 매번 바뀐다)', W / 2, 620, 22, C.gold, 'center', true); ctx.globalAlpha = 1; }
   }
 
   function render() {
