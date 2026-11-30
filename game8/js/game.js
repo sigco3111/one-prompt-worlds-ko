@@ -4,15 +4,15 @@
 (function () {
   'use strict';
   var C = Sim.C, cv = document.getElementById('c'), ctx = cv.getContext('2d');
-  var FONT = "'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Yu Gothic UI','Meiryo',sans-serif";
+  var FONT = "'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR','Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Yu Gothic UI','Meiryo',sans-serif";
   var TAU = Math.PI * 2;
 
   var TIMES = {
-    morning: { g1: '#bfe096', g2: '#a8d283', tuft: '#8dbd6c', frame: '#5d8c56', over: 'rgba(255,240,190,0.10)', label: 'あさ' },
-    noon: { g1: '#a9da80', g2: '#92cc6c', tuft: '#78b658', frame: '#4b8a4e', over: null, label: 'ひる' },
-    evening: { g1: '#dcd884', g2: '#c6cb70', tuft: '#a3ad58', frame: '#8a6f3c', over: 'rgba(255,130,40,0.10)', label: 'ゆうがた' },
-    dusk: { g1: '#c9b98a', g2: '#b0a478', tuft: '#938a62', frame: '#5c4d63', over: 'rgba(180,70,130,0.17)', label: 'ひぐれ' },
-    night: { g1: '#7fb08a', g2: '#6ea07b', tuft: '#5b8c69', frame: '#1f2c47', over: null, dark: 0.58, label: 'よる' }
+    morning: { g1: '#bfe096', g2: '#a8d283', tuft: '#8dbd6c', frame: '#5d8c56', over: 'rgba(255,240,190,0.10)', label: '아침' },
+    noon: { g1: '#a9da80', g2: '#92cc6c', tuft: '#78b658', frame: '#4b8a4e', over: null, label: '낮' },
+    evening: { g1: '#dcd884', g2: '#c6cb70', tuft: '#a3ad58', frame: '#8a6f3c', over: 'rgba(255,130,40,0.10)', label: '저녁' },
+    dusk: { g1: '#c9b98a', g2: '#b0a478', tuft: '#938a62', frame: '#5c4d63', over: 'rgba(180,70,130,0.17)', label: '해질녘' },
+    night: { g1: '#7fb08a', g2: '#6ea07b', tuft: '#5b8c69', frame: '#1f2c47', over: null, dark: 0.58, label: '밤' }
   };
 
   // ---------- 保存 ----------
@@ -35,7 +35,7 @@
     grass: [{ x: 1090, y: 560, r: 58 }], ponds: [{ x: 190, y: 560, rx: 90, ry: 52 }], pens: []
   };
 
-  function hiki(n) { var d = n % 10; return n + ((d === 0 || d === 1 || d === 6 || d === 8) ? 'ぴき' : d === 3 ? 'びき' : 'ひき'); }
+  function hiki(n) { return n + '마리'; }
   function fmt(t) { var s = Math.floor(t); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 
   // ---------- 描画の小道具 ----------
@@ -388,14 +388,14 @@
         Snd.settle(e.n); countPop = 1;
         var kindN = 0; S.animals.forEach(function (a) { if (a.settled && a.kind === e.kind) kindN++; });
         for (var q = parts.length - 1; q >= 0; q--) if (parts[q].tag === 'count' + e.pen) parts.splice(q, 1);
-        spawn({ type: 'text', text: (e.kind === 'goat' ? 'やぎが ' : 'ひつじが ') + hiki(kindN), x: S.pens[e.pen].x + S.pens[e.pen].w / 2, y: S.pens[e.pen].y + S.pens[e.pen].h / 2 - 10, tag: 'count' + e.pen, vy: -26, life: 1.5, size: 24, color: '#fffbe8' });
+        spawn({ type: 'text', text: (e.kind === 'goat' ? '염소 ' : '양 ') + hiki(kindN), x: S.pens[e.pen].x + S.pens[e.pen].w / 2, y: S.pens[e.pen].y + S.pens[e.pen].h / 2 - 10, tag: 'count' + e.pen, vy: -26, life: 1.5, size: 24, color: '#fffbe8' });
         spawn({ type: 'ring', x: e.x, y: e.y, size: 30, life: 0.5, color: '#fff6c8', flat: 0.6, layer: 0 });
         for (var k = 0; k < 4; k++) spawn({ type: 'star', x: e.x, y: e.y - 12, vx: (Math.random() - 0.5) * 90, vy: -40 - Math.random() * 60, g: 160, life: 0.7, size: 5 });
       } else if (e.type === 'panic') {
         Snd.baa(e.kind);
         // はじめの3牧場で 走りすぎて群れが散りつづけたら、ひとこと そえる
         if (e.kind === 'sheep' && scene === 'play' && LV < 3 && ++panicN === 12) tipT = 7;
-        spawn({ type: 'text', text: '！', x: e.x + 6, y: e.y - 28, vy: -30, life: 0.5, size: 18, color: '#ff8a5c', out: 'rgba(255,255,255,0.9)' });
+        spawn({ type: 'text', text: '!', x: e.x + 6, y: e.y - 28, vy: -30, life: 0.5, size: 18, color: '#ff8a5c', out: 'rgba(255,255,255,0.9)' });
       } else if (e.type === 'dash') {
         Snd.bark();
         spawn({ type: 'ring', x: S.dog.x, y: S.dog.y, size: 60, life: 0.35, color: 'rgba(255,220,150,0.9)', flat: 0.6, layer: 0 });
@@ -434,7 +434,7 @@
       // がんこな相手に歩いて近づいたときの「…」
       if (!a.settled && a.panic <= 0 && (a.kind === 'goat' || a.graze) && d.gait === 1 && Math.hypot(a.x - d.x, a.y - d.y) < 80) {
         a.huffT = (a.huffT || 0) - dt;
-        if (a.huffT <= 0) { a.huffT = 1.3; spawn({ type: 'text', text: a.kind === 'goat' ? 'フン' : 'もぐ', x: a.x, y: a.y - 30, vy: -14, life: 0.9, size: 14, color: '#fffbe8' }); }
+        if (a.huffT <= 0) { a.huffT = 1.3; spawn({ type: 'text', text: a.kind === 'goat' ? '흥' : '냠냠', x: a.x, y: a.y - 30, vy: -14, life: 0.9, size: 14, color: '#fffbe8' }); }
       }
     }
     // 絵のちがう小屋の門で はね返されたら、看板のところで知らせる
@@ -446,7 +446,7 @@
         a = S.animals[i];
         if (!a.settled && a.kind !== pn.accept && (a.resp || a.panic > 0) && Math.hypot(a.x - pn.gate.x, a.y - pn.gate.y) < 44) {
           pn.noT = 2.2;
-          spawn({ type: 'text', text: (a.kind === 'goat' ? 'やぎは' : 'ひつじは') + ' 入れない', x: pn.gate.x, y: pn.gate.y - 34, vy: -12, life: 1.6, size: 16, color: '#fff3d6', out: 'rgba(120,50,30,0.9)' });
+          spawn({ type: 'text', text: (a.kind === 'goat' ? '염소는' : '양은') + ' 들어갈 수 없다', x: pn.gate.x, y: pn.gate.y - 34, vy: -12, life: 1.6, size: 16, color: '#fff3d6', out: 'rgba(120,50,30,0.9)' });
           break;
         }
       }
@@ -538,26 +538,26 @@
 
   function drawHud() {
     var lv = S.level;
-    txt('牧場 ' + (LV + 1) + ' / ' + LEVELS.length, 44, 26, 15, 'rgba(255,248,230,0.75)', 'left', 700);
+    txt('목장 ' + (LV + 1) + ' / ' + LEVELS.length, 44, 26, 15, 'rgba(255,248,230,0.75)', 'left', 700);
     txt(TIMES[lv.time].label + '　' + lv.name, 44, 50, 22, '#fff8e6', 'left', 800);
     var sc = 1 + countPop * 0.35;
     ctx.save(); ctx.translate(640, 38); ctx.scale(sc, sc);
-    txt('おかえり', -78, 3, 17, 'rgba(255,248,230,0.8)', 'right', 700);
+    txt('어서 와', -78, 3, 17, 'rgba(255,248,230,0.8)', 'right', 700);
     txt(S.settled + ' / ' + S.total, 0, 0, 34, countPop > 0 ? '#ffe9a0' : '#fff8e6', 'center', 800);
     ctx.restore();
     var par = lv.par, t = S.clock, st = t <= par[0] ? 3 : t <= par[1] ? 2 : 1;
     txt(fmt(t), 1236, 30, 26, '#fff8e6', 'right', 800);
     for (var i = 0; i < 3; i++) { ctx.fillStyle = i < st ? '#ffd95e' : 'rgba(255,255,255,0.22)'; starPath(ctx, 1146 - (2 - i) * 22 - 60, 30, 9); ctx.fill(); }
     var nextPar = st === 3 ? par[0] : st === 2 ? par[1] : null;
-    txt(nextPar ? '★' + st + 'つは ' + fmt(nextPar) + ' まで' : 'ゆっくりで だいじょうぶ', 1236, 56, 14, 'rgba(255,248,230,0.7)', 'right', 700);
+    txt(nextPar ? '★' + st + '개는 ' + fmt(nextPar) + ' 까지' : '천천히 해도 괜찮아', 1236, 56, 14, 'rgba(255,248,230,0.7)', 'right', 700);
     // 下の帯
     txt(lv.hint.join('　'), 44, 706, 15, 'rgba(255,248,230,0.92)', 'left', 700);
-    txt('R やりなおし　Esc 牧場えらび　M 音' + (Snd.isMuted() ? '（消音中）' : ''), 1236, 706, 13, 'rgba(255,248,230,0.6)', 'right', 700);
+    txt('R 다시 하기　Esc 목장 선택　M 소리' + (Snd.isMuted() ? ' (음소거 중)' : ''), 1236, 706, 13, 'rgba(255,248,230,0.6)', 'right', 700);
     if (tipT > 0 && clearT < 0) {
       ctx.globalAlpha = Math.min(1, tipT * 2, (7 - tipT) * 3) * 0.95;
       ctx.fillStyle = 'rgba(60,45,25,0.25)'; rr(ctx, 330, 633, 620, 44, 22); ctx.fill();
       ctx.fillStyle = '#fff3d6'; rr(ctx, 330, 630, 620, 44, 22); ctx.fill();
-      txt('あわてた ひつじは ちらばる。クリックを はなして、歩いて 近づこう。', 640, 653, 17, '#8a4a22', 'center', 800);
+      txt('놀란 양은 흩어진다. 클릭을 놓고 걸어서 다가가자.', 640, 653, 17, '#8a4a22', 'center', 800);
       ctx.globalAlpha = 1;
     }
     // はじめのヒント札
@@ -582,19 +582,19 @@
     ctx.fillStyle = 'rgba(40,30,15,0.3)'; rr(ctx, x, y + 6, w, h, 28); ctx.fill();
     ctx.fillStyle = '#fffaf0'; rr(ctx, x, y, w, h, 28); ctx.fill();
     var last = LV === LEVELS.length - 1;
-    txt(last ? 'みんな、おかえり。' : 'ぜんぶ おかえり！', 640, y + 50, 30, '#5a4022', 'center', 800);
-    txt('ひつじ' + (hasGoats() ? 'と やぎ' : '') + 'が ' + hiki(S.total) + '、小屋で ねむった。', 640, y + 88, 17, '#8a6f4c', 'center', 700);
+    txt(last ? '모두, 어서 와.' : '전부 돌아왔어요!', 640, y + 50, 30, '#5a4022', 'center', 800);
+    txt('양' + (hasGoats() ? '과 염소' : '') + ' ' + hiki(S.total) + '이 우리에서 잠들었다.', 640, y + 88, 17, '#8a6f4c', 'center', 700);
     for (var i = 0; i < 3; i++) {
       var sk = Math.max(0, Math.min(1, (clearT - 1.3 - i * 0.28) / 0.25)), onStar = i < clearStars;
       ctx.fillStyle = '#eadfc8'; starPath(ctx, 640 + (i - 1) * 74, y + 150, 30); ctx.fill();
       if (onStar && sk > 0) { ctx.fillStyle = '#ffcf4a'; starPath(ctx, 640 + (i - 1) * 74, y + 150, 30 * (1 + (1 - sk) * 0.6)); ctx.fill(); }
     }
-    txt('じかん  ' + fmt(S.clock) + (newBest ? '　（いちばん はやい）' : '　／　これまで ' + fmt(save.best[LV] || S.clock)), 640, y + 208, 18, '#5a4022', 'center', 700);
-    txt('★3 は ' + fmt(S.level.par[0]) + ' まで　★2 は ' + fmt(S.level.par[1]) + ' まで', 640, y + 234, 14, '#a08a6a', 'center', 700);
+    txt('시간  ' + fmt(S.clock) + (newBest ? '　(최단 기록)' : '　/　지금까지 ' + fmt(save.best[LV] || S.clock)), 640, y + 208, 18, '#5a4022', 'center', 700);
+    txt('★3은 ' + fmt(S.level.par[0]) + ' 까지　★2는 ' + fmt(S.level.par[1]) + ' 까지', 640, y + 234, 14, '#a08a6a', 'center', 700);
     ctx.globalAlpha = 1;
     if (k >= 1) {
-      button('もういちど (R)', x + 40, y + h - 70, 190, 48, function () { startLevel(LV); });
-      button(last ? '夜空を 見あげる' : 'つぎの 牧場へ', x + w - 250, y + h - 70, 210, 48, function () { nextAfterClear(); }, true);
+      button('한 번 더 (R)', x + 40, y + h - 70, 190, 48, function () { startLevel(LV); });
+      button(last ? '밤하늘 올려다보기' : '다음 목장으로', x + w - 250, y + h - 70, 210, 48, function () { nextAfterClear(); }, true);
     }
   }
   function nextAfterClear() { if (LV === LEVELS.length - 1) toEnding(); else { var n = LV + 1; go(function () { startLevel(n); }); } }
@@ -603,12 +603,12 @@
   function drawTitle() {
     drawWorld();
     var bob = Math.sin(T * 1.3) * 3;
-    txtO('ひつじが いっぴき', 640, 190 + bob, 84, '#fffbee', '#4f7d48', 'center', 16);
-    txtO('牧羊犬コロの 一日', 640, 262 + bob, 26, '#fffbee', '#4f7d48', 'center', 7);
+    txtO('양이 한 마리', 640, 190 + bob, 84, '#fffbee', '#4f7d48', 'center', 16);
+    txtO('양치기 개 코로의 하루', 640, 262 + bob, 26, '#fffbee', '#4f7d48', 'center', 7);
     txt('ONE PROMPT WORLDS  08', 44, 40, 15, 'rgba(255,248,230,0.75)', 'left', 700);
-    txt('マウスを うごかすと、コロが ついてくる。ひつじを おいかけてみよう。', 640, 706, 15, 'rgba(255,248,230,0.92)', 'center', 700);
+    txt('마우스를 움직이면 코로가 따라온다. 양을 쫓아가 보자.', 640, 706, 15, 'rgba(255,248,230,0.92)', 'center', 700);
     var has = cleared() > 0;
-    button(has ? 'つづきから' : 'はじめる', 640 - 120, 610, 240, 58, function () { Snd.click(); if (has) toSelect(); else go(function () { startLevel(0); }); }, true);
+    button(has ? '이어하기' : '시작하기', 640 - 120, 610, 240, 58, function () { Snd.click(); if (has) toSelect(); else go(function () { startLevel(0); }); }, true);
   }
 
   // ---------- 画面：牧場えらび ----------
@@ -623,8 +623,8 @@
     ctx.fillStyle = '#5d9a5a'; ctx.beginPath(); ctx.moveTo(0, 620);
     for (x = 0; x <= C.W; x += 40) ctx.lineTo(x, 615 + Math.sin(x * 0.008 + 3) * 22); ctx.lineTo(C.W, C.H); ctx.lineTo(0, C.H); ctx.fill();
     ctx.fillStyle = 'rgba(20,25,60,0.35)'; var ng = ctx.createLinearGradient(700, 0, C.W, 0); ng.addColorStop(0, 'rgba(20,25,60,0)'); ng.addColorStop(1, 'rgba(20,25,60,0.55)'); ctx.fillStyle = ng; ctx.fillRect(0, 0, C.W, C.H);
-    txtO('牧場えらび', 640, 70, 40, '#fffbee', '#5a7d52', 'center', 9);
-    txt('朝から 夜まで、コロの一日。', 640, 116, 17, '#5a5236', 'center', 700);
+    txtO('목장 선택', 640, 70, 40, '#fffbee', '#5a7d52', 'center', 9);
+    txt('아침부터 밤까지, 코로의 하루.', 640, 116, 17, '#5a5236', 'center', 700);
     var un = unlocked(), i, p;
     ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 4; ctx.setLineDash([2, 12]); ctx.lineCap = 'round'; ctx.beginPath();
     for (i = 0; i < LEVELS.length; i++) { p = nodePos(i); if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); }
@@ -644,7 +644,7 @@
         txt(String(i + 1), p.x, p.y + 26, 17, '#fffbee', 'center', 800);
       } else txt(String(i + 1), p.x, p.y + 2, 30, '#fffaf0', 'center', 800);
       var dark = i >= LEVELS.length - 2;
-      txt(open ? LEVELS[i].name : '？', p.x, p.y + r + 22, 16, dark ? '#fff8e6' : '#4a4032', 'center', 800);
+      txt(open ? LEVELS[i].name : '?', p.x, p.y + r + 22, 16, dark ? '#fff8e6' : '#4a4032', 'center', 800);
       for (var s = 0; s < 3; s++) { ctx.fillStyle = s < (save.stars[i] || 0) ? '#ffcf4a' : (dark ? 'rgba(255,255,255,0.25)' : 'rgba(90,80,50,0.22)'); starPath(ctx, p.x + (s - 1) * 19, p.y + r + 46, 8); ctx.fill(); }
       if (save.best[i]) txt(fmt(save.best[i]), p.x, p.y + r + 68, 13, dark ? 'rgba(255,248,230,0.8)' : 'rgba(74,64,50,0.8)', 'center', 700);
       if (open) (function (idx) { buttons.push({ x: p.x - 56, y: p.y - 56, w: 112, h: 112, fn: function () { Snd.click(); go(function () { startLevel(idx); }); } }); })(i);
@@ -652,8 +652,8 @@
     // いまの場所にコロ
     p = nodePos(un); ctx.save(); ctx.translate(p.x - 76, p.y + 36); ctx.scale(1.5, 1.5); drawDog({ x: 0, y: 0, hx: 1, hy: 0, speed: 0, gait: 0, swim: false }); ctx.restore();
     txt('★ ' + totalStars() + ' / ' + LEVELS.length * 3, 44, 690, 20, '#fff8e6', 'left', 800);
-    txt('Esc 表紙へ　M 音', 1236, 692, 13, 'rgba(255,248,230,0.7)', 'right', 700);
-    if (cleared() === LEVELS.length) button('夜空を 見あげる', 640 - 110, 640, 220, 50, function () { Snd.click(); toEnding(); }, true);
+    txt('Esc 표지로　M 소리', 1236, 692, 13, 'rgba(255,248,230,0.7)', 'right', 700);
+    if (cleared() === LEVELS.length) button('밤하늘 올려다보기', 640 - 110, 640, 220, 50, function () { Snd.click(); toEnding(); }, true);
   }
 
   // ---------- 画面：結末 ----------
@@ -707,16 +707,16 @@
     ctx.save(); ctx.translate(250, 640); ctx.scale(1.6, 1.6); drawDog({ x: 0, y: 0, hx: 1, hy: 0.2, speed: 0, gait: 0, swim: false }, true); ctx.restore();
     if (Math.sin(T * 1.2) > 0.2) txtO('z', 282 + Math.sin(T) * 3, 610 - ((T * 12) % 24), 16, '#fffbe8', 'rgba(30,40,90,0.6)', 'center', 3);
     var doneT = t0 + END_N * per + 1.4;
-    if (endCount > 0 && endT < doneT) txtO('ひつじが ' + hiki(endCount) + '……', 640, 440, 34, '#fffbee', 'rgba(20,28,70,0.8)', 'center', 8);
+    if (endCount > 0 && endT < doneT) txtO('양 ' + hiki(endCount) + '……', 640, 440, 34, '#fffbee', 'rgba(20,28,70,0.8)', 'center', 8);
     if (endT >= doneT) {
       var a = Math.min(1, (endT - doneT) / 1.2); ctx.globalAlpha = a;
-      txtO('おやすみ、コロ。', 640, 400, 46, '#fffbee', 'rgba(20,28,70,0.8)', 'center', 9);
+      txtO('잘 자, 코로.', 640, 400, 46, '#fffbee', 'rgba(20,28,70,0.8)', 'center', 9);
       var tt = 0; for (i = 0; i < LEVELS.length; i++) tt += save.best[i] || 0;
-      txtO('きょう あつめた星　★ ' + ts + ' / ' + NSTAR + '　　　いちばん はやい一日　' + fmt(tt), 640, 458, 19, '#fffbee', 'rgba(20,28,70,0.8)', 'center', 6);
-      if (ts < NSTAR) txtO('星のない場所は、もっと はやく おくりとどけると ともる。', 640, 492, 15, '#cfd6f5', 'rgba(20,28,70,0.8)', 'center', 5);
+      txtO('오늘 모은 별　★ ' + ts + ' / ' + NSTAR + '　　　가장 빠른 하루　' + fmt(tt), 640, 458, 19, '#fffbee', 'rgba(20,28,70,0.8)', 'center', 6);
+      if (ts < NSTAR) txtO('별이 없는 곳은 더 빨리 몰아다 주면 켜진다.', 640, 492, 15, '#cfd6f5', 'rgba(20,28,70,0.8)', 'center', 5);
       ctx.globalAlpha = 1;
-      if (a >= 1) button('牧場えらびへ', 640 - 110, 650, 220, 48, function () { Snd.click(); toSelect(); }, true);
-    } else txt('クリックで とばす', 1236, 700, 13, 'rgba(255,248,230,0.5)', 'right', 700);
+      if (a >= 1) button('목장 선택으로', 640 - 110, 650, 220, 48, function () { Snd.click(); toSelect(); }, true);
+    } else txt('클릭으로 건너뛰기', 1236, 700, 13, 'rgba(255,248,230,0.5)', 'right', 700);
   }
 
   // ---------- ループ ----------
