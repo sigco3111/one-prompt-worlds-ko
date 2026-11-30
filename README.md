@@ -1,174 +1,58 @@
-# ONE PROMPT WORLDS
+# ONE PROMPT WORLDS 한글판 (비공식 한글화 포크)
 
-**ひとつのプロンプトから、ひとつの遊べる世界へ。**
+**하나의 프롬프트에서, 하나의 플레이 가능한 세계로.**
 
-「ついやってしまうゲーム」の面白さとは何か。
-その仕組みを言語化したゲームデザイン資料をもとに、Claude がゲームの企画・実装・テスト・改善までを自律的に行っています。
-人間からの指示は、基本的に最初の1プロンプトだけです。
+"자꾸 하게 되는 게임"의 재미란 무엇인가. 그 구조를 언어화한 게임 디자인 자료를 바탕으로, Claude가 게임의 기획·구현·테스트·개선까지를 자율적으로 진행한 프로젝트입니다. 사람의 지시는 기본적으로 처음의 1프롬프트뿐입니다.
 
-このリポジトリは、そうして作られたブラウザゲームと、それらをまとめて遊べるギャラリーサイトです。
+이 저장소는 그렇게 만들어진 브라우저 게임 23작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
 
-ギャラリーは2つのタブに分かれています。
+### ▶ [갤러리에서 플레이](https://sigco3111.github.io/one-prompt-worlds-ko/) / [BEYOND ONE PROMPT](https://sigco3111.github.io/one-prompt-worlds-ko/beyond.html)
 
-- **WORLDS**：1回の指示文で出力されたゲームを、そのまま置く場所（原型）
-- **BEYOND ONE PROMPT**：WORLDS の中から有望な作品を選び、人間と Claude で改修を重ねて完成品をめざす場所（開発中の作品も公開）
+## 원작과 크레딧
 
-### ▶ [ギャラリーで遊ぶ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/)　／　[BEYOND ONE PROMPT](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond.html)
+- 원작: [ONE PROMPT_WORLDS](https://github.com/shioa2006-game/ONE_PROMPT_WORLDS) (제작: shioa2006-game, 게임 제작 AI: Claude)
+- 원작 갤러리: <https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/>
+- 원작에는 **라이선스가 명시되어 있지 않습니다.** 이 한글화 포크는 원작자의 허가를 받지 않은 비공식 번역이며, 게임·코드·자료의 권리는 모두 원작자에게 있습니다. 원작자의 요청이 있으면 이 저장소는 비공개로 전환하거나 삭제합니다.
 
-## WORLDS の作品
+## 한글판에서 바뀐 것
 
-| # | タイトル | ジャンル | 主な操作 | 制作AI |
+- 게임 23작(WORLDS 21 + BEYOND 2)의 모든 사용자 노출 텍스트를 한국어로 번역
+- 갤러리 사이트(타이틀·카드·소개문) 한국어화
+- 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
+- 썸네일 23종을 한국어 플레이 화면으로 재캡처
+- 게임 규칙·수치·난이도는 원작 그대로
+
+## WORLDS 작품 목록
+
+| # | 제목 | 장르 | 주요 조작 | 제작 AI |
 | --- | --- | --- | --- | --- |
-| 01 | [ぽん、と森は灯る](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game/index.html) | 物理ショット・探索 | マウス | Claude Fable 5.2 |
-| 02 | [ひとつぶ庭園](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game2/index.html) | 粒の箱庭パズル | マウス | Claude Fable 5.2 |
-| 03 | [EMBERDEEP ― 燈守りの坑道](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game3/index.html) | トップダウン・アクションRPG | キーボード＋マウス | Claude Fable 5.2 |
-| 04 | [LUMEN REEL ― まわる灯台と三つの海路](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game4/index.html) | リール構築パズル | キーボード＋マウス | Claude Fable 5.2 |
-| 05 | [REEL DELVE ― まわる迷宮と三人の旅](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game5/index.html) | 目押しダンジョン探索 | キーボード＋マウス | Claude Fable 5.2 |
-| 06 | [うしろのハニワ](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game6/index.html) | 視線の一人称ダンジョン | キーボード | Claude Fable 5.2 |
-| 07 | [切りもどし](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game7/index.html) | 剪定パズル | マウス＋キーボード | Claude Fable 5.2 |
-| 08 | [ひつじが いっぴき ― 牧羊犬コロの一日](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game8/index.html) | 群れ追いアクション | マウス | Claude Fable 5.2 |
-| 09 | [そこから、そら ― 井戸のカエルと 五つの層](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game9/index.html) | 縦穴ブロックくずし | マウス | Claude Opus 5.5 |
-| 10 | [ぐるり、夜まつり ― ゆいと 妖の 参道](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game10/index.html) | なぞりパズル・バトル | マウス | Claude Opus 5.5 |
-| 11 | [ひゅるり、凧びより ― ちびつむじと お正月の村](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game11/index.html) | まきこみ成長アクション | マウス | Claude Opus 5.5 |
-| 12 | [ころころ、ひらけ列島 ― 三つの鉄道と にっぽん開通すごろく](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game12/index.html) | 鉄道すごろく | マウス | Claude Opus 5.5 |
-| 13 | [からり、国盗り ― 賽の目 戦国絵巻](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game13/index.html) | サイコロ国盗り戦略 | マウス | Claude Fable 5.2 |
-| 14 | [天下賽配 ― 戦国サイコロ国盗り](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game14/index.html) | 采配ダイス国盗り戦略 | マウス | Claude Opus 5.5 |
-| 15 | [賽駆け ― 戦国・賽振り行軍記](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game15/index.html) | サイコロ行軍・領土争奪 | マウス | Claude Opus 5.5 |
-| 16 | [くるり、呪いほどき ― 魔法陣リールと灰の王国](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game16/index.html) | リール構築バトル | マウス | Claude Opus 5.5 |
-| 17 | [ずらり、砦くずし ― 詠唱盤と黒鉄の街道](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game17/index.html) | リール詠唱・砦攻め | マウス | Claude Opus 5.5 |
-| 18 | [がらり、迷宮ひらき ― 詠唱輪と地図の空白](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game18/index.html) | リール詠唱・迷宮探索 | マウス | Claude Opus 5.5 |
-| 19 | [せーの、星見の露台へ ― 三人で行く、大洞の遠征](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game19/index.html) | クォータービュー探索・戦術 | マウス | Claude Opus 5.5 |
-| 20 | [STAIRWARD ― 峠の砦と五つの夜](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game20/index.html) | クォータービュー防衛・配置 | マウス | Claude Opus 5.5 |
-| 21 | [だれと行く？ ― 風見鶏ギルドの依頼帳](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/game21/index.html) | ギルドRPG・クォータービュー攻略 | マウス | Claude Opus 5.5 |
+| 01 | [퐁, 하고 숲에 불이 켜진다](https://sigco3111.github.io/one-prompt-worlds-ko/game/index.html) | 물리 슈팅·탐험 | 마우스 | Claude Fable 5.2 |
+| 02 | [한 알 정원](https://sigco3111.github.io/one-prompt-worlds-ko/game2/index.html) | 알갱이 정원 퍼즐 | 마우스 | Claude Fable 5.2 |
+| 03 | [EMBERDEEP — 등불지기의 갱도](https://sigco3111.github.io/one-prompt-worlds-ko/game3/index.html) | 탑다운 액션 RPG | 키보드＋마우스 | Claude Fable 5.2 |
+| 04 | [LUMEN REEL — 도는 등대와 세 바닷길](https://sigco3111.github.io/one-prompt-worlds-ko/game4/index.html) | 릴 구축 퍼즐 | 키보드＋마우스 | Claude Fable 5.2 |
+| 05 | [REEL DELVE — 도는 미궁과 세 사람의 여행](https://sigco3111.github.io/one-prompt-worlds-ko/game5/index.html) | 타이밍 던전 탐험 | 키보드＋마우스 | Claude Fable 5.2 |
+| 06 | [등 뒤의 하니와](https://sigco3111.github.io/one-prompt-worlds-ko/game6/index.html) | 시선 1인칭 던전 | 키보드 | Claude Fable 5.2 |
+| 07 | [자르고 되돌리기 — 가위와 봄의 작은 화분](https://sigco3111.github.io/one-prompt-worlds-ko/game7/index.html) | 가지치기 퍼즐 | 마우스＋키보드 | Claude Fable 5.2 |
+| 08 | [양이 한 마리 — 양치기 개 코로의 하루](https://sigco3111.github.io/one-prompt-worlds-ko/game8/index.html) | 양몰이 액션 | 마우스 | Claude Fable 5.2 |
+| 09 | [거기서, 하늘로 — 우물 속 개구리와 다섯 개의 층](https://sigco3111.github.io/one-prompt-worlds-ko/game9/index.html) | 수직 벽돌깨기 | 마우스 | Claude Opus 5.5 |
+| 10 | [빙글, 밤 마츠리 — 유이와 요괴의 참배길](https://sigco3111.github.io/one-prompt-worlds-ko/game10/index.html) | 선긋기 퍼즐 배틀 | 마우스 | Claude Opus 5.5 |
+| 11 | [휘리릭, 연날리기 좋은 날 — 꼬마 회오리와 설날 마을](https://sigco3111.github.io/one-prompt-worlds-ko/game11/index.html) | 휩쓸어 성장하는 액션 | 마우스 | Claude Opus 5.5 |
+| 12 | [데굴데굴, 열려라 열도 — 세 철도와 일본 개통 주사위판](https://sigco3111.github.io/one-prompt-worlds-ko/game12/index.html) | 철도 주사위 보드게임 | 마우스 | Claude Opus 5.5 |
+| 13 | [데굴, 나라 뺏기 — 주사위 눈의 전국 두루마리](https://sigco3111.github.io/one-prompt-worlds-ko/game13/index.html) | 주사위 영토 쟁탈 전략 | 마우스 | Claude Fable 5.2 |
+| 14 | [천하 주사위 채배 — 전국 주사위 나라 뺏기](https://sigco3111.github.io/one-prompt-worlds-ko/game14/index.html) | 지휘 다이스 영토 전략 | 마우스 | Claude Opus 5.5 |
+| 15 | [주사위 질주 — 전국·주사위 행군기](https://sigco3111.github.io/one-prompt-worlds-ko/game15/index.html) | 주사위 행군·영토 쟁탈 | 마우스 | Claude Opus 5.5 |
+| 16 | [빙글, 저주 풀기 — 마법진 릴과 잿빛 왕국](https://sigco3111.github.io/one-prompt-worlds-ko/game16/index.html) | 릴 구축 배틀 | 마우스 | Claude Opus 5.5 |
+| 17 | [줄줄이, 성채 무너뜨리기 — 영창판과 흑철 가도](https://sigco3111.github.io/one-prompt-worlds-ko/game17/index.html) | 릴 영창·성채 공략 | 마우스 | Claude Opus 5.5 |
+| 18 | [와르르, 미궁 열기 — 영창륜과 지도의 공백](https://sigco3111.github.io/one-prompt-worlds-ko/game18/index.html) | 릴 영창·미궁 탐험 | 마우스 | Claude Opus 5.5 |
+| 19 | [하나, 둘, 별 보는 노대로 — 셋이서 가는 큰굴 원정](https://sigco3111.github.io/one-prompt-worlds-ko/game19/index.html) | 쿼터뷰 탐험·전술 | 마우스 | Claude Opus 5.5 |
+| 20 | [STAIRWARD — 고개 요새와 다섯 밤](https://sigco3111.github.io/one-prompt-worlds-ko/game20/index.html) | 쿼터뷰 방어·배치 | 마우스 | Claude Opus 5.5 |
+| 21 | [누구와 갈까? — 바람개비 길드 의뢰첩](https://sigco3111.github.io/one-prompt-worlds-ko/game21/index.html) | 길드 RPG·쿼터뷰 공략 | 마우스 | Claude Opus 5.5 |
 
-- **ぽん、と森は灯る**：胞子をとばすと、落ちた場所にキノコが生えます。生えたキノコを次の発射台にして、くらい森を灯しながら奥の大樹をめざします。
-- **ひとつぶ庭園**：砂・水・種・火種の四つの粒をびんに注ぎ、粒どうしの反応だけで、小さな夜の庭を咲かせます。
-- **EMBERDEEP**：ランタンひとつで闇の坑道へ潜ります。火鉢を灯してカゲと戦い、区画ごと闇を払いながら最深部をめざします。
-- **LUMEN REEL**：灯台のリールを回して海路に光を送り、迷った舟を港へ帰します。夜明けの工房でリールを組み替えながら、五つの夜を越えます。
-- **REEL DELVE**：止めたリールの3段が、そのまま三人の冒険者の通り道になります。回して下見し、目押しで狙った並びに止めて、地下12階の底をめざします。
-- **うしろのハニワ**：見ているあいだは動かず、背を向けると寄ってくるハニワ。古墳の石室を一人称視点で歩き、視線だけで台座まで連れていきます。
-- **切りもどし**：枝を切ると切り口から二つの芽が吹き、春を呼ぶと伸びる盆栽の剪定パズル。鋏ひとつで木の形を決めて、ひだまりに花を咲かせます。
-- **ひつじが いっぴき**：マウスの先へ走る牧羊犬になって、ひつじの群れを小屋まで送りとどけます。歩けば群れはまとまって進み、走ればおどろいて散る。朝から夜まで、九つの牧場をまわります。
-- **そこから、そら**：井戸の底のカエルになって、玉をはね返し、頭の上の岩をくずしながら空をめざします。ささえを失った岩は、かたまりごと がらがらっと落ちる。上の層へのぼるほど、むかしの だれかの おとしものが見つかります。
-- **ぐるり、夜まつり**：同じ玉をなぞってつなぎ、なぞりはじめに もどれば「輪」。紅白のひもで妖（あやかし）を ぐるっと囲むと、ともだちになって行列についてきます。夏まつりの夜、妖でいっぱいの参道をぬけて、社の夜まつりをめざします。
-- **ひゅるり、凧びより**：ちいさな つむじ風になって、じぶんより ちいさなものを まきこみ、おおきくなります。まわるものを「ドン」と ぶつければ、やたいや門も こわせる。にわから 村、かわら、おかへと ひろがる お正月の村で、子どもたちの凧を空へあげます。
-- **ころころ、ひらけ列島**：サイコロで日本の線路を走り、目的地に一番乗りすると、雲の向こうの地方をひとつひらけます。ひらいた地方への関所は自分のもの。駅で名物を集め、季節の決算でふやしながら、きつねとたぬきの鉄道会社と1年を競います。
-- **からり、国盗り**：1560年秋の中部・近畿20国で、大名のひとりになってサイコロを振ります。表の目で攻め、裏の目で治める。大きい目はいくさに、小さい目は内政に強いので、出た目をどの国の何に使うかが毎季の作戦になります。20季のうちに、いちばん多くの国を治めて天下人をめざします。
-- **天下賽配**：1560年秋の中部・近畿20国で、振った賽を1つずつ国に置いて命令を下します。表の目は攻めの力、裏の目（7−出目）は内政の力。奇襲・調略・備えを使い分け、19家のCPU大名と競いながら、20季のうちに最大の勢力を築きます。
-- **賽駆け**：1560年の中国から関東までの49か国で、振った賽の目を自分の軍勢に1つずつ配り、日本地図の上を進軍させます。敵の城の隣に陣取り、味方で囲んで加勢し、ぴったりの目で奇襲する。8家のCPU大名と競いながら、京を含む18か国の天下布武をめざします。
-- **くるり、呪いほどき**：床の魔法陣がまるごとリールになっていて、止まった紋の上に立つ魔物は、詠唱で人にもどります。同じ紋のつながりで魔物をまとめて救い、▲▼で一コマずらしてつながりを狙う。救った人々にもらった紋で自分のリールを組んで育てながら、灰の魔女に呪われた王国を取りもどします。
-- **ずらり、砦くずし**：言葉を刻んだリールを回すと、止まった横一行がそのまま呪文になり、三本の道へ飛んでいきます。▲▼で一コマずらせば言葉が隣の行へ移り、呪文の形と行き先が変わる。救った人々にもらった言葉で自分の詠唱盤を組んで育てながら、魔王軍が街道に建てた黒鉄の砦を崩していきます。
-- **がらり、迷宮ひらき**：地図描きの見習いになって、師匠の地図のいちばん下の「空白」を描きに、底なしの大穴を降りていきます。リールの横の行に同じ紋をそろえると、呪文が魔物を手前から貫き、余った力が部屋の奥の壁に届く。茨は炎、地底湖は氷で開き、撃ちぬいた先が地図の新しい道になります。見つけた紋を自分のリールに刻みながら、断面図の迷宮を下へ描きこんでいきます。
-- **せーの、星見の露台へ**：盾の戦士ガルド、斥候リコ、氷の術師セナの三人で、町はずれの大穴「大洞」の底をめざします。斜め上から見わたす段差のダンジョンで、ガルドが木箱や敵を押し、リコが射て縄をかけ、セナが水や敵を凍らせる。道がひらけると、新しく行ける床に光の波が走り、だれの働きで何が変わったかが字幕に残ります。戦いも同じ地形の上で、手番制で行います。
-- **STAIRWARD**：焼け出された村の人たちが逃げこんだ峠の古い砦「きざはし砦」を、雪がゆるむまでの五つの夜、少人数の仲間と守ります。石段・門・崖道から迫る敵を予兆で読み、盾のイルザ、火のルゥ、弓のカイたちの持ち場を決めたら、あとは仲間が自分で構え、受け止め、焼き、射るのを見届けます。守れなかったら、どこを通されたかを見て、一人だけ持ち場を変えてすぐにやり直せます。
-- **だれと行く？**：丘の町カザミの冒険者ギルド「風見鶏」で、今日はじめて冒険者の札をもらった斥候リコになり、依頼板から依頼を選んで、同行する仲間を二人選んで出かけます。押す・凍らせる・吹き飛ばすなど、連れていく仲間しだいで使える手と攻略の道すじが変わります。帰るたびに報酬と新しい依頼が届き、ギルドの広間がにぎやかになっていきます。物語は第一章の結末まで。
+## BEYOND ONE PROMPT
 
-各作品は PC のブラウザ（Chrome / Edge 推奨）で遊ぶことを想定しています。音が出ます。
-操作やあそびかたの詳細は、各フォルダの README（[game](game/README.md) / [game2](game2/README.md) / [game3](game3/README.md) / [game4](game4/README.md) / [game5](game5/README.md) / [game6](game6/README.md) / [game7](game7/README.md) / [game8](game8/README.md) / [game9](game9/README.md) / [game10](game10/README.md) / [game11](game11/README.md) / [game12](game12/README.md) / [game13](game13/README.md) / [game14](game14/README.md) / [game15](game15/README.md) / [game16](game16/README.md) / [game17](game17/README.md) / [game18](game18/README.md) / [game19](game19/README.md) / [game20](game20/README.md) / [game21](game21/README.md)）にあります。
+| 제목 | 장르 | 주요 조작 | 제작 AI |
+| --- | --- | --- | --- |
+| [주사위 질주 천하 — 전국 주사위판 전국판](https://sigco3111.github.io/one-prompt-worlds-ko/beyond1/index.html) | 주사위 행군·전국 영토 쟁탈 | 마우스 | Claude Opus 5.5 |
+| [GUILDWARD](https://sigco3111.github.io/one-prompt-worlds-ko/beyond2/index.html) | 길드 RPG·쿼터뷰 공략 | 마우스 | Claude Opus 5.5 |
 
-## BEYOND ONE PROMPT の作品
-
-| # | タイトル | 原型 | 状態 | 主な操作 | 制作AI |
-| --- | --- | --- | --- | --- | --- |
-| 01 | [賽駆け 天下 ― 戦国すごろく全国版](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond1/index.html) | 15 賽駆け | 開発中 v0.1 | マウス | Claude Opus 5.5 |
-| 02 | [GUILDWARD](https://shioa2006-game.github.io/ONE_PROMPT_WORLDS/beyond2/index.html) | 21 だれと行く？ | 開発中 v0.1 | マウス | Claude Opus 5.5 |
-
-- **賽駆け 天下**：永禄三年、奥羽から九州までの85か国に59の大名家がひしめきます。賽の目を軍勢に配り、進軍させるか、城で徴兵・開墾・築城を命じるかを選びます。10年ごとの区切りを延長しながら、天下統一をめざします。人間が設計方針（`beyond1/DESIGN.md`）を書き、Claude が原型を改修しています。
-- **GUILDWARD**：丘の町カザミの冒険者ギルド「風見鶏」で、正式な冒険者になったばかりの少年斥候リコが、依頼板から依頼を選び、同行する仲間を二人選んで出かけます。原型「だれと行く？」を引き継ぎ、継続して開発していく作品です（v0.1 は作品名・主人公の設定を変えた基準版）。
-
-遊び方は各フォルダの README（[beyond1](beyond1/README.md) / [beyond2](beyond2/README.md)）、更新履歴は CHANGELOG（[beyond1](beyond1/CHANGELOG.md) / [beyond2](beyond2/CHANGELOG.md)）にあります。
-
-> [!WARNING]
-> 各フォルダには、攻略・ネタバレを含む資料（`NOTES_ネタバレ注意.md`、`NETABARE*.md`、`VERIFICATION_検証記録.md`、`SPOILERS.md`、`VERIFICATION.md`、`VERIFICATION_v0.1.md`、`NOTES_15.md`、`VERIFICATION_15.md`）や検証用の `tools/` も入っています。初めて遊ぶ前には開かないことをおすすめします。
-
-## ローカルで動かす
-
-外部ライブラリやビルドは不要で、静的ファイルだけで動きます。リポジトリ直下で次を実行し、<http://127.0.0.1:8000/> を開いてください。
-
-```bash
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-`index.html` をブラウザで直接開いても動きます。
-
-## フォルダ構成
-
-```
-index.html                  ギャラリーのトップページ（WORLDS タブ）
-beyond.html                 BEYOND ONE PROMPT タブ
-assets/
-  css/style.css             スタイル
-  js/games.js               WORLDS の作品リスト（ここを編集すると作品が増える）
-  js/beyond.js              BEYOND ONE PROMPT の作品リスト（改修版）
-  js/main.js                カードとタブの組み立て、背景の演出
-  thumbs/                   サムネイル（実際のゲーム画面、16:9）
-game/  game2/  game3/  game4/  game5/  game6/  game7/  game8/  game9/  game10/  game11/  game12/  game13/  game14/  game15/  game16/  game17/  game18/  game19/  game20/  game21/   WORLDS の各作品（それぞれ index.html から起動）
-beyond1/  beyond2/ …        BEYOND ONE PROMPT の各作品（原型をコピーして改修したもの）
-Fable52_Autonomous_Game_Design_Prompt.md   制作に使った基本指示書（01〜08、Claude Fable 5.2）
-Opus55_Autonomous_Game_Design_Prompt.md    制作に使った基本指示書（09〜12・14〜21 は Claude Opus 5.5、13 は Claude Fable 5.2）
-.nojekyll                   GitHub Pages でファイルをそのまま配信するための空ファイル
-```
-
-## WORLDS に作品を追加する
-
-1回の指示文で出力されたゲームだけを置きます。
-
-1. 新しいゲームを `game4/` のようなフォルダに置きます（`game4/index.html` で起動する形）。
-2. ゲーム画面のスクリーンショットを 16:9 で撮り、1280×720 と 640×360 の WebP にして `assets/thumbs/` に置きます。
-3. `assets/js/games.js` の配列の末尾に、作品の情報を1件追加します。
-
-```js
-{
-  title: '作品名',
-  genre: 'ジャンル',
-  description: '1〜2行の紹介文（ネタバレは書かない）',
-  path: 'game4/index.html',
-  thumbnail: 'assets/thumbs/game4.webp',
-  thumbnailSmall: 'assets/thumbs/game4-640.webp',
-  controls: 'マウス',
-  ai: 'Claude Fable 5.2',
-  accent: '#8ecbff'
-}
-```
-
-並び順がそのまま表示順になり、「WORLD 04」の番号と作品数は自動で更新されます。
-パスはすべて相対パスで書いてください（先頭に `/` を付けない）。GitHub Pages のプロジェクトサイトでもそのまま動きます。
-
-## BEYOND ONE PROMPT に改修版を追加する
-
-WORLDS の原型（`gameN/`）は、1回の指示文で出力されたまま残します（致命的なバグの修正だけは例外）。
-改修したくなったら、原型をコピーして別のフォルダで直していきます。
-
-1. 原型のフォルダを `beyondN/` にコピーします。`N` は着手した順の連番です（原型の番号とはそろえません）。
-2. `beyondN/` の中で改修します。更新の内容は `beyondN/CHANGELOG.md` に書きます（ネタバレは書かない）。
-3. サムネイルを `assets/thumbs/beyondN.webp`（1280×720）と `beyondN-640.webp`（640×360）で用意します。
-4. `assets/js/beyond.js` の配列の末尾に、作品の情報を1件追加します。
-
-```js
-{
-  title: '作品名',
-  genre: 'ジャンル',
-  description: '1〜2行の紹介文（ネタバレは書かない）',
-  path: 'beyond1/index.html',
-  basedOn: ['game3'],            // 原型のフォルダ名（複数の原型をまとめたら複数書く）
-  status: 'dev',                 // 'dev'＝開発中、'released'＝完成
-  version: '0.1',
-  updatedDate: '2026-11-20',
-  changelog: 'https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/blob/main/beyond1/CHANGELOG.md',
-  thumbnail: 'assets/thumbs/beyond1.webp',
-  thumbnailSmall: 'assets/thumbs/beyond1-640.webp',
-  controls: 'マウス',
-  ai: 'Claude Opus 5.5',
-  accent: '#ffb85c'
-}
-```
-
-- 「BEYOND 01」の番号はフォルダ名の数字から付き、タブの作品数も自動で更新されます。
-- `status` が `'released'` の作品は「完成」、それ以外は「開発中」の欄に並びます。
-- `basedOn` に書いた原型のカードには、WORLDS 側で「改修中 BEYOND 01 →」の案内バッジが自動で付きます。
-- 改修を進めたら、`version` と `updatedDate` を更新します。
-
-## 公開
-
-GitHub Pages で、`main` ブランチの `/ (root)` を公開しています。
-`main` に push すると、数分でサイトに反映されます。
+WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거듭해 완성품을 지향하는 코너입니다.
