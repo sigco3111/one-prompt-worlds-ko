@@ -80,13 +80,13 @@
     }
     // 海と湖の名
     c.fillStyle = 'rgba(235,240,235,0.5)';
-    c.font = '600 19px "Yu Mincho","Hiragino Mincho ProN",serif';
+    c.font = '600 19px "Noto Serif KR","Batang","Yu Mincho","Hiragino Mincho ProN",serif';
     c.textAlign = 'center';
-    spaced(c, '日本海', 200, 110, 14);
-    spaced(c, '太平洋', 560, 640, 14);
-    c.font = '600 12px "Yu Mincho","Hiragino Mincho ProN",serif';
+    spaced(c, '동해', 200, 110, 14);
+    spaced(c, '태평양', 560, 640, 14);
+    c.font = '600 12px "Noto Serif KR","Batang","Yu Mincho","Hiragino Mincho ProN",serif';
     c.fillStyle = 'rgba(240,245,240,0.75)';
-    var lk = M.proj(136.12, 35.32); c.fillText('琵琶湖', lk[0] + 1, lk[1]);
+    var lk = M.proj(136.12, 35.32); c.fillText('비와호', lk[0] + 1, lk[1]);
   }
   function spaced(c, s, x, y, gap) {
     var w = 0, i; for (i = 0; i < s.length; i++) w += c.measureText(s[i]).width + gap;
@@ -186,8 +186,8 @@
   }
 
   // ---- 絵の部品 ----
-  var FONT = '"Yu Mincho","Hiragino Mincho ProN","YuMincho","MS PMincho",serif';
-  var GOTH = '"Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif';
+  var FONT = '"Noto Serif KR","Batang","AppleMyungjo","Yu Mincho","Hiragino Mincho ProN","YuMincho","MS PMincho",serif';
+  var GOTH = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Yu Gothic","Hiragino Kaku Gothic ProN","Meiryo",sans-serif';
   function rr(c, x, y, w, h, r) {
     c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r);
     c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h);

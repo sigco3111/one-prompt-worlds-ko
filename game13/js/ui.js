@@ -6,14 +6,14 @@
   var FONT = GX.FONT, GOTH = GX.GOTH;
   var INK = '#2a2018', RED = '#b8362c', BLUE = '#2f4f7f', GOLD = '#b8891e';
   var SAVE = 'karari13.save', REC = 'karari13.rec', OPT = 'karari13.opt';
-  var RATE = ['', 'やさしい', 'やや易しい', 'ふつう', 'むずかしい', '至難'];
-  var NOTE = ['能登七尾の堅城。隣は一向一揆と神保。', '越後の龍。兵は精強で、隣国は少ない。', '小田原の雄。堅い守りと豊かな国力。',
-    '加賀の一向一揆。兵は多いが四方に敵。', '越中の小勢力。上杉の影がせまる。', '越前一乗谷。豊かだが四方を囲まれる。',
-    '若狭の小国。都への道をにぎる。', '飛騨の山国。貧しいが攻めにくい。', '義元亡きあとの大国。武田と徳川が狙う。',
-    '独立したばかりの三河。まわりは強敵ばかり。', '美濃の要。七つの国と境を接する。', '大和の小勢力。隣には三好がいる。',
-    '北近江の若き当主。小谷の堅城が頼り。', '南近江の名門。畿内の要をおさえる。', '忍びの里。貧しいが落としにくい。',
-    '伊勢の国司。五つの国に囲まれる。', '都の将軍家。権威はあるが兵がない。', '畿内の覇者。国は豊かで、隣は弱い。',
-    '甲斐の虎。最強の兵と堅い守り、六方に敵。', '桶狭間の勝者。国は豊か、兵はこれから。'];
+  var RATE = ['', '쉬움', '약간 쉬움', '보통', '어려움', '지극히 어려움'];
+  var NOTE = ['노토 나나오의 견고한 성. 이웃은 잇코잇키와 진보.', '에치고의 용. 병사는 정예이고 이웃 나라는 적다.', '오다와라의 영웅. 견고한 수비와 풍부한 국력.',
+    '가가의 잇코잇키. 병사는 많지만 사방이 적.', '엣추의 소세력. 우에스기의 그림자가 다가온다.', '에치젠 이치조다니. 풍요롭지만 사방이 포위되어 있다.',
+    '와카사의 소국. 도읍으로 가는 길목을 쥐고 있다.', '히다의 산골 나라. 가난하지만 공략하기 어렵다.', '요시모토 사후의 대국. 다케다와 도쿠가와가 노린다.',
+    '막 독립한 미카와. 주변은 강적뿐.', '미노의 요충지. 일곱 나라와 국경을 맞댄다.', '야마토의 소세력. 이웃에 미요시가 있다.',
+    '기타오미의 젊은 당주. 오다니의 견고한 성이 믿을 곳.', '미나미오미의 명문. 기나이의 요충을 누른다.', '닌자의 마을. 가난하지만 함락시키기 어렵다.',
+    '이세의 국사. 다섯 나라에 둘러싸여 있다.', '도읍의 쇼군가. 권위는 있지만 병사가 없다.', '기나이의 패자. 나라는 풍요롭고 이웃은 약하다.',
+    '가이의 호랑이. 최강의 병사와 견고한 수비, 여섯 방향이 적.', '오케하자마의 승자. 나라는 풍요롭고 병사는 이제부터.'];
 
   var cv, c, geo;
   var st = {
@@ -67,10 +67,10 @@
   }
   function seasonBanner() {
     var d = E.dateOf(st.G.turn);
-    st.Q.push({ dur: 1.1, start: function () { A.play('season'); st.banner = { text: d.year + '年　' + d.season, sub: '永禄' + kan(d.eiroku) + '年', u: 0 }; },
+    st.Q.push({ dur: 1.1, start: function () { A.play('season'); st.banner = { text: d.year + '년　' + d.season, sub: '에이로쿠 ' + kan(d.eiroku) + '년', u: 0 }; },
       update: function (u) { st.banner.u = u; }, end: function () { st.banner = null; } });
   }
-  function kan(n) { var k = '〇一二三四五六七八九'; return n < 10 ? k[n] : n === 10 ? '十' : '十' + k[n - 10]; }
+  function kan(n) { return String(n); }
 
   // 順番に大名の番を進める。プレイヤーの番で止まる
   function advance() {
@@ -137,7 +137,7 @@
     var evs = E.beginTurn(G, G.player);
     applyPatch(evs[0]);
     var ip = evs[0];
-    if (ip.n > 0) { floatAt(PX + 330, 130, '金 +' + ip.n + (ip.harvest ? '（秋の年貢）' : ''), GOLD); A.play('coin'); }
+    if (ip.n > 0) { floatAt(PX + 330, 130, '금 +' + ip.n + (ip.harvest ? ' (가을 공물)' : ''), GOLD); A.play('coin'); }
     st.phase = 'rolling';
     st.rollAnim = { t: 0, dur: 0.75, faces: G.dice.map(function () { return 1; }) };
     A.play('dice', G.dice.length);
@@ -152,12 +152,12 @@
   function act(kind) {
     var G = st.G, di = st.selDie, p = st.selProv, ev = null, cs = geo.castle[p];
     if (st.phase !== 'act' || di < 0 || p < 0) return;
-    if (kind === 'develop') { ev = E.develop(G, di, p); if (ev) { A.play('develop'); floatAt(cs.x, cs.y - 30, '経済 ' + (ev.to - 1) + ' → ' + ev.to, BLUE); glow(p, [120, 200, 255]); } }
-    if (kind === 'fortify') { ev = E.fortify(G, di, p); if (ev) { A.play('fortify'); floatAt(cs.x, cs.y - 30, '城 ' + (ev.to - 1) + ' → ' + ev.to, BLUE); glow(p, [255, 255, 255]); } }
-    if (kind === 'recruit') { ev = E.recruit(G, di, p); if (ev) { A.play('recruit'); floatAt(cs.x, cs.y - 30, '兵 +' + ev.n, BLUE); glow(p, [255, 230, 150]); } }
-    if (kind === 'guard') { ev = E.guard(G, di, p); if (ev) { A.play('guard'); floatAt(cs.x, cs.y - 30, '備え +' + ev.n, RED); glow(p, [255, 200, 120]); } }
+    if (kind === 'develop') { ev = E.develop(G, di, p); if (ev) { A.play('develop'); floatAt(cs.x, cs.y - 30, '경제 ' + (ev.to - 1) + ' → ' + ev.to, BLUE); glow(p, [120, 200, 255]); } }
+    if (kind === 'fortify') { ev = E.fortify(G, di, p); if (ev) { A.play('fortify'); floatAt(cs.x, cs.y - 30, '성 ' + (ev.to - 1) + ' → ' + ev.to, BLUE); glow(p, [255, 255, 255]); } }
+    if (kind === 'recruit') { ev = E.recruit(G, di, p); if (ev) { A.play('recruit'); floatAt(cs.x, cs.y - 30, '병 +' + ev.n, BLUE); glow(p, [255, 230, 150]); } }
+    if (kind === 'guard') { ev = E.guard(G, di, p); if (ev) { A.play('guard'); floatAt(cs.x, cs.y - 30, '대비 +' + ev.n, RED); glow(p, [255, 200, 120]); } }
     if (!ev) { A.play('deny'); return; }
-    st.dieUse[di] = { develop: '開', fortify: '築', recruit: '徴', guard: '備' }[kind];
+    st.dieUse[di] = { develop: '개', fortify: '축', recruit: '징', guard: '비' }[kind];
     applyPatch(ev);
     afterAction();
   }
@@ -188,16 +188,16 @@
     if (st.mode === 'move') {
       var ev = E.move(G, di, a.from, a.to, a.n);
       if (!ev) { A.play('deny'); return; }
-      st.dieUse[di] = '移'; A.play('march');
+      st.dieUse[di] = '이'; A.play('march');
       var f = geo.castle[a.from], t = geo.castle[a.to];
-      st.Q.push({ dur: 0.35, update: function (u) { st.battle = { arrow: [f, t, u], small: true, col: '#3a6ea8' }; }, end: function () { st.battle = null; applyPatch(ev); floatAt(t.x, t.y - 30, '兵 +' + ev.n, BLUE); } });
+      st.Q.push({ dur: 0.35, update: function (u) { st.battle = { arrow: [f, t, u], small: true, col: '#3a6ea8' }; }, end: function () { st.battle = null; applyPatch(ev); floatAt(t.x, t.y - 30, '병 +' + ev.n, BLUE); } });
       afterAction(); st.selProv = a.to;
       return;
     }
     var dis = [di]; if (a.d2 >= 0) dis.push(a.d2);
     var ev2 = E.attack(G, dis, a.from, a.to, a.n);
     if (!ev2) { A.play('deny'); return; }
-    dis.forEach(function (k) { st.dieUse[k] = '攻'; });
+    dis.forEach(function (k) { st.dieUse[k] = '공'; });
     pushBattle(ev2);
     afterAction();
     st.afterQ = function () {
@@ -218,7 +218,7 @@
     var cost = E.flipCost(G);
     E.flip(G, st.selDie); A.play('flip');
     st.flipAnim = { di: st.selDie, t: 0 };
-    floatAt(PX + 330, 130, '金 −' + cost, RED);
+    floatAt(PX + 330, 130, '금 −' + cost, RED);
     if (st.atk) st.atk.d2 = -1;
   }
   function doBuy() {
@@ -228,7 +228,7 @@
     E.buyDie(G); st.dieUse.push('');
     st.newDie = { di: G.dice.length - 1, t: 0 };
     A.play('coin'); A.play('dice', 1);
-    floatAt(PX + 330, 130, '金 −' + cost, RED);
+    floatAt(PX + 330, 130, '금 −' + cost, RED);
     st.selDie = G.dice.length - 1; st.confirmEnd = false;
   }
   function endTurn() {
@@ -236,7 +236,7 @@
     if (st.phase !== 'act' || st.Q.length) return;
     st.raids = [];
     var ev = E.endTurn(G);
-    if (ev.n > 0) { floatAt(PX + 330, 130, '余った賽 → 金 +' + ev.n, GOLD); A.play('coin'); } else A.play('click');
+    if (ev.n > 0) { floatAt(PX + 330, 130, '남은 주사위 → 금 +' + ev.n, GOLD); A.play('coin'); } else A.play('click');
     G.oi++;
     st.phase = 'cpu'; st.selDie = -1; st.mode = ''; st.atk = null; st.selProv = -1;
     advance();
@@ -261,12 +261,12 @@
             st.battle.applied = true;
             if (big) A.play(mineA ? (ev.fell ? 'bigwin' : 'win') : 'lose');
             sparks(t.x, t.y, Pa.color, big ? 26 : 10);
-            say((mineA ? '★ ' : mineD ? '▼ ' : '') + Pa.house + '、' + name + 'を奪う' + (mineD ? '' : '（' + Pd.house + '）'), mineA ? 'good' : mineD ? 'bad' : '');
-            if (mineA) { floatAt(t.x, t.y - 44, '金 +' + ev.loot, GOLD); if (ev.fell) say('　' + Pd.house + '家の蓄えも手に入れた（金 +' + ev.loot + '）', 'good'); }
-            if (mineD && ev.retreatN > 0) say('　敗れた兵 ' + ev.retreatN + ' が ' + D.PROV[ev.retreatTo].name + ' へ退いた', '');
+            say((mineA ? '★ ' : mineD ? '▼ ' : '') + Pa.house + ', ' + name + ' 점령' + (mineD ? '' : ' (' + Pd.house + ')'), mineA ? 'good' : mineD ? 'bad' : '');
+            if (mineA) { floatAt(t.x, t.y - 44, '금 +' + ev.loot, GOLD); if (ev.fell) say('　' + Pd.house + '가의 비축도 손에 넣었다 (금 +' + ev.loot + ')', 'good'); }
+            if (mineD && ev.retreatN > 0) say('　패한 병사 ' + ev.retreatN + '이 ' + D.PROV[ev.retreatTo].name + '(으)로 물러났다', '');
           } else {
             if (big) A.play(mineA ? 'lose' : 'held'); else A.play('clash');
-            if (big) say(mineA ? name + 'を攻めたが、退けられた' : '◎ ' + Pa.house + 'の攻めを' + name + 'で退けた', mineA ? 'bad' : 'good');
+            if (big) say(mineA ? name + ' 공격이 막혔다' : '◎ ' + Pa.house + '의 공격을 ' + name + '에서 막아냈다', mineA ? 'bad' : 'good');
             shake(ev.to);
           }
         }
@@ -275,7 +275,7 @@
       end: function () { st.battle = null; repaint(); }
     });
     if (ev.fell) {
-      st.Q.push({ dur: mineD ? 1.6 : 1.0, start: function () { A.play('fall'); st.banner = { text: Pd.house + '家　滅亡', sub: Pa.lord + 'に敗れる', u: 0, dark: true }; say('✕ ' + Pd.house + '家、滅亡', 'bad'); },
+      st.Q.push({ dur: mineD ? 1.6 : 1.0, start: function () { A.play('fall'); st.banner = { text: Pd.house + '가　멸망', sub: Pa.lord + '에게 패하다', u: 0, dark: true }; say('✕ ' + Pd.house + '가 멸망', 'bad'); },
         update: function (u) { st.banner.u = u; }, end: function () { st.banner = null; } });
     }
   }
@@ -351,7 +351,7 @@
       D.ADJ[st.selProv].forEach(function (q) {
         if (V[q].owner === G.player || !E.canAttack(G, st.selProv, q) || G.turn < E.R.PEACE) return;
         var pw = E.winProb(G, q, G.prov[st.selProv].troops - 1, G.dice[st.selDie].v), cs = geo.castle[q];
-        badge(cs.x, cs.y - 34, '勝ち目 ' + Math.round(pw * 100) + '%', pw >= 0.83 ? '#2f7f4f' : pw >= 0.5 ? '#b8891e' : '#8a3a30');
+        badge(cs.x, cs.y - 34, '승산 ' + Math.round(pw * 100) + '%', pw >= 0.83 ? '#2f7f4f' : pw >= 0.5 ? '#b8891e' : '#8a3a30');
       });
     }
     if (st.battle && st.battle.arrow) arrow(st.battle.arrow[0], st.battle.arrow[1], st.battle.arrow[2], st.battle.col);
@@ -393,11 +393,11 @@
     GX.flag(c, l + 5, t + 4, 18, V.owner, mine);
     c.font = '800 20px ' + GOTH; c.textAlign = 'right'; c.fillStyle = INK;
     c.fillText(V.troops, l + w - 6, t + 20);
-    c.font = '600 9px ' + GOTH; c.fillStyle = '#6b5a48'; c.textAlign = 'left'; c.fillText('兵', l + 23, t + 20);
+    c.font = '600 9px ' + GOTH; c.fillStyle = '#6b5a48'; c.textAlign = 'left'; c.fillText('병', l + 23, t + 20);
     // 城と経済
     c.font = '700 12px ' + GOTH; c.textAlign = 'left';
-    c.fillStyle = '#4a4038'; c.fillText('城' + V.cas, l + 5, t + 34);
-    c.fillStyle = '#7a5a08'; c.fillText('経' + V.eco, l + 33, t + 34);
+    c.fillStyle = '#4a4038'; c.fillText('성' + V.cas, l + 5, t + 34);
+    c.fillStyle = '#7a5a08'; c.fillText('경' + V.eco, l + 33, t + 34);
     // 国名
     c.font = '700 12px ' + FONT; c.textAlign = 'center';
     c.lineWidth = 3; c.strokeStyle = 'rgba(250,244,228,0.85)'; c.strokeText(D.PROV[i].name, x, t - 4);
@@ -409,7 +409,7 @@
     }
     if (V.truce) {
       c.fillStyle = '#2f7f6c'; GX.rr(c, l - 6, t - 22, 30, 15, 4); c.fill();
-      c.font = '700 10px ' + GOTH; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('平定', l + 9, t - 11);
+      c.font = '700 10px ' + GOTH; c.fillStyle = '#fff'; c.textAlign = 'center'; c.fillText('평정', l + 9, t - 11);
     }
   }
   function arrow(a, b, u, col) {
@@ -446,7 +446,7 @@
     c.fillStyle = '#c9a24a'; c.fillRect(PX - 1, 0, 1.5, CH);
   }
   function smallBtns() {
-    btn('help', CW - 132, 12, 36, 32, '？', { on: function () { st.help = true; A.play('click'); }, size: 17 });
+    btn('help', CW - 132, 12, 36, 32, '?', { on: function () { st.help = true; A.play('click'); }, size: 17 });
     btn('snd', CW - 90, 12, 36, 32, A.isOn() ? '♪' : '×', { on: function () { A.setOn(!A.isOn()); opt.sound = A.isOn(); store(OPT, opt); }, size: 17 });
     if (st.screen === 'play') btn('menu', CW - 48, 12, 36, 32, '≡', { on: function () { st.menu = true; A.play('click'); }, size: 17 });
   }
@@ -465,12 +465,12 @@
     var G = st.G, pl = G.player, P = D.PROV[pl], d = E.dateOf(G.turn), x0 = PX + 24;
     panelBase();
     // 日付
-    text(d.year + '年', x0, 42, 30, INK, 'left', FONT, 700);
+    text(d.year + '년', x0, 42, 30, INK, 'left', FONT, 700);
     var sc = ['#b65a1e', '#5a7896', '#c0607c', '#3f7f4a'][G.turn % 4];
     c.fillStyle = sc; c.beginPath(); c.arc(x0 + 128, 31, 19, 0, 6.3); c.fill();
     text(d.season, x0 + 128, 40, 24, '#fff', 'center', FONT, 700);
-    text('永禄' + kan(d.eiroku) + '年', x0 + 156, 30, 13, '#6b5a48', 'left', FONT, 600);
-    text('あと ' + (E.R.TURNS - G.turn) + ' 季', x0 + 156, 48, 15, RED, 'left', GOTH, 700);
+    text('에이로쿠 ' + kan(d.eiroku) + '년', x0 + 156, 30, 13, '#6b5a48', 'left', FONT, 600);
+    text('앞으로 ' + (E.R.TURNS - G.turn) + '계절', x0 + 156, 48, 15, RED, 'left', GOTH, 700);
     for (var i = 0; i < E.R.TURNS; i++) {
       c.fillStyle = i < G.turn ? 'rgba(70,50,30,0.25)' : i === G.turn ? RED : ['#d9a066', '#9fb4c8', '#e3a6b8', '#93bf8f'][i % 4];
       c.fillRect(x0 + i * 13, 60, 11, i === G.turn ? 9 : 6);
@@ -481,13 +481,13 @@
     var pw = E.power(G, pl), ip = E.incomeParts(G, pl), rank = E.rankOf(G, pl);
     GX.flag(c, x0 + 2, 88, 40, pl, true);
     text(P.lord, x0 + 46, 112, 24, INK, 'left', FONT, 700);
-    text('天下 ' + rank + ' 位', x0 + 46, 132, 14, rank === 1 ? RED : '#5a4a3a', 'left', GOTH, 700);
-    chip(x0 + 220, 92, '国', pw.n, '#3a2a1c');
-    chip(x0 + 310, 92, '金', pw.gold, GOLD, '+' + ip.gross + '/季' + (ip.harvest ? '' : ''));
-    chip(x0 + 430, 92, '賽', E.diceCount(Math.max(1, pw.n)), '#5a4a38', nextDice(pw.n));
+    text('천하 ' + rank + '위', x0 + 46, 132, 14, rank === 1 ? RED : '#5a4a3a', 'left', GOTH, 700);
+    chip(x0 + 220, 92, '국', pw.n, '#3a2a1c');
+    chip(x0 + 310, 92, '금', pw.gold, GOLD, '+' + ip.gross + '/계절' + (ip.harvest ? '' : ''));
+    chip(x0 + 430, 92, '주사위', E.diceCount(Math.max(1, pw.n)), '#5a4a38', nextDice(pw.n));
     divider(146);
     // 形勢
-    text('天下の形勢', x0, 166, 13, '#6b5a48', 'left', GOTH, 700);
+    text('천하의 형세', x0, 166, 13, '#6b5a48', 'left', GOTH, 700);
     var rk = E.ranking(G), rows = rk.slice(0, 5);
     if (rank > 5) rows[4] = rk[rank - 1];
     rows.forEach(function (r, k) {
@@ -498,17 +498,17 @@
       text(D.PROV[r.clan].house, x0 + 38, y + 13, 13, INK, 'left', GOTH, me ? 800 : 600);
       c.fillStyle = 'rgba(90,70,50,0.15)'; c.fillRect(x0 + 120, y + 4, 300, 9);
       c.fillStyle = D.PROV[r.clan].color; c.fillRect(x0 + 120, y + 4, 300 * r.n / 20, 9);
-      text(r.n + '国', x0 + 430, y + 13, 13, INK, 'left', GOTH, 700);
-      text('兵' + r.troops, x0 + 480, y + 13, 12, '#6b5a48', 'left', GOTH, 600);
+      text(r.n + '국', x0 + 430, y + 13, 13, INK, 'left', GOTH, 700);
+      text('병' + r.troops, x0 + 480, y + 13, 12, '#6b5a48', 'left', GOTH, 600);
     });
     divider(278);
     contextArea(x0, 290);
     diceArea(x0);
   }
   function nextDice(n) {
-    if (E.diceCount(n) >= E.R.MAXDICE) return '最大';
+    if (E.diceCount(n) >= E.R.MAXDICE) return '최대';
     var need = n; while (E.diceCount(need) === E.diceCount(n)) need++;
-    return need + '国で+1';
+    return need + '국에서 +1';
   }
   function chip(x, y, label, v, col, sub) {
     c.fillStyle = col; c.beginPath(); c.arc(x + 14, y + 16, 14, 0, 6.3); c.fill();
@@ -521,35 +521,35 @@
     var G = st.G, V = G.prov[p], P = D.PROV[p], own = D.PROV[V.owner];
     GX.flag(c, x + 2, y, 30, V.owner, V.owner === G.player);
     text(P.name, x + 36, y + 20, 22, INK, 'left', FONT, 700);
-    text(own.lord + (V.owner === G.player ? '（自国）' : ''), x + 36 + c.measureText(P.name).width + 12, y + 20, 14, '#5a4a3a', 'left', GOTH, 600);
+    text(own.lord + (V.owner === G.player ? ' (자국)' : ''), x + 36 + c.measureText(P.name).width + 12, y + 20, 14, '#5a4a3a', 'left', GOTH, 600);
     var base = E.defBase(V);
-    text('兵 ' + V.troops + (V.owner === G.player ? ' / ' + E.cap(V) : ''), x + 36, y + 42, 15, INK, 'left', GOTH, 700);
-    text('城 ' + V.cas, x + 150, y + 42, 15, '#4a4038', 'left', GOTH, 700);
-    text('経済 ' + V.eco, x + 210, y + 42, 15, '#8a6a10', 'left', GOTH, 700);
-    text('守りの強さ ' + base + ' ＋賽', x + 290, y + 42, 14, RED, 'left', GOTH, 700);
-    text('（兵' + V.troops + '＋城' + V.cas + '×2' + (V.guard ? '＋備え' + V.guard : '') + '）', x + 290, y + 58, 11, '#6b5a48', 'left', GOTH, 500);
+    text('병 ' + V.troops + (V.owner === G.player ? ' / ' + E.cap(V) : ''), x + 36, y + 42, 15, INK, 'left', GOTH, 700);
+    text('성 ' + V.cas, x + 150, y + 42, 15, '#4a4038', 'left', GOTH, 700);
+    text('경제 ' + V.eco, x + 210, y + 42, 15, '#8a6a10', 'left', GOTH, 700);
+    text('수비력 ' + base + ' + 주사위', x + 290, y + 42, 14, RED, 'left', GOTH, 700);
+    text('(병' + V.troops + '+성' + V.cas + '×2' + (V.guard ? '+대비' + V.guard : '') + ')', x + 290, y + 58, 11, '#6b5a48', 'left', GOTH, 500);
   }
   function contextArea(x0, y0) {
     var G = st.G, pl = G.player, w = PW - 48;
     if (st.phase === 'roll') {
       var ip = E.incomeParts(G, pl), n = E.diceCount(E.countOf(G, pl));
-      text('あなたの番', x0, y0 + 26, 22, INK, 'left', FONT, 700);
-      text('収入 金' + ip.net + (ip.harvest ? '（秋は年貢が2倍）' : '') + '　／　サイコロ ' + n + ' 個', x0, y0 + 54, 15, '#5a4a3a', 'left', GOTH, 600);
-      if (G.turn < E.R.PEACE) text('最初の季節は様子見。出陣はできないので、国を整えよう。', x0, y0 + 80, 14, RED, 'left', GOTH, 700);
-      btn('roll', x0 + 90, y0 + 110, w - 180, 76, '賽を振る', { on: doRoll, col: '#9c2f26', size: 30, ring: pulseRing() });
-      text('スペースキーでも振れます', x0 + w / 2, y0 + 202, 12, '#6b5a48', 'center', GOTH, 500);
+      text('당신의 차례', x0, y0 + 26, 22, INK, 'left', FONT, 700);
+      text('수입 금' + ip.net + (ip.harvest ? ' (가을은 공물 2배)' : '') + '　/　주사위 ' + n + '개', x0, y0 + 54, 15, '#5a4a3a', 'left', GOTH, 600);
+      if (G.turn < E.R.PEACE) text('첫 계절은 상황을 지켜본다. 출진할 수 없으니 나라를 정비하자.', x0, y0 + 80, 14, RED, 'left', GOTH, 700);
+      btn('roll', x0 + 90, y0 + 110, w - 180, 76, '주사위 굴리기', { on: doRoll, col: '#9c2f26', size: 30, ring: pulseRing() });
+      text('스페이스 키로도 굴릴 수 있습니다', x0 + w / 2, y0 + 202, 12, '#6b5a48', 'center', GOTH, 500);
       st.raids.slice(-2).forEach(function (ev, k) {
-        var s1 = D.PROV[ev.clan].house + ' が ' + D.PROV[ev.to].name + ' を攻めた：攻め ' + ev.atk + '（兵' + ev.sent + '＋賽' + ev.V + '）対 守り ' + ev.dfs + '（兵' + ev.defTroops + '＋城' + ev.cas * 2 + (ev.guard ? '＋備' + ev.guard : '') + '＋賽' + ev.roll + '）→ ' + (ev.win ? '奪われた' : '守り切った');
+        var s1 = D.PROV[ev.clan].house + ' → ' + D.PROV[ev.to].name + ' 공격: 공격 ' + ev.atk + ' (병' + ev.sent + '+주사위' + ev.V + ') 대 수비 ' + ev.dfs + ' (병' + ev.defTroops + '+성' + ev.cas * 2 + (ev.guard ? '+대비' + ev.guard : '') + '+주사위' + ev.roll + ') → ' + (ev.win ? '빼앗김' : '막아냄');
         text(s1, x0, y0 + 222 + k * 17, 12, ev.win ? RED : '#2f6f4f', 'left', GOTH, 700);
       });
       return;
     }
     if (st.phase === 'cpu' || st.phase === 'rolling' && false) {
-      text('諸国が動いている…', x0, y0 + 26, 20, INK, 'left', FONT, 700);
+      text('여러 나라가 움직이고 있다…', x0, y0 + 26, 20, INK, 'left', FONT, 700);
       st.ticker.slice(0, 5).forEach(function (t, k) {
         text(t.text, x0, y0 + 58 + k * 24, 15, t.kind === 'good' ? '#2f6f4f' : t.kind === 'bad' ? RED : '#4a3c2e', 'left', GOTH, 600);
       });
-      btn('fast', x0 + w - 150, y0 + 190, 150, 38, st.fast ? '早送り中 ▶▶' : '早送り ▶▶', { on: function () { st.fast = !st.fast; }, size: 15 });
+      btn('fast', x0 + w - 150, y0 + 190, 150, 38, st.fast ? '빨리 감기 중 ▶▶' : '빨리 감기 ▶▶', { on: function () { st.fast = !st.fast; }, size: 15 });
       return;
     }
     if (st.phase !== 'act' && st.phase !== 'rolling') return;
@@ -557,19 +557,19 @@
     if (st.mode === 'attack' || st.mode === 'move') return attackCard(x0, y0, w);
     var p = st.selProv >= 0 ? st.selProv : st.hover;
     if (p < 0) {
-      text(freeCount() ? 'サイコロを選んで、国をクリック' : '采配はすべて終わった', x0, y0 + 26, 20, INK, 'left', FONT, 700);
+      text(freeCount() ? '주사위를 고르고 나라를 클릭' : '지휘가 모두 끝났다', x0, y0 + 26, 20, INK, 'left', FONT, 700);
       legend(x0, y0 + 44, w);
-      if (G.turn < E.R.PEACE && freeCount()) text('はじめの一手：裏の大きい賽で徴兵、表の大きい賽で備え。', x0, y0 + 214, 14, RED, 'left', GOTH, 700);
-      else if (G.turn === E.R.PEACE && freeCount()) text('出陣できるようになった。賽を選び、隣の敵国をクリックすると勝ち目が分かる。', x0, y0 + 214, 13.5, RED, 'left', GOTH, 700);
+      if (G.turn < E.R.PEACE && freeCount()) text('첫 수: 뒷면이 큰 주사위로 징병, 앞면이 큰 주사위로 대비.', x0, y0 + 214, 14, RED, 'left', GOTH, 700);
+      else if (G.turn === E.R.PEACE && freeCount()) text('출진할 수 있게 되었다. 주사위를 고르고 이웃 적국을 클릭하면 승산을 알 수 있다.', x0, y0 + 214, 13.5, RED, 'left', GOTH, 700);
       return;
     }
     provCard(p, x0, y0);
     var mine = G.prov[p].owner === pl, sel = st.selProv === p;
-    if (!sel) { text(mine ? 'クリックで采配する' : 'クリックで選ぶ', x0, y0 + 88, 14, '#6b5a48', 'left', GOTH, 600); return; }
+    if (!sel) { text(mine ? '클릭해서 지휘한다' : '클릭해서 고른다', x0, y0 + 88, 14, '#6b5a48', 'left', GOTH, 600); return; }
     if (st.mode === 'target') {
-      text('出陣先をクリック', x0, y0 + 92, 19, RED, 'left', FONT, 700);
-      text('赤＝敵の国へ攻めこむ　青＝味方の国へ兵を移す', x0, y0 + 116, 14, '#5a4a3a', 'left', GOTH, 600);
-      btn('cancel', x0, y0 + 136, 120, 38, 'やめる', { on: function () { st.mode = ''; A.play('click'); }, size: 16 });
+      text('출진할 곳을 클릭', x0, y0 + 92, 19, RED, 'left', FONT, 700);
+      text('빨강=적국으로 쳐들어감　파랑=아군 나라로 병사 이동', x0, y0 + 116, 14, '#5a4a3a', 'left', GOTH, 600);
+      btn('cancel', x0, y0 + 136, 120, 38, '취소', { on: function () { st.mode = ''; A.play('click'); }, size: 16 });
       return;
     }
     if (!mine) {
@@ -577,27 +577,27 @@
       text(info, x0, y0 + 88, 14, '#5a4a3a', 'left', GOTH, 600);
       return;
     }
-    if (!d || d.used) { text(freeCount() ? '下のサイコロを選ぼう' : '使えるサイコロがない', x0, y0 + 92, 16, '#6b5a48', 'left', GOTH, 600); return; }
+    if (!d || d.used) { text(freeCount() ? '아래 주사위를 고르자' : '쓸 수 있는 주사위가 없다', x0, y0 + 92, 16, '#6b5a48', 'left', GOTH, 600); return; }
     // 采配ボタン
     var V = G.prov[p], v = d.v, u = 7 - v, bw = (w - 16) / 3, by = y0 + 72, gold = G.clan[pl].gold;
-    text('表 ' + v + ' の采配', x0, by + 4, 13, RED, 'left', GOTH, 800);
+    text('앞면 ' + v + '의 지휘', x0, by + 4, 13, RED, 'left', GOTH, 800);
     var canGo = V.troops >= 2 && G.turn >= E.R.PEACE;
-    btn('a_attack', x0, by + 10, bw, 58, '出陣', { on: startTarget, off: !canGo, col: '#9c2f26', size: 20,
-      sub: G.turn < E.R.PEACE ? '最初の季節は不可' : V.troops < 2 ? '兵が足りない' : '攻め＝兵＋' + v + '（移動も）' });
-    btn('a_guard', x0 + bw + 8, by + 10, bw, 58, '備え', { on: function () { act('guard'); }, off: !E.canGuard(G, di, p), col: '#9c2f26', size: 20,
-      sub: E.canGuard(G, di, p) ? '次の番まで守り +' + v : 'すでに備え ' + V.guard });
-    text('裏 ' + u + ' の采配', x0, by + 88, 13, BLUE, 'left', GOTH, 800);
+    btn('a_attack', x0, by + 10, bw, 58, '출진', { on: startTarget, off: !canGo, col: '#9c2f26', size: 20,
+      sub: G.turn < E.R.PEACE ? '첫 계절은 불가' : V.troops < 2 ? '병사가 부족하다' : '공격=병+' + v + ' (이동도)' });
+    btn('a_guard', x0 + bw + 8, by + 10, bw, 58, '대비', { on: function () { act('guard'); }, off: !E.canGuard(G, di, p), col: '#9c2f26', size: 20,
+      sub: E.canGuard(G, di, p) ? '다음 차례까지 수비 +' + v : '이미 대비 ' + V.guard });
+    text('뒷면 ' + u + '의 지휘', x0, by + 88, 13, BLUE, 'left', GOTH, 800);
     var dc = E.buildCost(V.eco), fc = E.fortCost(V.cas), rn = E.recruitN(G, di, p);
-    btn('a_develop', x0, by + 94, bw, 58, '開発', { on: function () { act('develop'); }, off: !E.canDevelop(G, di, p), col: '#2c4a78', size: 20,
-      sub: V.eco >= E.R.MAXLV ? '経済は最大' : u < V.eco ? '裏 ' + V.eco + ' 以上が必要' : gold < dc ? '金 ' + dc + ' が必要' : '経済 ' + V.eco + '→' + (V.eco + 1) + '（金' + dc + '）' });
-    btn('a_fortify', x0 + bw + 8, by + 94, bw, 58, '築城', { on: function () { act('fortify'); }, off: !E.canFortify(G, di, p), col: '#2c4a78', size: 20,
-      sub: V.cas >= E.R.MAXLV ? '城は最大' : u < V.cas ? '裏 ' + V.cas + ' 以上が必要' : gold < fc ? '金 ' + fc + ' が必要' : '城 ' + V.cas + '→' + (V.cas + 1) + '（金' + fc + '）' });
-    btn('a_recruit', x0 + (bw + 8) * 2, by + 94, bw, 58, '徴兵', { on: function () { act('recruit'); }, off: rn <= 0, col: '#2c4a78', size: 20,
-      sub: rn > 0 ? '兵 +' + rn + '（金' + rn * E.R.TROOP + '）' : V.troops >= E.cap(V) ? '兵は上限（6＋経済）' : '金 ' + E.R.TROOP + ' が必要' });
+    btn('a_develop', x0, by + 94, bw, 58, '개발', { on: function () { act('develop'); }, off: !E.canDevelop(G, di, p), col: '#2c4a78', size: 20,
+      sub: V.eco >= E.R.MAXLV ? '경제는 최대' : u < V.eco ? '뒷면 ' + V.eco + ' 이상 필요' : gold < dc ? '금 ' + dc + ' 필요' : '경제 ' + V.eco + '→' + (V.eco + 1) + ' (금' + dc + ')' });
+    btn('a_fortify', x0 + bw + 8, by + 94, bw, 58, '축성', { on: function () { act('fortify'); }, off: !E.canFortify(G, di, p), col: '#2c4a78', size: 20,
+      sub: V.cas >= E.R.MAXLV ? '성은 최대' : u < V.cas ? '뒷면 ' + V.cas + ' 이상 필요' : gold < fc ? '금 ' + fc + ' 필요' : '성 ' + V.cas + '→' + (V.cas + 1) + ' (금' + fc + ')' });
+    btn('a_recruit', x0 + (bw + 8) * 2, by + 94, bw, 58, '징병', { on: function () { act('recruit'); }, off: rn <= 0, col: '#2c4a78', size: 20,
+      sub: rn > 0 ? '병 +' + rn + ' (금' + rn * E.R.TROOP + ')' : V.troops >= E.cap(V) ? '병사는 상한 (6+경제)' : '금 ' + E.R.TROOP + ' 필요' });
   }
   function pulseRing() { return 'rgba(255,230,150,' + (0.5 + 0.5 * Math.sin(st.time * 5)) + ')'; }
   function legend(x, y, w) {
-    var rows = [[RED, '表の目', '大きいほど強い', '出陣（攻める・兵を移す）／備え（守りを固める）'], [BLUE, '裏の目', '7 − 表の目', '開発（経済）／築城（城）／徴兵（兵）']];
+    var rows = [[RED, '앞면 눈', '클수록 강하다', '출진 (공격·병사 이동) / 대비 (수비 강화)'], [BLUE, '뒷면 눈', '7 − 앞면 눈', '개발 (경제) / 축성 (성) / 징병 (병사)']];
     rows.forEach(function (r, k) {
       var yy = y + k * 62;
       c.fillStyle = r[0]; GX.rr(c, x, yy + 6, 78, 44, 8); c.fill();
@@ -605,40 +605,40 @@
       text(r[2], x + 92, yy + 24, 15, r[0], 'left', GOTH, 800);
       text(r[3], x + 92, yy + 46, 14, '#4a3c2e', 'left', GOTH, 600);
     });
-    text('攻めの強さ（兵＋賽）が 守りの強さ（兵＋城×2＋備え＋賽）を上回れば、国を奪える。', x, y + 146, 12.5, '#5a4a3a', 'left', GOTH, 600);
+    text('공격력(병+주사위)이 수비력(병+성×2+대비+주사위)을 넘으면 나라를 빼앗을 수 있다.', x, y + 146, 12.5, '#5a4a3a', 'left', GOTH, 600);
   }
   function attackInfo(p) {
     var G = st.G, pl = G.player, V = G.prov[p];
-    if (V.truce) return '平定中：持ち主の次の番まで攻められない。';
+    if (V.truce) return '평정 중: 주인의 다음 차례까지 공격받지 않는다.';
     var best = -1;
     D.ADJ[p].forEach(function (q) { if (G.prov[q].owner === pl && (best < 0 || G.prov[q].troops > G.prov[best].troops)) best = q; });
-    if (best < 0) return 'ここへは、まだ道がつながっていない。';
+    if (best < 0) return '이곳으로는 아직 길이 이어져 있지 않다.';
     var base = E.defBase(V), have = G.prov[best].troops - 1;
-    return D.PROV[best].name + 'から攻められる（兵' + have + '）。賽の合計 ' + Math.max(1, base + 7 - have) + ' 以上なら確実、' + Math.max(1, base + 2 - have) + ' で勝ち目が出る。';
+    return D.PROV[best].name + '에서 공격할 수 있다 (병' + have + '). 주사위 합계 ' + Math.max(1, base + 7 - have) + ' 이상이면 확실, ' + Math.max(1, base + 2 - have) + '이면 승산이 생긴다.';
   }
   function attackCard(x0, y0, w) {
     var G = st.G, a = st.atk, mv = st.mode === 'move', di = st.selDie, d = G.dice[di];
     var F = D.PROV[a.from], T = D.PROV[a.to], Vt = G.prov[a.to];
     text(F.name + ' → ' + T.name, x0, y0 + 24, 22, INK, 'left', FONT, 700);
-    text(mv ? '兵を移す' : D.PROV[Vt.owner].lord + ' を攻める', x0 + c.measureText(F.name + ' → ' + T.name).width + 14, y0 + 24, 15, mv ? BLUE : RED, 'left', GOTH, 700);
+    text(mv ? '병사 이동' : D.PROV[Vt.owner].lord + ' 공격', x0 + c.measureText(F.name + ' → ' + T.name).width + 14, y0 + 24, 15, mv ? BLUE : RED, 'left', GOTH, 700);
     // 兵数
-    text('送る兵', x0, y0 + 62, 14, '#5a4a3a', 'left', GOTH, 700);
+    text('보낼 병', x0, y0 + 62, 14, '#5a4a3a', 'left', GOTH, 700);
     btn('n-', x0 + 60, y0 + 40, 36, 34, '−', { on: function () { a.n = Math.max(1, a.n - 1); A.play('click'); }, size: 20 });
     text(String(a.n), x0 + 124, y0 + 66, 26, INK, 'center', GOTH, 800);
-    btn('n+', x0 + 152, y0 + 40, 36, 34, '＋', { on: function () { a.n = Math.min(a.max, a.n + 1); A.play('click'); }, size: 18 });
+    btn('n+', x0 + 152, y0 + 40, 36, 34, '+', { on: function () { a.n = Math.min(a.max, a.n + 1); A.play('click'); }, size: 18 });
     var stay = G.prov[a.from].troops - a.n, foe = 0;
     D.ADJ[a.from].forEach(function (q) { if (q !== a.to && G.prov[q].owner !== G.player && G.prov[q].troops > foe) foe = G.prov[q].troops; });
     var thin = !mv && foe > 0 && stay + G.prov[a.from].cas * 2 + 3 < foe + 6;
-    text('残す兵 ' + stay, x0 + 200, y0 + 56, 13, thin ? RED : '#6b5a48', 'left', GOTH, 700);
-    if (thin) text('留守が手薄（隣に兵' + foe + '）', x0 + 200, y0 + 72, 11, RED, 'left', GOTH, 700);
+    text('남길 병 ' + stay, x0 + 200, y0 + 56, 13, thin ? RED : '#6b5a48', 'left', GOTH, 700);
+    if (thin) text('수비가 허술 (이웃에 병' + foe + ')', x0 + 200, y0 + 72, 11, RED, 'left', GOTH, 700);
     if (mv) {
-      btn('go', x0, y0 + 150, w - 140, 54, '兵を移す', { on: commitAttack, col: '#2c4a78', size: 22, ring: pulseRing() });
-      btn('cancel', x0 + w - 130, y0 + 150, 130, 54, 'やめる', { on: function () { st.mode = ''; st.atk = null; A.play('click'); }, size: 16 });
+      btn('go', x0, y0 + 150, w - 140, 54, '병사 이동', { on: commitAttack, col: '#2c4a78', size: 22, ring: pulseRing() });
+      btn('cancel', x0 + w - 130, y0 + 150, 130, 54, '취소', { on: function () { st.mode = ''; st.atk = null; A.play('click'); }, size: 16 });
       return;
     }
     // 重ねる賽
-    text('賽を重ねる', x0 + 352, y0 + 52, 13, '#5a4a3a', 'left', GOTH, 700);
-    text('押して1個', x0 + 352, y0 + 68, 11, '#6b5a48', 'left', GOTH, 600);
+    text('주사위 겹치기', x0 + 352, y0 + 52, 13, '#5a4a3a', 'left', GOTH, 700);
+    text('눌러서 1개', x0 + 352, y0 + 68, 11, '#6b5a48', 'left', GOTH, 600);
     var k = 0;
     G.dice.forEach(function (dd, i) {
       if (dd.used || i === di) return;
@@ -649,25 +649,25 @@
       GX.die(c, bx, y0 + 57, 30, dd.v, 'omote');
       k++;
     });
-    if (!k) text('（なし）', x0 + 446, y0 + 62, 12, '#8a7a68', 'left', GOTH, 500);
+    if (!k) text('(없음)', x0 + 446, y0 + 62, 12, '#8a7a68', 'left', GOTH, 500);
     // 見込み
     var V = atkValue(), atk = a.n + V, base = E.defBase(Vt), pw = E.winProb(G, a.to, a.n, V);
     var pair = a.d2 >= 0 && G.dice[a.d2].v === d.v;
     var ly = y0 + 104;
     c.fillStyle = 'rgba(184,54,44,0.1)'; GX.rr(c, x0, ly - 18, w / 2 - 6, 50, 8); c.fill();
     c.fillStyle = 'rgba(60,60,70,0.1)'; GX.rr(c, x0 + w / 2 + 6, ly - 18, w / 2 - 6, 50, 8); c.fill();
-    text('攻め', x0 + 10, ly, 13, RED, 'left', GOTH, 800);
-    text('兵' + a.n + ' ＋ 賽' + V + (pair ? '（ゾロ目+3）' : ''), x0 + 10, ly + 22, 14, INK, 'left', GOTH, 700);
+    text('공격', x0 + 10, ly, 13, RED, 'left', GOTH, 800);
+    text('병' + a.n + ' + 주사위' + V + (pair ? ' (같은 눈 +3)' : ''), x0 + 10, ly + 22, 14, INK, 'left', GOTH, 700);
     text(String(atk), x0 + w / 2 - 18, ly + 18, 30, RED, 'right', GOTH, 800);
-    text('守り', x0 + w / 2 + 16, ly, 13, '#4a4a55', 'left', GOTH, 800);
-    text('兵' + Vt.troops + '＋城' + Vt.cas * 2 + (Vt.guard ? '＋備' + Vt.guard : '') + '＋賽', x0 + w / 2 + 16, ly + 22, 14, INK, 'left', GOTH, 700);
+    text('수비', x0 + w / 2 + 16, ly, 13, '#4a4a55', 'left', GOTH, 800);
+    text('병' + Vt.troops + '+성' + Vt.cas * 2 + (Vt.guard ? '+대비' + Vt.guard : '') + '+주사위', x0 + w / 2 + 16, ly + 22, 14, INK, 'left', GOTH, 700);
     text((base + 1) + '〜' + (base + 6), x0 + w - 10, ly + 18, 26, '#4a4a55', 'right', GOTH, 800);
     var col = pw >= 0.83 ? '#2f7f4f' : pw >= 0.5 ? GOLD : RED;
-    text('勝ち目', x0, y0 + 166, 14, '#5a4a3a', 'left', GOTH, 700);
+    text('승산', x0, y0 + 166, 14, '#5a4a3a', 'left', GOTH, 700);
     text(Math.round(pw * 100) + '%', x0 + 56, y0 + 172, 32, col, 'left', GOTH, 800);
-    text(pw >= 1 ? '必ず勝てる' : pw <= 0 ? '勝ち目なし' : '守りの賽が ' + Math.round(pw * 6) + ' 以下なら勝ち', x0 + 150, y0 + 166, 13, '#5a4a3a', 'left', GOTH, 600);
-    btn('go', x0, y0 + 182, w - 140, 50, 'かかれ！', { on: commitAttack, col: '#9c2f26', size: 24, ring: pulseRing() });
-    btn('cancel', x0 + w - 130, y0 + 182, 130, 50, 'やめる', { on: function () { st.mode = ''; st.atk = null; A.play('click'); }, size: 16 });
+    text(pw >= 1 ? '반드시 이긴다' : pw <= 0 ? '승산 없음' : '수비 주사위가 ' + Math.round(pw * 6) + ' 이하면 승리', x0 + 150, y0 + 166, 13, '#5a4a3a', 'left', GOTH, 600);
+    btn('go', x0, y0 + 182, w - 140, 50, '돌격!', { on: commitAttack, col: '#9c2f26', size: 24, ring: pulseRing() });
+    btn('cancel', x0 + w - 130, y0 + 182, 130, 50, '취소', { on: function () { st.mode = ''; st.atk = null; A.play('click'); }, size: 16 });
   }
 
   function diceArea(x0) {
@@ -691,8 +691,8 @@
       c.save(); c.translate(cx, cy + oy); c.scale(Math.abs(Math.cos(Math.min(1, fa) * Math.PI)) * 0.92 + 0.08, 1);
       GX.die(c, 0, 0, sz, v, 'omote', rot); c.restore();
       if (!ra || ra.t >= ra.dur) {
-        text('表' + v, cx - 3, cy + sz / 2 + 21, sz > 55 ? 14 : 12, sel ? '#7a1c14' : RED, 'right', GOTH, 800);
-        text('裏' + (7 - v), cx + 3, cy + sz / 2 + 21, sz > 55 ? 14 : 12, sel ? '#1c2c48' : BLUE, 'left', GOTH, 800);
+        text('앞' + v, cx - 3, cy + sz / 2 + 21, sz > 55 ? 14 : 12, sel ? '#7a1c14' : RED, 'right', GOTH, 800);
+        text('뒤' + (7 - v), cx + 3, cy + sz / 2 + 21, sz > 55 ? 14 : 12, sel ? '#1c2c48' : BLUE, 'left', GOTH, 800);
       }
       c.restore();
       if (d.used && st.dieUse[i]) { c.fillStyle = 'rgba(60,44,28,0.85)'; c.beginPath(); c.arc(cx, cy, 17, 0, 6.3); c.fill(); text(st.dieUse[i], cx, cy + 7, 19, '#fff3d6', 'center', FONT, 700); }
@@ -700,13 +700,13 @@
     });
     if (st.phase !== 'act') return;
     var by = 664, fc = freeCount(), flipOk = st.selDie >= 0 && E.canFlip(G, st.selDie);
-    btn('reroll', x0, by, 112, 44, '振り直し', { on: doReroll, off: G.rerolled || fc === 0, size: 16, sub: G.rerolled ? '（使った）' : '残りを1回', subSize: 11 });
-    btn('flip', x0 + 120, by, 112, 44, '裏返す', { on: doFlip, off: !flipOk, size: 16, sub: '金' + E.flipCost(G) + 'で表↔裏', subSize: 11 });
-    btn('buy', x0 + 240, by, 112, 44, '賽を買う', { on: doBuy, off: !E.canBuy(G), size: 16, sub: (G.bought || 0) >= E.R.BUYMAX ? '（1季に3個まで）' : '金' + E.buyCost(G) + 'で1個', subSize: 11 });
-    var endLabel = '季節を進める';
+    btn('reroll', x0, by, 112, 44, '다시 굴리기', { on: doReroll, off: G.rerolled || fc === 0, size: 16, sub: G.rerolled ? '(사용함)' : '남은 것을 1회', subSize: 11 });
+    btn('flip', x0 + 120, by, 112, 44, '뒤집기', { on: doFlip, off: !flipOk, size: 16, sub: '금' + E.flipCost(G) + '으로 앞↔뒤', subSize: 11 });
+    btn('buy', x0 + 240, by, 112, 44, '주사위 사기', { on: doBuy, off: !E.canBuy(G), size: 16, sub: (G.bought || 0) >= E.R.BUYMAX ? '(1계절에 3개까지)' : '금' + E.buyCost(G) + '으로 1개', subSize: 11 });
+    var endLabel = '계절 진행';
     btn('end', x0 + 360, by, w - 360, 44, endLabel, { on: function () { if (fc > 0 && !st.confirmEnd && canDoSomething()) { st.confirmEnd = true; A.play('click'); } else endTurn(); },
       col: fc === 0 ? '#2f6a4a' : '#5a4a38', size: 16, ring: fc === 0 ? pulseRing() : null,
-      sub: fc > 0 ? (st.confirmEnd ? 'もう一度で進む（金+' + fc + '）' : '余った賽は金1に') : '番を終える ▶', subSize: 11 });
+      sub: fc > 0 ? (st.confirmEnd ? '한 번 더 누르면 진행 (금+' + fc + ')' : '남은 주사위는 금1로') : '차례 끝내기 ▶', subSize: 11 });
   }
   function canDoSomething() { return !!AI.choose(st.G, st.G.player, { noReroll: true, noFlip: true }); }
 
@@ -723,24 +723,24 @@
     var Pa = D.PROV[ev.clan], Pd = D.PROV[ev.def];
     GX.flag(c, x + 16, y + 14, 34, ev.clan, ev.clan === st.G.player);
     text(Pa.house, x + 52, y + 38, 20, INK, 'left', FONT, 700);
-    text('攻め', x + 52, y + 56, 12, RED, 'left', GOTH, 800);
+    text('공격', x + 52, y + 56, 12, RED, 'left', GOTH, 800);
     GX.flag(c, x + w - 46, y + 14, 34, ev.def, ev.def === st.G.player);
     text(Pd.house, x + w - 54, y + 38, 20, INK, 'right', FONT, 700);
-    text(D.PROV[ev.to].name + 'の守り', x + w - 54, y + 56, 12, '#4a4a55', 'right', GOTH, 800);
+    text(D.PROV[ev.to].name + ' 수비', x + w - 54, y + 56, 12, '#4a4a55', 'right', GOTH, 800);
     // 攻め側
-    text('兵' + ev.sent, x + 20, y + 100, 18, INK, 'left', GOTH, 800);
+    text('병' + ev.sent, x + 20, y + 100, 18, INK, 'left', GOTH, 800);
     ev.dice.forEach(function (v, i) { GX.die(c, x + 96 + i * 42, y + 92, 34, v, 'omote'); });
-    if (ev.dice.length === 2 && ev.dice[0] === ev.dice[1]) text('ゾロ目+3', x + 180, y + 98, 13, RED, 'left', GOTH, 800);
+    if (ev.dice.length === 2 && ev.dice[0] === ev.dice[1]) text('같은 눈+3', x + 180, y + 98, 13, RED, 'left', GOTH, 800);
     text(String(ev.atk), x + 232, y + 132, 40, RED, 'right', GOTH, 800);
     // 守り側
     var landed = u >= b.thr;
-    text('兵' + ev.defTroops + '＋城' + ev.cas * 2 + (ev.guard ? '＋備' + ev.guard : ''), x + w - 20, y + 100, 16, INK, 'right', GOTH, 800);
+    text('병' + ev.defTroops + '+성' + ev.cas * 2 + (ev.guard ? '+대비' + ev.guard : ''), x + w - 20, y + 100, 16, INK, 'right', GOTH, 800);
     GX.die(c, x + w - 210, y + 92, 34, landed ? ev.roll : 1 + Math.floor(Math.random() * 6), 'omote', landed ? 0 : u * 40);
-    text(landed ? String(ev.dfs) : '？', x + w - 232, y + 132, 40, '#4a4a55', 'left', GOTH, 800);
-    text('対', x + w / 2, y + 126, 22, '#6b5a48', 'center', FONT, 700);
+    text(landed ? String(ev.dfs) : '?', x + w - 232, y + 132, 40, '#4a4a55', 'left', GOTH, 800);
+    text('대', x + w / 2, y + 126, 22, '#6b5a48', 'center', FONT, 700);
     if (landed) {
       var k = Math.min(1, (u - b.thr) / 0.12), mineA = ev.clan === st.G.player, good = mineA ? ev.win : !ev.win;
-      var s = mineA ? (ev.win ? '国盗り！' : '敗退…') : (ev.win ? '奪われた…' : '守り切った！');
+      var s = mineA ? (ev.win ? '나라 뺏기!' : '패퇴…') : (ev.win ? '빼앗겼다…' : '막아냈다!');
       c.save(); c.translate(x + w / 2, y + 40); c.rotate(-0.06); c.scale(2.2 - 1.2 * k, 2.2 - 1.2 * k); c.globalAlpha = k;
       c.font = '800 34px ' + FONT; c.textAlign = 'center'; c.lineWidth = 8; c.strokeStyle = '#fff8e6'; c.strokeText(s, 0, 12);
       c.fillStyle = good ? '#c4302b' : '#4a4a55'; c.fillText(s, 0, 12);
@@ -772,7 +772,7 @@
   function drawTip() {
     var p = st.hover, G = st.G;
     if (p < 0 || st.Q.length || st.screen !== 'play') return;
-    var V = G.prov[p], s = D.PROV[p].name + '（' + D.PROV[V.owner].house + '）　守り ' + E.defBase(V) + '＋賽' + (V.guard ? '（赤い札＝備え+' + V.guard + '）' : '') + (V.truce ? '　平定中' : '');
+    var V = G.prov[p], s = D.PROV[p].name + ' (' + D.PROV[V.owner].house + ')　수비 ' + E.defBase(V) + '+주사위' + (V.guard ? ' (빨간 표=대비+' + V.guard + ')' : '') + (V.truce ? '　평정 중' : '');
     c.font = '600 13px ' + GOTH; var w = c.measureText(s).width + 16, x = Math.min(PX - w - 6, Math.max(6, st.mouse.x + 14)), y = Math.max(24, st.mouse.y - 14);
     c.fillStyle = 'rgba(30,20,12,0.85)'; GX.rr(c, x, y - 17, w, 24, 6); c.fill();
     c.fillStyle = '#f6ecd6'; c.textAlign = 'left'; c.fillText(s, x + 8, y);
@@ -786,20 +786,20 @@
     c.save(); c.translate(PX + 60, 96);
     GX.die(c, 0, 0, 56, 6, 'omote', -0.2); GX.die(c, 52, 22, 44, 1, 'ura', 0.25);
     c.restore();
-    text('からり、', PX + 150, 104, 54, INK, 'left', FONT, 800);
-    text('国盗り', PX + 196, 186, 86, RED, 'left', FONT, 800);
-    text('賽の目 戦国絵巻', x, 236, 20, '#5a4a3a', 'center', FONT, 700);
+    text('데굴,', PX + 150, 104, 54, INK, 'left', FONT, 800);
+    text('나라 뺏기', PX + 196, 186, 86, RED, 'left', FONT, 800);
+    text('주사위 눈의 전국 두루마리', x, 236, 20, '#5a4a3a', 'center', FONT, 700);
     c.fillStyle = '#c9a24a'; c.fillRect(PX + 110, 252, PW - 220, 2);
-    text('永禄三年（1560）秋。桶狭間で今川義元が倒れ、', x, 290, 16, INK, 'center', FONT, 600);
-    text('二十の国が、それぞれの天下を夢みはじめた。', x, 314, 16, INK, 'center', FONT, 600);
-    text('表の目で攻め、裏の目で治める。', x, 352, 18, RED, 'center', FONT, 700);
+    text('에이로쿠 3년(1560) 가을. 오케하자마에서 이마가와 요시모토가 쓰러지고,', x, 290, 16, INK, 'center', FONT, 600);
+    text('스무 나라가 저마다의 천하를 꿈꾸기 시작했다.', x, 314, 16, INK, 'center', FONT, 600);
+    text('앞면 눈으로 공격하고, 뒷면 눈으로 다스린다.', x, 352, 18, RED, 'center', FONT, 700);
     var has = !!load(SAVE);
-    btn('start', PX + 140, 390, PW - 280, 64, 'はじめる', { on: function () { A.play('click'); st.screen = 'select'; }, col: '#9c2f26', size: 28, ring: pulseRing() });
-    btn('cont', PX + 140, 468, PW - 280, 50, 'つづきから', { on: function () { A.play('click'); if (!resume()) A.play('deny'); }, off: !has, size: 20 });
-    btn('how', PX + 140, 530, PW - 280, 50, '遊び方', { on: function () { st.help = true; A.play('click'); }, size: 20 });
+    btn('start', PX + 140, 390, PW - 280, 64, '시작하기', { on: function () { A.play('click'); st.screen = 'select'; }, col: '#9c2f26', size: 28, ring: pulseRing() });
+    btn('cont', PX + 140, 468, PW - 280, 50, '이어서 하기', { on: function () { A.play('click'); if (!resume()) A.play('deny'); }, off: !has, size: 20 });
+    btn('how', PX + 140, 530, PW - 280, 50, '플레이 방법', { on: function () { st.help = true; A.play('click'); }, size: 20 });
     var done = 0, top = 0; Object.keys(rec).forEach(function (k) { if (rec[k].plays) done++; if (rec[k].best === 1) top++; });
-    text('大名帳　遊んだ大名 ' + done + ' / 20　天下人 ' + top + ' / 20', x, 622, 15, '#5a4a3a', 'center', GOTH, 700);
-    text('PCブラウザ用・マウスで操作　／　音が出ます（右上の ♪ で消音）', x, 690, 12, '#6b5a48', 'center', GOTH, 500);
+    text('다이묘 도감　플레이한 다이묘 ' + done + ' / 20　천하인 ' + top + ' / 20', x, 622, 15, '#5a4a3a', 'center', GOTH, 700);
+    text('PC 브라우저용 · 마우스로 조작　/　소리가 납니다 (오른쪽 위 ♪로 음소거)', x, 690, 12, '#6b5a48', 'center', GOTH, 500);
     smallBtns();
   }
 
@@ -808,26 +808,26 @@
     drawMap(0);
     panelBase();
     var x0 = PX + 24, p = st.pick, P = D.PROV[p], w = PW - 48;
-    text('大名を選ぶ', x0, 44, 28, INK, 'left', FONT, 800);
-    text('地図か、下の旗をクリック', x0 + 170, 42, 14, '#6b5a48', 'left', GOTH, 600);
+    text('다이묘 고르기', x0, 44, 28, INK, 'left', FONT, 800);
+    text('지도나 아래의 깃발을 클릭', x0 + 170, 42, 14, '#6b5a48', 'left', GOTH, 600);
     smallBtns();
     divider(60);
     GX.flag(c, x0 + 4, 76, 62, p, true);
     text(P.lord, x0 + 70, 108, 34, INK, 'left', FONT, 800);
     text(P.name, x0 + 72, 134, 17, '#5a4a3a', 'left', FONT, 700);
     text(NOTE[p], x0, 170, 16, INK, 'left', FONT, 600);
-    stat('経済力', P.eco, 5, x0, 204, '#c9972a');
-    stat('軍事力', P.mil, 5, x0, 230, '#b8362c');
-    stat('守備力', P.def, 5, x0, 256, '#4a5a6a');
+    stat('경제력', P.eco, 5, x0, 204, '#c9972a');
+    stat('군사력', P.mil, 5, x0, 230, '#b8362c');
+    stat('수비력', P.def, 5, x0, 256, '#4a5a6a');
     var bx = x0 + 250;
-    text('はじめの兵 ' + (3 + 2 * P.mil) + '　城 ' + P.def + '　経済 ' + P.eco, bx, 204, 14, INK, 'left', GOTH, 700);
-    text('隣国 ' + D.ADJ[p].length + '：' + D.ADJ[p].map(function (q) { return D.PROV[q].house; }).join('・'), bx, 228, 12.5, '#5a4a3a', 'left', GOTH, 600);
+    text('시작 병사 ' + (3 + 2 * P.mil) + '　성 ' + P.def + '　경제 ' + P.eco, bx, 204, 14, INK, 'left', GOTH, 700);
+    text('이웃 나라 ' + D.ADJ[p].length + ': ' + D.ADJ[p].map(function (q) { return D.PROV[q].house; }).join(', '), bx, 228, 12.5, '#5a4a3a', 'left', GOTH, 600);
     var r = D.RATING[p];
-    text('難しさ', bx, 256, 14, '#5a4a3a', 'left', GOTH, 700);
+    text('난이도', bx, 256, 14, '#5a4a3a', 'left', GOTH, 700);
     for (var i = 0; i < 5; i++) text(i < r ? '★' : '☆', bx + 54 + i * 18, 257, 17, i < r ? RED : '#a89880', 'left', GOTH, 700);
     text(RATE[r], bx + 152, 256, 14, RED, 'left', GOTH, 800);
     var rc = rec[p];
-    text(rc && rc.plays ? '大名帳：' + (rc.unify ? '天下統一！' : rc.best < 99 ? '最高 ' + rc.best + ' 位（' + rc.n + '国）' : '滅亡のみ') + '　' + rc.plays + '回' : '大名帳：まだ遊んでいない', x0, 286, 13, '#6b5a48', 'left', GOTH, 600);
+    text(rc && rc.plays ? '다이묘 도감: ' + (rc.unify ? '천하통일!' : rc.best < 99 ? '최고 ' + rc.best + '위 (' + rc.n + '국)' : '멸망뿐') + '　' + rc.plays + '회' : '다이묘 도감: 아직 플레이하지 않음', x0, 286, 13, '#6b5a48', 'left', GOTH, 600);
     divider(298);
     // 旗の一覧
     for (var k = 0; k < 20; k++) {
@@ -836,15 +836,15 @@
       GX.flag(c, gx + 4, gy, 44, k, sel);
       text(D.PROV[k].house.length > 3 ? D.PROV[k].house.slice(0, 3) : D.PROV[k].house, gx + 20, gy + 66, 12, INK, 'center', GOTH, 700);
       var rr2 = rec[k];
-      if (rr2 && rr2.best === 1) text('天', gx + 20, gy + 79, 11, RED, 'center', GOTH, 800);
-      else if (rr2 && rr2.plays) text(rr2.best < 99 ? rr2.best + '位' : '・', gx + 20, gy + 79, 10, '#6b5a48', 'center', GOTH, 700);
+      if (rr2 && rr2.best === 1) text('천', gx + 20, gy + 79, 11, RED, 'center', GOTH, 800);
+      else if (rr2 && rr2.plays) text(rr2.best < 99 ? rr2.best + '위' : '·', gx + 20, gy + 79, 10, '#6b5a48', 'center', GOTH, 700);
       (function (kk) { buttons.push({ id: 'clan' + kk, x: gx - 6, y: gy - 5, w: 50, h: 86, on: function () { st.pick = kk; A.play('pick'); } }); })(k);
     }
     divider(504);
-    text('20季（1565年夏）が終わったとき、いちばん国の多い大名が天下人。', x0, 532, 14.5, INK, 'left', GOTH, 700);
-    text('表の目で攻め・備え、裏の目（7−表）で開発・築城・徴兵。くわしくは右上の「？」', x0, 556, 13, '#5a4a3a', 'left', GOTH, 600);
-    btn('begin', x0 + 60, 590, w - 120, 68, P.lord + ' で始める', { on: function () { newGame(st.pick); }, col: '#9c2f26', size: 26, ring: pulseRing() });
-    btn('back', x0, 672, 130, 36, '← 題字へ', { on: function () { st.screen = 'title'; A.play('click'); }, size: 14 });
+    text('20계절(1565년 여름)이 끝났을 때 가장 나라가 많은 다이묘가 천하인.', x0, 532, 14.5, INK, 'left', GOTH, 700);
+    text('앞면 눈으로 공격·대비, 뒷면 눈(7−앞면)으로 개발·축성·징병. 자세한 내용은 오른쪽 위의 "?"', x0, 556, 13, '#5a4a3a', 'left', GOTH, 600);
+    btn('begin', x0 + 60, 590, w - 120, 68, P.lord + '(으)로 시작', { on: function () { newGame(st.pick); }, col: '#9c2f26', size: 26, ring: pulseRing() });
+    btn('back', x0, 672, 130, 36, '← 타이틀로', { on: function () { st.screen = 'title'; A.play('click'); }, size: 14 });
   }
 
   // ---- 結末 ----
@@ -854,16 +854,16 @@
     panelBase();
     var d = E.dateOf(Math.min(G.turn, E.R.TURNS));
     var head, sub, col = INK;
-    if (R.type === 'dead') { head = P.house + '家　滅亡'; sub = (1560 + Math.floor((G.clan[pl].fell + 2) / 4)) + '年' + D.SEASONS[G.clan[pl].fell % 4] + '、' + D.PROV[G.clan[pl].by].lord + 'に敗れた。'; col = '#4a4a55'; }
-    else if (R.type === 'unify' && G.over.winner === pl) { head = '天下統一！'; sub = P.lord + '、二十の国をすべて治める。'; col = RED; }
-    else if (R.rank === 1) { head = '天下人'; sub = P.lord + '、' + R.n + '国を治め、天下第一の大名となる。'; col = RED; }
-    else { head = '天下 第' + R.rank + '位'; sub = R.n + '国。天下人は ' + D.PROV[R.rk[0].clan].lord + '（' + R.rk[0].n + '国）。'; }
-    if (R.after) { head = 'その後の天下'; sub = '天下人は ' + D.PROV[R.rk[0].clan].lord + '（' + R.rk[0].n + '国）。'; }
+    if (R.type === 'dead') { head = P.house + '가　멸망'; sub = (1560 + Math.floor((G.clan[pl].fell + 2) / 4)) + '년 ' + D.SEASONS[G.clan[pl].fell % 4] + ', ' + D.PROV[G.clan[pl].by].lord + '에게 패했다.'; col = '#4a4a55'; }
+    else if (R.type === 'unify' && G.over.winner === pl) { head = '천하통일!'; sub = P.lord + ', 스무 나라를 모두 다스린다.'; col = RED; }
+    else if (R.rank === 1) { head = '천하인'; sub = P.lord + ', ' + R.n + '개 나라를 다스려 천하제일의 다이묘가 된다.'; col = RED; }
+    else { head = '천하 제' + R.rank + '위'; sub = R.n + '개 나라. 천하인은 ' + D.PROV[R.rk[0].clan].lord + ' (' + R.rk[0].n + '개 나라).'; }
+    if (R.after) { head = '그 후의 천하'; sub = '천하인은 ' + D.PROV[R.rk[0].clan].lord + ' (' + R.rk[0].n + '개 나라).'; }
     var k = Math.min(1, R.t / 0.5);
     c.save(); c.translate(x0 + w / 2, 58); c.scale(1.6 - 0.6 * k, 1.6 - 0.6 * k); c.globalAlpha = k;
     text(head, 0, 14, 46, col, 'center', FONT, 800); c.restore();
     text(sub, x0 + w / 2, 104, 16, INK, 'center', FONT, 700);
-    text('合戦 ' + (G.stat.win + G.stat.lose) + '（勝ち' + G.stat.win + '）　守り切った ' + G.stat.held + '　奪われた ' + G.stat.lost + '　／　滅んだ家 ' + R.rk.filter(function (r) { return !r.alive; }).length, x0 + w / 2, 128, 13, '#5a4a3a', 'center', GOTH, 600);
+    text('합전 ' + (G.stat.win + G.stat.lose) + ' (승리' + G.stat.win + ')　막아냄 ' + G.stat.held + '　빼앗김 ' + G.stat.lost + '　/　멸망한 가문 ' + R.rk.filter(function (r) { return !r.alive; }).length, x0 + w / 2, 128, 13, '#5a4a3a', 'center', GOTH, 600);
     divider(140);
     // 順位
     var rows = R.rk.slice(0, 7);
@@ -876,13 +876,13 @@
       text(D.PROV[r.clan].lord, x0 + 50, y + 16, 15, r.alive ? INK : '#8a7a68', 'left', FONT, 700);
       if (r.alive) {
         c.fillStyle = D.PROV[r.clan].color; c.fillRect(x0 + 180, y + 6, 190 * r.n / 20, 10);
-        text(r.n + '国', x0 + 384, y + 16, 14, INK, 'left', GOTH, 800);
-        text('経済' + r.eco + '　兵' + r.troops, x0 + 430, y + 16, 12, '#5a4a3a', 'left', GOTH, 600);
-      } else text('滅亡', x0 + 384, y + 16, 13, '#8a7a68', 'left', GOTH, 700);
+        text(r.n + '국', x0 + 384, y + 16, 14, INK, 'left', GOTH, 800);
+        text('경제' + r.eco + '　병' + r.troops, x0 + 430, y + 16, 12, '#5a4a3a', 'left', GOTH, 600);
+      } else text('멸망', x0 + 384, y + 16, 13, '#8a7a68', 'left', GOTH, 700);
     });
     divider(316);
     // 勢力の移り変わり
-    text('勢力の移り変わり', x0, 334, 13, '#6b5a48', 'left', GOTH, 700);
+    text('세력의 변천', x0, 334, 13, '#6b5a48', 'left', GOTH, 700);
     var gx = x0 + 6, gy = 344, gw = w - 12, gh = 120, H = G.history, T = Math.max(1, H.length - 1), mx = 4;
     H.forEach(function (row) { row.forEach(function (v) { if (v > mx) mx = v; }); });
     c.fillStyle = 'rgba(255,252,240,0.5)'; c.fillRect(gx, gy, gw, gh);
@@ -898,19 +898,19 @@
       c.stroke();
     });
     // 年表
-    text('この世界の戦国史', x0, 486, 13, '#6b5a48', 'left', GOTH, 700);
+    text('이 세계의 전국사', x0, 486, 13, '#6b5a48', 'left', GOTH, 700);
     var falls = G.chron.filter(function (e) { return e.k === 'fall' || e.a === pl || e.d === pl; }).slice(-6);
     falls.forEach(function (e, i) {
       var dd = E.dateOf(e.t);
-      var s = dd.year + dd.season + '　' + D.PROV[e.a].house + '、' + D.PROV[e.p].name + 'を奪う' + (e.k === 'fall' ? '。' + D.PROV[e.d].house + '家 滅亡' : '（' + D.PROV[e.d].house + '）');
+      var s = dd.year + ' ' + dd.season + '　' + D.PROV[e.a].house + ', ' + D.PROV[e.p].name + ' 점령' + (e.k === 'fall' ? '. ' + D.PROV[e.d].house + '가 멸망' : ' (' + D.PROV[e.d].house + ')');
       text(s, x0 + 4, 506 + i * 19, 13, e.a === pl ? '#2f6f4f' : e.d === pl ? RED : INK, 'left', GOTH, 600);
     });
-    if (!falls.length) text('大きな国替えのない、静かな五年だった。', x0 + 4, 506, 13, INK, 'left', GOTH, 600);
+    if (!falls.length) text('큰 영지 변동 없는 조용한 5년이었다.', x0 + 4, 506, 13, INK, 'left', GOTH, 600);
     var by = 632;
-    if (R.type === 'dead' && !R.after) btn('watch', x0, by - 4, w, 34, 'この後の天下を見届ける', { on: function () { watchRest(); A.play('season'); }, size: 15 });
-    btn('again', x0, by + 36, w / 2 - 6, 46, 'もう一度 ' + P.house + ' で', { on: function () { newGame(pl); }, col: '#9c2f26', size: 18 });
-    btn('other', x0 + w / 2 + 6, by + 36, w / 2 - 6, 46, '大名を選びなおす', { on: function () { st.screen = 'select'; A.play('click'); syncTitleMap(); }, size: 18 });
-    text(d.year + '年' + (G.turn >= E.R.TURNS ? '夏' : d.season) + 'まで', CW - 24, 30, 12, '#6b5a48', 'right', GOTH, 600);
+    if (R.type === 'dead' && !R.after) btn('watch', x0, by - 4, w, 34, '이후의 천하를 지켜본다', { on: function () { watchRest(); A.play('season'); }, size: 15 });
+    btn('again', x0, by + 36, w / 2 - 6, 46, '한 번 더 ' + P.house + '(으)로', { on: function () { newGame(pl); }, col: '#9c2f26', size: 18 });
+    btn('other', x0 + w / 2 + 6, by + 36, w / 2 - 6, 46, '다이묘 다시 고르기', { on: function () { st.screen = 'select'; A.play('click'); syncTitleMap(); }, size: 18 });
+    text(d.year + '년 ' + (G.turn >= E.R.TURNS ? '여름' : d.season) + '까지', CW - 24, 30, 12, '#6b5a48', 'right', GOTH, 600);
   }
   function syncTitleMap() {
     st.G = null;
@@ -923,48 +923,48 @@
     c.fillStyle = 'rgba(20,14,8,0.72)'; c.fillRect(0, 0, CW, CH);
     var x = 130, y = 24, w = 1020, h = 672;
     c.fillStyle = GX.paper(c); GX.rr(c, x, y, w, h, 16); c.fill(); c.strokeStyle = '#3a2a1c'; c.lineWidth = 4; c.stroke();
-    text('遊び方', x + 40, y + 58, 34, INK, 'left', FONT, 800);
-    text('20季のあいだに、いちばん多くの国を治めた大名が天下人。', x + 180, y + 54, 17, '#5a4a3a', 'left', FONT, 700);
+    text('플레이 방법', x + 40, y + 58, 34, INK, 'left', FONT, 800);
+    text('20계절 동안 가장 많은 나라를 다스린 다이묘가 천하인.', x + 180, y + 54, 17, '#5a4a3a', 'left', FONT, 700);
     var yy = y + 96;
     // 表と裏
     GX.die(c, x + 86, yy + 44, 72, 5, 'omote'); GX.die(c, x + 150, yy + 74, 40, 2, 'ura');
-    text('サイコロには 表 と 裏 がある', x + 200, yy + 30, 22, INK, 'left', FONT, 800);
-    text('毎季、サイコロを振る。1個につき采配を1回。表と裏の目は、足すと必ず 7。', x + 200, yy + 58, 15, INK, 'left', GOTH, 600);
-    text('大きい目は攻めに強く、小さい目は裏が大きいので内政に強い。まん中の 3・4 は振り直しの候補。', x + 200, yy + 82, 15, INK, 'left', GOTH, 600);
+    text('주사위에는 앞면과 뒷면이 있다', x + 200, yy + 30, 22, INK, 'left', FONT, 800);
+    text('매 계절 주사위를 굴린다. 1개당 지휘 1회. 앞면과 뒷면의 눈은 더하면 반드시 7.', x + 200, yy + 58, 15, INK, 'left', GOTH, 600);
+    text('큰 눈은 공격에 강하고, 작은 눈은 뒷면이 커서 내정에 강하다. 가운데의 3·4는 다시 굴릴 후보.', x + 200, yy + 82, 15, INK, 'left', GOTH, 600);
     yy += 122;
     var cw = (w - 100) / 2;
     c.fillStyle = 'rgba(184,54,44,0.12)'; GX.rr(c, x + 40, yy, cw, 150, 10); c.fill();
     c.fillStyle = 'rgba(47,79,127,0.12)'; GX.rr(c, x + 60 + cw, yy, cw, 150, 10); c.fill();
-    text('表の目で（大きいほど強い）', x + 56, yy + 30, 18, RED, 'left', FONT, 800);
-    text('出陣　隣の敵国へ攻めこむ。味方の国へ兵を移すこともできる。', x + 56, yy + 60, 14, INK, 'left', GOTH, 600);
-    text('　　　攻めには賽を2つまで重ねられ、ゾロ目なら +3。', x + 56, yy + 82, 14, INK, 'left', GOTH, 600);
-    text('備え　次の自分の番まで、その国の守りに目の数を足す。', x + 56, yy + 112, 14, INK, 'left', GOTH, 600);
-    text('裏の目で（7 − 表）', x + 76 + cw, yy + 30, 18, BLUE, 'left', FONT, 800);
-    text('開発　裏の目が今の経済以上なら 経済+1（収入と兵の上限が増える）', x + 76 + cw, yy + 60, 13.5, INK, 'left', GOTH, 600);
-    text('築城　裏の目が今の城以上なら 城+1（守りが2ずつ堅くなる）', x + 76 + cw, yy + 86, 13.5, INK, 'left', GOTH, 600);
-    text('徴兵　裏の目の数まで兵を雇う（兵1につき金2。上限は 6＋経済）', x + 76 + cw, yy + 112, 13.5, INK, 'left', GOTH, 600);
+    text('앞면 눈으로 (클수록 강하다)', x + 56, yy + 30, 18, RED, 'left', FONT, 800);
+    text('출진　이웃 적국으로 쳐들어간다. 아군 나라로 병사를 옮길 수도 있다.', x + 56, yy + 60, 14, INK, 'left', GOTH, 600);
+    text('　　　공격에는 주사위를 2개까지 겹칠 수 있고, 같은 눈이면 +3.', x + 56, yy + 82, 14, INK, 'left', GOTH, 600);
+    text('대비　다음 내 차례까지 그 나라의 수비에 눈의 수를 더한다.', x + 56, yy + 112, 14, INK, 'left', GOTH, 600);
+    text('뒷면 눈으로 (7 − 앞면)', x + 76 + cw, yy + 30, 18, BLUE, 'left', FONT, 800);
+    text('개발　뒷면 눈이 현재 경제 이상이면 경제+1 (수입과 병사 상한이 늘어난다)', x + 76 + cw, yy + 60, 13.5, INK, 'left', GOTH, 600);
+    text('축성　뒷면 눈이 현재 성 이상이면 성+1 (수비가 2씩 단단해진다)', x + 76 + cw, yy + 86, 13.5, INK, 'left', GOTH, 600);
+    text('징병　뒷면 눈의 수만큼 병사를 모집한다 (병사 1당 금2. 상한은 6+경제)', x + 76 + cw, yy + 112, 13.5, INK, 'left', GOTH, 600);
     yy += 166;
-    text('合戦', x + 40, yy + 22, 20, INK, 'left', FONT, 800);
-    text('攻めの強さ ＝ 送る兵 ＋ 賽　　　守りの強さ ＝ 兵 ＋ 城×2 ＋ 備え ＋ 守り手が振る賽（1〜6）', x + 110, yy + 22, 16, RED, 'left', GOTH, 800);
-    text('攻めが上回れば国を奪える。奪った国は経済と城が1ずつ下がり、次の自分の番まで「平定」で攻められない。', x + 110, yy + 48, 14, INK, 'left', GOTH, 600);
-    text('攻めきれなければ送った兵の半分を失う。ただし守り切った側も兵が減り、城が1段くずれる。', x + 110, yy + 70, 14, INK, 'left', GOTH, 600);
+    text('합전', x + 40, yy + 22, 20, INK, 'left', FONT, 800);
+    text('공격력 = 보낼 병 + 주사위　　　수비력 = 병 + 성×2 + 대비 + 수비 측이 굴리는 주사위 (1~6)', x + 110, yy + 22, 16, RED, 'left', GOTH, 800);
+    text('공격이 넘으면 나라를 빼앗는다. 빼앗은 나라는 경제와 성이 1씩 내려가고, 다음 내 차례까지 "평정"으로 공격받지 않는다.', x + 110, yy + 48, 14, INK, 'left', GOTH, 600);
+    text('공략하지 못하면 보낸 병사의 절반을 잃는다. 다만 막아낸 쪽도 병사가 줄고 성이 한 단계 무너진다.', x + 110, yy + 70, 14, INK, 'left', GOTH, 600);
     yy += 92;
-    text('知恵', x + 40, yy + 22, 20, INK, 'left', FONT, 800);
-    text('振り直し：まだ使っていない賽を、季節に1回だけ振り直せる。', x + 110, yy + 22, 14, INK, 'left', GOTH, 600);
-    text('裏返す：金で賽の表と裏を入れ替える。　賽を買う：金でこの季だけ賽を1個増やす（3個まで）。', x + 110, yy + 44, 14, INK, 'left', GOTH, 600);
-    text('国が2つ増えるごとに賽が1個増える（最大6個）。余った賽は金1になる。秋は年貢が2倍。', x + 110, yy + 66, 14, INK, 'left', GOTH, 600);
-    text('最初の季節（1560年秋）は、どの大名も出陣できない。', x + 110, yy + 88, 14, INK, 'left', GOTH, 600);
-    text('キー：1〜9 賽を選ぶ／スペース 決定／R 振り直し／F 裏返す／B 賽を買う／Esc やめる', x + 40, y + h - 30, 13, '#5a4a3a', 'left', GOTH, 600);
-    btn('helpok', x + w - 210, y + h - 62, 180, 46, 'わかった', { on: function () { st.help = false; opt.seen = true; store(OPT, opt); A.play('click'); }, col: '#9c2f26', size: 20 });
+    text('요령', x + 40, yy + 22, 20, INK, 'left', FONT, 800);
+    text('다시 굴리기: 아직 쓰지 않은 주사위를 계절에 1회만 다시 굴릴 수 있다.', x + 110, yy + 22, 14, INK, 'left', GOTH, 600);
+    text('뒤집기: 금으로 주사위의 앞면과 뒷면을 바꾼다.　주사위 사기: 금으로 이번 계절만 주사위를 1개 늘린다 (3개까지).', x + 110, yy + 44, 14, INK, 'left', GOTH, 600);
+    text('나라가 2개 늘 때마다 주사위가 1개 늘어난다 (최대 6개). 남은 주사위는 금1이 된다. 가을은 공물이 2배.', x + 110, yy + 66, 14, INK, 'left', GOTH, 600);
+    text('첫 계절(1560년 가을)은 어느 다이묘도 출진할 수 없다.', x + 110, yy + 88, 14, INK, 'left', GOTH, 600);
+    text('키: 1~9 주사위 선택 / 스페이스 결정 / R 다시 굴리기 / F 뒤집기 / B 주사위 사기 / Esc 취소', x + 40, y + h - 30, 13, '#5a4a3a', 'left', GOTH, 600);
+    btn('helpok', x + w - 210, y + h - 62, 180, 46, '알겠어요', { on: function () { st.help = false; opt.seen = true; store(OPT, opt); A.play('click'); }, col: '#9c2f26', size: 20 });
   }
   function drawMenu() {
     c.fillStyle = 'rgba(20,14,8,0.6)'; c.fillRect(0, 0, CW, CH);
     var x = 440, y = 220, w = 400, h = 280;
     c.fillStyle = GX.paper(c); GX.rr(c, x, y, w, h, 14); c.fill(); c.strokeStyle = '#3a2a1c'; c.lineWidth = 3; c.stroke();
-    text('ひと休み', x + w / 2, y + 48, 26, INK, 'center', FONT, 800);
-    btn('m1', x + 50, y + 74, w - 100, 46, 'つづける', { on: function () { st.menu = false; }, col: '#9c2f26', size: 19 });
-    btn('m2', x + 50, y + 130, w - 100, 46, 'BGM ' + (A.isBgm() ? 'あり' : 'なし'), { on: function () { A.setBgm(!A.isBgm()); opt.bgm = A.isBgm(); store(OPT, opt); }, size: 17 });
-    btn('m3', x + 50, y + 186, w - 100, 46, '題字へ戻る（番の初めから再開できる）', { on: function () { st.menu = false; st.screen = 'title'; st.Q = []; st.battle = null; st.banner = null; syncTitleMap(); }, size: 14 });
+    text('잠깐 쉬기', x + w / 2, y + 48, 26, INK, 'center', FONT, 800);
+    btn('m1', x + 50, y + 74, w - 100, 46, '계속하기', { on: function () { st.menu = false; }, col: '#9c2f26', size: 19 });
+    btn('m2', x + 50, y + 130, w - 100, 46, 'BGM ' + (A.isBgm() ? '켬' : '끔'), { on: function () { A.setBgm(!A.isBgm()); opt.bgm = A.isBgm(); store(OPT, opt); }, size: 17 });
+    btn('m3', x + 50, y + 186, w - 100, 46, '타이틀로 돌아가기 (차례 처음부터 재개할 수 있다)', { on: function () { st.menu = false; st.screen = 'title'; st.Q = []; st.battle = null; st.banner = null; syncTitleMap(); }, size: 14 });
   }
 
   // ================= ループと入力 =================
