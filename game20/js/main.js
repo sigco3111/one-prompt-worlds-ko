@@ -1460,7 +1460,7 @@
     const got = D.COMBOS.filter((cb) => save.combos[cb.id]);
     text('정한 연계　' + got.length + ' / ' + D.COMBOS.length, W / 2 - 480, yy, { size: 17, bold: true, color: '#ffe070' });
     yy += 26;
-    const names = got.map((cb) => '"' + cb.name + '」×' + save.combos[cb.id]);
+    const names = got.map((cb) => '「' + cb.name + '」×' + save.combos[cb.id]);
     wrap(names.join('　'), 960, 15).slice(0, 3).forEach((l) => { text(l, W / 2 - 480, yy, { size: 15 }); yy += 22; });
     if (c.bestBurn) text('가장 큰 불덩이: ' + c.bestBurn.n + '체(' + waveName(c.bestBurn.wave) + ')', W / 2 - 480, 596, { size: 15, color: '#ffd080' });
     if (c.ogre) text('큰 도깨비를 받아낸 시간: ' + c.ogre.t + '초(' + slotName(c.ogre.slot) + ')', W / 2 + 40, 596, { size: 15, color: '#9ac0ff' });

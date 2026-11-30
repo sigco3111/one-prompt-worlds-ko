@@ -758,7 +758,7 @@
     else {
       button('buy_' + s.id, '은화 ' + s.cost + (charm ? '(으)로 산다' : ' 들여 단련'), DX + 24, by, DW - 48, 54, () => {
         const r = C.buy(G.prof, s.id);
-        if (r.ok) { A.sfx('rank'); H.shopMsg = { text: charm ? '톤보 "' + s.name + ' , 다 됐다! 누구에게 맡길지는 출발할 때 정하라고"' : '톤보 "' + s.name + ', 완성됐다! ' + S.HERO[s.who].name + '에게 건네 두지」', t: G.t }; a.save(); }
+        if (r.ok) { A.sfx('rank'); H.shopMsg = { text: charm ? '톤보 「' + s.name + ', 다 됐다! 누구에게 맡길지는 출발할 때 정하라고」' : '톤보 「' + s.name + ', 완성됐다! ' + S.HERO[s.who].name + '에게 건네 두지」', t: G.t }; a.save(); }
         else { A.sfx('deny'); H.shopMsg = { text: r.why, t: G.t }; }
       }, { off: !it.afford, size: 20, bg: it.afford ? 'rgba(110,80,30,0.95)' : undefined });
       if (!it.afford) txt('은화가 부족하다(앞으로 ' + (s.cost - G.prof.coins) + ')', DX + DW / 2, by - 12, 14, '#ffb0a0', 'center', 'normal');
@@ -774,7 +774,7 @@
     panel(80, 34, 1120, 652, 0.95, '#e8c860');
     const p = G.prof, C = a.C;
     txt('리코의 의뢰첩', 120, 78, 28, '#f4ecd8');
-    if (p.titles && p.titles.length) txt('칭호 "' + p.titles[p.titles.length - 1] + '」', 330, 76, 18, '#ffd860', 'left');
+    if (p.titles && p.titles.length) txt('칭호 「' + p.titles[p.titles.length - 1] + '」', 330, 76, 18, '#ffd860', 'left');
     txt('달성한 의뢰 ' + Object.keys(p.done).length + ' / ' + D.REQUESTS.length + ' 전투 ' + p.stats.fights + '회 연계 ' + p.stats.combos + '회', 120, 108, 16, '#d8d0f0', 'left', 'normal');
     const allStamps = Object.values(D.STAMPS).reduce((n, l) => n + l.length, 0);
     const nl = C.nextLedger(p);
@@ -864,10 +864,10 @@
     rows.slice(rs, rs + rvis).forEach((row, k) => {
       const t = row.t, y = ry0 + k * RW;
       const parts = [];
-      if (t.charm) parts.push('부적 "' + D.CHARMS[t.charm].name + '」');
+      if (t.charm) parts.push('부적 「' + D.CHARMS[t.charm].name + '」');
       if (t.coins) parts.push('은화 ' + t.coins);
-      if (t.trophy) parts.push('장식 선반 "' + D.TROPHY[t.trophy].name + '」');
-      if (t.title) parts.push('칭호 "' + t.title + '」');
+      if (t.trophy) parts.push('장식 선반 「' + D.TROPHY[t.trophy].name + '」');
+      if (t.title) parts.push('칭호 「' + t.title + '」');
       ctx.fillStyle = row.got ? 'rgba(40,60,44,0.85)' : row.ready ? 'rgba(90,70,30,0.95)' : 'rgba(30,26,46,0.85)';
       ctx.fillRect(110, y, 520, 44);
       txt('도장 ' + t.n, 124, y + 28, 17, row.got ? '#a8ffb0' : row.ready ? '#ffe08a' : '#a8a0c8', 'left');
@@ -881,8 +881,8 @@
         const r = C.claim(p, t.n);
         if (r.ok) {
           A.sfx('rank');
-          const g = r.got.map(x => x.k === 'charm' ? '부적 "' + D.CHARMS[x.id].name + '」' : x.k === 'coins' ? '은화 ' + x.n : x.k === 'trophy' ? '「' + D.TROPHY[x.id].name + '」' : '칭호 "' + x.text + '」').join(', ');
-          H.ledgerMsg = { text: '「' + g + '. 가져가게"' + (r.got.some(x => x.k === 'charm') ? '(부적은 "누구와 갈까?"에서 맡긴다)' : ''), t: G.t };
+          const g = r.got.map(x => x.k === 'charm' ? '부적 「' + D.CHARMS[x.id].name + '」' : x.k === 'coins' ? '은화 ' + x.n : x.k === 'trophy' ? '「' + D.TROPHY[x.id].name + '」' : '칭호 「' + x.text + '」').join(', ');
+          H.ledgerMsg = { text: '「' + g + '. 가져가게」' + (r.got.some(x => x.k === 'charm') ? '(부적은 "누구와 갈까?"에서 맡긴다)' : ''), t: G.t };
           a.save();
         }
       }, { size: 15, pulse: true });
