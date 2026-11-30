@@ -633,7 +633,7 @@
     const def = LR.NIGHTS[S.night - 1];
     const gr = g.createLinearGradient(0, 0, 0, 60); gr.addColorStop(0, 'rgba(6,9,24,0.75)'); gr.addColorStop(1, 'rgba(6,9,24,0)');
     g.fillStyle = gr; g.fillRect(480, 0, 800, 60);
-    R.text(g, '제' + '일이삼사오'[S.night - 1] + '밤　' + def.name + (S.hard ? ' (거친 바다)' : ''), 520, 28, 22, C.cream, 'left', '800');
+    R.text(g, ['첫째','둘째','셋째','넷째','다섯째'][S.night - 1] + ' 밤　' + def.name + (S.hard ? ' (거친 바다)' : ''), 520, 28, 22, C.cream, 'left', '800');
     const left = S.sched.length + S.ships.length;
     R.text(g, '남은 배 ' + left + '척', 800, 29, 17, 'rgba(246,236,210,0.8)', 'left', '700');
     for (let i = 0; i < 3; i++) R.heart(g, 930 + i * 28, 28, 22, i < S.hearts);
@@ -737,7 +737,7 @@
       const def = LR.NIGHTS[S.night - 1];
       dim(0.45 * k);
       g.globalAlpha = k;
-      R.text(g, '제' + '일이삼사오'[S.night - 1] + '밤', 860, 250, 34, C.gold, 'center', '800', '#0a1024');
+      R.text(g, ['첫째','둘째','셋째','넷째','다섯째'][S.night - 1] + ' 밤', 860, 250, 34, C.gold, 'center', '800', '#0a1024');
       R.text(g, def.name, 860, 322, 78, C.cream, 'center', '900', '#0a1024');
       R.text(g, def.sub, 860, 400, 24, '#fff', 'center', '600', '#0a1024');
       g.globalAlpha = 1;
