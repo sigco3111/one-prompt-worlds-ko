@@ -11,16 +11,16 @@
   const W = 1280, H = 720;
   const SAVE_KEY = 'sokokara-sora-v1';
   const CH = D.CHAMBERS, ITEMS = D.ITEMS, LAYERS = D.LAYERS;
-  const LAYER_NUM = ['第一層', '第二層', '第三層', '第四層', '第五層'];
+  const LAYER_NUM = ['제1층', '제2층', '제3층', '제4층', '제5층'];
 
   // ---------------------------------------------------------------- 保存
   function defSave() { return { reached: 0, cur: 0, found: [], best: {}, cleared: {}, vol: 0.7, muted: false, ended: 0, seen: {} }; }
   function loadSave() {
-    try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (s && typeof s === 'object') return Object.assign(defSave(), s); } catch (e) { /* 保存できない環境 */ }
+    try { const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (s && typeof s === 'object') return Object.assign(defSave(), s); } catch (e) { /* 저장할 수 없는 환경 */ }
     return defSave();
   }
   let save = loadSave();
-  function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* 無視 */ } }
+  function writeSave() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* 무시 */ } }
   A.vol = save.vol; A.muted = save.muted;
 
   // ---------------------------------------------------------------- 状態
@@ -180,9 +180,9 @@
   function goSelect() { G.scene = 'select'; G.paused = false; G.menuSel = 0; G.menuKeyHL = true; FX.clear(); }
 
   const INTRO = [
-    'いどの そこの、そのまた そこ。\nカエルの アオは、ここで うまれた。',
-    'むかしは あたまの うえに、\nまるい そらが 見えたそうだ。\nいまは 石と つちで、すっかり ふさがっている。',
-    '「そらって、どんな いろ？」\nアオは まるい石を くわえて、上を 見あげた。'
+    '우물 바닥의, 그 또 바닥.\n개구리 아오는 여기서 태어났다.',
+    '옛날에는 머리 위에\n둥근 하늘이 보였다고 한다.\n지금은 돌과 흙으로 완전히 막혀 있다.',
+    '「하늘은 무슨 색일까?」\n아오는 둥근 돌을 물고 위를 올려다보았다.'
   ];
   function startIntro() { G.scene = 'intro'; G.introStep = 0; G.introT = 0; A.startBgm(0); }
   function advanceIntro() {
@@ -238,21 +238,21 @@
           FX.debris(e.x, e.y, col, e.cause === 'boom' ? 4 : 7, 1);
           FX.dust(e.x, e.y, 2);
           if (e.mat === S.T.ORE) { FX.sparkle(e.x, e.y, 10, R.PAL[layer].ore, 160); flyGems(e.x, e.y, 5); FX.text(e.x, e.y - 8, '+' + e.val, { color: R.PAL[layer].ore, size: 16, life: 0.8 }); }
-          if (e.flight >= 4 && e.cause === 'ball') FX.text(e.x, e.y + 6, e.flight + 'れんぞく', { size: 13 + Math.min(8, e.flight), color: '#fff6c8', life: 0.6 });
+          if (e.flight >= 4 && e.cause === 'ball') FX.text(e.x, e.y + 6, e.flight + '연속', { size: 13 + Math.min(8, e.flight), color: '#fff6c8', life: 0.6 });
           break;
         }
         case 'chip': A.play('chip', { flight: e.flight }); FX.debris(e.x, e.y, matColor(layer, e.mat), 3, 0.6); break;
         case 'clink': A.play('clink'); FX.sparkle(e.x, e.y, 2, '#ddd', 40); break;
         case 'sealed':
           A.play('sealed');
-          if (w.t - G.sealedT > 2.5) { G.sealedT = w.t; FX.text(e.x, e.y + 40, 'ぬしが ふたを おさえている', { size: 16, color: '#ffd6a0', life: 1.6 }); }
-          setCtxHint('ふたは ぬしが おさえている。ひかる くさびを ぜんぶ こわそう。', 5);
+          if (w.t - G.sealedT > 2.5) { G.sealedT = w.t; FX.text(e.x, e.y + 40, '주인이 뚜껑을 누르고 있다', { size: 16, color: '#ffd6a0', life: 1.6 }); }
+          setCtxHint('뚜껑은 주인이 누르고 있다. 빛나는 쐐기를 전부 부수자.', 5);
           break;
         case 'collapse': {
           A.play('collapse', { n: e.n });
           FX.shake = Math.max(FX.shake, Math.min(14, 2 + e.n * 0.4));
           FX.dust(e.x, e.y, Math.min(16, 3 + e.n / 2));
-          if (e.n >= 4) FX.text(e.x, e.y, 'がらがらっ ×' + e.n, { size: Math.min(34, 18 + e.n * 0.5), color: '#fff2b0', life: 1.3 });
+          if (e.n >= 4) FX.text(e.x, e.y, '우르르 ×' + e.n, { size: Math.min(34, 18 + e.n * 0.5), color: '#fff2b0', life: 1.3 });
           if (e.n >= 10) G.hitstop = Math.max(G.hitstop, 0.07);
           break;
         }
@@ -276,16 +276,16 @@
           w.lidX = e.x; w.lidOpenT = 0;
           FX.shake = Math.max(FX.shake, 6); FX.flash = 0.5; FX.flashColor = R.PAL[layer].glow;
           FX.debris(e.x, e.y + 10, '#8a8478', 18, 1.4); FX.sparkle(e.x, e.y + 20, 20, R.PAL[layer].glow, 200);
-          FX.text(e.x, 90, 'ふたが あいた！', { size: 30, color: R.PAL[layer].glow, life: 2 });
-          if (itemsLeft(w)) setCtxHint('ふたが あいた！ あなへ 玉を とおすと 上の へやへ。\nでも この へやには、まだ おとしものが ' + itemsLeft(w) + 'こ のこっている。', 9);
+          FX.text(e.x, 90, '뚜껑이 열렸다!', { size: 30, color: R.PAL[layer].glow, life: 2 });
+          if (itemsLeft(w)) setCtxHint('뚜껑이 열렸다! 구멍으로 공을 통과시키면 위의 방으로.\n하지만 이 방에는 아직 잃어버린 물건이 ' + itemsLeft(w) + '개 남아 있다.', 9);
           G.hitstop = Math.max(G.hitstop, 0.08);
           break;
         case 'item': onItem(e); break;
         case 'miss':
           A.play('miss'); FX.splash(e.x, 10, null, 0.7);
           G.missStreak++;
-          if (e.lost >= S.MOM_LV1) FX.text(e.x, WATER_Y - 40, 'はずみ リセット', { size: 15, color: '#ffc0b0', life: 1.1 });
-          if (!G.firstMissHint || G.missStreak >= 2) { G.firstMissHint = true; setCtxHint('ボタンを おしたまま まつと、おちてきた 玉を 舌で くわえる。はなすと はきだす。', 9); }
+          if (e.lost >= S.MOM_LV1) FX.text(e.x, WATER_Y - 40, '탄력 리셋', { size: 15, color: '#ffc0b0', life: 1.1 });
+          if (!G.firstMissHint || G.missStreak >= 2) { G.firstMissHint = true; setCtxHint('버튼을 누른 채 기다리면 떨어진 공을 혀로 문다. 놓으면 뱉는다.', 9); }
           break;
         case 'resurface': A.play('resurface'); FX.ripple(e.x, 0.6); break;
         case 'exit':
@@ -297,17 +297,17 @@
           A.play('kill'); FX.sparkle(e.x, e.y, 12, '#fff', 160); FX.dust(e.x, e.y, 4, 'rgba(160,140,180,');
           FX.text(e.x, e.y - 10, '+10', { size: 15, color: '#ffe8a0', life: 0.8 }); flyGems(e.x, e.y, 3);
           break;
-        case 'screech': A.play('screech'); onceHint('bat', 'こうもりの 目が あかく ひかったら、とびかかってくる。玉を あてれば たおせる。', 7); break;
+        case 'screech': A.play('screech'); onceHint('bat', '박쥐의 눈이 붉게 빛나면 덤벼든다. 공을 맞히면 쓰러뜨릴 수 있다.', 7); break;
         case 'stun':
           A.play('stun'); FX.shake = Math.max(FX.shake, 4);
-          FX.text(S.clamp(e.x, 90, 550), PAD_Y - 52, 'くらくら…', { size: 17, color: '#ffe36a', life: 1 });
-          onceHint('stun', 'ぶつかると、すこしのあいだ 目が回って うごけない（舌も だせない）。', 7);
+          FX.text(S.clamp(e.x, 90, 550), PAD_Y - 52, '어질어질…', { size: 17, color: '#ffe36a', life: 1 });
+          onceHint('stun', '부딪치면 잠시 동안 눈이 돌아 움직일 수 없다 (혀도 내밀 수 없다).', 7);
           break;
         case 'bonk': FX.debris(e.x, e.y, '#7d7468', 5, 0.8); break;
         case 'plip': A.play('plip'); FX.ripple(e.x, 0.4); break;
-        case 'drip': onceHint('drip', 'しずくぐもの しずくに あたると 目が回る。玉を あてれば たおせる。', 7); break;
-        case 'mud': onceHint('mud', 'どろむしが すきまを どろで ふさいだ。玉を あてれば たおせる。', 7); A.play('mud'); FX.debris(e.x, e.y, R.PAL[layer].mud, 5, 0.5); FX.text(e.x, e.y, 'どろっ', { size: 13, color: '#e0c0a0', life: 0.7 }); break;
-        case 'regrow': A.play('regrow'); FX.sparkle(e.x, e.y, 8, '#fff', 80); FX.text(e.x, e.y - 12, 'はりなおした！', { size: 14, color: '#ffd0c0', life: 1 }); break;
+        case 'drip': onceHint('drip', '물방울거미의 물방울에 맞으면 눈이 돈다. 공을 맞히면 쓰러뜨릴 수 있다.', 7); break;
+        case 'mud': onceHint('mud', '진흙벌레가 틈을 진흙으로 막았다. 공을 맞히면 쓰러뜨릴 수 있다.', 7); A.play('mud'); FX.debris(e.x, e.y, R.PAL[layer].mud, 5, 0.5); FX.text(e.x, e.y, '질척', { size: 13, color: '#e0c0a0', life: 0.7 }); break;
+        case 'regrow': A.play('regrow'); FX.sparkle(e.x, e.y, 8, '#fff', 80); FX.text(e.x, e.y - 12, '다시 쳤다!', { size: 14, color: '#ffd0c0', life: 1 }); break;
         case 'rootgrow': A.play('mud'); FX.debris(e.x, e.y, R.PAL[layer].root, 3, 0.4); break;
         case 'ghit': A.play('ghit'); FX.sparkle(e.x, e.y, 4, '#fff', 60); break;
         case 'gtele': A.play('gtele'); break;
@@ -315,17 +315,17 @@
           A.play('gdown');
           FX.shake = 16; FX.flash = 0.6; FX.flashColor = '#ffffff';
           G.hitstop = Math.max(G.hitstop, 0.14);
-          FX.text(320, 260, 'やった！', { size: 44, color: '#fff6c8', life: 2.2, vy: -20 });
-          setCtxHint('あいた ふたの あなへ 玉を とおそう。', 8);
+          FX.text(320, 260, '해냈다!', { size: 44, color: '#fff6c8', life: 2.2, vy: -20 });
+          setCtxHint('열린 뚜껑의 구멍으로 공을 통과시키자.', 8);
           break;
         case 'marbles': A.play('marbles'); FX.sparkle(e.x, e.y, 8, '#bfefff', 120); break;
         case 'thud': A.play('thud'); FX.shake = Math.max(FX.shake, 4); FX.splash(e.x, 6, null, 0.6); break;
         case 'clonk': A.play('clonk'); break;
         case 'pop': A.play('pop'); FX.sparkle(e.x, e.y, 6, '#fff', 90); break;
-        case 'rumble': A.play('rumble'); FX.shake = Math.max(FX.shake, 3); onceHint('rumble', 'ゆれると 天井から 石が おちてくる。水面の あかい しるしの 上から はなれよう。', 7); break;
+        case 'rumble': A.play('rumble'); FX.shake = Math.max(FX.shake, 3); onceHint('rumble', '흔들리면 천장에서 돌이 떨어진다. 수면의 붉은 표시 위에서 벗어나자.', 7); break;
         case 'bucket': A.play('gtele'); break;
         case 'spit_web': case 'pop_cork': A.play('pop'); break;
-        case 'webbed': A.play('stun'); onceHint('web', 'くもの糸に からまると、しばらく ゆっくりしか うごけない。糸の玉は 玉で われる。', 7); break;
+        case 'webbed': A.play('stun'); onceHint('web', '거미줄에 얽히면 한동안 느리게만 움직일 수 있다. 실 뭉치는 공으로 깨진다.', 7); break;
         case 'fade': FX.sparkle(e.x, e.y, 5, '#bfefff', 50); break;
         case 'bump': {
           A.play('bump');
@@ -344,7 +344,7 @@
     A.play('momup', { lv });
     G.momFlash = 1;
     const f = G.w.frog;
-    FX.text(S.clamp(f.x, 120, 520), PAD_Y - 60, lv >= 2 ? 'はずみ MAX！ つらぬく' : 'はずみ！ ちから 2ばい', { size: lv >= 2 ? 20 : 17, color: lv >= 2 ? '#ffb070' : '#ffe680', life: 1.3 });
+    FX.text(S.clamp(f.x, 120, 520), PAD_Y - 60, lv >= 2 ? '탄력 MAX! 관통' : '탄력! 힘 2배', { size: lv >= 2 ? 20 : 17, color: lv >= 2 ? '#ffb070' : '#ffe680', life: 1.3 });
   }
 
   function setCtxHint(text, sec) { G.ctxHint = { text, t: sec }; }
@@ -490,7 +490,7 @@
     ctx.fillStyle = 'rgba(255,255,255,0.75)';
     ctx.beginPath(); ctx.ellipse(70, 50, 22, 8, 0, 0, 7); ctx.ellipse(88, 46, 14, 9, 0, 0, 7); ctx.ellipse(240, 70, 18, 6, 0, 0, 7); ctx.fill();
     ctx.fillStyle = '#5a9a4a'; ctx.fillRect(24, top - 8, 272, 8);
-    textOutline('そこから、そら', cx, 54, 24, '#ffffff', 'center', FONT_SOFT, 5);
+    textOutline('거기서, 하늘로', cx, 54, 24, '#ffffff', 'center', FONT_SOFT, 5);
     // 地層
     const h = (bot - top) / CH.length;
     for (let L = 0; L < 5; L++) {
@@ -499,7 +499,7 @@
       ctx.fillStyle = known ? R.shade(R.PAL[L].soil, -0.35) : '#141414';
       ctx.fillRect(24, y0, 272, y1 - y0);
       ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(24, y0, 272, 2);
-      text(known ? LAYERS[L].name : '？？？', 34, (y0 + y1) / 2 + 5, 14, known ? R.PAL[L].ink : 'rgba(255,255,255,0.35)', 'left', FONT_SOFT);
+      text(known ? LAYERS[L].name : '???', 34, (y0 + y1) / 2 + 5, 14, known ? R.PAL[L].ink : 'rgba(255,255,255,0.35)', 'left', FONT_SOFT);
       text(LAYER_NUM[L], 286, (y0 + y1) / 2 + 5, 12, 'rgba(255,255,255,0.45)', 'right');
     }
     // 井戸
@@ -522,15 +522,15 @@
     if (w) {
       const mom = w.mom, lv = w.momLevel();
       const y = 668;
-      text('はずみ', 34, y + 6, 15, P.ink, 'left', FONT_SOFT);
+      text('탄력', 34, y + 6, 15, P.ink, 'left', FONT_SOFT);
       for (let k = 0; k < S.MOM_LV2; k++) {
         const on = k < mom;
         ctx.fillStyle = on ? (k >= S.MOM_LV1 ? '#ff9a4a' : '#ffe06a') : 'rgba(255,255,255,0.15)';
         ctx.beginPath(); ctx.arc(100 + k * 22, y, 7 + (on && G.momFlash > 0 ? G.momFlash * 3 : 0), 0, 7); ctx.fill();
       }
-      const lbl = lv >= 2 ? 'つらぬく' : lv >= 1 ? 'ちから 2ばい' : '';
+      const lbl = lv >= 2 ? '관통' : lv >= 1 ? '힘 2배' : '';
       if (lbl) text(lbl, 286, y + 6, 14, lv >= 2 ? '#ffb070' : '#ffe680', 'right', FONT_SOFT);
-      text('はねかえす・くわえるで たまる。おとすと 0', 34, y + 32, 12, 'rgba(255,255,255,0.45)');
+      text('튕겨내기·물기로 쌓인다. 떨어뜨리면 0', 34, y + 32, 12, 'rgba(255,255,255,0.45)');
     }
   }
 
@@ -544,7 +544,7 @@
     // おとしもの
     const ids = ITEMS.map((it, i) => i).filter((i) => ITEMS[i].layer === ch.layer);
     const got = ids.filter((i) => save.found.indexOf(i) >= 0).length;
-    text('おとしもの', x0, 116, 16, P.ink, 'left', FONT_SOFT);
+    text('잃어버린 물건', x0, 116, 16, P.ink, 'left', FONT_SOFT);
     text(got + ' / ' + ids.length, x0 + wd, 116, 15, 'rgba(255,255,255,0.6)', 'right');
     ids.forEach((id, k) => {
       const cx = x0 + (k % 2) * (wd / 2), cy = 128 + Math.floor(k / 2) * 98;
@@ -567,27 +567,27 @@
     ctx.save(); ctx.translate(x0 + 24, gy + 31); ctx.fillStyle = P.ore;
     ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(9, 0); ctx.lineTo(0, 14); ctx.lineTo(-9, 0); ctx.closePath(); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.beginPath(); ctx.moveTo(0, -14); ctx.lineTo(4, -2); ctx.lineTo(0, 0); ctx.closePath(); ctx.fill(); ctx.restore();
-    text('きらら（この へやの とくてん）', x0 + 44, gy + 24, 13, 'rgba(255,255,255,0.6)', 'left', FONT_SOFT);
+    text('반짝이 (이 방의 득점)', x0 + 44, gy + 24, 13, 'rgba(255,255,255,0.6)', 'left', FONT_SOFT);
     const gp = 1 + (G.gemPop || 0) * 0.18;
     ctx.save(); ctx.translate(x0 + 44, gy + 52); ctx.scale(gp, gp);
     text(String(Math.round(G.shownGems)), 0, 0, 24, G.gemPop > 0.3 ? '#fff6c8' : '#fff', 'left');
     ctx.restore();
     const best = save.best[ch.id];
-    if (best) text('これまでの さいこう ' + best, x0 + wd - 10, gy + 50, 13, 'rgba(255,255,255,0.5)', 'right');
+    if (best) text('지금까지의 최고 ' + best, x0 + wd - 10, gy + 50, 13, 'rgba(255,255,255,0.5)', 'right');
     // ヒント
     const hy = 418;
     ctx.fillStyle = 'rgba(255,255,255,0.06)'; R.rr(ctx, x0, hy, wd, 170, 12); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5; ctx.stroke();
-    text('ヒント', x0 + 14, hy + 26, 14, P.accent, 'left', FONT_SOFT);
+    text('힌트', x0 + 14, hy + 26, 14, P.accent, 'left', FONT_SOFT);
     ctx.font = '15px ' + FONT_SOFT; ctx.fillStyle = P.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     R.wrapText(ctx, currentHint(), x0 + 14, hy + 54, wd - 28, 23);
     // 操作
     const cy = 612;
     const lines = inp.mode === 'keys'
-      ? ['← → … うごく。くわえたら ねらう', 'スペース 長押し … くわえる、はなすと はく', 'Esc … メニュー　M … 音']
-      : ['マウス … うごく。くわえたら ねらうだけ', 'ボタン長押し … くわえる、はなすと はく', 'Esc … メニュー　M … 音'];
+      ? ['← → … 이동. 물면 겨냥', '스페이스 길게 … 물기, 놓으면 뱉기', 'Esc … 메뉴　M … 소리']
+      : ['마우스 … 이동. 물면 겨냥만', '버튼 길게 … 물기, 놓으면 뱉기', 'Esc … 메뉴　M … 소리'];
     lines.forEach((l, k) => text(l, x0, cy + k * 21, 13, 'rgba(255,255,255,0.55)', 'left'));
-    if (save.muted) text('音：なし（M）', x0 + wd, 40, 13, '#ffb0a0', 'right');
+    if (save.muted) text('소리: 꺼짐 (M)', x0 + wd, 40, 13, '#ffb0a0', 'right');
   }
 
   function itemsLeft(w) { return (CH[G.idx].items || []).filter((id) => w.found.indexOf(id) < 0).length; }
@@ -600,9 +600,9 @@
     if (w.lidOpen) {
       const ch = CH[G.idx];
       const left = (ch.items || []).filter((id) => w.found.indexOf(id) < 0).length;
-      return 'ふたが あいた！ あなへ 玉を とおすと、上の へやへ のぼれる。' + (left ? '\nこの へやには、まだ おとしものが ' + left + 'こ ある。' : '');
+      return '뚜껑이 열렸다! 구멍으로 공을 통과시키면 위의 방으로 올라갈 수 있다.' + (left ? '\n이 방에는 아직 잃어버린 물건이 ' + left + '개 있다.' : '');
     }
-    if (b.state === 'held' && G.idx === 0 && G.enterT < 30) return inp.mode === 'keys' ? '← → で ねらって、\nスペースで はきだす。\nひかる かたまりは、まるごと おちる。' : 'マウスで ねらって、\nクリックで はきだす。\nひかる かたまりは、まるごと おちる。';
+    if (b.state === 'held' && G.idx === 0 && G.enterT < 30) return inp.mode === 'keys' ? '← → 로 겨냥하고,\n스페이스로 뱉는다.\n빛나는 덩어리는 통째로 떨어진다.' : '마우스로 겨냥하고,\n클릭으로 뱉는다.\n빛나는 덩어리는 통째로 떨어진다.';
     return CH[G.idx].hint;
   }
 
@@ -698,7 +698,7 @@
       ctx.moveTo(ax + Math.cos(a) * 8, ay + Math.sin(a) * 8); ctx.lineTo(ax + Math.cos(a + 2.4) * 8, ay + Math.sin(a + 2.4) * 8); ctx.lineTo(ax + Math.cos(a - 2.4) * 8, ay + Math.sin(a - 2.4) * 8); ctx.closePath(); ctx.fill();
       if (G.enterT > 0.5 && G.enterT < 60 && G.idx <= 1) {
         const pulse = 0.6 + 0.4 * Math.sin(t * 4);
-        textOutline(inp.mode === 'keys' ? 'スペースで はきだす' : 'クリックで はきだす', fx, PAD_Y - 70, 16, 'rgba(255,255,255,' + pulse + ')', 'center', FONT_SOFT, 4);
+        textOutline(inp.mode === 'keys' ? '스페이스로 뱉기' : '클릭으로 뱉기', fx, PAD_Y - 70, 16, 'rgba(255,255,255,' + pulse + ')', 'center', FONT_SOFT, 4);
       }
     }
   }
@@ -708,7 +708,7 @@
     const left = itemsLeft(w);
     const k = Math.min(1, (w.lidOpenT || 0) * 2);
     const x = FX0 + S.clamp(w.lidX || 320, 110, 530), y = 58 + Math.sin(t * 3) * 2;
-    const label = left ? 'おとしもの まだ ' + left + 'こ' : '↑ ここから のぼれる';
+    const label = left ? '잃어버린 물건 아직 ' + left + '개' : '↑ 여기서 올라갈 수 있다';
     ctx.globalAlpha = k;
     ctx.font = '15px ' + FONT_SOFT;
     const tw = ctx.measureText(label).width + 24;
@@ -727,9 +727,9 @@
     ctx.fillStyle = 'rgba(10,20,30,0.82)'; R.rr(ctx, x, y, wd, h, 16); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 2; ctx.stroke();
     text(G.result.id + '　' + G.result.name, x + wd / 2, y + 40, 22, '#fff', 'center', FONT_SOFT);
-    text('きらら　' + G.result.gems, x + wd / 2, y + 82, 20, R.PAL[G.prevLayer || 0].ore, 'center', FONT_SOFT);
-    if (G.result.total) text('おとしもの　' + G.result.got + ' / ' + G.result.total, x + wd / 2, y + 118, 18, G.result.got === G.result.total ? '#fff2b0' : '#ddd', 'center', FONT_SOFT);
-    if (left) text('のこりは「へやを えらぶ」から さがしに こられる', x + wd / 2, y + 154, 14, 'rgba(255,255,255,0.75)', 'center', FONT_SOFT);
+    text('반짝이　' + G.result.gems, x + wd / 2, y + 82, 20, R.PAL[G.prevLayer || 0].ore, 'center', FONT_SOFT);
+    if (G.result.total) text('잃어버린 물건　' + G.result.got + ' / ' + G.result.total, x + wd / 2, y + 118, 18, G.result.got === G.result.total ? '#fff2b0' : '#ddd', 'center', FONT_SOFT);
+    if (left) text('나머지는 「방 선택」에서 찾으러 올 수 있다', x + wd / 2, y + 154, 14, 'rgba(255,255,255,0.75)', 'center', FONT_SOFT);
     ctx.globalAlpha = 1;
   }
 
@@ -754,12 +754,12 @@
     const y = 96;
     ctx.fillStyle = '#faf4e2'; R.rr(ctx, x, y, wd, h, 14); ctx.fill();
     ctx.strokeStyle = '#c8a860'; ctx.lineWidth = 3; ctx.stroke();
-    text('みつけた！', x + 16, y + 28, 15, '#b07a2a', 'left', FONT_SOFT);
+    text('찾았다!', x + 16, y + 28, 15, '#b07a2a', 'left', FONT_SOFT);
     const pop = T0.t < 0.25 ? 0.6 + T0.t / 0.25 * 0.4 : 1;
     R.drawItem(ctx, T0.id, x + 52, y + 78, 64 * pop, G.t);
     ctx.font = '19px ' + FONT_SOFT; ctx.fillStyle = '#2a2418'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
     R.wrapText(ctx, it.name, x + 96, y + 70, wd - 106, 22);
-    text('ほんとうは：' + it.real, x + 96, y + 118, 13, '#7a6a4a', 'left');
+    text('사실은: ' + it.real, x + 96, y + 118, 13, '#7a6a4a', 'left');
     ctx.font = '15px ' + FONT_SOFT; ctx.fillStyle = '#3a3226';
     if (it.letter) {
       ctx.fillStyle = '#fffdf6'; R.rr(ctx, x + 14, y + 134, wd - 28, 150, 8); ctx.fill();
@@ -774,23 +774,23 @@
 
   function drawPause() {
     ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(0, 0, W, H);
-    textOutline('ひとやすみ', W / 2, 150, 40, '#fff', 'center', FONT_SOFT, 6);
+    textOutline('잠깐 쉬기', W / 2, 150, 40, '#fff', 'center', FONT_SOFT, 6);
     const bx = W / 2 - 150;
-    button('つづける', bx, 200, 300, 54, () => closePause());
-    button('この へやを やりなおす', bx, 266, 300, 54, () => startChamber(G.idx));
-    button('へやを えらぶ', bx, 332, 300, 54, () => goSelect());
-    button('タイトルへ', bx, 398, 300, 54, () => goTitle());
+    button('계속하기', bx, 200, 300, 54, () => closePause());
+    button('이 방 다시 하기', bx, 266, 300, 54, () => startChamber(G.idx));
+    button('방 선택', bx, 332, 300, 54, () => goSelect());
+    button('타이틀로', bx, 398, 300, 54, () => goTitle());
     drawVolume(W / 2 - 150, 480);
-    text('Esc でも もどれます', W / 2, 600, 14, 'rgba(255,255,255,0.6)', 'center');
+    text('Esc로도 돌아갈 수 있습니다', W / 2, 600, 14, 'rgba(255,255,255,0.6)', 'center');
   }
 
   function drawVolume(x, y) {
-    text('音の 大きさ', x, y + 22, 17, '#fff', 'left', FONT_SOFT);
+    text('소리 크기', x, y + 22, 17, '#fff', 'left', FONT_SOFT);
     button('−', x + 120, y, 44, 36, () => { save.vol = Math.max(0, Math.round((save.vol - 0.1) * 10) / 10); A.setVol(save.vol); writeSave(); A.play('ui'); }, { size: 22 });
-    const pct = save.muted ? 'なし' : Math.round(save.vol * 100) + '%';
+    const pct = save.muted ? '없음' : Math.round(save.vol * 100) + '%';
     text(pct, x + 200, y + 24, 17, '#fff', 'center');
-    button('＋', x + 236, y, 44, 36, () => { save.vol = Math.min(1, Math.round((save.vol + 0.1) * 10) / 10); if (save.muted) { save.muted = false; A.setMuted(false); } A.setVol(save.vol); writeSave(); A.play('ui'); }, { size: 22 });
-    button(save.muted ? '音を だす（M）' : '音を けす（M）', x + 120, y + 46, 160, 34, () => toggleMute(), { size: 14 });
+    button('+', x + 236, y, 44, 36, () => { save.vol = Math.min(1, Math.round((save.vol + 0.1) * 10) / 10); if (save.muted) { save.muted = false; A.setMuted(false); } A.setVol(save.vol); writeSave(); A.play('ui'); }, { size: 22 });
+    button(save.muted ? '소리 켜기 (M)' : '소리 끄기 (M)', x + 120, y + 46, 160, 34, () => toggleMute(), { size: 14 });
   }
 
   // ---------------------------------------------------------------- タイトル
@@ -844,29 +844,29 @@
     const t = G.t;
     drawWellScene(0, t);
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(FX0, 0, 640, H);
-    textOutline('そこから、そら', W / 2, 250, 64, '#ffffff', 'center', FONT_SOFT, 8);
-    textOutline('井戸のカエルと 五つの層', W / 2, 306, 22, '#cfe8ff', 'center', FONT_SOFT, 5);
+    textOutline('거기서, 하늘로', W / 2, 250, 64, '#ffffff', 'center', FONT_SOFT, 8);
+    textOutline('우물 개구리와 다섯 개의 층', W / 2, 306, 22, '#cfe8ff', 'center', FONT_SOFT, 5);
     const has = save.reached > 0 || Object.keys(save.cleared).length > 0;
     const bx = W / 2 - 140;
     let y = 352;
     if (has) {
-      button('つづきから', bx, y, 280, 52, () => startChamber(Math.min(save.cur, CH.length - 1), true), { sub: CH[Math.min(save.cur, CH.length - 1)].id + '　' + CH[Math.min(save.cur, CH.length - 1)].name });
+      button('이어하기', bx, y, 280, 52, () => startChamber(Math.min(save.cur, CH.length - 1), true), { sub: CH[Math.min(save.cur, CH.length - 1)].id + '　' + CH[Math.min(save.cur, CH.length - 1)].name });
       y += 62;
-      button('はじめから', bx, y, 280, 46, () => startIntro());
+      button('처음부터', bx, y, 280, 46, () => startIntro());
       y += 56;
-      button('へやを えらぶ', bx, y, 280, 46, () => goSelect());
+      button('방 선택', bx, y, 280, 46, () => goSelect());
       y += 56;
     } else {
-      button('はじめる', bx, y, 280, 56, () => startIntro(), { size: 24 });
+      button('시작하기', bx, y, 280, 56, () => startIntro(), { size: 24 });
       y += 70;
     }
     drawVolume(W / 2 - 150, y + 6);
-    text('マウス（または ← → と スペース）で あそびます。音が でます。', W / 2, 690, 14, 'rgba(255,255,255,0.7)', 'center');
+    text('마우스(또는 ← → 와 스페이스)로 플레이합니다. 소리가 납니다.', W / 2, 690, 14, 'rgba(255,255,255,0.7)', 'center');
     // 左右の 説明
     ctx.font = '15px ' + FONT_SOFT; ctx.fillStyle = 'rgba(255,255,255,0.8)'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-    R.wrapText(ctx, '玉を はねかえして、頭の上の 岩を くずそう。\n\nささえを なくした 岩は、かたまりごと おちる。', 30, 130, 260, 24);
-    R.wrapText(ctx, '石の なかには、むかしの だれかの おとしもの。\n\nいちばん 上の ふたを あければ、そらが 見える… はず。', FX0 + 662, 130, 260, 24);
-    if (save.ended) text('そらを 見た回数：' + save.ended, W - 30, 40, 14, '#fff6c8', 'right', FONT_SOFT);
+    R.wrapText(ctx, '공을 튕겨서 머리 위의 바위를 무너뜨리자.\n\n받침을 잃은 바위는 덩어리째 떨어진다.', 30, 130, 260, 24);
+    R.wrapText(ctx, '돌 속에는 옛날 누군가가 잃어버린 물건.\n\n맨 위의 뚜껑을 열면 하늘이 보일… 텐데.', FX0 + 662, 130, 260, 24);
+    if (save.ended) text('하늘을 본 횟수: ' + save.ended, W - 30, 40, 14, '#fff6c8', 'right', FONT_SOFT);
   }
 
   function drawIntro() {
@@ -879,7 +879,7 @@
     ctx.font = '25px ' + FONT_SOFT; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     s.split('\n').forEach((l, k) => { ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(0,0,0,0.6)'; ctx.strokeText(l, W / 2, 290 + k * 44); ctx.fillText(l, W / 2, 290 + k * 44); });
     ctx.globalAlpha = 1;
-    text('クリックで つぎへ（Esc で とばす）', W / 2, 560, 15, 'rgba(255,255,255,' + (0.4 + 0.3 * Math.sin(t * 3)) + ')', 'center');
+    text('클릭으로 다음으로 (Esc로 건너뛰기)', W / 2, 560, 15, 'rgba(255,255,255,' + (0.4 + 0.3 * Math.sin(t * 3)) + ')', 'center');
     for (let k = 0; k < INTRO.length; k++) { ctx.fillStyle = k <= G.introStep ? '#fff' : 'rgba(255,255,255,0.25)'; ctx.beginPath(); ctx.arc(W / 2 - 20 + k * 20, 590, 4, 0, 7); ctx.fill(); }
   }
 
@@ -887,22 +887,22 @@
   function drawSelect() {
     const t = G.t;
     ctx.fillStyle = '#0b1118'; ctx.fillRect(0, 0, W, H);
-    textOutline('へやを えらぶ', W / 2, 44, 30, '#fff', 'center', FONT_SOFT, 5);
+    textOutline('방 선택', W / 2, 44, 30, '#fff', 'center', FONT_SOFT, 5);
     const total = save.found.length;
-    text('みつけた おとしもの　' + total + ' / ' + ITEMS.length, W / 2, 84, 16, '#fff6c8', 'center', FONT_SOFT);
+    text('찾은 잃어버린 물건　' + total + ' / ' + ITEMS.length, W / 2, 84, 16, '#fff6c8', 'center', FONT_SOFT);
     for (let L = 4; L >= 0; L--) {
       const y = 104 + (4 - L) * 112;
       const known = save.reached >= L * 3;
       ctx.fillStyle = known ? R.shade(R.PAL[L].soil, -0.45) : '#151515';
       R.rr(ctx, 40, y, W - 80, 104, 12); ctx.fill();
       text(LAYER_NUM[L], 60, y + 34, 14, 'rgba(255,255,255,0.6)', 'left', FONT_SOFT);
-      text(known ? LAYERS[L].name : '？？？', 60, y + 64, 22, known ? '#fff' : 'rgba(255,255,255,0.4)', 'left', FONT_SOFT);
+      text(known ? LAYERS[L].name : '???', 60, y + 64, 22, known ? '#fff' : 'rgba(255,255,255,0.4)', 'left', FONT_SOFT);
       for (let k = 0; k < 3; k++) {
         const i = L * 3 + k, ch = CH[i];
         const open = i <= save.reached;
         const bx = 250 + k * 236;
-        const lbl = open ? ch.id + '　' + ch.name : ch.id + '　？？？';
-        const sub = open ? (save.cleared[ch.id] ? 'きらら さいこう ' + (save.best[ch.id] || 0) : 'まだ ぬけていない') : '';
+        const lbl = open ? ch.id + '　' + ch.name : ch.id + '　???';
+        const sub = open ? (save.cleared[ch.id] ? '반짝이 최고 ' + (save.best[ch.id] || 0) : '아직 빠져나가지 못했다') : '';
         button(lbl, bx, y + 14, 222, 76, () => startChamber(i, true), { disabled: !open, size: 17, sub });
       }
       // この層の おとしもの
@@ -913,7 +913,7 @@
         else R.itemSilhouette(ctx, ix, iy, 40);
       });
     }
-    button('もどる（Esc）', W / 2 - 110, 670, 220, 40, () => goTitle(), { size: 16 });
+    button('돌아가기 (Esc)', W / 2 - 110, 670, 220, 40, () => goTitle(), { size: 16 });
   }
 
   // ---------------------------------------------------------------- 結末
@@ -996,10 +996,10 @@
     ctx.restore();
     // ことば
     const lines = [
-      [2.0, 'そらは、あおかった。'],
-      [4.2, 'ひろくて、ひろくて、どこまでも あおかった。'],
-      [6.4, save.found.indexOf(18) >= 0 ? 'てがみに かいてあった とおりだ。' : 'こんなに ひろいなんて、しらなかった。'],
-      [8.6, 'とおくに、そらより こい あおが 見える。あれは なんだろう。']
+      [2.0, '하늘은 파랬다.'],
+      [4.2, '넓고, 넓고, 끝없이 파랬다.'],
+      [6.4, save.found.indexOf(18) >= 0 ? '편지에 적혀 있던 그대로다.' : '이렇게 넓은 줄은 몰랐다.'],
+      [8.6, '멀리 하늘보다 짙은 파랑이 보인다. 저건 뭘까.']
     ];
     // いちばん新しい1行を表示（入れかわる）
     let cur = null;
@@ -1016,8 +1016,8 @@
       const a = Math.min(1, (e - 14) * 1.5);
       ctx.globalAlpha = a;
       ctx.fillStyle = 'rgba(10,20,35,0.78)'; R.rr(ctx, 120, 60, W - 240, 470, 18); ctx.fill();
-      textOutline('おしまい', W / 2, 100, 34, '#fff6c8', 'center', FONT_SOFT, 6);
-      text('いどの なかで みつけた もの　' + save.found.length + ' / ' + ITEMS.length, W / 2, 142, 18, '#fff', 'center', FONT_SOFT);
+      textOutline('끝', W / 2, 100, 34, '#fff6c8', 'center', FONT_SOFT, 6);
+      text('우물 속에서 찾은 것　' + save.found.length + ' / ' + ITEMS.length, W / 2, 142, 18, '#fff', 'center', FONT_SOFT);
       ITEMS.forEach((it, i) => {
         const cx = 200 + (i % 10) * 98, cy = 210 + Math.floor(i / 10) * 140;
         const has = save.found.indexOf(i) >= 0;
@@ -1028,15 +1028,15 @@
         } else R.itemSilhouette(ctx, cx, cy, 56);
       });
       const gemSum = CH.reduce((acc, c) => acc + (save.best[c.id] || 0), 0);
-      text('きらら（各へやの さいこうの 合計）　' + gemSum, W / 2, 446, 15, 'rgba(255,240,190,0.85)', 'center', FONT_SOFT);
-      text(save.found.length >= ITEMS.length ? 'ぜんぶ みつけた！ ありがとう。' : 'のこりの おとしものは「へやを えらぶ」から さがせます。', W / 2, 482, 16, 'rgba(255,255,255,0.8)', 'center', FONT_SOFT);
+      text('반짝이 (각 방 최고 기록의 합계)　' + gemSum, W / 2, 446, 15, 'rgba(255,240,190,0.85)', 'center', FONT_SOFT);
+      text(save.found.length >= ITEMS.length ? '전부 찾았다! 고마워.' : '남은 잃어버린 물건은 「방 선택」에서 찾을 수 있습니다.', W / 2, 482, 16, 'rgba(255,255,255,0.8)', 'center', FONT_SOFT);
       ctx.globalAlpha = 1;
       if (e > 15) {
-        button('へやを えらぶ', W / 2 - 250, 548, 230, 48, () => goSelect());
-        button('タイトルへ', W / 2 + 20, 548, 230, 48, () => goTitle());
+        button('방 선택', W / 2 - 250, 548, 230, 48, () => goSelect());
+        button('타이틀로', W / 2 + 20, 548, 230, 48, () => goTitle());
       }
     } else if (e > 2) {
-      text('クリックで はやおくり', W - 20, H - 16, 13, 'rgba(0,0,0,0.4)', 'right');
+      text('클릭으로 빨리 감기', W - 20, H - 16, 13, 'rgba(0,0,0,0.4)', 'right');
     }
     if (e < 1.2) { ctx.fillStyle = 'rgba(255,255,255,' + (1 - e / 1.2) + ')'; ctx.fillRect(0, 0, W, H); }
   }

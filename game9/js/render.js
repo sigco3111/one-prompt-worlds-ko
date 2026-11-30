@@ -6,8 +6,8 @@
   const S = root.SKS;
   const { CELL, COLS, ROWS, PAD_Y, WATER_Y, BALL_R, T, MAT } = S;
   const FX0 = 320;                       // 井戸の断面の左はし（画面座標）
-  const FONT = '"BIZ UDPGothic","Yu Gothic UI","Yu Gothic","Meiryo","Hiragino Kaku Gothic ProN",sans-serif';
-  const FONT_SOFT = '"UD デジタル 教科書体 NK-R","UD Digi Kyokasho NK-R","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif';
+  const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","BIZ UDPGothic","Yu Gothic UI","Yu Gothic","Meiryo","Hiragino Kaku Gothic ProN",sans-serif';
+  const FONT_SOFT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","UD デジタル 教科書体 NK-R","UD Digi Kyokasho NK-R","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif';
 
   // 層ごとの色
   const PAL = [
@@ -982,8 +982,8 @@
         const n = ai.falling.length;
         ctx.font = 'bold 17px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         const lx = ox + sx / n, ly = oy + sy / n;
-        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; ctx.strokeText('がらっ ×' + n, lx, ly);
-        ctx.fillStyle = '#fff2b0'; ctx.fillText('がらっ ×' + n, lx, ly);
+        ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,0.7)'; ctx.strokeText('우르르 ×' + n, lx, ly);
+        ctx.fillStyle = '#fff2b0'; ctx.fillText('우르르 ×' + n, lx, ly);
       }
     }
     // 点線
@@ -1185,18 +1185,21 @@
     ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.arc(x, y, s * 0.4, 0, 7); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = 'rgba(255,255,255,0.25)'; ctx.font = 'bold ' + Math.round(s * 0.45) + 'px ' + FONT;
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('？', x, y + 1);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', x, y + 1);
   }
 
   // 折り返しのある文字
-  const KINSOKU = '。、，．」』）！？…ーぁぃぅぇぉっゃゅょ）';
+  const KINSOKU = '.,)!?」』）…';
   function wrapText(ctx, text, x, y, maxW, lh) {
     const lines = [];
     for (const para of String(text).split('\n')) {
       let line = '';
       for (const ch of para) {
-        // 「。」「、」などは 行の頭に来ないよう、前の行に ぶらさげる
-        if (ctx.measureText(line + ch).width > maxW && line && KINSOKU.indexOf(ch) < 0) { lines.push(line); line = ch; }
+        if (ctx.measureText(line + ch).width > maxW && line && ch !== ' ' && KINSOKU.indexOf(ch) < 0) {
+          const sp = line.lastIndexOf(' ');
+          if (sp > 0) { lines.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; }
+          else { lines.push(line); line = ch; }
+        }
         else line += ch;
       }
       lines.push(line);
