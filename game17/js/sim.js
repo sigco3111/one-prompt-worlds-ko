@@ -26,50 +26,50 @@
   // リールは左から「源（なにで）」「形（どう撃つ）」「力（何倍）」「力」「響（どこへ）」。
   // 横一行がそのまま一つの呪文になり、その行の道へ放たれる。
   Z.ROLE = {
-    src: { name: '源', sub: 'なにで' },
-    shape: { name: '形', sub: 'どう撃つ' },
-    pow: { name: '力', sub: '何倍' },
-    echo: { name: '響', sub: 'どこへも' },
+    src: { name: '근원', sub: '무엇으로' },
+    shape: { name: '형태', sub: '어떻게 쏠지' },
+    pow: { name: '힘', sub: '몇 배' },
+    echo: { name: '울림', sub: '어디로도' },
   };
   Z.REEL_ROLES = ['src', 'shape', 'pow', 'pow', 'echo'];
 
   Z.W = {
     // 源：呪文の素の力
-    sword: { role: 'src', name: '剣', glyph: '剣', base: [2, 4, 6], desc: '鋼の力。素直で、どこにでも効く。' },
-    fire: { role: 'src', name: '炎', glyph: '炎', base: [3, 5, 8], desc: 'いちばん強い力。' },
-    ice: { role: 'src', name: '氷', glyph: '氷', base: [2, 3, 5], freeze: true, desc: '当てた魔物を凍らせる（次の手番は動かない）。凍った砦は、次の手番に魔物を出さない。' },
-    bolt: { role: 'src', name: '雷', glyph: '雷', base: [2, 4, 6], noShield: true, desc: '盾をすり抜ける（盾兵にも半分にされない）。' },
-    light: { role: 'src', name: '光', glyph: '光', base: [2, 3, 5], siege: 2, desc: '砦に2倍の力。' },
+    sword: { role: 'src', name: '검', glyph: '검', base: [2, 4, 6], desc: '강철의 힘. 솔직하고 어디에든 통한다.' },
+    fire: { role: 'src', name: '불꽃', glyph: '불', base: [3, 5, 8], desc: '가장 강한 힘.' },
+    ice: { role: 'src', name: '얼음', glyph: '얼', base: [2, 3, 5], freeze: true, desc: '맞힌 마물을 얼린다(다음 턴에는 움직이지 않는다). 언 성채는 다음 턴에 마물을 내보내지 않는다.' },
+    bolt: { role: 'src', name: '번개', glyph: '뇌', base: [2, 4, 6], noShield: true, desc: '방패를 빠져나간다(방패병에게도 절반이 되지 않는다).' },
+    light: { role: 'src', name: '빛', glyph: '빛', base: [2, 3, 5], siege: 2, desc: '성채에 2배의 힘.' },
     // 形：放ち方
-    gap: { role: 'shape', name: '空き', glyph: '', blank: true, desc: '形がないので、この行は呪文にならない。' },
-    point: { role: 'shape', name: '一点', glyph: '点', desc: 'いちばん手前の一体に、力の2倍。' },
-    lance: { role: 'shape', name: '貫く', glyph: '貫', desc: '道をまっすぐ貫く。倒した相手の体力ぶん力が減り、残りは奥へ。砦まで届く。' },
-    sweep: { role: 'shape', name: 'なぎ払い', glyph: '薙', desc: '三本の道それぞれの、いちばん手前に力そのまま。' },
-    burst: { role: 'shape', name: 'はじける', glyph: '爆', desc: '手前の一体と、そのまわり八方（となりの道も）に力そのまま。' },
-    storm: { role: 'shape', name: 'あらし', glyph: '嵐', desc: '戦場のすべて（砦も）に、力の半分。' },
+    gap: { role: 'shape', name: '빈칸', glyph: '', blank: true, desc: '형태가 없으므로 이 줄은 주문이 되지 않는다.' },
+    point: { role: 'shape', name: '한 점', glyph: '점', desc: '가장 앞의 한 마리에게 힘의 2배.' },
+    lance: { role: 'shape', name: '꿰뚫기', glyph: '관', desc: '길을 곧게 꿰뚫는다. 쓰러뜨린 상대의 체력만큼 힘이 줄고 나머지는 안쪽으로. 성채까지 닿는다.' },
+    sweep: { role: 'shape', name: '휩쓸기', glyph: '쓸', desc: '세 갈래 길 각각의 가장 앞에 힘 그대로.' },
+    burst: { role: 'shape', name: '폭발', glyph: '폭', desc: '앞의 한 마리와 그 주변 팔방(옆 길도)에 힘 그대로.' },
+    storm: { role: 'shape', name: '폭풍', glyph: '풍', desc: '전장 전체(성채도)에 힘의 절반.' },
     // 力：倍率と回数
-    p1: { role: 'pow', name: 'なし', glyph: '・', mul: 1, blank: true, desc: '何もしない。' },
-    x2: { role: 'pow', name: '二倍', glyph: '×2', mul: 2, desc: '力を2倍にする。' },
-    x3: { role: 'pow', name: '三倍', glyph: '×3', mul: 3, desc: '力を3倍にする。' },
-    twice: { role: 'pow', name: '二度', glyph: '再', mul: 1, casts: 1, desc: '同じ呪文をもう一度放つ。' },
+    p1: { role: 'pow', name: '없음', glyph: '・', mul: 1, blank: true, desc: '아무것도 하지 않는다.' },
+    x2: { role: 'pow', name: '두 배', glyph: '×2', mul: 2, desc: '힘을 2배로 한다.' },
+    x3: { role: 'pow', name: '세 배', glyph: '×3', mul: 3, desc: '힘을 3배로 한다.' },
+    twice: { role: 'pow', name: '두 번', glyph: '재', mul: 1, casts: 1, desc: '같은 주문을 한 번 더 쏜다.' },
     // 響：ほかの道へも
-    e0: { role: 'echo', name: 'なし', glyph: '・', dirs: [], blank: true, desc: '何もしない。' },
-    up: { role: 'echo', name: '上へ', glyph: '↑', dirs: [-1], desc: 'この行の呪文を、ひとつ上の道でも放つ。' },
-    down: { role: 'echo', name: '下へ', glyph: '↓', dirs: [1], desc: 'この行の呪文を、ひとつ下の道でも放つ。' },
-    all: { role: 'echo', name: '三道', glyph: '三', dirs: [-2, -1, 1, 2], desc: 'この行の呪文を、ほかの二本の道でも放つ。' },
+    e0: { role: 'echo', name: '없음', glyph: '・', dirs: [], blank: true, desc: '아무것도 하지 않는다.' },
+    up: { role: 'echo', name: '위로', glyph: '↑', dirs: [-1], desc: '이 줄의 주문을 한 칸 위의 길로도 쏜다.' },
+    down: { role: 'echo', name: '아래로', glyph: '↓', dirs: [1], desc: '이 줄의 주문을 한 칸 아래의 길로도 쏜다.' },
+    all: { role: 'echo', name: '세 갈래', glyph: '삼', dirs: [-2, -1, 1, 2], desc: '이 줄의 주문을 다른 두 길로도 쏜다.' },
   };
   Z.wd = (k, lv) => ({ k: k, lv: lv || 1 });
   Z.isUpgradable = w => Z.W[w.k].role === 'src' && w.lv < 3;
 
   // ---------- 魔王軍 ----------
   Z.EN = {
-    gob: { name: '小鬼', hp: 1, spd: 1, dmg: 1, gold: 1, desc: '一歩ずつ陣へ歩いてくる。' },
-    wolf: { name: '黒狼', hp: 2, spd: 2, dmg: 1, gold: 1, desc: '一度に二歩進む。凍らせると止まる。' },
-    shield: { name: '盾兵', hp: 4, spd: 1, dmg: 1, gold: 2, shield: true, desc: '大盾で「一点」「貫く」を半分に受ける。上やわきからの攻撃（なぎ払い・はじける・あらし）と雷には効かない。' },
-    archer: { name: '弓兵', hp: 2, spd: 1, dmg: 1, gold: 2, archer: 4, every: 2, desc: '道の中ほどで止まり、二手番ごとに陣へ矢を射る。' },
-    ogre: { name: '大鬼', hp: 12, spd: 1, dmg: 3, gold: 3, slow: true, desc: '体力が多い。二手番に一歩だけ進む。陣に着くと守りを3削る。' },
-    knight: { name: '黒騎士', hp: 18, spd: 1, dmg: 3, gold: 3, slow: true, shield: true, desc: '魔王の近衛。大盾を持ち、体力も多い。二手番に一歩。' },
-    dummy: { name: 'わら人形', hp: 1, spd: 0, dmg: 0, gold: 0, dummy: true, desc: '試し撃ちの的。' },
+    gob: { name: '꼬마 도깨비', hp: 1, spd: 1, dmg: 1, gold: 1, desc: '한 걸음씩 진으로 걸어온다.' },
+    wolf: { name: '검은 늑대', hp: 2, spd: 2, dmg: 1, gold: 1, desc: '한 번에 두 걸음 나아간다. 얼리면 멈춘다.' },
+    shield: { name: '방패병', hp: 4, spd: 1, dmg: 1, gold: 2, shield: true, desc: '큰 방패로 "한 점" "꿰뚫기"를 절반으로 받는다. 위나 옆에서의 공격(휩쓸기·폭발·폭풍)과 번개에는 통하지 않는다.' },
+    archer: { name: '궁병', hp: 2, spd: 1, dmg: 1, gold: 2, archer: 4, every: 2, desc: '길 중간에서 멈춰 두 턴마다 진에 화살을 쏜다.' },
+    ogre: { name: '큰 도깨비', hp: 12, spd: 1, dmg: 3, gold: 3, slow: true, desc: '체력이 많다. 두 턴에 한 걸음만 나아간다. 진에 닿으면 방어를 3 깎는다.' },
+    knight: { name: '흑기사', hp: 18, spd: 1, dmg: 3, gold: 3, slow: true, shield: true, desc: '마왕의 근위. 큰 방패를 들었고 체력도 많다. 두 턴에 한 걸음.' },
+    dummy: { name: '짚인형', hp: 1, spd: 0, dmg: 0, gold: 0, dummy: true, desc: '시험 사격의 표적.' },
   };
 
   // ---------- 戦いの定義 ----------
@@ -81,47 +81,47 @@
   const st = str => str.split(' ').map(x => [+x[0], +x[1], GL[x[2]]]);
   Z.STAGES = [
     {
-      id: 'watch', name: '国境の見張り砦', sub: 'はじめての砦。一行がひとつの呪文になり、その道へ飛ぶ。',
-      parts: [{ n: '北の物見', hp: 10 }, { n: '砦門', hp: 12 }, { n: '南の物見', hp: 10 }],
+      id: 'watch', name: '국경 감시 성채', sub: '첫 성채. 한 줄이 하나의 주문이 되어 그 길로 날아간다.',
+      parts: [{ n: '북쪽 망루', hp: 10 }, { n: '성채 문', hp: 12 }, { n: '남쪽 망루', hp: 10 }],
       start: st('04g 13g 25g'),
       spawn: [gar(3, 2, 'gg'), gar(2, 1, 'ggg'), gar(3, 3, 'gg')],
       script: 'watch',
     },
     {
-      id: 'river', name: '渡し場の砦', sub: '櫓の大矢が、数手番ごとに陣を撃つ。大盾の兵は正面からの「一点」「貫く」を半分に受ける。',
-      parts: [{ n: '北の櫓', hp: 14, shot: [5, 1] }, { n: '水門', hp: 20 }, { n: '南の櫓', hp: 14, shot: [5, 1] }],
+      id: 'river', name: '나루터 성채', sub: '망루의 대형 화살이 몇 턴마다 진을 쏜다. 큰 방패 병사는 정면의 "한 점" "꿰뚫기"를 절반으로 받는다.',
+      parts: [{ n: '북쪽 망루탑', hp: 14, shot: [5, 1] }, { n: '수문', hp: 20 }, { n: '남쪽 망루탑', hp: 14, shot: [5, 1] }],
       start: st('02g 04g 13s 23g 25g'),
       spawn: [gar(2, 1, 'ggsg'), gar(2, 2, 'sggs'), gar(2, 1, 'gsgg')],
       script: 'teach',
     },
     {
-      id: 'forest', hpMul: 1.3, name: '黒い森の砦', sub: '黒狼は一度に二歩。凍らせれば止まる。',
-      parts: [{ n: '北の見張り台', hp: 24, shot: [4, 1] }, { n: '丸太の門', hp: 34, shot: [5, 1] }, { n: '南の見張り台', hp: 24, shot: [4, 1] }],
+      id: 'forest', hpMul: 1.3, name: '검은 숲 성채', sub: '검은 늑대는 한 번에 두 걸음. 얼리면 멈춘다.',
+      parts: [{ n: '북쪽 감시대', hp: 24, shot: [4, 1] }, { n: '통나무 문', hp: 34, shot: [5, 1] }, { n: '남쪽 감시대', hp: 24, shot: [4, 1] }],
       start: st('03w 05g 14g 16s 22g 24w'),
       spawn: [gar(2, 1, 'wgwggwg'), gar(1, 1, 'gsgwgsgg'), gar(2, 2, 'gwgwggw')],
     },
     {
-      id: 'hill', hpMul: 1.8, name: '風の丘の砦', sub: '弓兵は道の中ほどで止まり、矢を射てくる。奥まで届く呪文で。',
-      parts: [{ n: '北の弓塔', hp: 54, shot: [4, 1] }, { n: '石の門', hp: 72, shot: [5, 1] }, { n: '南の弓塔', hp: 54, shot: [4, 1] }],
+      id: 'hill', hpMul: 1.8, name: '바람 언덕 성채', sub: '궁병은 길 중간에서 멈춰 화살을 쏜다. 안쪽까지 닿는 주문으로.',
+      parts: [{ n: '북쪽 궁탑', hp: 54, shot: [4, 1] }, { n: '돌 문', hp: 72, shot: [5, 1] }, { n: '남쪽 궁탑', hp: 54, shot: [4, 1] }],
       start: st('03g 05a 12s 14g 16a 23w 25g'),
       spawn: [gar(1, 1, 'aggwgagg'), gar(1, 1, 'sgagsgag'), gar(1, 2, 'wagggwag')],
     },
     {
-      id: 'iron', hpMul: 2.5, name: '鉄の谷の砦', sub: '大鬼が来る。体力が多く、陣に着くと守りを3削る。',
-      parts: [{ n: '北の鉄塔', hp: 140, shot: [4, 1] }, { n: '鉄の門', hp: 180, shot: [4, 2] }, { n: '南の鉄塔', hp: 140, shot: [4, 1] }],
+      id: 'iron', hpMul: 2.5, name: '철의 골짜기 성채', sub: '큰 도깨비가 온다. 체력이 많고 진에 닿으면 방어를 3 깎는다.',
+      parts: [{ n: '북쪽 철탑', hp: 140, shot: [4, 1] }, { n: '철문', hp: 180, shot: [4, 2] }, { n: '남쪽 철탑', hp: 140, shot: [4, 1] }],
       start: st('02g 03g 04o 13s 15g 16a 23g 25o'),
       spawn: [gar(1, 1, 'gwoggwgogg'), gar(1, 1, 'sagogsgaog'), gar(1, 2, 'wgoggwgogw')],
     },
     {
-      id: 'citadel', hpMul: 3.5, name: '黒鉄の城', sub: '魔王の城。黒騎士が守る。',
-      parts: [{ n: '北の大塔', hp: 300, shot: [3, 1] }, { n: '黒鉄の大門', hp: 420, shot: [4, 2] }, { n: '南の大塔', hp: 300, shot: [3, 1] }],
+      id: 'citadel', hpMul: 3.5, name: '흑철 성', sub: '마왕의 성. 흑기사가 지킨다.',
+      parts: [{ n: '북쪽 대탑', hp: 300, shot: [3, 1] }, { n: '흑철 대문', hp: 420, shot: [4, 2] }, { n: '남쪽 대탑', hp: 300, shot: [3, 1] }],
       start: st('02g 03g 05k 12s 14o 16a 22w 24g 25k'),
       spawn: [gar(1, 1, 'gwkgagwgkgga'), gar(1, 1, 'sgoakgsgogkgga'), gar(1, 2, 'wgkgogwgkggw')],
     },
     {
-      id: 'army', name: '魔王の大軍勢', sub: '城が落ち、魔王が残りの軍勢を呼び集めた。詠唱は三度。',
+      id: 'army', name: '마왕의 대군세', sub: '성이 떨어지고 마왕이 남은 군세를 불러 모았다. 영창은 세 번.',
       army: true, casts: 3,
-      parts: [{ n: '北の軍旗', hp: 200 }, { n: '魔王', hp: 640 }, { n: '南の軍旗', hp: 200 }],
+      parts: [{ n: '북쪽 군기', hp: 200 }, { n: '마왕', hp: 640 }, { n: '남쪽 군기', hp: 200 }],
     },
   ];
   Z.FINAL = Z.STAGES.length - 1;
@@ -223,7 +223,7 @@
       kills: 0, gold: 0, bestKills: 0, bestDmg: 0, casts: 0, lastSpin: null, over: null,
     };
     s.b = b;
-    for (let lane = 0; lane < 3; lane++) b.parts.push({ lane: lane, n: '木の的', hp: 999, max: 999, frz: 0, dead: false, queue: [], made: 0, wood: true });
+    for (let lane = 0; lane < 3; lane++) b.parts.push({ lane: lane, n: '나무 표적', hp: 999, max: 999, frz: 0, dead: false, queue: [], made: 0, wood: true });
     Z.resetDummies(s);
     return b;
   };

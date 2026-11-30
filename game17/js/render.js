@@ -2,8 +2,8 @@
 (function (root) {
   'use strict';
   const V = {};
-  V.SERIF = '"Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho","MS PMincho",serif';
-  V.SANS = '"Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","BIZ UDPGothic",sans-serif';
+  V.SERIF = '"Noto Serif KR","Batang","Nanum Myeongjo","Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho","MS PMincho",serif';
+  V.SANS = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","NanumGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","BIZ UDPGothic",sans-serif';
   V.font = (px, w, serif) => `${w || 600} ${px}px ${serif ? V.SERIF : V.SANS}`;
 
   V.SRC_COL = { sword: '#cfd9e6', fire: '#ff7b3a', ice: '#86dcff', bolt: '#ffd84a', light: '#fff1a8' };
@@ -37,7 +37,9 @@
       let line = '';
       for (const ch of para) {
         if (ctx.measureText(line + ch).width > maxW && line) {
-          if ('、。」）！？'.indexOf(ch) >= 0) { line += ch; continue; }
+          if ('.,!?)」'.indexOf(ch) >= 0) { line += ch; continue; }
+          const sp = line.lastIndexOf(' ');
+          if (ch !== ' ' && sp > 0) { out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; continue; }
           out.push(line); line = ch;
         } else line += ch;
       }
@@ -115,7 +117,7 @@
       rr(ctx, x + 3, y + 3, ww - 6, hh - 6, 10);
       ctx.fillStyle = 'rgba(10,8,18,.35)'; ctx.fill();
       ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(220,200,160,.35)'; ctx.stroke(); ctx.setLineDash([]);
-      if (w.k === 'gap') V.text(ctx, '空き', x + ww / 2, y + hh / 2, { align: 'center', size: o.small ? 11 : 14, weight: 500, color: 'rgba(230,215,180,.45)' });
+      if (w.k === 'gap') V.text(ctx, '빈칸', x + ww / 2, y + hh / 2, { align: 'center', size: o.small ? 11 : 14, weight: 500, color: 'rgba(230,215,180,.45)' });
       else V.text(ctx, '・', x + ww / 2, y + hh / 2, { align: 'center', size: o.small ? 14 : 20, weight: 500, color: 'rgba(230,215,180,.4)' });
       ctx.restore();
       return;
@@ -156,7 +158,7 @@
     }
     if (w.nw && !o.noNew) {
       rr(ctx, x + ww - 30, y + 6, 24, 18, 6); ctx.fillStyle = '#ff5a6e'; ctx.fill();
-      V.text(ctx, '新', x + ww - 18, y + 15.5, { align: 'center', size: 12, weight: 800, color: '#fff' });
+      V.text(ctx, '신', x + ww - 18, y + 15.5, { align: 'center', size: 12, weight: 800, color: '#fff' });
     }
     ctx.restore();
   };

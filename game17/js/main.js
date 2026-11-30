@@ -122,8 +122,8 @@
     BS.banner = { title: def.name, sub: def.sub, t: 0 };
     App.scene = 'battle';
     A.music(idx >= 5 ? 'final' : 'battle');
-    BS.msg = idx === 0 ? '「回す」（スペース）で詠唱盤を回そう。' : def.sub;
-    if (S().b.scarred) BS.msg = '前の攻めで崩した傷は、そのまま残っている。' + (S().b.reinforce ? `援軍が駆けつけ、陣の守りが ${S().b.reinforce} 増えた。` : '') + def.sub;
+    BS.msg = idx === 0 ? '"돌리기"(스페이스)로 영창판을 돌리자.' : def.sub;
+    if (S().b.scarred) BS.msg = '이전 공격으로 낸 상처는 그대로 남아 있다.' + (S().b.reinforce ? `원군이 달려와 진의 방어가 ${S().b.reinforce} 늘었다.` : '') + def.sub;
     startTurn(true);
   }
   function startPractice() {
@@ -134,7 +134,7 @@
     BS.cmp = keepCmp || { last: null, prev: null };
     syncDM(false);
     App.scene = 'battle';
-    BS.msg = '試し撃ち：わら人形と木の的で、いまのリールを試せる。「同じ回転で」を押すと、前と同じ止まり方になる。';
+    BS.msg = '시험 사격: 짚인형과 나무 표적으로 지금의 릴을 시험할 수 있다. "같은 회전으로"를 누르면 이전과 같게 멈춘다.';
     A.music('camp');
   }
 
@@ -149,9 +149,9 @@
   const SCRIPT = {
     // 最初の砦：はじめの手番だけ止まり方を決めておく
     watch: [
-      { pos: [0, 0, 0], msg: '横一行が、ひとつの呪文。1行目「剣・一点」は上の道の小鬼へ、2行目「炎・一点」は真ん中へ、3行目「剣・一点・×2」は下の道へ飛ぶ。右下の「放つ」で詠唱！' },
-      { pos: [2, 1, 1], msg: '3行目の「形」が空き（点線）なので、この行は呪文にならない。「形」のリールの ▼ を押して一つずらすと、空きが下へ消え、三行とも呪文になる。', want: [0, -1, 0] },
-      { pos: [0, 0, 2], msg: '「力」の ×2 は1行目にある。▼ で一つずらすと ×2 が2行目へ下がり、「炎・一点・×2」＝12 で砦門を一撃で崩せる。リールの上下の小さな札は、ずらすと入ってくる言葉。', want: [0, 0, -1] },
+      { pos: [0, 0, 0], msg: '가로 한 줄이 하나의 주문. 1행 "검·한 점"은 위쪽 길의 꼬마 도깨비에게, 2행 "불꽃·한 점"은 가운데로, 3행 "검·한 점·×2"는 아래쪽 길로 날아간다. 오른쪽 아래 "쏘기"로 영창!' },
+      { pos: [2, 1, 1], msg: '3행의 "형태"가 빈칸(점선)이라 이 줄은 주문이 되지 않는다. "형태" 릴의 ▼를 눌러 한 칸 밀면 빈칸이 아래로 사라져 세 줄 모두 주문이 된다.', want: [0, -1, 0] },
+      { pos: [0, 0, 2], msg: '"힘"의 ×2는 1행에 있다. ▼로 한 칸 밀면 ×2가 2행으로 내려와 "불꽃·한 점·×2"＝12로 성채 문을 한 방에 무너뜨릴 수 있다. 릴 위아래의 작은 패는 밀면 들어오는 말.', want: [0, 0, -1] },
     ],
   };
   function doSpin(pos) {
@@ -190,12 +190,12 @@
       // 一つずらして窓に入ってくる言葉（▲なら下の札、▼なら上の札）
       const w = r.dir > 0 ? st[mod(pos + 3, n)] : st[mod(pos - 1, n)];
       r.row = r.dir > 0 ? 2 : 0;
-      const tail = b.script === 'teach' ? '魔物を貫いて砦まで届く' : '見こみが大きく伸びる';
+      const tail = b.script === 'teach' ? '마물을 꿰뚫어 성채까지 닿는다' : '예상이 크게 늘어난다';
       BS.hintMsg = true; // ずらしたら見こみの文に切りかえる
-      if (w) BS.msg = `工房で刻んだ「${Z.W[w.k].name}」（「新」の札）が、いま窓の${r.dir > 0 ? '下' : '上'}にはみ出している。${nm}のリールを ${r.dir > 0 ? '▲' : '▼'} で一つずらすと${r.row + 1}行目に入り、${tail}。`;
+      if (w) BS.msg = `공방에서 새긴 "${Z.W[w.k].name}"("신" 패)이 지금 창 ${r.dir > 0 ? '아래' : '위'}로 삐져나와 있다. ${nm} 릴을 ${r.dir > 0 ? '▲' : '▼'}로 한 칸 밀면 ${r.row + 1}행에 들어가 ${tail}.`;
       BS.coachWant = { reel: r.reel, dir: r.dir, cast: b.casts };
-    } else if (b.practice) BS.msg = '▲▼ でずらして、見こみを見てから「放つ」。';
-    else if (b.stage === 0 && b.turn <= 5) BS.msg = '数字は見こみのダメージ。▲▼でずらして、いちばん効く並びを探そう。迷ったら「ヒント」。';
+    } else if (b.practice) BS.msg = '▲▼로 밀어서 예상을 확인한 뒤 "쏘기".';
+    else if (b.stage === 0 && b.turn <= 5) BS.msg = '숫자는 예상 피해. ▲▼로 밀어서 가장 잘 먹히는 배열을 찾자. 헷갈리면 "힌트".';
   }
 
   // ---------- 見こみ ----------
@@ -214,11 +214,11 @@
   function shiftReel(i, dir) {
     const s = S(), b = s.b;
     if (!b || BS.spin || BS.tl) return;
-    if (b.phase !== 'aim') { if (b.phase === 'spin') toast('先に「回す」'); return; }
+    if (b.phase !== 'aim') { if (b.phase === 'spin') toast('먼저 "돌리기"'); return; }
     if (i >= s.reels.length) return;
     if (!Z.shift(s, i, dir)) {
       A.play('deny');
-      if (Z.manaLeft(s) <= 0 && Math.abs(b.offs[i] + dir) > Math.abs(b.offs[i])) toast('魔力が足りない（戻すと魔力ももどる）');
+      if (Z.manaLeft(s) <= 0 && Math.abs(b.offs[i] + dir) > Math.abs(b.offs[i])) toast('마력이 부족하다(되돌리면 마력도 돌아온다)');
       return;
     }
     A.play('shift', { dir: dir });
@@ -238,7 +238,7 @@
   // ヒント：魔力の範囲でいちばん効くずらし方
   function showHint() {
     const s = S(), b = s.b;
-    if (!b || b.phase !== 'aim' || BS.tl) { toast('回してから使える'); return; }
+    if (!b || b.phase !== 'aim' || BS.tl) { toast('돌린 뒤에 쓸 수 있다'); return; }
     const save = b.offs.slice();
     const best = Z.bestShift(s);
     b.offs = save;
@@ -247,23 +247,23 @@
     const stage = BS.hint && BS.hint.key === predKey() ? 2 : 1;
     BS.hint = { offs: best.offs, t: 0, stage: stage, key: predKey() };
     BS.hintMsg = true;
-    if (same) { BS.msg = 'ヒント：いまの並びが、いちばん効く。このまま「放つ」。'; return; }
+    if (same) { BS.msg = '힌트: 지금 배열이 가장 잘 먹힌다. 이대로 "쏘기".'; return; }
     const r0 = best.res;
     if (stage === 1) {
       const names = [];
       best.offs.forEach((o, i) => { if (o !== b.offs[i]) names.push(`${Z.ROLE[s.reels[i].role].name}${i >= 2 && i <= 3 && s.reels.length > 3 ? (i - 1) : ''}`); });
-      BS.msg = `手がかり：光っている「${names.join('」「')}」のリールをずらすと、もっと効く並びになる（最善なら 倒す${r0.kills + r0.fled}体・砦に${r0.partDmg}）。もう一度「ヒント」で答え。`;
+      BS.msg = `실마리: 빛나는 "${names.join('" "')}" 릴을 밀면 더 잘 먹히는 배열이 된다(최선이면 처치 ${r0.kills + r0.fled}체·성채에 ${r0.partDmg}). 한 번 더 "힌트"로 정답.`;
       return;
     }
     const parts = [];
-    best.offs.forEach((o, i) => { const d = o - b.offs[i]; if (d) parts.push(`${Z.ROLE[s.reels[i].role].name}${i >= 2 && i <= 3 ? (i - 1) : ''}を${d > 0 ? '▲' : '▼'}${Math.abs(d)}`); });
+    best.offs.forEach((o, i) => { const d = o - b.offs[i]; if (d) parts.push(`${Z.ROLE[s.reels[i].role].name}${i >= 2 && i <= 3 ? (i - 1) : ''} ${d > 0 ? '▲' : '▼'}${Math.abs(d)}`); });
     const r = best.res;
     const bits = [];
-    if (r.kills + r.fled) bits.push(`${r.kills + r.fled}体を倒す`);
-    if (r.partDmg) bits.push(`砦に${r.partDmg}`);
-    if (r.downs) bits.push(`${r.downs}か所崩れる`);
-    if (r.guardLoss) bits.push(`陣への被害${r.guardLoss}`); else bits.push('陣への被害なし');
-    BS.msg = `ヒント：${parts.join('・')} → ${bits.join('・')}（光っているボタン）`;
+    if (r.kills + r.fled) bits.push(`${r.kills + r.fled}체 처치`);
+    if (r.partDmg) bits.push(`성채에 ${r.partDmg}`);
+    if (r.downs) bits.push(`${r.downs}곳 붕괴`);
+    if (r.guardLoss) bits.push(`진 피해 ${r.guardLoss}`); else bits.push('진 피해 없음');
+    BS.msg = `힌트: ${parts.join(', ')} → ${bits.join(', ')} (빛나는 버튼)`;
   }
 
   // ---------- 放つ ----------
@@ -277,7 +277,7 @@
       const best = Z.bestShift(s);
       if (best && best.score > Z.score(s, before) + 6) {
         BS.missNote = true;
-        BS.msg = 'いまの並びでもよいが、ずらすともっと効く並びがある（ヒント：H）。もう一度「放つ」でそのまま詠唱。';
+        BS.msg = '지금 배열도 괜찮지만 밀면 더 잘 먹히는 배열이 있다(힌트: H). 한 번 더 "쏘기"를 누르면 그대로 영창.';
         A.play('deny');
         return;
       }
@@ -361,8 +361,8 @@
     }
     if (res.flee && res.flee.length) at(tl, t0 + 0.3, () => { for (const id of res.flee) { const e = BS.dm.en[id]; if (e) e.flee = 1; } });
     at(tl, t0 + 0.5, () => {
-      if (total >= 5) { BS.big = { text: `ごっそり ${total}体！`, sub: res.partDmg ? `砦に ${res.partDmg}` : '', t: 0, col: '#ffe27a' }; A.play('big'); BS.flash = 0.5; }
-      else if (res.partDmg >= 20) { BS.big = { text: `砦に ${res.partDmg}！`, sub: '', t: 0, col: '#ffd0a0' }; A.play('big'); }
+      if (total >= 5) { BS.big = { text: `우르르 ${total}체!`, sub: res.partDmg ? `성채에 ${res.partDmg}` : '', t: 0, col: '#ffe27a' }; A.play('big'); BS.flash = 0.5; }
+      else if (res.partDmg >= 20) { BS.big = { text: `성채에 ${res.partDmg}!`, sub: '', t: 0, col: '#ffd0a0' }; A.play('big'); }
     });
     tl.done = () => afterCast(res);
     BS.tl = tl;
@@ -375,7 +375,7 @@
       const dp = BS.dm.parts[h.lane];
       if (dp) { dp.hp = Math.max(0, dp.hp - h.dmg); dp.shake = 0.35; }
       A.play('part');
-      BS.pops.push({ x: p.x, y: p.y - 40, text: h.block ? '止まる' : '−' + h.dmg, col: '#ffcf8a', t: 0, big: h.dmg >= 20 });
+      BS.pops.push({ x: p.x, y: p.y - 40, text: h.block ? '멈춤' : '−' + h.dmg, col: '#ffcf8a', t: 0, big: h.dmg >= 20 });
       BS.shake = Math.max(BS.shake, Math.min(0.6, 0.12 + h.dmg / 120));
     } else {
       const e = BS.dm.en[h.id];
@@ -385,7 +385,7 @@
         if (h.frz) { e.frz = 1; A.play('freeze'); }
         if (h.kill) { e.dying = 1; }
       }
-      if (h.block) { A.play('block'); BS.pops.push({ x: p.x, y: p.y - 26, text: '盾！', col: '#d8e0ff', t: 0 }); }
+      if (h.block) { A.play('block'); BS.pops.push({ x: p.x, y: p.y - 26, text: '방패!', col: '#d8e0ff', t: 0 }); }
       else BS.pops.push({ x: p.x, y: p.y - 26, text: '−' + h.dmg, col: h.kill ? '#fff' : '#ffd6c0', t: 0 });
       if (h.kill) {
         A.play('kill', { i: idx });
@@ -407,13 +407,13 @@
     BS.fx.push({ k: 'dust', x: x, y: y + 30, t: 0, d: 1.2 });
     const b = S().b;
     if (b.army) {
-      BS.big = f.lord ? { text: '魔王が崩れ落ちた！', sub: '軍勢がいっせいに逃げていく', t: 0, col: '#ffe27a' } : { text: `${b.parts[lane].n}が倒れた！`, sub: 'その道の軍勢が逃げていく', t: 0, col: '#ffe9b0' };
+      BS.big = f.lord ? { text: '마왕이 무너졌다!', sub: '군세가 일제히 도망친다', t: 0, col: '#ffe27a' } : { text: `${b.parts[lane].n} 쓰러짐!`, sub: '그 길의 군세가 도망친다', t: 0, col: '#ffe9b0' };
       if (f.lord) { BS.flash = 1; BS.shake = 1; }
     }
     if (!b.practice && !b.army) {
       const n = (f.inside || 0);
       const p = b.parts[lane];
-      BS.big = { text: `${p.n}が崩れた！`, sub: n ? `中の守備兵 ${n}人も逃げ出した` : (f.flee.length ? `道の魔物 ${f.flee.length}体が逃げ出した` : ''), t: 0, col: '#ffe9b0' };
+      BS.big = { text: `${p.n} 붕괴!`, sub: n ? `안의 수비병 ${n}명도 도망쳤다` : (f.flee.length ? `길의 마물 ${f.flee.length}체가 도망쳤다` : ''), t: 0, col: '#ffe9b0' };
       // とらわれていた人々が出てくる
       const kinds = ['villager', 'child', 'old', 'villager'];
       for (let i = 0; i < 3; i++) BS.runners.push({ x: L.PX + 20 + i * 14, y: footY(lane) - 6 + i * 3, kind: kinds[(lane + i) % 4], t: -i * 0.25, vx: -120 - i * 15 });
@@ -437,7 +437,7 @@
       syncDM(false);
       for (const id in BS.dm.en) if (!had.has(+id)) { BS.dm.en[id].x = cellCX(8); BS.dm.en[id].alpha = 0; }
       startTurn();
-      BS.msg = `残りの詠唱 ${b.castsLeft} 回。軍勢がまた押し寄せた！ 魔王（真ん中の道の奥）まで届かせよう。`;
+      BS.msg = `남은 영창 ${b.castsLeft}회. 군세가 또 밀려왔다! 마왕(가운데 길 안쪽)까지 닿게 하자.`;
       return;
     }
     if (b.casts === 1) for (const r of s.reels) for (const w of r.strip) delete w.nw;
@@ -462,11 +462,11 @@
   function practiceMsg() {
     const c = BS.cmp;
     if (!c.last) return '';
-    let m = `今回：倒した ${c.last.kills}体・ダメージの合計 ${c.last.dmg}`;
+    let m = `이번: 처치 ${c.last.kills}체, 피해 합계 ${c.last.dmg}`;
     if (c.prev && c.prev.spin.join() === c.last.spin.join()) {
       const changed = c.prev.reels.join('|') !== c.last.reels.join('|');
-      m = `同じ回転で比べると：${changed ? '組み替え前' : '前回'} ${c.prev.kills}体・合計${c.prev.dmg} → ${changed ? '組み替え後' : '今回'} ${c.last.kills}体・合計${c.last.dmg}`;
-      if (changed) m += (c.last.dmg > c.prev.dmg ? '　強くなった！' : (c.last.dmg < c.prev.dmg ? '　前のほうが強かった' : '　変わらない（変えたマスが窓に入っていないかも）'));
+      m = `같은 회전으로 비교하면: ${changed ? '다시 짜기 전' : '지난번'} ${c.prev.kills}체, 합계 ${c.prev.dmg} → ${changed ? '다시 짠 뒤' : '이번'} ${c.last.kills}체, 합계 ${c.last.dmg}`;
+      if (changed) m += (c.last.dmg > c.prev.dmg ? '　강해졌다!' : (c.last.dmg < c.prev.dmg ? '　이전이 더 강했다' : '　변함없음(바꾼 칸이 창에 들어오지 않았을 수도)'));
     }
     return m;
   }
@@ -486,13 +486,13 @@
         const d = dm.en[e.id];
         strikes++;
         at(tl, 0.05, () => { if (d) { d.tx = L.BX + 20; d.strike = 1; } });
-        at(tl, 0.28, () => { BS.guardHit = 0.5; BS.shake = 0.5; A.play('strike'); BS.pops.push({ x: L.BX + 10, y: rowCY(e.lane) - 30, text: '守り −' + e.dmg, col: '#ff8a8a', t: 0, big: true }); if (d) d.dying = 1; });
+        at(tl, 0.28, () => { BS.guardHit = 0.5; BS.shake = 0.5; A.play('strike'); BS.pops.push({ x: L.BX + 10, y: rowCY(e.lane) - 30, text: '방어 −' + e.dmg, col: '#ff8a8a', t: 0, big: true }); if (d) d.dying = 1; });
       } else if (e.k === 'shoot') {
         at(tl, 0.1, () => { BS.fx.push({ k: 'arrow', sx: cellCX(e.col), sy: rowCY(e.lane) - 10, ex: L.BX + 14, t: 0, d: 0.3 }); A.play('arrow'); });
-        at(tl, 0.4, () => { BS.guardHit = 0.4; A.play('strike'); BS.pops.push({ x: L.BX + 10, y: rowCY(e.lane) - 30, text: '守り −' + e.dmg, col: '#ff8a8a', t: 0 }); });
+        at(tl, 0.4, () => { BS.guardHit = 0.4; A.play('strike'); BS.pops.push({ x: L.BX + 10, y: rowCY(e.lane) - 30, text: '방어 −' + e.dmg, col: '#ff8a8a', t: 0 }); });
       } else if (e.k === 'ballista') {
         at(tl, 0.15, () => { BS.fx.push({ k: 'bigarrow', sx: L.PX + 10, sy: rowCY(e.lane) - 20, ex: L.BX + 16, t: 0, d: 0.35 }); A.play('arrow'); });
-        at(tl, 0.5, () => { BS.guardHit = 0.6; BS.shake = 0.45; A.play('strike'); BS.pops.push({ x: L.BX + 14, y: rowCY(e.lane) - 40, text: '大矢 守り −' + e.dmg, col: '#ff8a8a', t: 0, big: true }); });
+        at(tl, 0.5, () => { BS.guardHit = 0.6; BS.shake = 0.45; A.play('strike'); BS.pops.push({ x: L.BX + 14, y: rowCY(e.lane) - 40, text: '대형 화살 방어 −' + e.dmg, col: '#ff8a8a', t: 0, big: true }); });
       } else if (e.k === 'thaw') {
         const d = dm.en[e.id]; if (d) d.frz = 0;
       } else if (e.k === 'spawn') {
@@ -610,7 +610,7 @@
     Z.startBattle(App.s, Z.FINAL);
     BS = newBS('battle');
     syncDM(false);
-    BS.banner = { title: '大詠唱の腕だめし', sub: '完成した詠唱盤で、軍勢をどれだけ倒せるか。詠唱は三度。', t: 0 };
+    BS.banner = { title: '대영창 실력 시험', sub: '완성한 영창판으로 군세를 얼마나 쓰러뜨릴 수 있을까. 영창은 세 번.', t: 0 };
     App.scene = 'battle';
     A.music('final');
     startTurn(true);
@@ -677,7 +677,7 @@
     sysButtons();
   }
   function sysButtons() {
-    btn({ x: W - 150, y: 14, w: 40, h: 38, label: '？', kind: 'ghost', size: 18, on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; } });
+    btn({ x: W - 150, y: 14, w: 40, h: 38, label: '?', kind: 'ghost', size: 18, on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; } });
     btn({ x: W - 104, y: 14, w: 40, h: 38, label: cfg.mute ? '×' : '♪', kind: 'ghost', size: 18, on: toggleMute });
     btn({ x: W - 58, y: 14, w: 40, h: 38, label: '≡', kind: 'ghost', size: 20, on: () => { App.overlay = { kind: 'menu', t: 0 }; } });
   }
@@ -701,21 +701,21 @@
     ctx.restore();
     const sv = load(SAVE);
     let y = 360;
-    btn({ x: 720, y: y, w: 260, h: 56, label: 'はじめから', kind: 'main', size: 22, serif: true, on: () => { if (sv && !confirmNew()) return; newGame(); } });
+    btn({ x: 720, y: y, w: 260, h: 56, label: '처음부터', kind: 'main', size: 22, serif: true, on: () => { if (sv && !confirmNew()) return; newGame(); } });
     y += 68;
-    btn({ x: 720, y: y, w: 260, h: 50, label: 'つづきから', size: 20, serif: true, disabled: !sv, on: continueGame });
+    btn({ x: 720, y: y, w: 260, h: 50, label: '이어하기', size: 20, serif: true, disabled: !sv, on: continueGame });
     y += 62;
-    if (sv && sv.cleared) { btn({ x: 720, y: y, w: 260, h: 50, label: '大詠唱の腕だめし', size: 18, serif: true, on: startTrial }); y += 62; }
-    btn({ x: 720, y: y, w: 125, h: 44, label: 'あそびかた', kind: 'ghost', size: 15, on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; } });
-    btn({ x: 855, y: y, w: 125, h: 44, label: cfg.mute ? '音：なし' : '音：あり', kind: 'ghost', size: 15, on: toggleMute });
-    V.text(ctx, 'マウスだけで遊べます（キーボードも可）。音が出ます。', W / 2, 690, { align: 'center', size: 14, color: '#fff6e0', stroke: 'rgba(0,0,0,.5)', sw: 3 });
-    if (rec.trialKills) V.text(ctx, `腕だめしの記録：${rec.trialKills}体`, 850, y + 70, { align: 'center', size: 14, color: '#ffe0a0', stroke: 'rgba(0,0,0,.5)', sw: 3 });
+    if (sv && sv.cleared) { btn({ x: 720, y: y, w: 260, h: 50, label: '대영창 실력 시험', size: 18, serif: true, on: startTrial }); y += 62; }
+    btn({ x: 720, y: y, w: 125, h: 44, label: '게임 방법', kind: 'ghost', size: 15, on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; } });
+    btn({ x: 855, y: y, w: 125, h: 44, label: cfg.mute ? '소리: 끔' : '소리: 켬', kind: 'ghost', size: 15, on: toggleMute });
+    V.text(ctx, '마우스만으로 즐길 수 있습니다(키보드도 가능). 소리가 납니다.', W / 2, 690, { align: 'center', size: 14, color: '#fff6e0', stroke: 'rgba(0,0,0,.5)', sw: 3 });
+    if (rec.trialKills) V.text(ctx, `실력 시험 기록: ${rec.trialKills}체`, 850, y + 70, { align: 'center', size: 14, color: '#ffe0a0', stroke: 'rgba(0,0,0,.5)', sw: 3 });
   }
   let confirmArmed = 0;
   function confirmNew() {
     if (App.t - confirmArmed < 3) return true;
     confirmArmed = App.t;
-    toast('前の記録が消えます。もう一度押すと、はじめから。');
+    toast('이전 기록이 사라집니다. 한 번 더 누르면 처음부터.');
     return false;
   }
 
@@ -731,9 +731,9 @@
     V.panel(ctx, 120, 470, 1040, 200, { dark: true });
     if (l.name) V.text(ctx, l.name, 150, 500, { size: 20, weight: 800, serif: true, color: '#ffd98a' });
     V.para(ctx, l.text, 150, l.name ? 528 : 505, 980, { size: 21, weight: 600, color: '#fbf3e0', serif: true, lh: 34 });
-    V.text(ctx, 'クリック／スペースで次へ', 1130, 650, { align: 'right', size: 13, color: '#c8bca4' });
+    V.text(ctx, '클릭/스페이스로 다음', 1130, 650, { align: 'right', size: 13, color: '#c8bca4' });
     btn({ x: 0, y: 0, w: W, h: H, invisible: true, on: storyNext });
-    btn({ x: W - 130, y: 14, w: 110, h: 38, label: 'とばす', kind: 'ghost', size: 15, on: () => { const f = st.then; App.story = null; f(); } });
+    btn({ x: W - 130, y: 14, w: 110, h: 38, label: '건너뛰기', kind: 'ghost', size: 15, on: () => { const f = st.then; App.story = null; f(); } });
   }
 
   // ---------- 戦い ----------
@@ -767,34 +767,34 @@
     const g = ctx.createLinearGradient(0, 0, 0, 70);
     g.addColorStop(0, 'rgba(20,15,32,.88)'); g.addColorStop(1, 'rgba(20,15,32,.5)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, 68);
-    let title = b.practice ? '試し撃ち' : (App.trial ? '大詠唱の腕だめし' : Z.STAGES[b.stage].name);
+    let title = b.practice ? '시험 사격' : (App.trial ? '대영창 실력 시험' : Z.STAGES[b.stage].name);
     V.text(ctx, title, 24, 22, { size: 21, weight: 800, serif: true, color: '#ffe9b8' });
-    const sub = b.practice ? 'わら人形と木の的' : (b.army ? `残りの詠唱 ${b.castsLeft} 回` : `第${b.turn}手番`);
+    const sub = b.practice ? '짚인형과 나무 표적' : (b.army ? `남은 영창 ${b.castsLeft}회` : `제${b.turn}턴`);
     V.text(ctx, sub, 24, 48, { size: 14, weight: 600, color: '#e6dcc4' });
     // 魔力
     const mx = 330;
-    V.text(ctx, '魔力', mx, 34, { size: 14, weight: 700, color: '#bfe0ff', align: 'right' });
+    V.text(ctx, '마력', mx, 34, { size: 14, weight: 700, color: '#bfe0ff', align: 'right' });
     const left = b.phase === 'aim' ? Z.manaLeft(s) : b.mana;
     for (let i = 0; i < b.mana; i++) V.orb(ctx, mx + 20 + i * 28, 34, 10, i < left, App.t);
-    tip(mx - 40, 16, 60 + b.mana * 28, 36, '魔力', 'リールを一コマずらすたびに1使う。戻せばもどる。毎手番、満タンになる。');
+    tip(mx - 40, 16, 60 + b.mana * 28, 36, '마력', '릴을 한 칸 밀 때마다 1 쓴다. 되돌리면 돌아온다. 매 턴 가득 찬다.');
     // 守り
     if (!b.practice && !b.army) {
       const gx = 560;
-      V.text(ctx, '陣の守り', gx, 34, { size: 14, weight: 700, color: '#ffd0d0', align: 'right' });
+      V.text(ctx, '진의 방어', gx, 34, { size: 14, weight: 700, color: '#ffd0d0', align: 'right' });
       const loss = pred && pred.guardLoss ? pred.guardLoss : 0;
       for (let i = 0; i < b.guardMax; i++) {
         const on = i < b.guard;
         const warn = on && i >= b.guard - loss;
         V.shieldIcon(ctx, gx + 20 + i * 26, 34, 11, on && !(warn && Math.sin(App.t * 10) > 0));
       }
-      tip(gx - 70, 16, 90 + b.guardMax * 26, 36, '陣の守り', '魔物が左の柵に着くと減る（大鬼・黒騎士は3）。弓兵の矢でも減る。0になると退却。点滅しているのは、このまま放ったときに次の手番で減る見こみ。');
+      tip(gx - 70, 16, 90 + b.guardMax * 26, 36, '진의 방어', '마물이 왼쪽 울타리에 닿으면 줄어든다(큰 도깨비·흑기사는 3). 궁병의 화살로도 준다. 0이 되면 퇴각. 깜박이는 것은 이대로 쏘면 다음 턴에 줄어들 예상치.');
     }
     // 金貨
     V.coin(ctx, 830, 34, 11);
     V.text(ctx, String(s.gold + b.gold), 848, 35, { size: 18, weight: 800, color: '#ffe08a' });
-    tip(816, 16, 80, 36, '金貨', '魔物を倒したり砦を崩したりすると手に入る。工房の市で言葉を買える。');
+    tip(816, 16, 80, 36, '금화', '마물을 쓰러뜨리거나 성채를 무너뜨리면 얻는다. 공방 시장에서 말을 살 수 있다.');
     // 一手の記録
-    if (!b.practice) V.text(ctx, `一手で倒した最多 ${b.bestKills}`, 920, 35, { size: 13, weight: 600, color: '#d8ccb4' });
+    if (!b.practice) V.text(ctx, `한 턴 최다 처치 ${b.bestKills}`, 920, 35, { size: 13, weight: 600, color: '#d8ccb4' });
     sysButtons();
   }
 
@@ -820,7 +820,7 @@
           ctx.fillStyle = `rgba(255,240,160,${0.55 + 0.35 * Math.sin(App.t * 8)})`;
           V.rr(ctx, bx + 1 + (bw - 2) * after, by + 1, (bw - 2) * (rate - after), 10, 3); ctx.fill();
           const kill = pp.kill;
-          badge(x + w / 2 + 6, y + h / 2 - 4, kill ? '崩れる！' : '−' + pp.dmg, kill ? '#ffe27a' : '#ffd0a0', kill);
+          badge(x + w / 2 + 6, y + h / 2 - 4, kill ? '붕괴!' : '−' + pp.dmg, kill ? '#ffe27a' : '#ffd0a0', kill);
         }
         V.text(ctx, `${dp.hp}`, x + w / 2, by + 6, { align: 'center', size: 11, weight: 800, color: '#fff' });
         const bp = b.parts[l];
@@ -830,21 +830,21 @@
           V.rr(ctx, tx, ty, 62, 22, 7);
           ctx.fillStyle = will ? 'rgba(200,30,40,.95)' : 'rgba(30,20,40,.85)'; ctx.fill();
           ctx.strokeStyle = will ? '#ffd0d0' : 'rgba(255,200,160,.6)'; ctx.lineWidth = 1.2; ctx.stroke();
-          V.text(ctx, will ? '大矢！' : `大矢 ${bp.cd}`, tx + 31, ty + 11.5, { align: 'center', size: 13, weight: 800, color: will ? '#fff' : '#ffd8b0' });
-          tip(tx, ty, 62, 22, '砦の大矢', `${bp.shot[0]}手番ごとに陣を撃ち、守りを${bp.shot[1]}削る。数字は、撃つまでの手番。赤いときは、このまま放つと次の手番に撃ってくる。凍らせると一手番止まり、崩せば撃たなくなる。`);
+          V.text(ctx, will ? '대형 화살!' : `대형 화살 ${bp.cd}`, tx + 31, ty + 11.5, { align: 'center', size: 13, weight: 800, color: will ? '#fff' : '#ffd8b0' });
+          tip(tx, ty, 62, 22, '성채의 대형 화살', `${bp.shot[0]}턴마다 진을 쏘아 방어를 ${bp.shot[1]} 깎는다. 숫자는 쏠 때까지의 턴. 붉을 때는 이대로 쏘면 다음 턴에 쏜다. 얼리면 한 턴 멈추고, 무너뜨리면 쏘지 않는다.`);
         }
         // 中の守備兵
         if (!b.practice && !b.army) {
           const g = Z.garrisonLeft(b, l);
           if (g.length) {
-            V.text(ctx, `守備兵 ${g.length}`, x + w / 2, y + h - 30, { align: 'center', size: 12, weight: 700, color: '#f0d8ff', stroke: 'rgba(0,0,0,.7)', sw: 3 });
+            V.text(ctx, `수비병 ${g.length}`, x + w / 2, y + h - 30, { align: 'center', size: 12, weight: 700, color: '#f0d8ff', stroke: 'rgba(0,0,0,.7)', sw: 3 });
           }
           const nxt = pred && pred.after ? pred.after.find(e => e.k === 'spawn' && e.lane === l) : null;
           if (nxt && b.phase === 'aim') {
-            V.text(ctx, `次：${Z.EN[nxt.t].name}`, x - 4, y + 24, { align: 'right', size: 12, weight: 700, color: '#ffcfe0', stroke: 'rgba(0,0,0,.7)', sw: 3 });
+            V.text(ctx, `다음: ${Z.EN[nxt.t].name}`, x - 4, y + 24, { align: 'right', size: 12, weight: 700, color: '#ffcfe0', stroke: 'rgba(0,0,0,.7)', sw: 3 });
           }
         }
-        tip(x, y, w, h, dp.n, dp.wood ? '試し撃ちの的。何度でも撃てる。' : `体力 ${dp.hp}/${dp.max}。崩すと、この道の魔物と、中に残った守備兵が逃げ出す。${b.army ? '' : '残りの守備兵：' + Z.garrisonLeft(b, l).map(t => Z.EN[t].name).join('・')}`);
+        tip(x, y, w, h, dp.n, dp.wood ? '시험 사격의 표적. 몇 번이든 쏠 수 있다.' : `체력 ${dp.hp}/${dp.max}. 무너뜨리면 이 길의 마물과 안에 남은 수비병이 도망친다.${b.army ? '' : ' 남은 수비병: ' + Z.garrisonLeft(b, l).map(t => Z.EN[t].name).join(', ')}`);
       }
       if (dp.shake > 0) dp.shake = Math.max(0, dp.shake - 1 / 60);
     }
@@ -881,20 +881,20 @@
         if (pp.kill || pp.flee) {
           ctx.strokeStyle = `rgba(255,236,140,${0.7 + 0.3 * Math.sin(App.t * 8)})`; ctx.lineWidth = 3;
           ctx.beginPath(); ctx.arc(e.x, e.y - 28, 30, 0, Math.PI * 2); ctx.stroke();
-          badge(e.x, e.y - 76, pp.flee && !pp.kill ? '逃げる' : '倒す', '#ffe27a', true);
+          badge(e.x, e.y - 76, pp.flee && !pp.kill ? '도망' : '처치', '#ffe27a', true);
         } else {
-          badge(e.x, e.y - 76, pp.block && !pp.dmg ? '盾' : '−' + pp.dmg + (pp.frz ? ' 凍' : ''), pp.frz ? '#bfeaff' : '#ffd0a0', false);
+          badge(e.x, e.y - 76, pp.block && !pp.dmg ? '방패' : '−' + pp.dmg + (pp.frz ? ' 얼' : ''), pp.frz ? '#bfeaff' : '#ffd0a0', false);
         }
       }
       if (threat[e.id] && !(pp && (pp.kill || pp.frz || pp.flee))) {
         const tx = e.x + 22, ty = e.y - 66;
         ctx.fillStyle = '#e8303a'; ctx.beginPath(); ctx.arc(tx, ty, 11, 0, Math.PI * 2); ctx.fill();
-        V.text(ctx, '！', tx, ty + 1, { align: 'center', size: 15, weight: 900, color: '#fff' });
+        V.text(ctx, '!', tx, ty + 1, { align: 'center', size: 15, weight: 900, color: '#fff' });
       }
-      if (e.rest && aim && Z.EN[e.t].slow && !e.frz) V.text(ctx, '休', e.x - 24, e.y - 60, { align: 'center', size: 12, weight: 800, color: '#e0e0ff', stroke: 'rgba(0,0,0,.7)', sw: 3 });
-      if (e.frz) V.text(ctx, '凍', e.x - 24, e.y - 60, { align: 'center', size: 12, weight: 800, color: '#bfeaff', stroke: 'rgba(0,0,0,.7)', sw: 3 });
+      if (e.rest && aim && Z.EN[e.t].slow && !e.frz) V.text(ctx, '휴', e.x - 24, e.y - 60, { align: 'center', size: 12, weight: 800, color: '#e0e0ff', stroke: 'rgba(0,0,0,.7)', sw: 3 });
+      if (e.frz) V.text(ctx, '얼', e.x - 24, e.y - 60, { align: 'center', size: 12, weight: 800, color: '#bfeaff', stroke: 'rgba(0,0,0,.7)', sw: 3 });
       const d = Z.EN[e.t];
-      tip(e.x - 30, e.y - 70, 60, 80, d.name, `${d.desc} 体力 ${e.hp}/${e.max}。${threat[e.id] ? '次の手番に陣を攻める！' : ''}${e.frz ? '凍っていて、次の手番は動かない。' : ''}`);
+      tip(e.x - 30, e.y - 70, 60, 80, d.name, `${d.desc} 체력 ${e.hp}/${e.max}.${threat[e.id] ? ' 다음 턴에 진을 공격한다!' : ''}${e.frz ? ' 얼어 있어 다음 턴에는 움직이지 않는다.' : ''}`);
     }
   }
   function drawRunners() {
@@ -922,10 +922,10 @@
       if (i >= s.reels.length) {
         V.rr(ctx, x, L.Y, L.RW, L.RH * 3, 10); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill();
         ctx.setLineDash([6, 6]); ctx.strokeStyle = 'rgba(217,185,107,.35)'; ctx.stroke(); ctx.setLineDash([]);
-        V.text(ctx, '封', x + L.RW / 2, L.Y + L.RH * 1.5 - 14, { align: 'center', size: 30, weight: 800, serif: true, color: 'rgba(230,210,170,.35)' });
+        V.text(ctx, '봉', x + L.RW / 2, L.Y + L.RH * 1.5 - 14, { align: 'center', size: 30, weight: 800, serif: true, color: 'rgba(230,210,170,.35)' });
         V.text(ctx, Z.ROLE[role].name, x + L.RW / 2, L.Y + L.RH * 1.5 + 22, { align: 'center', size: 14, weight: 700, color: 'rgba(230,210,170,.4)' });
         V.text(ctx, Z.ROLE[role].name, x + L.RW / 2, 84, { align: 'center', size: 14, weight: 800, color: 'rgba(230,210,170,.35)' });
-        tip(x, L.Y, L.RW, L.RH * 3, 'まだ使えないリール', i === 3 ? '二つ目の砦を落とすと、鍛冶屋がもう一本「力」のリールを据えてくれる。' : '四つ目の砦を落とすと、五本目のリール「響」がつく。');
+        tip(x, L.Y, L.RW, L.RH * 3, '아직 쓸 수 없는 릴', i === 3 ? '두 번째 성채를 함락하면 대장장이가 "힘" 릴을 하나 더 달아 준다.' : '네 번째 성채를 함락하면 다섯 번째 릴 "울림"이 붙는다.');
         continue;
       }
       V.text(ctx, Z.ROLE[role].name + (i === 2 || i === 3 ? (s.reels.length > 3 ? (i - 1) : '') : ''), x + L.RW / 2, 84, { align: 'center', size: 15, weight: 800, serif: true, color: V.ROLE_COL[role] });
@@ -949,16 +949,16 @@
         V.rr(ctx, x - 2, L.Y - 2, L.RW + 4, L.RH * 3 + 4, 12);
         ctx.strokeStyle = `rgba(255,230,140,${0.55 + 0.4 * Math.sin(App.t * 6)})`; ctx.lineWidth = 3; ctx.stroke();
       }
-      tip(x, L.Y, L.RW, L.RH * 3, `${Z.ROLE[role].name}のリール（${Z.ROLE[role].sub}）`, reelTipText(i));
+      tip(x, L.Y, L.RW, L.RH * 3, `${Z.ROLE[role].name} 릴(${Z.ROLE[role].sub})`, reelTipText(i));
     }
     // 行の区切り
     for (let r = 1; r < 3; r++) { ctx.fillStyle = 'rgba(217,185,107,.25)'; ctx.fillRect(18, rowY(r) - 1, 446, 2); }
   }
   function reelTipText(i) {
     const s = S(), b = s.b;
-    const rows = [0, 1, 2].map(r => Z.W[Z.wordAt(s, i, r).k].name).join('・');
-    const strip = s.reels[i].strip.map(w => Z.W[w.k].blank ? (w.k === 'gap' ? '空' : '・') : Z.W[w.k].glyph).join(' ');
-    return `いまの3行：${rows}。リール全体の並び：${strip}（下へ順に続き、最後の次は最初にもどる）。▲▼・ホイール・上下ドラッグでずらす。`;
+    const rows = [0, 1, 2].map(r => Z.W[Z.wordAt(s, i, r).k].name).join(', ');
+    const strip = s.reels[i].strip.map(w => Z.W[w.k].blank ? (w.k === 'gap' ? '빈' : '・') : Z.W[w.k].glyph).join(' ');
+    return `지금의 3행: ${rows}. 릴 전체 배열: ${strip}(아래로 이어지며 마지막 다음은 처음으로 돌아간다). ▲▼·휠·위아래 드래그로 민다.`;
   }
   function drawReel(i, x, hotUp, hotDn) {
     const s = S(), r = s.reels[i], n = r.strip.length;
@@ -994,7 +994,7 @@
     ctx.strokeStyle = hot ? '#ffe27a' : 'rgba(230,210,170,.3)'; ctx.lineWidth = hot ? 2 : 1; ctx.stroke();
     const col = d.role === 'src' ? V.SRC_COL[w.k] : V.ROLE_COL[d.role];
     V.text(ctx, mark, x + 16, y + 12, { align: 'center', size: 10, weight: 800, color: hot ? '#ffe27a' : 'rgba(230,210,170,.6)' });
-    V.text(ctx, d.blank ? (w.k === 'gap' ? '空き' : '・') : d.glyph, x + L.RW / 2 + 6, y + 12, { align: 'center', size: 13, weight: 800, color: d.blank ? 'rgba(230,210,170,.5)' : col });
+    V.text(ctx, d.blank ? (w.k === 'gap' ? '빈칸' : '・') : d.glyph, x + L.RW / 2 + 6, y + 12, { align: 'center', size: 13, weight: 800, color: d.blank ? 'rgba(230,210,170,.5)' : col });
     if (hot) {
       // 入ってくる向きの矢印
       const ay = mark === '▼' ? y + 30 : y - 8;
@@ -1022,36 +1022,36 @@
       ctx.stroke();
       if (show && !BS.spin) {
         if (sp.dead) {
-          V.text(ctx, '空き', x + w / 2, y + h / 2 - 8, { align: 'center', size: 16, weight: 700, color: 'rgba(230,210,170,.5)' });
-          V.text(ctx, '呪文にならない', x + w / 2, y + h / 2 + 14, { align: 'center', size: 11, weight: 500, color: 'rgba(230,210,170,.45)' });
+          V.text(ctx, '빈칸', x + w / 2, y + h / 2 - 8, { align: 'center', size: 16, weight: 700, color: 'rgba(230,210,170,.5)' });
+          V.text(ctx, '주문이 되지 않음', x + w / 2, y + h / 2 + 14, { align: 'center', size: 11, weight: 500, color: 'rgba(230,210,170,.45)' });
         } else {
           V.text(ctx, Z.W[sp.shape].name, x + w / 2, y + 18, { align: 'center', size: 14, weight: 800, color: '#dfe4ff' });
           const pw = sp.shape === 'point' ? sp.power * 2 : sp.shape === 'storm' ? Math.max(1, Math.floor(sp.power / 2)) : sp.power;
           V.text(ctx, String(pw), x + w / 2, y + h / 2 + 4, { align: 'center', size: pw >= 100 ? 30 : 36, weight: 900, color: V.SRC_COL[sp.src], stroke: 'rgba(0,0,0,.6)', sw: 4 });
           const tags = [];
-          if (sp.casts > 1) tags.push(`${sp.casts}回`);
-          if (sp.lanes.length > 1) tags.push(sp.lanes.length === 3 ? '三道' : (sp.lanes[1] < r ? '上へも' : '下へも'));
-          if (Z.W[sp.src].freeze) tags.push('凍らす');
-          if (Z.W[sp.src].noShield) tags.push('盾無視');
-          if (Z.W[sp.src].siege) tags.push('砦2倍');
-          V.text(ctx, tags.join('・'), x + w / 2, y + h - 14, { align: 'center', size: 11, weight: 700, color: '#ffe8b0' });
+          if (sp.casts > 1) tags.push(`${sp.casts}회`);
+          if (sp.lanes.length > 1) tags.push(sp.lanes.length === 3 ? '세 갈래' : (sp.lanes[1] < r ? '위로도' : '아래로도'));
+          if (Z.W[sp.src].freeze) tags.push('얼림');
+          if (Z.W[sp.src].noShield) tags.push('방패 무시');
+          if (Z.W[sp.src].siege) tags.push('성채 2배');
+          V.text(ctx, tags.join(', '), x + w / 2, y + h - 14, { align: 'center', size: 11, weight: 700, color: '#ffe8b0' });
           // 道への矢印
           ctx.fillStyle = V.SRC_COL[sp.src];
           ctx.beginPath(); ctx.moveTo(x + w + 2, y + h / 2 - 8); ctx.lineTo(x + w + 12, y + h / 2); ctx.lineTo(x + w + 2, y + h / 2 + 8); ctx.fill();
         }
-        tip(x, y, w, h, `${r + 1}行目の呪文`, spellText(sp));
+        tip(x, y, w, h, `${r + 1}행의 주문`, spellText(sp));
       }
       ctx.restore();
       if (fl > 0) BS.plate[r] = Math.max(0, fl - 1 / 30);
     }
   }
   function spellText(sp) {
-    if (sp.dead) return '「形」が空きなので、この行は呪文にならない。形のリールをずらして、空きでない言葉を入れよう。';
-    const parts = [`源：${Z.W[sp.src].name}（力${sp.base}）`];
+    if (sp.dead) return '"형태"가 빈칸이라 이 줄은 주문이 되지 않는다. 형태 릴을 밀어 빈칸이 아닌 말을 넣자.';
+    const parts = [`근원: ${Z.W[sp.src].name}(힘 ${sp.base})`];
     for (const p of sp.pows) if (!Z.W[p.k].blank) parts.push(Z.W[p.k].name);
-    let t = `${parts.join(' × ')} → 力 ${sp.power}。形「${Z.W[sp.shape].name}」：${Z.W[sp.shape].desc}`;
-    if (sp.casts > 1) t += ` これを${sp.casts}回放つ。`;
-    if (sp.lanes.length > 1) t += ` 響きで、ほかの道（${sp.lanes.slice(1).map(l => l + 1 + '本目').join('・')}）でも放つ。`;
+    let t = `${parts.join(' × ')} → 힘 ${sp.power}. 형태 "${Z.W[sp.shape].name}": ${Z.W[sp.shape].desc}`;
+    if (sp.casts > 1) t += ` 이것을 ${sp.casts}회 쏜다.`;
+    if (sp.lanes.length > 1) t += ` 울림으로 다른 길(${sp.lanes.slice(1).map(l => (l + 1) + '번째').join(', ')})에도 쏜다.`;
     return t;
   }
 
@@ -1062,35 +1062,35 @@
     V.panel(ctx, 100, 606, 800, 104, { dark: true });
     let msg = BS.msg;
     if (!msg && b.phase === 'aim' && pred) msg = predSummary(pred);
-    if (!msg && b.phase === 'spin' && !BS.tl) msg = '「回す」で詠唱盤を回す。';
-    if (!msg && BS.tl) msg = BS.rush ? '早送り中…' : '詠唱中…（スペース・「早送り」で速くできる）';
+    if (!msg && b.phase === 'spin' && !BS.tl) msg = '"돌리기"로 영창판을 돌린다.';
+    if (!msg && BS.tl) msg = BS.rush ? '빨리감기 중…' : '영창 중…(스페이스·"빨리감기"로 빠르게)';
     V.para(ctx, msg || '', 122, 620, 760, { size: 16, weight: 600, color: '#fbf3e0', lh: 25 });
     // ボタン
     const busy = !!BS.over;
-    let main = { label: '回す', on: () => doSpin(), sub: 'スペース' };
-    if (BS.tl) main = { label: BS.rush ? '早送り中' : '早送り', on: () => { BS.rush = true; }, sub: 'スペース' };
-    else if (BS.spin) main = { label: '止める', on: stopSpinNow, sub: 'スペース' };
-    else if (b.phase === 'aim') main = { label: '放つ', on: doCast, sub: 'スペース' };
+    let main = { label: '돌리기', on: () => doSpin(), sub: '스페이스' };
+    if (BS.tl) main = { label: BS.rush ? '빨리감기 중' : '빨리감기', on: () => { BS.rush = true; }, sub: '스페이스' };
+    else if (BS.spin) main = { label: '멈추기', on: stopSpinNow, sub: '스페이스' };
+    else if (b.phase === 'aim') main = { label: '쏘기', on: doCast, sub: '스페이스' };
     btn({ x: 1064, y: 610, w: 196, h: 96, label: main.label, sub: main.sub, kind: 'main', size: 30, serif: true, disabled: busy, on: main.on, key: 'main', glow: b.phase === 'aim' && BS.script && !BS.script.want });
     if (b.practice) {
       const canSpin = !busy && b.phase !== 'aim' && !BS.spin;
-      btn({ x: 914, y: 610, w: 140, h: 44, label: '同じ回転で', size: 15, disabled: !canSpin || !BS.cmp || !BS.cmp.last, on: () => doSpin(BS.cmp.last.spin), key: 'same' });
-      btn({ x: 914, y: 662, w: 140, h: 44, label: '新しい言葉で', size: 14, disabled: !canSpin || !newWordSpin(), on: () => doSpin(newWordSpin()), key: 'newspin' });
-      btn({ x: 1064, y: 560, w: 196, h: 40, label: '工房へもどる', size: 15, kind: 'light', disabled: !!BS.tl || !!BS.spin, on: () => { S().b = null; openCamp(); }, key: 'back' });
+      btn({ x: 914, y: 610, w: 140, h: 44, label: '같은 회전으로', size: 15, disabled: !canSpin || !BS.cmp || !BS.cmp.last, on: () => doSpin(BS.cmp.last.spin), key: 'same' });
+      btn({ x: 914, y: 662, w: 140, h: 44, label: '새 말로', size: 14, disabled: !canSpin || !newWordSpin(), on: () => doSpin(newWordSpin()), key: 'newspin' });
+      btn({ x: 1064, y: 560, w: 196, h: 40, label: '공방으로 돌아가기', size: 15, kind: 'light', disabled: !!BS.tl || !!BS.spin, on: () => { S().b = null; openCamp(); }, key: 'back' });
     } else {
-      btn({ x: 914, y: 610, w: 140, h: 44, label: 'ヒント', sub: '', size: 16, disabled: busy || b.phase !== 'aim', on: showHint, key: 'hint' });
-      btn({ x: 914, y: 662, w: 140, h: 44, label: 'ずらしを戻す', size: 14, kind: 'ghost', disabled: busy || b.phase !== 'aim' || !b.offs.some(o => o), on: resetShift, key: 'reset' });
+      btn({ x: 914, y: 610, w: 140, h: 44, label: '힌트', sub: '', size: 16, disabled: busy || b.phase !== 'aim', on: showHint, key: 'hint' });
+      btn({ x: 914, y: 662, w: 140, h: 44, label: '민 것 되돌리기', size: 14, kind: 'ghost', disabled: busy || b.phase !== 'aim' || !b.offs.some(o => o), on: resetShift, key: 'reset' });
     }
   }
   function predSummary(p) {
     const bits = [];
     const k = p.kills + p.fled;
-    bits.push(k ? `倒す ${k}体` : '倒せる魔物なし');
-    if (p.partDmg) bits.push(`砦に ${p.partDmg}`);
-    if (p.downs) bits.push(`${p.downs}か所崩れる`);
-    if (p.win) bits.push('砦が落ちる！');
-    else if (!S().b.practice && !S().b.army) bits.push(p.guardLoss ? `このあと陣の守り −${p.guardLoss}` : '陣への被害なし');
-    return `見こみ：${bits.join('・')}　（▲▼でずらすと変わる）`;
+    bits.push(k ? `처치 ${k}체` : '쓰러뜨릴 마물 없음');
+    if (p.partDmg) bits.push(`성채에 ${p.partDmg}`);
+    if (p.downs) bits.push(`${p.downs}곳 붕괴`);
+    if (p.win) bits.push('성채 함락!');
+    else if (!S().b.practice && !S().b.army) bits.push(p.guardLoss ? `이후 진의 방어 −${p.guardLoss}` : '진 피해 없음');
+    return `예상: ${bits.join(', ')}　(▲▼로 밀면 바뀐다)`;
   }
 
   function drawBanner() {
@@ -1127,28 +1127,28 @@
     V.panel(ctx, x, y, w, h);
     if (o.kind === 'win') {
       const b = S().b;
-      V.text(ctx, `${Z.STAGES[b.stage].name}を落とした！`, W / 2, y + 50, { align: 'center', size: 30, weight: 800, serif: true, color: '#5a2a0a' });
-      const lines = [`手番 ${o.turns}`, `倒した・逃げた魔物 ${o.kills}体`, `一手で倒した最多 ${o.best}体`, `一手のダメージ最大 ${o.bestDmg}`, `金貨 +${o.gold}（お礼 +${(Z.REWARD[b.stage] || {}).gold || 0}）`];
+      V.text(ctx, `${Z.STAGES[b.stage].name} 함락!`, W / 2, y + 50, { align: 'center', size: 30, weight: 800, serif: true, color: '#5a2a0a' });
+      const lines = [`턴 ${o.turns}`, `쓰러뜨리거나 도망친 마물 ${o.kills}체`, `한 턴 최다 처치 ${o.best}체`, `한 턴 최대 피해 ${o.bestDmg}`, `금화 +${o.gold}(보답 +${(Z.REWARD[b.stage] || {}).gold || 0})`];
       lines.forEach((l, i) => V.text(ctx, l, W / 2, y + 110 + i * 36, { align: 'center', size: 20, weight: 700, color: '#3b2a14' }));
       const prevBest = S().best[b.stage - 1];
-      if (prevBest && o.best > prevBest.kills) V.text(ctx, `前の砦の最多（${prevBest.kills}体）を超えた！`, W / 2, y + 296, { align: 'center', size: 16, weight: 700, color: '#a0401a' });
-      btn({ x: W / 2 - 120, y: y + h - 70, w: 240, h: 52, label: '町へ', kind: 'main', size: 22, serif: true, on: leaveBattle, key: 'next' });
+      if (prevBest && o.best > prevBest.kills) V.text(ctx, `이전 성채의 최다(${prevBest.kills}체)를 넘었다!`, W / 2, y + 296, { align: 'center', size: 16, weight: 700, color: '#a0401a' });
+      btn({ x: W / 2 - 120, y: y + h - 70, w: 240, h: 52, label: '마을로', kind: 'main', size: 22, serif: true, on: leaveBattle, key: 'next' });
     } else if (o.kind === 'lose') {
-      V.text(ctx, '陣の守りが尽きた……', W / 2, y + 50, { align: 'center', size: 30, weight: 800, serif: true, color: '#5a1a1a' });
-      V.para(ctx, 'いったん退却する。町の人々から差し入れ（金貨+2）が届いた。\n砦に与えた傷は残る（守備兵は入れかわる）。次の挑戦では援軍が来て、陣の守りが増える。工房でリールを組み直すか、そのまま挑み直そう。\nヒント：赤い「大矢！」「！」は、次の手番に陣を撃つ相手。先に崩す・凍らせるのも手。', x + 40, y + 100, w - 80, { size: 17, weight: 600, color: '#3b2a14', lh: 30 });
-      btn({ x: x + 50, y: y + h - 76, w: 230, h: 54, label: 'もう一度挑む', kind: 'main', size: 20, serif: true, on: () => { const idx = S().b.stage; Z.finishBattle(S()); saveGame('camp'); startBattle(idx); }, key: 'retry' });
-      btn({ x: x + w - 280, y: y + h - 76, w: 230, h: 54, label: '工房で組み直す', size: 20, serif: true, on: leaveBattle, key: 'camp' });
+      V.text(ctx, '진의 방어가 바닥났다……', W / 2, y + 50, { align: 'center', size: 30, weight: 800, serif: true, color: '#5a1a1a' });
+      V.para(ctx, '일단 퇴각한다. 마을 사람들의 위문품(금화+2)이 도착했다.\n성채에 입힌 상처는 남는다(수비병은 교체된다). 다음 도전에서는 원군이 와서 진의 방어가 늘어난다. 공방에서 릴을 다시 짜거나 그대로 다시 도전하자.\n힌트: 붉은 "대형 화살!"과 "!"는 다음 턴에 진을 쏘는 상대. 먼저 무너뜨리거나 얼리는 것도 방법.', x + 40, y + 100, w - 80, { size: 17, weight: 600, color: '#3b2a14', lh: 30 });
+      btn({ x: x + 50, y: y + h - 76, w: 230, h: 54, label: '다시 도전', kind: 'main', size: 20, serif: true, on: () => { const idx = S().b.stage; Z.finishBattle(S()); saveGame('camp'); startBattle(idx); }, key: 'retry' });
+      btn({ x: x + w - 280, y: y + h - 76, w: 230, h: 54, label: '공방에서 다시 짜기', size: 20, serif: true, on: leaveBattle, key: 'camp' });
     } else if (o.kind === 'army' || o.kind === 'trial') {
-      V.text(ctx, o.lord ? '魔王を討った！' : (o.kind === 'army' ? '魔王の軍勢は退いていった' : '腕だめしの結果'), W / 2, y + 50, { align: 'center', size: 30, weight: 800, serif: true, color: '#5a2a0a' });
-      const lines = [`${o.used}度の詠唱で倒した・退けた魔物 ${o.kills}体`, `一手で倒した最多 ${o.bestKills}体`, `一手のダメージ最大 ${o.bestDmg}`];
-      if (o.lord) lines.push(o.used < 3 ? `魔王まで届いた！（${o.used}度目の詠唱で）` : '三度目の詠唱で、魔王まで届いた！');
-      else lines.push('魔王にはあと一歩届かなかった。それでも軍勢は逃げていく。');
-      if (o.kind === 'trial') lines.push(`これまでの記録 ${rec.trialKills}体`);
+      V.text(ctx, o.lord ? '마왕을 토벌했다!' : (o.kind === 'army' ? '마왕의 군세는 물러갔다' : '실력 시험 결과'), W / 2, y + 50, { align: 'center', size: 30, weight: 800, serif: true, color: '#5a2a0a' });
+      const lines = [`${o.used}번의 영창으로 쓰러뜨리거나 물리친 마물 ${o.kills}체`, `한 턴 최다 처치 ${o.bestKills}체`, `한 턴 최대 피해 ${o.bestDmg}`];
+      if (o.lord) lines.push(o.used < 3 ? `마왕에게 닿았다! (${o.used}번째 영창에서)` : '세 번째 영창으로 마왕에게 닿았다!');
+      else lines.push('마왕에게는 한 걸음 모자랐다. 그래도 군세는 도망친다.');
+      if (o.kind === 'trial') lines.push(`지금까지의 기록 ${rec.trialKills}체`);
       lines.forEach((l, i) => V.text(ctx, l, W / 2, y + 120 + i * 40, { align: 'center', size: 21, weight: 700, color: '#3b2a14' }));
-      if (o.kind === 'army') btn({ x: W / 2 - 120, y: y + h - 70, w: 240, h: 52, label: '結末へ', kind: 'main', size: 22, serif: true, on: () => { const b = S().b; const rr = S().best; rr[Z.FINAL] = { kills: b.bestKills, dmg: b.bestDmg, total: b.kills, lord: !!b.lordDown }; Z.finishBattle(S()); rec.cleared = true; if (b.kills > rec.trialKills) rec.trialKills = b.kills; saveRec(); saveGame('camp'); startStory(D.ENDING, () => { App.scene = 'ending'; App.end = { t: 0 }; A.music('ending'); }); }, key: 'next' });
+      if (o.kind === 'army') btn({ x: W / 2 - 120, y: y + h - 70, w: 240, h: 52, label: '결말로', kind: 'main', size: 22, serif: true, on: () => { const b = S().b; const rr = S().best; rr[Z.FINAL] = { kills: b.bestKills, dmg: b.bestDmg, total: b.kills, lord: !!b.lordDown }; Z.finishBattle(S()); rec.cleared = true; if (b.kills > rec.trialKills) rec.trialKills = b.kills; saveRec(); saveGame('camp'); startStory(D.ENDING, () => { App.scene = 'ending'; App.end = { t: 0 }; A.music('ending'); }); }, key: 'next' });
       else {
-        btn({ x: x + 50, y: y + h - 76, w: 230, h: 54, label: 'もう一度', kind: 'main', size: 20, on: startTrial, key: 'retry' });
-        btn({ x: x + w - 280, y: y + h - 76, w: 230, h: 54, label: 'タイトルへ', size: 20, on: () => { App.trial = false; App.scene = 'title'; A.music('title'); }, key: 'title' });
+        btn({ x: x + 50, y: y + h - 76, w: 230, h: 54, label: '한 번 더', kind: 'main', size: 20, on: startTrial, key: 'retry' });
+        btn({ x: x + w - 280, y: y + h - 76, w: 230, h: 54, label: '타이틀로', size: 20, on: () => { App.trial = false; App.scene = 'title'; A.music('title'); }, key: 'title' });
       }
     }
   }
@@ -1323,19 +1323,19 @@
       if (i === s.stage && !justFreed) {
         ctx.strokeStyle = `rgba(255,120,60,${0.6 + 0.4 * Math.sin(App.t * 5)})`; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.arc(p.x, p.y - 20, 54, 0, Math.PI * 2); ctx.stroke();
-        V.text(ctx, '次の砦', p.x, p.y - 86, { align: 'center', size: 15, weight: 800, color: '#a03a1a' });
+        V.text(ctx, '다음 성채', p.x, p.y - 86, { align: 'center', size: 15, weight: 800, color: '#a03a1a' });
       }
     });
-    topBar('王の街道', `取りもどした町 ${Math.min(s.stage, 6)} / 6`);
+    topBar('왕의 가도', `되찾은 마을 ${Math.min(s.stage, 6)} / 6`);
     if (m.talk && m.t > 1.2) {
       V.panel(ctx, 120, 604, 1040, 108, { dark: true });
       V.person(ctx, 180, 700, m.talk.who, App.t, { scale: 1.6 });
-      V.text(ctx, `${m.talk.name}（${m.talk.town}）`, 230, 626, { size: 17, weight: 800, color: '#ffd98a', serif: true });
+      V.text(ctx, `${m.talk.name} (${m.talk.town})`, 230, 626, { size: 17, weight: 800, color: '#ffd98a', serif: true });
       V.para(ctx, m.talk.text, 230, 642, 720, { size: 15, weight: 600, color: '#fbf3e0', lh: 22 });
-      btn({ x: 980, y: 624, w: 160, h: 66, label: '工房へ', kind: 'main', size: 22, serif: true, on: openCamp, key: 'next' });
+      btn({ x: 980, y: 624, w: 160, h: 66, label: '공방으로', kind: 'main', size: 22, serif: true, on: openCamp, key: 'next' });
     } else if (!m.talk) {
-      btn({ x: 980, y: 620, w: 200, h: 70, label: s.stage === Z.FINAL ? '決戦へ' : '出陣', kind: 'main', size: 26, serif: true, on: () => { if (S().stage === Z.FINAL) startStory(D.BEFORE_FINAL, () => startBattle(Z.FINAL)); else startBattle(S().stage); }, key: 'next' });
-      btn({ x: 760, y: 630, w: 200, h: 54, label: '工房へもどる', size: 18, on: openCamp, key: 'back' });
+      btn({ x: 980, y: 620, w: 200, h: 70, label: s.stage === Z.FINAL ? '결전으로' : '출진', kind: 'main', size: 26, serif: true, on: () => { if (S().stage === Z.FINAL) startStory(D.BEFORE_FINAL, () => startBattle(Z.FINAL)); else startBattle(S().stage); }, key: 'next' });
+      btn({ x: 760, y: 630, w: 200, h: 54, label: '공방으로 돌아가기', size: 18, on: openCamp, key: 'back' });
     }
   }
 
@@ -1350,7 +1350,7 @@
     s.people.forEach((p, i) => V.person(ctx, 560 + i * 70, 706, p, App.t, { scale: 1.3 }));
     V.person(ctx, 1150, 706, 'knight', App.t, { scale: 1.4, flip: true });
     V.person(ctx, 1210, 706, 'mage', App.t, { scale: 1.45, flip: true, staff: true });
-    topBar(`工房 ― ${s.stage <= Z.FINAL ? '次は「' + Z.STAGES[s.stage].name + '」' : ''}`, '持ち物の言葉を押してから、同じ役割のリールのマスを押すと刻める。マスを押すと持ち上げて入れ替え、右クリックで外す。');
+    topBar(`공방 ― ${s.stage <= Z.FINAL ? '다음은 "' + Z.STAGES[s.stage].name + '"' : ''}`, '가진 말을 누른 뒤 같은 역할의 릴 칸을 누르면 새길 수 있다. 칸을 누르면 들어 올려 교체, 오른쪽 클릭으로 뺀다.');
     V.coin(ctx, 860, 34, 12);
     V.text(ctx, String(s.gold), 880, 35, { size: 22, weight: 800, color: '#ffe08a' });
     // リール
@@ -1361,7 +1361,7 @@
       V.text(ctx, Z.ROLE[role].name, x + C.RW / 2, 98, { align: 'center', size: 16, weight: 800, serif: true, color: V.ROLE_COL[role] });
       if (i >= s.reels.length) {
         V.rr(ctx, x, C.Y, C.RW, C.SH * 8, 10); ctx.fillStyle = 'rgba(0,0,0,.3)'; ctx.fill();
-        V.text(ctx, '封', x + C.RW / 2, C.Y + C.SH * 4, { align: 'center', size: 30, weight: 800, serif: true, color: 'rgba(230,210,170,.3)' });
+        V.text(ctx, '봉', x + C.RW / 2, C.Y + C.SH * 4, { align: 'center', size: 30, weight: 800, serif: true, color: 'rgba(230,210,170,.3)' });
         continue;
       }
       const r = s.reels[i];
@@ -1377,60 +1377,60 @@
         V.word(ctx, Z.W, w, x, y, C.RW, C.SH, { small: true, hot: b.hot || isHeld, alpha: isHeld ? 0.4 : 1 });
         if (ok && !isHeld) { V.rr(ctx, x + 2, y + 2, C.RW - 4, C.SH - 4, 9); ctx.strokeStyle = `rgba(255,230,140,${0.5 + 0.4 * Math.sin(App.t * 6)})`; ctx.lineWidth = 2.5; ctx.stroke(); }
         if (App.campMode === 'up' && upc !== null) {
-          badge(x + C.RW / 2, y + C.SH - 8, `鍛 ${upc}`, s.gold >= upc ? '#ffe08a' : '#a09080', false);
+          badge(x + C.RW / 2, y + C.SH - 8, `단련 ${upc}`, s.gold >= upc ? '#ffe08a' : '#a09080', false);
         }
-        tip(x, y, C.RW, C.SH, `${Z.W[w.k].name}${Z.W[w.k].role === 'src' ? ' Lv' + w.lv + '（力' + Z.W[w.k].base[w.lv - 1] + '）' : ''}`, Z.W[w.k].desc + (w.nw ? '（新しく刻んだ言葉）' : ''));
+        tip(x, y, C.RW, C.SH, `${Z.W[w.k].name}${Z.W[w.k].role === 'src' ? ' Lv' + w.lv + ' (힘 ' + Z.W[w.k].base[w.lv - 1] + ')' : ''}`, Z.W[w.k].desc + (w.nw ? ' (새로 새긴 말)' : ''));
       }
     }
     // 右側：持ち物
     const px = 520;
     V.panel(ctx, px, 76, 740, 226, { dark: true });
-    V.text(ctx, '持ち物', px + 20, 98, { size: 17, weight: 800, serif: true, color: '#ffe2a0' });
-    if (!s.inv.length) V.text(ctx, '（お礼や市でもらった言葉がここに入る）', px + 100, 99, { size: 13, color: '#bfb39a' });
+    V.text(ctx, '가진 것', px + 20, 98, { size: 17, weight: 800, serif: true, color: '#ffe2a0' });
+    if (!s.inv.length) V.text(ctx, '(보답이나 시장에서 얻은 말이 여기에 들어간다)', px + 100, 99, { size: 13, color: '#bfb39a' });
     s.inv.forEach((w, k) => {
       const x = px + 20 + (k % 10) * 71, y = 116 + Math.floor(k / 10) * 66;
       if (y > 260) return;
       const isHeld = held && held.from === 'inv' && held.idx === k;
       const b = btn({ x: x, y: y, w: 66, h: 60, invisible: true, on: () => { App.campMode = 'place'; App.held = isHeld ? null : { from: 'inv', idx: k }; A.play('click'); }, key: `inv${k}` });
       V.word(ctx, Z.W, w, x, y, 66, 60, { small: true, hot: b.hot || isHeld });
-      tip(x, y, 66, 60, Z.W[w.k].name + `（${Z.ROLE[Z.W[w.k].role].name}）`, Z.W[w.k].desc + ' 押してから、光るマスを押すと刻める。');
+      tip(x, y, 66, 60, Z.W[w.k].name + ` (${Z.ROLE[Z.W[w.k].role].name})`, Z.W[w.k].desc + ' 누른 뒤 빛나는 칸을 누르면 새길 수 있다.');
     });
     // 市
     V.panel(ctx, px, 310, 740, 214, { dark: true });
-    V.text(ctx, '市（一つずつ）', px + 20, 332, { size: 17, weight: 800, serif: true, color: '#ffe2a0' });
+    V.text(ctx, '시장(하나씩)', px + 20, 332, { size: 17, weight: 800, serif: true, color: '#ffe2a0' });
     const items = Z.shopList(s);
-    if (!items.length) V.text(ctx, '（砦を落とすと、救った人が店をひらく）', px + 150, 333, { size: 13, color: '#bfb39a' });
+    if (!items.length) V.text(ctx, '(성채를 함락하면 구한 사람이 가게를 연다)', px + 150, 333, { size: 13, color: '#bfb39a' });
     items.forEach((it, k) => {
       const x = px + 20 + (k % 8) * 88, y = 350 + Math.floor(k / 8) * 86;
       const can = !it.sold && s.gold >= it.cost;
-      const b = btn({ x: x, y: y, w: 80, h: 80, invisible: true, disabled: !can, on: () => { if (Z.buy(s, it.k)) { A.play('buy'); toast(`「${Z.W[it.k].name}」を買った（持ち物へ）`); saveGame('camp'); } }, key: `buy_${it.k}` });
+      const b = btn({ x: x, y: y, w: 80, h: 80, invisible: true, disabled: !can, on: () => { if (Z.buy(s, it.k)) { A.play('buy'); toast(`"${Z.W[it.k].name}" 구입(가진 것으로)`); saveGame('camp'); } }, key: `buy_${it.k}` });
       V.word(ctx, Z.W, Z.wd(it.k), x + 7, y, 66, 58, { small: true, hot: b.hot && can, alpha: it.sold ? 0.3 : (can ? 1 : 0.55) });
       V.coin(ctx, x + 24, y + 70, 7);
-      V.text(ctx, it.sold ? '売り切れ' : String(it.cost), x + 36, y + 70, { size: 13, weight: 800, color: it.sold ? '#9a8f80' : (can ? '#ffe08a' : '#c08070') });
-      tip(x, y, 80, 80, `${Z.W[it.k].name}（${Z.ROLE[Z.W[it.k].role].name}）・金貨${it.cost}`, Z.W[it.k].desc);
+      V.text(ctx, it.sold ? '품절' : String(it.cost), x + 36, y + 70, { size: 13, weight: 800, color: it.sold ? '#9a8f80' : (can ? '#ffe08a' : '#c08070') });
+      tip(x, y, 80, 80, `${Z.W[it.k].name} (${Z.ROLE[Z.W[it.k].role].name}) · 금화 ${it.cost}`, Z.W[it.k].desc);
     });
     // 下のボタン
     const hasUp = s.shop.indexOf('up1') >= 0;
-    btn({ x: px, y: 532, w: 180, h: 70, label: '試し撃ち', sub: '同じ回転で比べる', size: 20, serif: true, on: () => { App.held = null; startPractice(); }, key: 'practice' });
-    btn({ x: px + 190, y: 532, w: 170, h: 70, label: App.campMode === 'up' ? '鍛えるのをやめる' : '鍛える', sub: hasUp ? '源の言葉を強く' : '鍛冶屋を救うと', size: App.campMode === 'up' ? 15 : 20, serif: true, disabled: !hasUp, on: () => { App.campMode = App.campMode === 'up' ? 'place' : 'up'; App.held = null; }, key: 'upmode' });
-    btn({ x: px + 560, y: 532, w: 180, h: 70, label: s.stage === Z.FINAL ? '決戦へ' : '出陣', kind: 'main', size: 28, serif: true, disabled: s.stage > Z.FINAL, on: () => { App.held = null; openMap(null); }, key: 'depart' });
+    btn({ x: px, y: 532, w: 180, h: 70, label: '시험 사격', sub: '같은 회전으로 비교', size: 20, serif: true, on: () => { App.held = null; startPractice(); }, key: 'practice' });
+    btn({ x: px + 190, y: 532, w: 170, h: 70, label: App.campMode === 'up' ? '단련 그만두기' : '단련', sub: hasUp ? '근원의 말을 강하게' : '대장장이를 구하면', size: App.campMode === 'up' ? 15 : 20, serif: true, disabled: !hasUp, on: () => { App.campMode = App.campMode === 'up' ? 'place' : 'up'; App.held = null; }, key: 'upmode' });
+    btn({ x: px + 560, y: 532, w: 180, h: 70, label: s.stage === Z.FINAL ? '결전으로' : '출진', kind: 'main', size: 28, serif: true, disabled: s.stage > Z.FINAL, on: () => { App.held = null; openMap(null); }, key: 'depart' });
     if (held) {
       const w = held.from === 'inv' ? s.inv[held.idx] : s.reels[held.ri].strip[held.slot];
       if (w) {
         V.word(ctx, Z.W, w, App.mx + 14, App.my + 14, 40, 38, { small: true, alpha: 0.8, noNew: true });
-        const nm = `「${Z.W[w.k].name}」（${Z.ROLE[Z.W[w.k].role].name}）`;
-        V.text(ctx, held.from === 'inv' ? `持っている：${nm}` : `持ち上げた：${nm}`, px + 370, 552, { size: 14, weight: 800, color: '#ffe9b0' });
-        V.text(ctx, held.from === 'inv' ? '光るマスへ（Esc・右クリックでやめる）' : '同じリールの別のマスで入れ替え', px + 370, 576, { size: 11, weight: 600, color: '#fff2d0' });
+        const nm = `"${Z.W[w.k].name}" (${Z.ROLE[Z.W[w.k].role].name})`;
+        V.text(ctx, held.from === 'inv' ? `가진 것: ${nm}` : `들어 올림: ${nm}`, px + 370, 552, { size: 14, weight: 800, color: '#ffe9b0' });
+        V.text(ctx, held.from === 'inv' ? '빛나는 칸으로(Esc·오른쪽 클릭으로 취소)' : '같은 릴의 다른 칸과 교체', px + 370, 576, { size: 11, weight: 600, color: '#fff2d0' });
       }
     }
     if (App.campMode === 'up' && !held) {
-      V.text(ctx, '鍛える：源の言葉を押す', px + 370, 552, { size: 14, weight: 800, color: '#ffe9b0' });
-      V.text(ctx, '金貨で一段強く（Lv3まで）・Escでやめる', px + 370, 576, { size: 11, weight: 600, color: '#fff2d0' });
+      V.text(ctx, '단련: 근원의 말을 누른다', px + 370, 552, { size: 14, weight: 800, color: '#ffe9b0' });
+      V.text(ctx, '금화로 한 단계 강하게(Lv3까지) · Esc로 취소', px + 370, 576, { size: 11, weight: 600, color: '#fff2d0' });
     }
     // 最初の工房の案内
     if (s.stage === 1 && s.inv.some(w => w.k === 'lance') && !App.overlay) {
       V.panel(ctx, 520, 612, 600, 50, { dark: true });
-      V.text(ctx, '持ち物の「貫く」を押して、形のリールの「空き」（点線のマス）を押してみよう。', 540, 637, { size: 15, weight: 700, color: '#ffe9b0' });
+      V.text(ctx, '가진 것의 "꿰뚫기"를 누르고 형태 릴의 "빈칸"(점선 칸)을 눌러 보자.', 540, 637, { size: 15, weight: 700, color: '#ffe9b0' });
     }
   }
   function clickSlot(i, j) {
@@ -1438,18 +1438,18 @@
     const held = App.held;
     if (App.campMode === 'up') {
       const w = s.reels[i].strip[j], c = Z.upCost(s, w);
-      if (Z.upgrade(s, i, j)) { A.play('buy'); toast('鍛えた！'); saveGame('camp'); return; }
+      if (Z.upgrade(s, i, j)) { A.play('buy'); toast('단련했다!'); saveGame('camp'); return; }
       A.play('deny');
-      if (c !== null) toast(`金貨が足りない（鍛えるには ${c}）`);
-      else if (Z.W[w.k].role !== 'src') toast('鍛えられるのは源の言葉だけ。刻むなら「鍛えるのをやめる」を押す');
-      else toast('この言葉は、今はこれ以上鍛えられない');
+      if (c !== null) toast(`금화가 부족하다(단련에는 ${c})`);
+      else if (Z.W[w.k].role !== 'src') toast('단련할 수 있는 것은 근원의 말뿐. 새기려면 "단련 그만두기"를 누른다');
+      else toast('이 말은 지금은 더 단련할 수 없다');
       return;
     }
     if (held && held.from === 'inv') {
       const old = s.reels[i].strip[j];
       const plainSword = old && old.k === 'sword' && old.lv === 1;
-      if (Z.place(s, held.idx, i, j)) { A.play('place'); App.held = null; saveGame('camp'); if (plainSword) toast('ふつうの「剣」（Lv1）は、置きかえると持ち物にはもどらない'); }
-      else { A.play('deny'); toast('この言葉は、ちがう役割のリールに刻む'); }
+      if (Z.place(s, held.idx, i, j)) { A.play('place'); App.held = null; saveGame('camp'); if (plainSword) toast('평범한 "검"(Lv1)은 바꿔 놓으면 가진 것으로 돌아오지 않는다'); }
+      else { A.play('deny'); toast('이 말은 다른 역할의 릴에 새긴다'); }
       return;
     }
     if (held && held.from === 'reel') {
@@ -1467,8 +1467,8 @@
     V.background(ctx, 'camp', App.t, { lit: 1 });
     for (let i = 0; i < 14; i++) V.person(ctx, 120 + i * 80, 690 - (i % 2) * 8, ['villager', 'child', 'old', 'scholar', 'smith', 'priest', 'clock', 'knights', 'queen', 'villager', 'child', 'old', 'knight', 'mage'][i], App.t, { scale: 1.3, cheer: true, staff: i === 13 });
     V.panel(ctx, 170, 80, 940, 520);
-    V.text(ctx, '王の街道に、明かりがもどった', W / 2, 126, { align: 'center', size: 32, weight: 800, serif: true, color: '#5a2a0a' });
-    V.text(ctx, '一手の呪文で与えたダメージの最大（砦ごと）', W / 2, 172, { align: 'center', size: 17, weight: 700, color: '#3b2a14' });
+    V.text(ctx, '왕의 가도에 불빛이 돌아왔다', W / 2, 126, { align: 'center', size: 32, weight: 800, serif: true, color: '#5a2a0a' });
+    V.text(ctx, '한 턴 주문으로 준 최대 피해(성채별)', W / 2, 172, { align: 'center', size: 17, weight: 700, color: '#3b2a14' });
     const best = s.best;
     // 序盤の小さな値も見えるよう、高さは平方根で
     const maxD = Math.max(1, ...best.map(b => (b ? b.dmg : 0)));
@@ -1478,13 +1478,13 @@
       ctx.fillStyle = i === Z.FINAL ? '#e0902a' : '#a0603a';
       V.rr(ctx, x, base - hh, 70, hh, 6); ctx.fill();
       V.text(ctx, String(b.dmg), x + 35, base - hh - 14, { align: 'center', size: 17, weight: 800, color: '#3b2a14' });
-      V.text(ctx, `一手で${b.kills}体`, x + 35, base + 16, { align: 'center', size: 12, weight: 700, color: '#5a4a3a' });
-      V.text(ctx, ['見張り砦', '渡し場', '黒い森', '風の丘', '鉄の谷', '黒鉄の城', '大軍勢'][i], x + 35, base + 36, { align: 'center', size: 13, weight: 800, color: '#3b2a14' });
-      if (i === Z.FINAL && b.lord) V.text(ctx, '魔王を討った', x + 35, base - hh - 34, { align: 'center', size: 12, weight: 800, color: '#a0401a' });
+      V.text(ctx, `한 턴 ${b.kills}체`, x + 35, base + 16, { align: 'center', size: 12, weight: 700, color: '#5a4a3a' });
+      V.text(ctx, ['감시 성채', '나루터', '검은 숲', '바람 언덕', '철의 골짜기', '흑철 성', '대군세'][i], x + 35, base + 36, { align: 'center', size: 13, weight: 800, color: '#3b2a14' });
+      if (i === Z.FINAL && b.lord) V.text(ctx, '마왕 토벌', x + 35, base - hh - 34, { align: 'center', size: 12, weight: 800, color: '#a0401a' });
     }
-    if (best[0] && best[Z.FINAL] && best[0].dmg) V.text(ctx, `最後の一手は、最初の砦の ${Math.round(best[Z.FINAL].dmg / best[0].dmg)}倍`, 250, 214, { align: 'left', size: 16, weight: 800, color: '#a0401a' });
-    V.text(ctx, `退却 ${s.losses}回 ・ タイトルから「大詠唱の腕だめし」で、この詠唱盤をもう一度ためせる`, W / 2, 548, { align: 'center', size: 15, weight: 600, color: '#3b2a14' });
-    btn({ x: W / 2 - 110, y: 560, w: 220, h: 34, label: 'タイトルへ', kind: 'light', size: 16, on: () => { App.scene = 'title'; A.music('title'); }, key: 'title' });
+    if (best[0] && best[Z.FINAL] && best[0].dmg) V.text(ctx, `마지막 한 수는 첫 성채의 ${Math.round(best[Z.FINAL].dmg / best[0].dmg)}배`, 250, 214, { align: 'left', size: 16, weight: 800, color: '#a0401a' });
+    V.text(ctx, `퇴각 ${s.losses}회 · 타이틀의 "대영창 실력 시험"에서 이 영창판을 다시 시험할 수 있다`, W / 2, 548, { align: 'center', size: 15, weight: 600, color: '#3b2a14' });
+    btn({ x: W / 2 - 110, y: 560, w: 220, h: 34, label: '타이틀로', kind: 'light', size: 16, on: () => { App.scene = 'title'; A.music('title'); }, key: 'title' });
   }
 
   // ---------- 重ねる画面 ----------
@@ -1494,45 +1494,45 @@
     if (o.kind === 'help') {
       const pg = D.HELP[o.page];
       V.panel(ctx, 240, 110, 800, 480);
-      V.text(ctx, `あそびかた　${o.page + 1}/${D.HELP.length}　${pg.title}`, 270, 150, { size: 24, weight: 800, serif: true, color: '#5a2a0a' });
+      V.text(ctx, `게임 방법　${o.page + 1}/${D.HELP.length}　${pg.title}`, 270, 150, { size: 24, weight: 800, serif: true, color: '#5a2a0a' });
       let y = 190;
-      for (const l of pg.lines) { y += V.para(ctx, '・' + l, 270, y, 740, { size: 17, weight: 600, color: '#3b2a14', lh: 28 }) + 10; }
-      btn({ x: 270, y: 520, w: 140, h: 48, label: '前へ', kind: 'light', disabled: o.page === 0, on: () => { o.page--; A.play('page'); } });
-      btn({ x: 420, y: 520, w: 140, h: 48, label: '次へ', kind: 'light', disabled: o.page >= D.HELP.length - 1, on: () => { o.page++; A.play('page'); } });
-      btn({ x: 870, y: 520, w: 140, h: 48, label: '閉じる', kind: 'main', on: () => { App.overlay = null; }, key: 'close' });
+      for (const l of pg.lines) { y += V.para(ctx, '· ' + l, 270, y, 740, { size: 17, weight: 600, color: '#3b2a14', lh: 28 }) + 10; }
+      btn({ x: 270, y: 520, w: 140, h: 48, label: '이전', kind: 'light', disabled: o.page === 0, on: () => { o.page--; A.play('page'); } });
+      btn({ x: 420, y: 520, w: 140, h: 48, label: '다음', kind: 'light', disabled: o.page >= D.HELP.length - 1, on: () => { o.page++; A.play('page'); } });
+      btn({ x: 870, y: 520, w: 140, h: 48, label: '닫기', kind: 'main', on: () => { App.overlay = null; }, key: 'close' });
     } else if (o.kind === 'menu') {
       V.panel(ctx, 420, 140, 440, 440);
-      V.text(ctx, 'メニュー', W / 2, 180, { align: 'center', size: 26, weight: 800, serif: true, color: '#5a2a0a' });
+      V.text(ctx, '메뉴', W / 2, 180, { align: 'center', size: 26, weight: 800, serif: true, color: '#5a2a0a' });
       let y = 214;
       const row = (label, on) => { btn({ x: 470, y: y, w: 340, h: 46, label: label, kind: 'light', size: 17, on: on }); y += 56; };
-      row(`音：${cfg.mute ? 'なし' : 'あり'}（M）`, toggleMute);
-      row(`音量：${Math.round(cfg.vol * 10)}`, () => { cfg.vol = cfg.vol >= 1 ? 0.2 : Math.round((cfg.vol + 0.2) * 10) / 10; A.setVol(cfg.vol); saveCfg(); A.play('click'); });
-      row(`演出：${cfg.fast ? 'はやい' : 'ふつう'}`, () => { cfg.fast = !cfg.fast; saveCfg(); });
-      row(`自動で回す：${cfg.auto ? 'する' : 'しない'}`, () => { cfg.auto = !cfg.auto; saveCfg(); });
-      row('タイトルへもどる', () => { App.overlay = null; if (S() && S().b && !S().b.practice && !App.trial) saveGame('battle'); App.scene = 'title'; A.music('title'); });
-      btn({ x: 540, y: 514, w: 200, h: 46, label: '閉じる', kind: 'main', on: () => { App.overlay = null; }, key: 'close' });
+      row(`소리: ${cfg.mute ? '끔' : '켬'}(M)`, toggleMute);
+      row(`음량: ${Math.round(cfg.vol * 10)}`, () => { cfg.vol = cfg.vol >= 1 ? 0.2 : Math.round((cfg.vol + 0.2) * 10) / 10; A.setVol(cfg.vol); saveCfg(); A.play('click'); });
+      row(`연출: ${cfg.fast ? '빠름' : '보통'}`, () => { cfg.fast = !cfg.fast; saveCfg(); });
+      row(`자동 돌리기: ${cfg.auto ? '켬' : '끔'}`, () => { cfg.auto = !cfg.auto; saveCfg(); });
+      row('타이틀로 돌아가기', () => { App.overlay = null; if (S() && S().b && !S().b.practice && !App.trial) saveGame('battle'); App.scene = 'title'; A.music('title'); });
+      btn({ x: 540, y: 514, w: 200, h: 46, label: '닫기', kind: 'main', on: () => { App.overlay = null; }, key: 'close' });
     } else if (o.kind === 'gift') {
       const s = S();
       const out = App.lastOut || {};
       V.panel(ctx, 260, 120, 760, 470);
       const who = D.FREED[s.stage - 1];
-      V.text(ctx, `${who ? who.name : ''}からのお礼`, W / 2, 160, { align: 'center', size: 26, weight: 800, serif: true, color: '#5a2a0a' });
+      V.text(ctx, `${who ? who.name : ''}의 보답`, W / 2, 160, { align: 'center', size: 26, weight: 800, serif: true, color: '#5a2a0a' });
       let y = 196;
       const notes = [];
-      if (out.fixed && out.fixed.length) notes.push(`「${out.fixed.map(w => Z.W[w.k].name).join('」「')}」をもらった（持ち物へ）。`);
-      if (out.reel) notes.push(`詠唱盤に${out.reel === 'pow' ? '二本目の「力」' : '五本目の「響」'}のリールがついた！`);
+      if (out.fixed && out.fixed.length) notes.push(`"${out.fixed.map(w => Z.W[w.k].name).join('" "')}" 획득(가진 것으로).`);
+      if (out.reel) notes.push(`영창판에 ${out.reel === 'pow' ? '두 번째 "힘"' : '다섯 번째 "울림"'} 릴이 붙었다!`);
       const rw = Z.REWARD[s.stage - 1] || {};
-      if (rw.mana) notes.push(`魔力の器が大きくなった（一度に${s.maxMana}コマまでずらせる）。`);
-      if (rw.guard) notes.push(`陣の守りが ${s.guardMax} になった。`);
-      if (rw.shop && rw.shop.length) notes.push('市に新しい言葉がならんだ。' + (rw.shop.indexOf('up1') >= 0 ? '「鍛える」も使えるようになった。' : ''));
+      if (rw.mana) notes.push(`마력 그릇이 커졌다(한 번에 ${s.maxMana}칸까지 밀 수 있다).`);
+      if (rw.guard) notes.push(`진의 방어가 ${s.guardMax}이(가) 되었다.`);
+      if (rw.shop && rw.shop.length) notes.push('시장에 새 말이 진열되었다.' + (rw.shop.indexOf('up1') >= 0 ? ' "단련"도 쓸 수 있게 되었다.' : ''));
       for (const n of notes) { V.text(ctx, n, W / 2, y, { align: 'center', size: 17, weight: 700, color: '#3b2a14' }); y += 30; }
-      V.text(ctx, 'さらに、ひとつ選んでください', W / 2, y + 14, { align: 'center', size: 18, weight: 800, color: '#7a3a10' });
+      V.text(ctx, '추가로 하나를 골라 주세요', W / 2, y + 14, { align: 'center', size: 18, weight: 800, color: '#7a3a10' });
       s.gift.opts.forEach((g, i) => {
         const x = 330 + i * 216, yy = y + 40;
         const w = g[0];
         const b = btn({ x: x, y: yy, w: 190, h: 220, kind: 'light', label: '', on: () => { Z.takeGift(s, i); App.overlay = null; A.play('buy'); saveGame('camp'); }, key: `gift${i}` });
         V.word(ctx, Z.W, w, x + 45, yy + 12, 100, 96, {});
-        V.text(ctx, `${Z.W[w.k].name}（${Z.ROLE[Z.W[w.k].role].name}）`, x + 95, yy + 126, { align: 'center', size: 16, weight: 800, color: '#3b2a14' });
+        V.text(ctx, `${Z.W[w.k].name} (${Z.ROLE[Z.W[w.k].role].name})`, x + 95, yy + 126, { align: 'center', size: 16, weight: 800, color: '#3b2a14' });
         V.para(ctx, Z.W[w.k].desc, x + 14, yy + 144, 162, { size: 13, weight: 600, color: '#4a3a24', lh: 19 });
         if (b.hot) { V.rr(ctx, x, yy, 190, 220, 10); ctx.strokeStyle = '#e08a2a'; ctx.lineWidth = 3; ctx.stroke(); }
       });
