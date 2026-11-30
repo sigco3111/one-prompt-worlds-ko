@@ -112,8 +112,8 @@
     const turn = t == null ? st.turn : t;
     const s = (RULES.startSeason + turn) % 4, y = RULES.startYear + Math.floor((RULES.startSeason + turn) / 4);
     const ey = y - GD.ERA.baseYear;
-    const kan = ['元', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
-    return { era: GD.ERA.name + kan[ey] + '年', season: GD.SEASONS[s], year: y, s };
+    const kan = ['1','2','3','4','5','6','7','8','9','10','11','12'];
+    return { era: GD.ERA.name + ' ' + kan[ey] + '년', season: GD.SEASONS[s], year: y, s };
   }
   function owned(st, d) { const r = []; st.provs.forEach((p, i) => { if (p.owner === d) r.push(i); }); return r; }
   function countOwned(st, d) { let n = 0; for (const p of st.provs) if (p.owner === d) n++; return n; }
@@ -355,10 +355,10 @@
           st.dmy[d].conquests++; st.dmy[defender].lost++;
           st.stats.conquests++; if (calc.home) st.stats.siegeWins++;
           ev.push(e);
-          ev.push(log(st, 'conquest', `${dn(d)}、${pn(o.to)}を${calc.raid ? '奇襲で' : ''}攻略`, { d, defender, p: o.to, from: o.from }));
+          ev.push(log(st, 'conquest', `${dn(d)}, ${pn(o.to)} ${calc.raid ? '기습으로 ' : ''}공략`, { d, defender, p: o.to, from: o.from }));
           if (countOwned(st, defender) === 0) {
             st.dmy[defender].alive = false; st.dmy[defender].diedTurn = st.turn; st.dmy[defender].sonae = 0;
-            ev.push(log(st, 'fall', `${dn(defender)}家、滅亡`, { d: defender, by: d, p: o.to }));
+            ev.push(log(st, 'fall', `${dn(defender)} 멸망`, { d: defender, by: d, p: o.to }));
           }
           st.dmy[d].peak = Math.max(st.dmy[d].peak, countOwned(st, d));
         } else {
@@ -369,7 +369,7 @@
           P.tired = true;
           e.loss = aLoss; e.defLoss = dLoss;
           ev.push(e);
-          ev.push(log(st, 'repulse', `${dn(defender)}、${pn(o.to)}で${dn(d)}を撃退`, { d, defender, p: o.to, from: o.from }));
+          ev.push(log(st, 'repulse', `${dn(defender)}, ${pn(o.to)}에서 ${dn(d)} 격퇴`, { d, defender, p: o.to, from: o.from }));
         }
         break;
       }
@@ -378,7 +378,7 @@
         const k = c.calc.steal;
         Q.troops -= k; P.troops += k; Q.plotT = st.turn; st.stats.plots++; st.dmy[d].gold -= RULES.plotCost;
         ev.push({ type: 'plot', d, from: o.from, to: o.to, steal: k, defender: Q.owner, dv: c.dv });
-        if (k >= 3 || Q.owner === st.player) ev.push(log(st, 'plot', `${dn(d)}の調略、${pn(o.to)}の兵${k}が寝返る`, { d, defender: Q.owner, p: o.to }));
+        if (k >= 3 || Q.owner === st.player) ev.push(log(st, 'plot', `${dn(d)}의 모략, ${pn(o.to)}의 병사 ${k}명이 배신`, { d, defender: Q.owner, p: o.to }));
         break;
       }
       case 'recruit': {
@@ -393,7 +393,7 @@
         const r = c.calc;
         P[o.stat] = r.newLvl; P.prog[o.stat] = r.prog; st.stats.devs++;
         ev.push({ type: 'develop', d, at: o.at, stat: o.stat, ups: r.ups, lvl: r.newLvl, prog: r.prog, need: r.need, dv: c.dv });
-        if (r.ups > 0 && d === st.player) log(st, 'grow', `${pn(o.at)}の${STAT_JP[o.stat]}が${r.newLvl}に上昇`, { d, p: o.at });
+        if (r.ups > 0 && d === st.player) log(st, 'grow', `${pn(o.at)}의 ${STAT_JP[o.stat]} ${r.newLvl}(으)로 상승`, { d, p: o.at });
         break;
       }
       case 'move': {
@@ -406,7 +406,7 @@
     checkOver(st);
     return { ok: true, events: ev };
   }
-  const STAT_JP = { econ: '経済力', mil: '軍事力', def: '守備力' };
+  const STAT_JP = { econ: '경제력', mil: '군사력', def: '수비력' };
 
   function tweak(st, d, i, delta) {
     if (delta !== 1 && delta !== -1) return false;
@@ -478,11 +478,11 @@
     if (top.provinces >= min && top.provinces >= second.provinces + lead) {
       if (!prev || prev.target !== top.id) {
         st.coalition = { target: top.id, since: st.turn };
-        ev.push(log(st, 'coalition', `${dn(top.id)}包囲網、結成`, { d: top.id }));
+        ev.push(log(st, 'coalition', `${dn(top.id)} 포위망 결성`, { d: top.id }));
       }
     } else if (prev && (top.id !== prev.target || top.provinces < min - 1)) {
       st.coalition = null;
-      ev.push(log(st, 'coalition-end', `${dn(prev.target)}包囲網、解ける`, { d: prev.target }));
+      ev.push(log(st, 'coalition-end', `${dn(prev.target)} 포위망 해체`, { d: prev.target }));
     }
   }
   function endSeason(st) {

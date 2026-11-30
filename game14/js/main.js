@@ -9,7 +9,7 @@
   const PREF_KEY = 'tenka-saihai-prefs-v1';
   const S = window.Sound || { play() {}, unlock() {}, startBgm() {}, stopBgm() {}, setMaster() {}, setSfx() {}, setBgm() {}, setMuted() {}, isMuted() { return true; }, getSettings() { return { master: .8, sfx: .9, bgm: .45, muted: false }; } };
   const snd = (n, o) => { try { S.play(n, o); } catch (e) { /* ignore */ } };
-  const ORDER_KANJI = { attack: '攻', raid: '奇', plot: '謀', recruit: '募', develop: '興', move: '移' };
+  const ORDER_KANJI = { attack: '공', raid: '기', plot: '모', recruit: '징', develop: '개', move: '이' };
   const ABORT = { abort: true };   // thrown by wait() when the game session changed mid-animation
   const guard = fn => async function (...a) { try { return await fn.apply(this, a); } catch (e) { if (e !== ABORT) throw e; } };
   const SNOW = new Set(P.map((p, i) => (p.snow ? i : -1)).filter(i => i >= 0));
@@ -150,19 +150,19 @@
       const adj = Engine.adjacency()[i];
       adj.forEach(q => MapView.markTarget(q, i, 'enemy'));
       const p = P[i], d = D[i], diff = GD.DIFF[i] || 3;
-      const DL = ['', '易しい', 'やや易しい', '普通', '難しい', '至難'];
-      const nb = adj.map(q => `${P[q].name}<span style="color:#8a6a3a">(${D[q].short || D[q].clan} ${P[q].econ}/${P[q].mil}/${P[q].def})</span>`).join('、');
+      const DL = ['', '쉬움', '약간 쉬움', '보통', '어려움', '최고 난도'];
+      const nb = adj.map(q => `${P[q].name}<span style="color:#8a6a3a">(${D[q].short || D[q].clan} ${P[q].econ}/${P[q].mil}/${P[q].def})</span>`).join(', ');
       $('#sel-card').innerHTML = `
         <div class="sc-top"><div class="sc-flag" style="${UI.flagStyle(i)}">${d.mon}</div>
-          <div><div class="sc-clan">${d.short || d.clan + '家'}</div><div class="sc-lord">${d.name}</div><div class="sc-prov">本拠：${p.name}　兵 ${Engine.RULES.troopsStartBase + Engine.RULES.troopsStartMul * p.mil}</div></div></div>
-        <div class="sc-diff"><div class="stars">${'★'.repeat(diff)}${'☆'.repeat(5 - diff)}</div><div class="lbl">難易度：${DL[diff]}</div></div>
+          <div><div class="sc-clan">${d.short || d.clan + '가'}</div><div class="sc-lord">${d.name}</div><div class="sc-prov">본거지: ${p.name}　병력 ${Engine.RULES.troopsStartBase + Engine.RULES.troopsStartMul * p.mil}</div></div></div>
+        <div class="sc-diff"><div class="stars">${'★'.repeat(diff)}${'☆'.repeat(5 - diff)}</div><div class="lbl">난이도: ${DL[diff]}</div></div>
         <div class="sc-stats">
-          <span>経済力</span><div class="sc-bar econ"><i style="width:${p.econ * 20}%"></i></div><b>${p.econ}</b>
-          <span>軍事力</span><div class="sc-bar mil"><i style="width:${p.mil * 20}%"></i></div><b>${p.mil}</b>
-          <span>守備力</span><div class="sc-bar def"><i style="width:${p.def * 20}%"></i></div><b>${p.def}</b>
+          <span>경제력</span><div class="sc-bar econ"><i style="width:${p.econ * 20}%"></i></div><b>${p.econ}</b>
+          <span>군사력</span><div class="sc-bar mil"><i style="width:${p.mil * 20}%"></i></div><b>${p.mil}</b>
+          <span>수비력</span><div class="sc-bar def"><i style="width:${p.def * 20}%"></i></div><b>${p.def}</b>
         </div>
         <div class="sc-text">${(GD.FLAVOR[i] || '')}</div>
-        <div class="sc-nb">隣国（経済/軍事/守備）：${nb}</div>`;
+        <div class="sc-nb">이웃 나라(경제/군사/수비): ${nb}</div>`;
     },
     startGame(pid) {
       this.newSession();
@@ -188,7 +188,7 @@
       MapView.setSeason(Engine.seasonOf(st), SNOW); FX.setSeason(Engine.seasonOf(st));
       this.phase = st.dmy[this.me].dice.length ? 'orders' : 'roll';
       this.refresh(true);
-      UI.center(Engine.dateLabel(st).era + ' ' + Engine.dateLabel(st).season, 'つづきから');
+      UI.center(Engine.dateLabel(st).era + ' ' + Engine.dateLabel(st).season, '이어하기');
     },
     save() { try { localStorage.setItem(SAVE_KEY, Engine.serialize(this.st)); } catch (e) { /* ignore */ } },
     clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* ignore */ } },
@@ -209,12 +209,12 @@
       this.syncMap(st, this.me);
       this.refresh(true);
       snd(dl.s === 3 ? 'snow' : 'season');
-      UI.center(dl.era + '　' + dl.season, first ? `${D[this.me].name}、${P[this.me].name}にて天下を窺う（この季節は合戦なし）` : (dl.s === 2 ? '収穫の秋 ― 収入二倍' : dl.s === 3 ? '雪国は出陣できない' : ''), first);
+      UI.center(dl.era + '　' + dl.season, first ? `${D[this.me].name}, ${P[this.me].name}에서 천하를 노린다(이 계절은 합전 없음)` : (dl.s === 2 ? '수확의 가을 ― 수입 2배' : dl.s === 3 ? '설국은 출진할 수 없다' : ''), first);
       const inc = ev.find(e => e.type === 'income');
       if (inc && inc.gold) {
         await this.wait(first ? 700 : 450);
         snd(inc.harvest ? 'harvest' : 'gold');
-        MapView.floatText(this.me, `+${inc.gold}金`, '', -12);
+        MapView.floatText(this.me, `+${inc.gold}금`, '', -12);
       }
       await this.wait(first ? 900 : 500);
       this.phase = 'roll';
@@ -252,7 +252,7 @@
       const left = this.st.dmy[this.me].dice.filter(d => !d.used).length;
       if (left > 0 && !this.endArmed) {
         this.endArmed = true; snd('error');
-        const b = $('#btn-end'); b.innerHTML = `賽が${left}つ残っています<small>もう一度で終了：最大の目→備え、他は金</small>`;
+        const b = $('#btn-end'); b.innerHTML = `주사위가 ${left}개 남았습니다<small>한 번 더 누르면 종료: 가장 큰 눈→방비, 나머지는 금</small>`;
         clearTimeout(this.endT); this.endT = setTimeout(() => { this.endArmed = false; this.refresh(); }, 2600);
         return;
       }
@@ -269,8 +269,8 @@
       this.phase = 'cpu'; this.sel = []; this.prov = -1; this.skip = false;
       MapView.clearMarks(); MapView.clearThreats(); UI.tooltip(null, -1);
       this.refresh();
-      if (sonae) { snd('place'); MapView.floatText(this.me, `備え${sonae}`, 'blue', -14); }
-      if (gain > 0) MapView.floatText(this.me, `+${gain}金`, '', 10);
+      if (sonae) { snd('place'); MapView.floatText(this.me, `방비 ${sonae}`, 'blue', -14); }
+      if (gain > 0) MapView.floatText(this.me, `+${gain}금`, '', 10);
       if (sonae || gain) await this.wait(450);
       $('#cpu-skip').classList.remove('hidden');
       const before = st.provs.map(p => ({ owner: p.owner, troops: p.troops }));
@@ -320,16 +320,16 @@
           }
         } else if (e.type === 'fall') {
           snd(e.d === me ? 'defeat' : 'fall');
-          UI.center(`${D[e.d].short || D[e.d].clan}家 滅亡`, `${D[e.by].name}に滅ぼされる`);
+          UI.center(`${D[e.d].short || D[e.d].clan} 멸망`, `${D[e.by].name}에게 멸망당함`);
           await this.wait(e.d === me ? 1100 : 650);
         } else if (e.type === 'coalition') {
           snd('warn');
-          UI.center(`${D[e.d].short || D[e.d].clan}包囲網`, e.d === me ? '諸大名があなたを狙っている' : '諸大名が結束した', e.d === me);
+          UI.center(`${D[e.d].short || D[e.d].clan} 포위망`, e.d === me ? '여러 다이묘가 당신을 노리고 있다' : '여러 다이묘가 결속했다', e.d === me);
           await this.wait(e.d === me ? 1300 : 700);
         } else if (e.type === 'plot' && e.defender === me) {
           snd('error');
           MapView.marchLine(e.to, e.from, 'own');
-          MapView.floatText(e.to, `−${e.steal}兵 調略`, 'bad');
+          MapView.floatText(e.to, `−${e.steal}병 모략`, 'bad');
           MapView.setTroops(e.to, Math.max(0, +MapView.prov[e.to].num.textContent - e.steal));
           await this.wait(450);
         }
@@ -349,12 +349,12 @@
       if (py < 8) py = ay + 40;
       px = Math.max(8, Math.min(1060 - 328, px));
       pop.style.left = px + 'px'; pop.style.top = py + 'px';
-      const kind = e.raid ? '<span class="k raid">奇襲</span>' : (e.home ? '<span class="k siege">本城攻め</span>' : '<span class="k">力攻め</span>');
+      const kind = e.raid ? '<span class="k raid">기습</span>' : (e.home ? '<span class="k siege">본성 공격</span>' : '<span class="k">힘공격</span>');
       pop.innerHTML = `<div class="bp-head"><span>${P[e.from].name} → ${P[e.to].name}</span>${kind}</div>
         <div class="bp-vs">
-          <div class="bp-side"><div class="bp-who" style="color:${D[att].color}">${D[att].short || D[att].clan}</div><div class="bp-n">${e.ap}</div><div class="bp-f">兵${e.commit}＋出目${e.dv.v}</div></div>
+          <div class="bp-side"><div class="bp-who" style="color:${D[att].color}">${D[att].short || D[att].clan}</div><div class="bp-n">${e.ap}</div><div class="bp-f">병${e.commit}＋눈${e.dv.v}</div></div>
           <div class="bp-mid" id="bp-die"></div>
-          <div class="bp-side"><div class="bp-who" style="color:${D[def].color}">${D[def].short || D[def].clan}</div><div class="bp-n" id="bp-dn">${e.defTroops + e.castle}＋?</div><div class="bp-f">${e.raid ? `兵${e.defTroops}＋城${e.castle}（🎲なし）` : `兵${e.defTroops}＋城${e.castle}＋🎲${e.sonae ? '（備え' + e.sonae + '）' : ''}`}</div></div>
+          <div class="bp-side"><div class="bp-who" style="color:${D[def].color}">${D[def].short || D[def].clan}</div><div class="bp-n" id="bp-dn">${e.defTroops + e.castle}＋?</div><div class="bp-f">${e.raid ? `병${e.defTroops}＋성${e.castle}(🎲 없음)` : `병${e.defTroops}＋성${e.castle}＋🎲${e.sonae ? '(방비 ' + e.sonae + ')' : ''}`}</div></div>
         </div><div class="bp-res" id="bp-res"></div>`;
       pop.classList.remove('hidden');
       const done = MapView.battleMark(e.from, e.to);
@@ -371,7 +371,7 @@
         if (e.sonae && e.raw < e.sonae) {
           await this.wait(160);
           snd('stamp'); Dice3D.tumble(die, e.roll, 220, 0);
-          $('#bp-die').insertAdjacentHTML('beforeend', `<div class="bp-sonae">備え${e.sonae}</div>`);
+          $('#bp-die').insertAdjacentHTML('beforeend', `<div class="bp-sonae">방비 ${e.sonae}</div>`);
           await this.wait(240);
         }
       }
@@ -379,7 +379,7 @@
       snd('clash');
       const res = $('#bp-res');
       const iWon = (e.win && att === me) || (!e.win && def === me);
-      res.textContent = e.win ? (att === me ? '勝利' : '落城') : (def === me ? '撃退' : '敗退');
+      res.textContent = e.win ? (att === me ? '승리' : '낙성') : (def === me ? '격퇴' : '패퇴');
       res.className = 'bp-res ' + (iWon ? 'win' : 'lose');
       await this.wait(260);
       done();
@@ -390,7 +390,7 @@
         snd(att === me ? 'conquest' : 'lose', att === me ? { big: e.defLoss >= 8 || this.st.dmy[def].alive === false } : undefined);
         MapView.stamp(e.to, D[att].mon, D[att].color, att === me, e.crush);
         const [x, y] = MapView.pt(e.to);
-        if (att === me) { FX.burst(x, y, D[att].color, e.crush ? 80 : 48, 'petal'); FX.ring(x, y, '#ffe08a'); if (e.crush) { MapView.floatText(e.to, `圧勝！国衆+${Engine.RULES.crushBonus}`, 'good', -20); } else if (e.raid) MapView.floatText(e.to, '奇襲成功', 'blue', -20); }
+        if (att === me) { FX.burst(x, y, D[att].color, e.crush ? 80 : 48, 'petal'); FX.ring(x, y, '#ffe08a'); if (e.crush) { MapView.floatText(e.to, `압승! 호족 +${Engine.RULES.crushBonus}`, 'good', -20); } else if (e.raid) MapView.floatText(e.to, '기습 성공', 'blue', -20); }
         await prom;
         if (gB !== this.gen) throw ABORT;
         MapView.setOwner(e.to, D[att].color, D[att].mon);
@@ -398,8 +398,8 @@
         if (att === me) MapView.pulse(e.to);
       } else {
         snd(att === me ? 'lose' : 'win');
-        MapView.floatText(e.from, `−${e.loss}兵`, 'bad');
-        if (e.defLoss) MapView.floatText(e.to, `−${e.defLoss}兵`, 'bad', 16);
+        MapView.floatText(e.from, `−${e.loss}병`, 'bad');
+        if (e.defLoss) MapView.floatText(e.to, `−${e.defLoss}병`, 'bad', 16);
       }
       await this.wait(defending ? 300 : 520);
       pop.classList.add('hidden');
@@ -460,7 +460,7 @@
         const q = st.provs[this.hoverPid];
         if (q.owner !== this.me) {
           const best = this.bestAttack(this.hoverPid);
-          if (best) extra = `${best.c.calc.raid ? '奇襲' : '力攻め'} 勝算 ${Math.round(best.c.calc.pWin * 100)}%`;
+          if (best) extra = `${best.c.calc.raid ? '기습' : '힘공격'} 승산 ${Math.round(best.c.calc.pWin * 100)}%`;
         }
       }
       UI.tooltip(st, this.hoverPid, x, y, this.me, extra);
@@ -492,7 +492,7 @@
       if (deterministic) { this.undo.push({ json: Engine.serialize(st), kanji: JSON.stringify(this.lastKanji || {}) }); if (this.undo.length > 12) this.undo.shift(); }
       else this.undo = [];
       MapView.clearMarks();
-      const kanji = o.type === 'attack' ? (chk.calc.raid ? '奇' : '攻') : ORDER_KANJI[o.type];
+      const kanji = o.type === 'attack' ? (chk.calc.raid ? '기' : '공') : ORDER_KANJI[o.type];
       const prevDice = Engine.diceCount(st, this.me);
       const r = Engine.execute(st, o);
       this.lastKanji = this.lastKanji || {}; o.dice.forEach(i => { this.lastKanji[i] = kanji; });
@@ -506,7 +506,7 @@
       this.busy = false;
       if (st.over) { this.finish(); return; }
       const nowDice = Engine.diceCount(st, this.me);
-      if (nowDice > prevDice) { snd('diceup'); UI.center('采配ダイス＋１', `領国${Engine.countOwned(st, this.me)}国 ― 次の季節から${nowDice}個`); }
+      if (nowDice > prevDice) { snd('diceup'); UI.center('지휘 주사위 ＋1', `영국 ${Engine.countOwned(st, this.me)}개국 ― 다음 계절부터 ${nowDice}개`); }
       // keep province selected for quick repeated commands on own province
       this.prov = (o.type === 'recruit' || o.type === 'develop') ? o.at : -1;
       this.save();
@@ -520,7 +520,7 @@
         case 'conquest': break;
         case 'fall':
           snd('fall');
-          UI.center(`${D[e.d].short || D[e.d].clan}家 滅亡`, `${D[e.by].name}が滅ぼす`, true);
+          UI.center(`${D[e.d].short || D[e.d].clan} 멸망`, `${D[e.by].name}이(가) 멸망시킨다`, true);
           { const [x, y] = MapView.pt(e.p); FX.burst(x, y, '#ffe08a', 70, 'spark'); }
           await this.wait(1000);
           break;
@@ -529,15 +529,15 @@
           MapView.marchLine(e.to, e.from, 'own');
           await this.wait(260);
           MapView.floatText(e.to, `−${e.steal}`, 'bad');
-          MapView.floatText(e.from, `+${e.steal}兵 寝返り`, 'blue');
+          MapView.floatText(e.from, `+${e.steal}병 배신`, 'blue');
           MapView.setTroops(e.to, this.st.provs[e.to].troops); MapView.setTroops(e.from, this.st.provs[e.from].troops);
           await this.wait(380);
           break;
         case 'recruit':
           snd('recruit');
           MapView.pulse(e.at);
-          MapView.floatText(e.at, `+${e.gain}兵`, 'good');
-          MapView.floatText(e.at, `−${e.cost}金`, '', 18);
+          MapView.floatText(e.at, `+${e.gain}병`, 'good');
+          MapView.floatText(e.at, `−${e.cost}금`, '', 18);
           MapView.setTroops(e.at, this.st.provs[e.at].troops);
           await this.wait(420);
           break;
@@ -545,7 +545,7 @@
           const nm = UI.STAT[e.stat];
           if (e.ups > 0) {
             snd('statup');
-            MapView.floatText(e.at, `${nm}力 ${e.lvl}！`, 'good');
+            MapView.floatText(e.at, `${nm}력 ${e.lvl}!`, 'good');
             const [x, y] = MapView.pt(e.at); FX.burst(x, y, '#9fe07a', 40, 'spark'); FX.ring(x, y, '#9fe07a');
             MapView.pulse(e.at);
           } else {
@@ -579,11 +579,11 @@
       const left = st.dmy[this.me].dice.filter(d => !d.used).length;
       b.disabled = !(this.phase === 'orders');
       b.classList.toggle('ready', this.phase === 'orders' && left === 0);
-      if (!this.endArmed) b.innerHTML = '季節を終える<small>Enter</small>';
+      if (!this.endArmed) b.innerHTML = '계절 끝내기<small>Enter</small>';
       $('#btn-roll').classList.toggle('hidden', this.phase !== 'roll');
       const n = Engine.diceCount(st, this.me), nx = Engine.nextDiceAt(st, this.me);
-      $('#dice-count').textContent = `采配ダイス ${n}個`;
-      $('#dice-next').textContent = nx ? `あと${nx - Engine.countOwned(st, this.me)}国で＋1個` : '最大';
+      $('#dice-count').textContent = `지휘 주사위 ${n}개`;
+      $('#dice-next').textContent = nx ? `${nx - Engine.countOwned(st, this.me)}개국 더 얻으면 ＋1개` : '최대';
     },
     renderDice(rolling) {
       const st = this.st; const row = $('#dice-row');
@@ -604,7 +604,7 @@
           if (!rolling) Dice3D.setFace(die, dd.v, ((i * 37) % 13) - 6);
           const tip = h('div', 'face-tip'); slot.appendChild(tip);
           const mi = h('div', 'tw minus', '−'), pl = h('div', 'tw plus', '+'), rr = h('div', 'tw rr', '↻');
-          mi.title = '金2で出目−1'; pl.title = '金2で出目+1'; rr.title = '無料で振り直し（季節に1回）';
+          mi.title = '금 2로 눈 −1'; pl.title = '금 2로 눈 +1'; rr.title = '무료 다시 굴리기(계절당 1회)';
           mi.onclick = ev => { ev.stopPropagation(); this.tweak(i, -1); };
           pl.onclick = ev => { ev.stopPropagation(); this.tweak(i, 1); };
           rr.onclick = ev => { ev.stopPropagation(); this.reroll(i); };
@@ -624,10 +624,10 @@
         slot.classList.toggle('lowface', dd.v <= R.plotMax);
         slot.classList.toggle('linked', this.sel.length > 1 && this.sel.includes(i));
         let tag = slot.querySelector('.used-tag');
-        if (dd.used) { if (!tag) { tag = h('div', 'used-tag'); slot.appendChild(tag); } tag.textContent = (this.lastKanji && this.lastKanji[i]) || '済'; }
+        if (dd.used) { if (!tag) { tag = h('div', 'used-tag'); slot.appendChild(tag); } tag.textContent = (this.lastKanji && this.lastKanji[i]) || '완'; }
         else if (tag) tag.remove();
         const tip = slot.querySelector('.face-tip');
-        tip.innerHTML = dd.used ? '' : `<span class="bu">攻${dd.v}</span><span class="se">政${7 - dd.v}</span>${dd.v <= R.raidMax ? '<span class="sp">奇</span>' : ''}`;
+        tip.innerHTML = dd.used ? '' : `<span class="bu">공${dd.v}</span><span class="se">정${7 - dd.v}</span>${dd.v <= R.raidMax ? '<span class="sp">기</span>' : ''}`;
         const gold = st.dmy[this.me].gold, tw = st.dmy[this.me].tweaks || 0;
         const noTw = gold < R.tweakCost || this.sel.length > 1 || tw >= R.tweakMax;
         slot.querySelector('.minus').classList.toggle('off', dd.v <= 1 || noTw);
@@ -636,7 +636,7 @@
       });
       let note = document.querySelector('#tray .tw-note');
       if (!note) { note = h('div', 'tw-note'); $('#tray').appendChild(note); }
-      note.textContent = `↻振り直し 残り${st.dmy[this.me].rerolls || 0}　±采配替え(金${R.tweakCost}) 残り${Math.max(0, R.tweakMax - (st.dmy[this.me].tweaks || 0))}`;
+      note.textContent = `↻다시 굴리기 남은 ${st.dmy[this.me].rerolls || 0}　±눈 조정(금 ${R.tweakCost}) 남은 ${Math.max(0, R.tweakMax - (st.dmy[this.me].tweaks || 0))}`;
       let buy = document.querySelector('#tray .buy-btn');
       if (!buy) { buy = h('button', 'buy-btn'); buy.onclick = ev => { ev.stopPropagation(); this.buyDie(); }; $('#tray').appendChild(buy); }
       const dm = st.dmy[this.me];
@@ -645,8 +645,8 @@
       const shown = !dm.bought && dm.dice.length < R.extraDieMax && R.extraDieCost > 0;
       buy.classList.toggle('hidden', !shown);
       buy.disabled = !canAfford;
-      buy.innerHTML = `＋賽<small>軍資金${cost}</small>`;
-      buy.title = `軍資金（金${cost}）でサイコロを1個追加して振る（季節に1回、6個まで）`;
+      buy.innerHTML = `＋주사위<small>군자금 ${cost}</small>`;
+      buy.title = `군자금(금 ${cost})으로 주사위를 1개 추가해 굴린다(계절당 1회, 6개까지)`;
     },
     buyDie() {
       if (this.busy || this.phase !== 'orders') return;
@@ -751,44 +751,44 @@
       const box = $('#cmd'); box.innerHTML = '';
       const st = this.st, me = this.me;
       if (this.phase === 'roll') {
-        box.appendChild(h('div', 'cmd-hint', `<b>賽を振って</b>この季節の采配を始めよう。<br>出目（表）は<b style="color:#ff9a7a">攻め</b>の力、裏の目（7−出目）は<b style="color:#9fe07a">政（内政）</b>の力。`));
+        box.appendChild(h('div', 'cmd-hint', `<b>주사위를 굴려</b> 이번 계절의 지휘를 시작하자.<br>눈(앞면)은 <b style="color:#ff9a7a">공격</b>의 힘, 뒷면 눈(7−눈)은 <b style="color:#9fe07a">정(내정)</b>의 힘.`));
         box.appendChild(this.legend());
         return;
       }
       if (this.phase !== 'orders') {
-        box.appendChild(h('div', 'cmd-hint', this.phase === 'cpu' ? '諸大名が動いている…<br><span style="font-size:13px">（地図をクリックで早送り）</span>' : ''));
+        box.appendChild(h('div', 'cmd-hint', this.phase === 'cpu' ? '여러 다이묘가 움직이고 있다…<br><span style="font-size:13px">(지도를 클릭하면 빨리감기)</span>' : ''));
         return;
       }
       const dv = this.dv();
       const left = st.dmy[me].dice.filter(d => !d.used).length;
       if (this.undo.length) {
-        const ub = h('button', 'undo-btn', '↶ 一手戻す');
-        ub.title = '直前の開発・徴兵・移動・調略・采配替えを取り消す（Ctrl+Z）。合戦や振り直しの後は戻せない';
+        const ub = h('button', 'undo-btn', '↶ 한 수 무르기');
+        ub.title = '직전의 개발·징병·이동·모략·눈 조정을 취소한다(Ctrl+Z). 합전이나 다시 굴리기 후에는 되돌릴 수 없다';
         ub.onclick = () => this.undoLast();
         box.appendChild(ub);
       }
       if (!dv && this.prov < 0) {
-        if (left === 0) box.appendChild(h('div', 'cmd-hint', `すべての賽を使った。<br><b>季節を終える</b>と、諸大名が動き出す。`));
-        else box.appendChild(h('div', 'cmd-hint', `<b>サイコロを選び</b>、地図の<b>国をクリック</b>して命令。<br><span style="font-size:13px">大きい目は<b style="color:#ff9a7a">攻め</b>に、小さい目は裏の目が大きいので<b style="color:#9fe07a">内政</b>に強い。同じ目は重ねて選べる（ゾロ目＝合計＋${Engine.RULES.zoromeBonus}）。</span>`));
+        if (left === 0) box.appendChild(h('div', 'cmd-hint', `모든 주사위를 썼다.<br><b>계절 끝내기</b>를 누르면 여러 다이묘가 움직이기 시작한다.`));
+        else box.appendChild(h('div', 'cmd-hint', `<b>주사위를 고르고</b> 지도의 <b>나라를 클릭</b>해 명령.<br><span style="font-size:13px">큰 눈은 <b style="color:#ff9a7a">공격</b>에, 작은 눈은 뒷면 눈이 크므로 <b style="color:#9fe07a">내정</b>에 강하다. 같은 눈은 겹쳐 고를 수 있다(같은 눈＝합계＋${Engine.RULES.zoromeBonus}).</span>`));
         box.appendChild(this.legend());
         return;
       }
       if (this.prov < 0) {
         const face = dv.face;
-        const t = h('div', 'cmd-title', `出目 ${dv.stacked ? face + '×' + dv.n : face}　<span style="color:#ff9a7a">攻${dv.v}</span>・<span style="color:#9fe07a">政${dv.u}</span><span class="sub">の使い道</span><span class="x">取消 Esc</span>`);
+        const t = h('div', 'cmd-title', `눈 ${dv.stacked ? face + '×' + dv.n : face}　<span style="color:#ff9a7a">공${dv.v}</span>·<span style="color:#9fe07a">정${dv.u}</span><span class="sub">의 용도</span><span class="x">취소 Esc</span>`);
         t.querySelector('.x').onclick = () => this.clearSel();
         box.appendChild(t);
         const lines = [];
-        if (face <= Engine.RULES.raidMax) lines.push(['raid', '奇', `<b>奇襲</b>：敵の🎲と備えを無視して確実に奪う`]);
-        if (face <= Engine.RULES.plotMax) lines.push(['plot', '謀', `<b>調略</b>：敵兵を最大${Math.min(Math.floor(dv.u / 2), Engine.RULES.plotCap + (dv.stacked ? 1 : 0))}人寝返らせる（金${Engine.RULES.plotCost}）`]);
-        if (face > Engine.RULES.raidMax) lines.push(['attack', '攻', `<b>力攻め</b>：兵＋<b style="color:#ff9a7a">${dv.v}</b>で攻める`]);
-        lines.push(['recruit', '募', `<b>徴兵</b>：兵を約<b style="color:#9fe07a">${dv.u}</b>人集める（金が要る）`]);
-        lines.push(['develop', '興', `<b>開発</b>：国力を<b style="color:#9fe07a">${dv.u}</b>育てる`]);
-        lines.push(['move', '移', `<b>移動</b>：自領伝いに兵を送る`]);
+        if (face <= Engine.RULES.raidMax) lines.push(['raid', '기', `<b>기습</b>: 적의 🎲와 방비를 무시하고 확실히 빼앗는다`]);
+        if (face <= Engine.RULES.plotMax) lines.push(['plot', '모', `<b>모략</b>: 적병을 최대 ${Math.min(Math.floor(dv.u / 2), Engine.RULES.plotCap + (dv.stacked ? 1 : 0))}명 배신시킨다(금 ${Engine.RULES.plotCost})`]);
+        if (face > Engine.RULES.raidMax) lines.push(['attack', '공', `<b>힘공격</b>: 병사＋<b style="color:#ff9a7a">${dv.v}</b>(으)로 공격한다`]);
+        lines.push(['recruit', '징', `<b>징병</b>: 병사를 약 <b style="color:#9fe07a">${dv.u}</b>명 모은다(금 필요)`]);
+        lines.push(['develop', '개', `<b>개발</b>: 국력을 <b style="color:#9fe07a">${dv.u}</b> 키운다`]);
+        lines.push(['move', '이', `<b>이동</b>: 내 영토를 따라 병사를 보낸다`]);
         const lg = h('div', 'legend');
         lines.forEach(([c, k, s]) => { lg.appendChild(h('span', 'ico ' + c, k)); lg.appendChild(h('span', '', s)); });
         box.appendChild(lg);
-        box.appendChild(h('div', 'cmd-hint', `<span style="font-size:13px;margin-top:8px;display:block">赤い敵国＝攻撃・調略できる国（青い「奇」は確実に奇襲できる国）。自国をクリック＝徴兵・開発・移動。</span>`));
+        box.appendChild(h('div', 'cmd-hint', `<span style="font-size:13px;margin-top:8px;display:block">붉은 적국＝공격·모략할 수 있는 나라(파란 '기'는 확실히 기습할 수 있는 나라). 내 나라 클릭＝징병·개발·이동.</span>`));
         return;
       }
       const q = this.prov, Q = st.provs[q];
@@ -798,34 +798,34 @@
     legend() {
       const lg = h('div', 'legend');
       const R = Engine.RULES;
-      [['attack', '攻', `<b>力攻め</b> 兵＋<b style="color:#ff9a7a">出目</b>で攻める`], ['raid', '奇', `<b>奇襲</b>（出目${R.raidMax === 1 ? '1' : '1・2'}）運に頼らず確実に奪う`], ['plot', '謀', `<b>調略</b>（出目1〜${R.plotMax}）敵兵を寝返らせる`],
-        ['recruit', '募', `<b>徴兵</b> <b style="color:#9fe07a">裏の目</b>の数だけ兵を集める`], ['develop', '興', `<b>開発</b> <b style="color:#9fe07a">裏の目</b>だけ国力が育つ`], ['move', '移', '<b>移動</b> 隣の自国へ兵を送る（どの目でも）']]
+      [['attack', '공', `<b>힘공격</b> 병사＋<b style="color:#ff9a7a">눈</b>으로 공격`], ['raid', '기', `<b>기습</b>(눈 ${R.raidMax === 1 ? '1' : '1·2'}) 운에 기대지 않고 확실히 빼앗는다`], ['plot', '모', `<b>모략</b>(눈 1~${R.plotMax}) 적병을 배신시킨다`],
+        ['recruit', '징', `<b>징병</b> <b style="color:#9fe07a">뒷면 눈</b>의 수만큼 병사를 모은다`], ['develop', '개', `<b>개발</b> <b style="color:#9fe07a">뒷면 눈</b>만큼 국력이 자란다`], ['move', '이', '<b>이동</b> 이웃 내 나라로 병사를 보낸다(어떤 눈이든)']]
         .forEach(([c, k, s]) => { lg.appendChild(h('span', 'ico ' + c, k)); lg.appendChild(h('span', '', s)); });
       return lg;
     },
     renderProvInfo(box, q) {
       const st = this.st, Q = st.provs[q], o = Q.owner;
-      const t = h('div', 'cmd-title', `${P[q].name}<span class="sub">${D[o].name}${o === this.me ? '（自軍）' : ''}</span><span class="x">閉じる</span>`);
+      const t = h('div', 'cmd-title', `${P[q].name}<span class="sub">${D[o].name}${o === this.me ? '(아군)' : ''}</span><span class="x">닫기</span>`);
       t.querySelector('.x').onclick = () => { this.prov = -1; this.refresh(); };
       box.appendChild(t);
-      const prog = s => Q[s] >= 5 ? '' : `<span style="font-size:12px;color:#9a8a6a">（育成 ${Q.prog[s]}/${Engine.RULES.devNeed(Q[s])}）</span>`;
-      const nb = Engine.adjacency()[q].map(x => `<span style="color:${D[st.provs[x].owner].color};font-weight:800">${P[x].name}</span>`).join('・');
+      const prog = s => Q[s] >= 5 ? '' : `<span style="font-size:12px;color:#9a8a6a">(육성 ${Q.prog[s]}/${Engine.RULES.devNeed(Q[s])})</span>`;
+      const nb = Engine.adjacency()[q].map(x => `<span style="color:${D[st.provs[x].owner].color};font-weight:800">${P[x].name}</span>`).join('·');
       box.appendChild(h('div', 'pinfo', `
-        <div class="row"><span class="lbl">兵</span><b style="font-size:20px">${Q.troops}</b><span style="font-size:12px;color:#9a8a6a">（兵の上限に＋${Engine.RULES.capBase + Engine.RULES.capMul * Q.mil}）</span>${o === q ? `<span class="tag home">本城 城${Q.def * Engine.RULES.homeMul + Engine.RULES.homeBonus}</span>` : ''}${P[q].snow ? '<span class="tag snow">雪国</span>' : ''}</div>
-        <div class="row"><span class="lbl">経済力</span>${UI.pips(Q.econ)}${prog('econ')}</div>
-        <div class="row"><span class="lbl">軍事力</span>${UI.pips(Q.mil)}${prog('mil')}</div>
-        <div class="row"><span class="lbl">守備力</span>${UI.pips(Q.def)}${prog('def')}</div>
-        <div class="row"><span class="lbl">隣国</span><span style="font-size:13px">${nb}</span></div>
-        <div class="note">${o === this.me ? 'サイコロを選ぶと、この国で徴兵・開発・移動ができる。' : 'サイコロを選ぶと、隣の自国からこの国を攻めたり調略できる。'}</div>`));
+        <div class="row"><span class="lbl">병</span><b style="font-size:20px">${Q.troops}</b><span style="font-size:12px;color:#9a8a6a">(병력 상한 ＋${Engine.RULES.capBase + Engine.RULES.capMul * Q.mil})</span>${o === q ? `<span class="tag home">본성 성${Q.def * Engine.RULES.homeMul + Engine.RULES.homeBonus}</span>` : ''}${P[q].snow ? '<span class="tag snow">설국</span>' : ''}</div>
+        <div class="row"><span class="lbl">경제력</span>${UI.pips(Q.econ)}${prog('econ')}</div>
+        <div class="row"><span class="lbl">군사력</span>${UI.pips(Q.mil)}${prog('mil')}</div>
+        <div class="row"><span class="lbl">수비력</span>${UI.pips(Q.def)}${prog('def')}</div>
+        <div class="row"><span class="lbl">이웃 나라</span><span style="font-size:13px">${nb}</span></div>
+        <div class="note">${o === this.me ? '주사위를 고르면 이 나라에서 징병·개발·이동을 할 수 있다.' : '주사위를 고르면 이웃 내 나라에서 이 나라를 공격하거나 모략할 수 있다.'}</div>`));
     },
     renderEnemyCards(box, q, dv) {
       const st = this.st, me = this.me, Q = st.provs[q], o = Q.owner;
-      const t = h('div', 'cmd-title', `${P[q].name}<span class="sub">${D[o].name}・兵${Q.troops}${o === q ? '・本城' : ''}</span><span class="x">取消</span>`);
+      const t = h('div', 'cmd-title', `${P[q].name}<span class="sub">${D[o].name}·병${Q.troops}${o === q ? '·본성' : ''}</span><span class="x">취소</span>`);
       t.querySelector('.x').onclick = () => { this.prov = -1; this.refresh(); };
       box.appendChild(t);
       const cards = h('div', 'cards'); box.appendChild(cards);
       const srcs = this.sources(q);
-      if (!srcs.length) { cards.appendChild(h('div', 'cmd-hint', 'この国に隣接する自国がない。')); return; }
+      if (!srcs.length) { cards.appendChild(h('div', 'cmd-hint', '이 나라와 인접한 내 나라가 없다.')); return; }
       // ---- attack card
       const best = this.bestAttack(q);
       const src = this.src != null && srcs.includes(this.src) ? this.src : (best ? best.p : srcs[0]);
@@ -835,40 +835,40 @@
       const chk = Engine.check(st, { type: 'attack', d: me, dice: this.sel, from: src, to: q, commit });
       let why = '';
       if (!chk.ok) {
-        if (Engine.RULES.truceFirst && st.turn === 0) why = '最初の季節は合戦なし（内政・調略で備えよう）';
-        else if (Engine.isSnowBlocked(st, src, q)) why = '冬の雪で出陣できない';
-        else if (P0.tired) why = 'この国は今季、徴兵か合戦をしたため出陣できない';
-        else if (maxC < 1) why = `兵が足りない（城兵${Engine.keepOf(P0)}は動かせない）`;
-        else why = '出陣できない';
+        if (Engine.RULES.truceFirst && st.turn === 0) why = '첫 계절은 합전 없음(내정·모략으로 대비하자)';
+        else if (Engine.isSnowBlocked(st, src, q)) why = '겨울 눈 때문에 출진할 수 없다';
+        else if (P0.tired) why = '이 나라는 이번 계절에 징병이나 합전을 했으므로 출진할 수 없다';
+        else if (maxC < 1) why = `병사가 부족하다(성병 ${Engine.keepOf(P0)}은(는) 움직일 수 없다)`;
+        else why = '출진할 수 없다';
       }
-      if (!chk.ok && chk.why === 'short') why = `奇襲は兵${chk.commit}＋出目${dv.v}＝${chk.calc.ap}で、敵兵${chk.calc.defTroops}＋城${chk.calc.castle}に届かない（最大${Engine.RULES.raidCap(dv.n)}兵）`;
+      if (!chk.ok && chk.why === 'short') why = `기습은 병${chk.commit}＋눈${dv.v}＝${chk.calc.ap}(으)로 적병 ${chk.calc.defTroops}＋성 ${chk.calc.castle}에 닿지 않는다(최대 ${Engine.RULES.raidCap(dv.n)}병)`;
       const c = chk.ok ? chk.calc : null;
       const raid = c ? c.raid : (dv.face <= Engine.RULES.raidMax && o !== q);
       const card = h('div', 'card attack' + (chk.ok ? '' : ' disabled'));
       const pct = c ? Math.round(c.pWin * 100) : 0;
-      const title = raid ? '奇襲' : (o === q ? '本城攻め' : '力攻め');
+      const title = raid ? '기습' : (o === q ? '본성 공격' : '힘공격');
       let detail = '';
-      if (c && c.raid) detail = `<div class="calc">兵${c.commit}＋出目${dv.v}＝<b>${c.ap}</b> ＞ 敵兵${c.defTroops}＋城${c.castle}</div><div class="sure">敵のサイコロも備えも関係なく、確実に奪取・損害なし</div>`;
+      if (c && c.raid) detail = `<div class="calc">병${c.commit}＋눈${dv.v}＝<b>${c.ap}</b> ＞ 적병 ${c.defTroops}＋성 ${c.castle}</div><div class="sure">적의 주사위도 방비도 상관없이 확실히 점령·피해 없음</div>`;
       else if (c) {
         const fl = c.sonae || 0;
         let band = '<div class="band">';
-        for (let f = 1; f <= 6; f++) { const eff = Math.max(f, fl); const w = c.ap > c.base + eff; band += `<i class="${w ? 'w' : 'l'}" title="敵の出目${f}${eff > f ? '→備え' + eff : ''}">${f}</i>`; }
+        for (let f = 1; f <= 6; f++) { const eff = Math.max(f, fl); const w = c.ap > c.base + eff; band += `<i class="${w ? 'w' : 'l'}" title="적의 눈 ${f}${eff > f ? '→방비 ' + eff : ''}">${f}</i>`; }
         band += '</div>';
-        detail = `<div class="calc">自軍 兵${chk.commit}＋出目${dv.v}＝<b>${c.ap}</b> ／ 敵 兵${c.defTroops}＋城${c.castle}＋🎲${fl ? `（備え${fl}：${fl}未満は${fl}）` : ''}</div>${band}`;
+        detail = `<div class="calc">아군 병${chk.commit}＋눈${dv.v}＝<b>${c.ap}</b> / 적 병${c.defTroops}＋성${c.castle}＋🎲${fl ? `(방비 ${fl}: ${fl} 미만은 ${fl})` : ''}</div>${band}`;
       }
-      card.innerHTML = `<span class="ico ${raid ? 'raid' : (o === q ? 'siege' : 'attack')}">${raid ? '奇' : '攻'}</span>
-        <div class="c-name">${title}<small>${P[src].name}から</small></div>
-        <div class="c-val">${c ? (c.raid ? '確実' : pct + '%') : '—'}<small>${c && c.raid ? '' : '勝算'}</small></div>
+      card.innerHTML = `<span class="ico ${raid ? 'raid' : (o === q ? 'siege' : 'attack')}">${raid ? '기' : '공'}</span>
+        <div class="c-name">${title}<small>${P[src].name}에서</small></div>
+        <div class="c-val">${c ? (c.raid ? '확실' : pct + '%') : '—'}<small>${c && c.raid ? '' : '승산'}</small></div>
         ${c ? detail : `<div class="why">${why}</div>`}`;
       if (c && maxC > 1 && !c.raid) {
-        const sr = h('div', 'slider-row', `<span>兵</span><input type="range" min="1" max="${maxC}" value="${chk.commit}"><b>${chk.commit}</b>`);
+        const sr = h('div', 'slider-row', `<span>병</span><input type="range" min="1" max="${maxC}" value="${chk.commit}"><b>${chk.commit}</b>`);
         const inp = sr.querySelector('input');
         inp.onclick = ev => ev.stopPropagation();
         inp.oninput = ev => { ev.stopPropagation(); this.commit = +ev.target.value; this.src = src; this.renderCmd(); };
         card.appendChild(sr);
       }
       if (srcs.length > 1) {
-        const sr = h('div', 'slider-row', '<span>出陣元</span>');
+        const sr = h('div', 'slider-row', '<span>출진지</span>');
         srcs.forEach(p => {
           const b = h('button', 'dev-btn', `${P[p].name} ${st.provs[p].troops}`);
           if (p === src) b.style.background = '#ffe7a8';
@@ -885,9 +885,9 @@
         const pc = Engine.check(st, { type: 'plot', d: me, dice: this.sel, from: psrc, to: q });
         const k = pc.ok ? pc.calc.steal : 0;
         const pcard = h('div', 'card plot' + (pc.ok && k > 0 ? '' : ' disabled'));
-        const pwhy = pc.ok ? '' : pc.why === 'plotted' ? 'この国は今季すでに調略を受けた' : pc.why === 'gold' ? `金が足りない（金${Engine.RULES.plotCost}）` : '寝返らせる兵がいない';
-        pcard.innerHTML = `<span class="ico plot">謀</span><div class="c-name">調略<small>金${Engine.RULES.plotCost}・${P[psrc].name}へ</small></div>
-          <div class="c-val">+${k}<small>兵</small></div><div class="c-desc">${pc.ok ? `敵兵${Q.troops}→${Q.troops - k}　自軍${st.provs[psrc].troops}→${st.provs[psrc].troops + k}` : `<span style="color:#9a1a0e;font-weight:800">${pwhy}</span>`}</div>`;
+        const pwhy = pc.ok ? '' : pc.why === 'plotted' ? '이 나라는 이번 계절에 이미 모략을 받았다' : pc.why === 'gold' ? `금이 부족하다(금 ${Engine.RULES.plotCost})` : '배신시킬 병사가 없다';
+        pcard.innerHTML = `<span class="ico plot">모</span><div class="c-name">모략<small>금 ${Engine.RULES.plotCost}·${P[psrc].name}(으)로</small></div>
+          <div class="c-val">+${k}<small>병</small></div><div class="c-desc">${pc.ok ? `적병 ${Q.troops}→${Q.troops - k}　아군 ${st.provs[psrc].troops}→${st.provs[psrc].troops + k}` : `<span style="color:#9a1a0e;font-weight:800">${pwhy}</span>`}</div>`;
         if (pc.ok && k > 0) pcard.onclick = () => this.doOrder({ type: 'plot', d: me, dice: this.sel.slice(), from: psrc, to: q });
         cards.appendChild(pcard);
       }
@@ -895,7 +895,7 @@
     renderMarksFor(q, p) { MapView.clearMarks(); MapView.markSelected(q); MapView.markTarget(q, p, 'enemy'); },
     renderOwnCards(box, q, dv) {
       const st = this.st, me = this.me, Q = st.provs[q];
-      const t = h('div', 'cmd-title', `${P[q].name}<span class="sub">兵${Q.troops}・金${st.dmy[me].gold}</span><span class="x">取消</span>`);
+      const t = h('div', 'cmd-title', `${P[q].name}<span class="sub">병${Q.troops}·금 ${st.dmy[me].gold}</span><span class="x">취소</span>`);
       t.querySelector('.x').onclick = () => { this.prov = -1; this.refresh(); };
       box.appendChild(t);
       const cards = h('div', 'cards'); box.appendChild(cards);
@@ -903,13 +903,13 @@
       const rc = Engine.check(st, { type: 'recruit', d: me, dice: this.sel, at: q });
       const calc = rc.calc || Engine.recruitCalc(st, q, dv);
       const r = h('div', 'card recruit' + (rc.ok ? '' : ' disabled'));
-      r.innerHTML = `<span class="ico recruit">募</span><div class="c-name">徴兵<small>金${calc.cost}</small></div><div class="c-val">+${calc.gain}<small>兵</small></div>
-        <div class="c-desc">${rc.ok ? `この国は今季、出陣できなくなる（上限まであと${calc.room}）` : (rc.why === 'gold' ? `<span style="color:#9a1a0e;font-weight:800">金が足りない（所持${st.dmy[me].gold}）</span>` : rc.why === 'cap' ? `<span style="color:#9a1a0e;font-weight:800">兵が上限（${Engine.troopCap(st, me)}）に達している</span>` : '')}</div>`;
+      r.innerHTML = `<span class="ico recruit">징</span><div class="c-name">징병<small>금 ${calc.cost}</small></div><div class="c-val">+${calc.gain}<small>병</small></div>
+        <div class="c-desc">${rc.ok ? `이 나라는 이번 계절 출진할 수 없게 된다(상한까지 ${calc.room})` : (rc.why === 'gold' ? `<span style="color:#9a1a0e;font-weight:800">금이 부족하다(보유 ${st.dmy[me].gold})</span>` : rc.why === 'cap' ? `<span style="color:#9a1a0e;font-weight:800">병력이 상한(${Engine.troopCap(st, me)})에 도달했다</span>` : '')}</div>`;
       if (rc.ok) r.onclick = () => this.doOrder({ type: 'recruit', d: me, dice: this.sel.slice(), at: q });
       cards.appendChild(r);
       // develop
       const dcard = h('div', 'card develop');
-      dcard.innerHTML = `<span class="ico develop">興</span><div class="c-name">開発<small>裏の目${dv.u}だけ育つ</small></div><div class="c-val" style="font-size:14px;color:#3c7a3a">経済→収入<br>軍事→兵<br>守備→城</div>`;
+      dcard.innerHTML = `<span class="ico develop">개</span><div class="c-name">개발<small>뒷면 눈 ${dv.u}만큼 성장</small></div><div class="c-val" style="font-size:14px;color:#3c7a3a">경제→수입<br>군사→병<br>수비→성</div>`;
       const row = h('div', 'dev-row');
       ['econ', 'mil', 'def'].forEach(s => {
         const c = Engine.check(st, { type: 'develop', d: me, dice: this.sel, at: q, stat: s });
@@ -917,7 +917,7 @@
         const need = Engine.RULES.devNeed(Math.min(lvl, 4));
         const cur = lvl >= 5 ? 1 : Q.prog[s] / need;
         const gain = lvl >= 5 ? 0 : Math.min(1, (Q.prog[s] + dv.u) / need) - cur;
-        const b = h('button', 'dev-btn' + (c.ok ? '' : ' maxed'), `${UI.STAT[s]} ${lvl}<span class="pips">${'●'.repeat(lvl)}${'○'.repeat(5 - lvl)}</span><span class="bar"><i style="width:${cur * 100}%"></i><i class="gain" style="left:${cur * 100}%;width:${gain * 100}%"></i></span><span class="up">${c.ok && c.calc.ups ? '▲' + c.calc.newLvl + 'へ' : (lvl >= 5 ? '最大' : `${Q.prog[s]}→${Math.min(need, Q.prog[s] + dv.u)}/${need}`)}</span>`);
+        const b = h('button', 'dev-btn' + (c.ok ? '' : ' maxed'), `${UI.STAT[s]} ${lvl}<span class="pips">${'●'.repeat(lvl)}${'○'.repeat(5 - lvl)}</span><span class="bar"><i style="width:${cur * 100}%"></i><i class="gain" style="left:${cur * 100}%;width:${gain * 100}%"></i></span><span class="up">${c.ok && c.calc.ups ? '▲' + c.calc.newLvl + '(으)로' : (lvl >= 5 ? '최대' : `${Q.prog[s]}→${Math.min(need, Q.prog[s] + dv.u)}/${need}`)}</span>`);
         if (c.ok) b.onclick = ev => { ev.stopPropagation(); this.doOrder({ type: 'develop', d: me, dice: this.sel.slice(), at: q, stat: s }); };
         row.appendChild(b);
       });
@@ -931,21 +931,21 @@
         const amount = this.amount == null ? maxA : Math.max(1, Math.min(maxA, this.amount));
         const m = h('div', 'card move' + (maxA >= 1 ? '' : ' disabled'));
         m.style.cursor = 'default';
-        m.innerHTML = `<span class="ico move">移</span><div class="c-name">移動<small>自領伝いにどこへでも</small></div><div class="c-val">${maxA >= 1 ? amount : 0}<small>兵</small></div>`;
+        m.innerHTML = `<span class="ico move">이</span><div class="c-name">이동<small>내 영토를 따라 어디로든</small></div><div class="c-val">${maxA >= 1 ? amount : 0}<small>병</small></div>`;
         if (maxA >= 1) {
           if (maxA > 1) {
-            const sr = h('div', 'slider-row', `<span>兵</span><input type="range" min="1" max="${maxA}" value="${amount}"><b>${amount}</b>`);
+            const sr = h('div', 'slider-row', `<span>병</span><input type="range" min="1" max="${maxA}" value="${amount}"><b>${amount}</b>`);
             sr.querySelector('input').oninput = ev => { this.amount = +ev.target.value; this.renderCmd(); };
             m.appendChild(sr);
           }
           const rr = h('div', 'dev-row');
           dests.forEach(x => {
-            const b = h('button', 'dev-btn', `→ ${P[x].name}<span class="pips">兵${st.provs[x].troops}</span>`);
+            const b = h('button', 'dev-btn', `→ ${P[x].name}<span class="pips">병${st.provs[x].troops}</span>`);
             b.onclick = ev => { ev.stopPropagation(); this.doOrder({ type: 'move', d: me, dice: this.sel.slice(), from: q, to: x, amount }); };
             rr.appendChild(b);
           });
           m.appendChild(rr);
-        } else m.appendChild(h('div', 'why', `城兵${Engine.keepOf(Q)}は動かせない`));
+        } else m.appendChild(h('div', 'why', `성병 ${Engine.keepOf(Q)}은(는) 움직일 수 없다`));
         cards.appendChild(m);
       }
     },
@@ -961,19 +961,19 @@
       const mine = rk.find(r => r.id === me);
       const over = st.over;
       let title, sub, win = false;
-      if (over.kind === 'unify') { title = '天下統一'; sub = `${D[me].name}、二十国を平定。戦国の世を終わらせた。`; win = true; }
+      if (over.kind === 'unify') { title = '천하통일'; sub = `${D[me].name}, 스무 나라를 평정하여 전국시대를 끝냈다.`; win = true; }
       else if (over.kind === 'victory') {
         const tied = rk.filter(r => r.provinces === mine.provinces).length > 1;
-        title = '天下第一'; win = true;
-        sub = `${Engine.dateLabel(st, st.turn - 1).era}、${D[me].name}は${mine.provinces}国を従え、${tied ? '同じ国数の大名を国力で上回って' : ''}諸大名の頂点に立った。`;
+        title = '천하제일'; win = true;
+        sub = `${Engine.dateLabel(st, st.turn - 1).era}, ${D[me].name}은(는) ${mine.provinces}개국을 거느리고 ${tied ? '같은 나라 수의 다이묘를 국력으로 앞질러 ' : ''}여러 다이묘의 정점에 섰다.`;
       }
-      else if (over.kind === 'defeat') { title = '落城'; sub = `${D[me].short || D[me].clan}家は滅亡した…（${Engine.dateLabel(st).era}${Engine.dateLabel(st).season}）`; }
-      else if (over.kind === 'unify-cpu') { title = '敗北'; sub = `${D[over.winner].name}が天下を統一した。`; }
-      else { const w = rk[0]; title = mine.rank <= 3 ? '雄飛' : '無念'; sub = `勝者は${D[w.id].name}（${w.provinces}国）。${D[me].short || D[me].clan}家は${mine.provinces}国・第${mine.rank}位。`; }
-      const grades = [[10, '天下人'], [7, '覇王'], [5, '大大名'], [3, '戦国大名'], [2, '国主'], [1, '国人'], [0, '滅亡']];
+      else if (over.kind === 'defeat') { title = '낙성'; sub = `${D[me].short || D[me].clan}은(는) 멸망했다…(${Engine.dateLabel(st).era} ${Engine.dateLabel(st).season})`; }
+      else if (over.kind === 'unify-cpu') { title = '패배'; sub = `${D[over.winner].name}이(가) 천하를 통일했다.`; }
+      else { const w = rk[0]; title = mine.rank <= 3 ? '웅비' : '무념'; sub = `승자는 ${D[w.id].name}(${w.provinces}개국). ${D[me].short || D[me].clan}은(는) ${mine.provinces}개국·제${mine.rank}위.`; }
+      const grades = [[10, '천하인'], [7, '패왕'], [5, '대다이묘'], [3, '전국 다이묘'], [2, '국주'], [1, '호족'], [0, '멸망']];
       const grade = grades.find(g => mine.provinces >= g[0])[1];
       $('#res-title').textContent = title; $('#res-title').className = 'res-title' + (win ? ' win' : '');
-      $('#res-sub').innerHTML = sub + `<br><span style="font-size:15px">称号：<b>${grade}</b>　最大領国 ${st.dmy[me].peak}国　攻略 ${st.dmy[me].conquests}回　（${D[me].name}・難易度${'★'.repeat(GD.DIFF[me] || 3)}）</span>`;
+      $('#res-sub').innerHTML = sub + `<br><span style="font-size:15px">칭호: <b>${grade}</b>　최대 영국 ${st.dmy[me].peak}개국　공략 ${st.dmy[me].conquests}회　(${D[me].name}·난이도 ${'★'.repeat(GD.DIFF[me] || 3)})</span>`;
       $('#res-rank').innerHTML = UI.rankTable(st, me, 10);
       $('#res-chart').innerHTML = UI.chart(st, me);
       $('#scr-result').classList.remove('hidden');

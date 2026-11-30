@@ -168,7 +168,7 @@
         // raid mark (surprise attack possible)
         const rm = el('g', { class: 'rmark', transform: 'translate(-20 12)' }, g);
         el('circle', { r: 8.5 }, rm);
-        const rmT = el('text', { y: 0.5 }, rm); rmT.textContent = '奇';
+        const rmT = el('text', { y: 0.5 }, rm); rmT.textContent = '기';
         // name
         const name = el('text', { y: 28, class: 'pname' }, g);
         name.textContent = p.name;
@@ -204,7 +204,7 @@
     setThreat(pid, pct) {
       const p = this.prov[pid];
       if (pct == null) { p.thr.classList.remove('on'); return; }
-      p.thrT.textContent = '危' + pct + '%';
+      p.thrT.textContent = '위' + pct + '%';
       p.thr.classList.add('on');
     },
     clearThreats() { this.prov.forEach(p => p.thr.classList.remove('on')); this.clearThreatArrows(); },
