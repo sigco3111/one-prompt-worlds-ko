@@ -386,7 +386,7 @@
         A.circle(c, px, y0, dr); c.fill();
         c.strokeStyle = 'rgba(60,40,20,0.7)'; c.lineWidth = 1.1; c.stroke();
       });
-      if (mono >= 0) A.textOutline(c, '独占', lx + pw / 2 + 4, ly - ph / 2 - 2, 10, '#fff', KR.COMPANIES[mono].dark, 3.5);
+      if (mono >= 0) A.textOutline(c, '독점', lx + pw / 2 + 4, ly - ph / 2 - 2, 10, '#fff', KR.COMPANIES[mono].dark, 3.5);
     }
     // 目的地の 旗
     if (i === G.dest) drawFlag(c, sx, sy - rr, Math.max(0.75, Math.min(1.25, z * 1.3)));
@@ -399,7 +399,7 @@
     c.fillStyle = '#e4402f';
     c.beginPath(); c.moveTo(1, -60); c.quadraticCurveTo(26, -60 + wv, 50, -56); c.quadraticCurveTo(48, -46, 50, -36); c.quadraticCurveTo(26, -40 - wv, 1, -36); c.closePath(); c.fill();
     c.strokeStyle = '#8f2316'; c.lineWidth = 1.8; c.stroke();
-    A.text(c, '目的地', 25, -47 + wv * 0.3, 12, '#fff', 'center', 900);
+    A.text(c, '목적지', 25, -47 + wv * 0.3, 12, '#fff', 'center', 900);
     c.restore();
   }
 
@@ -433,7 +433,7 @@
       const [sx, sy] = R.w2s(cx, cy);
       if (sx < -200 || sy < -100 || sx > R.W + 200 || sy > R.H + 100) return;
       const k = KR.clamp(z * 1.6, 0.6, 1.3);
-      A.textOutline(c, '未開通', sx, sy - 26 * k, 14 * k, '#8a7a66', '#f8f6f1', 5);
+      A.textOutline(c, '미개통', sx, sy - 26 * k, 14 * k, '#8a7a66', '#f8f6f1', 5);
       A.textOutline(c, reg.name, sx, sy, 30 * k, '#6a5a48', '#f8f6f1', 6, 'center', 900);
       if (reg.teaser) A.textOutline(c, reg.teaser, sx, sy + 28 * k, 13 * k, '#8a7a66', '#f8f6f1', 5);
     });
@@ -529,14 +529,14 @@
       const t = n.t;
       c.fillStyle = 'rgba(40,25,10,0.3)'; A.circle(c, sx + 1, by + 2, br + 2); c.fill();
       if (cd.opt.dest) { c.fillStyle = '#f3b21f'; A.circle(c, sx, by, br + 2); c.fill(); A.text(c, '★', sx, by + 1, br * 1.4, '#fff', 'center', 900); }
-      else if (t === 'st') { c.fillStyle = '#fffaf0'; A.circle(c, sx, by, br + 2); c.fill(); c.strokeStyle = '#4a3626'; c.lineWidth = 2; c.stroke(); A.text(c, '駅', sx, by + 1, br * 1.15, '#4a3626', 'center', 900); }
+      else if (t === 'st') { c.fillStyle = '#fffaf0'; A.circle(c, sx, by, br + 2); c.fill(); c.strokeStyle = '#4a3626'; c.lineWidth = 2; c.stroke(); A.text(c, '역', sx, by + 1, br * 1.15, '#4a3626', 'center', 900); }
       else {
         const S = A.SQ[t];
         c.fillStyle = S.col; A.circle(c, sx, by, br + 2); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.stroke();
         A.sqIcon(c, t, sx, by, br * 0.85);
       }
-      if (cd.opt.tolls) A.textOutline(c, '通行料', sx + br + 18 * k, by, 10, '#fff', '#a02a1a', 3);
-      if (cd.opt.dest) A.textOutline(c, cd.opt.exact ? 'ぴったり！' : 'とうちゃく！', sx, sy + rr + 16, 16, '#fff', '#c45a12', 5, 'center', 900);
+      if (cd.opt.tolls) A.textOutline(c, '통행료', sx + br + 18 * k, by, 10, '#fff', '#a02a1a', 3);
+      if (cd.opt.dest) A.textOutline(c, cd.opt.exact ? '딱 맞게!' : '도착!', sx, sy + rr + 16, 16, '#fff', '#c45a12', 5, 'center', 900);
     });
   };
 

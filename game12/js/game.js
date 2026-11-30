@@ -117,7 +117,7 @@
     if (G.turn === 0 && G.cur === 0 && G.phase === 'start') {
       await destAnim(G, { st: G.dest, dist: G.destDist }, true);
       if (!alive()) return;
-      hint('start', 'まずは サイコロを ふろう！ 目的地（赤い旗）に 一番乗りすると 賞金。3月の おわりに 総資産が いちばん 多い会社の かち！');
+      hint('start', '먼저 주사위를 굴려 보자! 목적지(빨간 깃발)에 일등으로 도착하면 상금. 3월 말에 총자산이 가장 많은 회사가 승리!');
     }
     E.advance(G);
     while (alive()) {
@@ -149,13 +149,13 @@
       focus(0, 0.85);
       U.selCard = -1; U.sub = null;
       const dd = E.destDist(G, P.node);
-      if (G.turn >= 1 && P.cards.length && !P.slow) hint('card', '下の きっぷを クリックで えらんで、サイコロを ふろう。快速きっぷなら サイコロ 2こ。きっぷは 1ターンに 1まいだけ。');
+      if (G.turn >= 1 && P.cards.length && !P.slow) hint('card', '아래의 표를 클릭해서 고르고 주사위를 굴리자. 쾌속 표라면 주사위 2개. 표는 1턴에 1장만.');
       const speedCard = P.cards.find((c) => ['kaisoku', 'tokkyu', 'kaisuu'].indexOf(c.id) >= 0);
       if (speedCard && dd >= 9 && !P.slow && G.turn >= 2 && (prof.seen.speed || 0) < 3 && G.turn - (D.lastSpeedHint || -9) >= 4) {
         D.lastSpeedHint = G.turn;
-        hint('speed', '目的地まで ' + dd + ' マス。遠いときは ' + KR.CARDS[speedCard.id].name + ' で サイコロを ふやそう！ ライバルも どんどん 使ってくるよ。', true);
+        hint('speed', '목적지까지 ' + dd + '칸. 멀 때는 ' + KR.CARDS[speedCard.id].name + '(으)로 주사위를 늘리자! 라이벌도 계속 써 온다.', true);
       }
-      if (dd <= 6 && P.cards.some((c) => c.id === 'kakueki') && !P.slow && (prof.seen.exact || 0) < 3) hint('exact', '目的地まで あと ' + dd + ' マス！ 各停きっぷで ' + dd + ' を えらぶと「ぴったり到着」で 賞金 1.5倍。', true);
+      if (dd <= 6 && P.cards.some((c) => c.id === 'kakueki') && !P.slow && (prof.seen.exact || 0) < 3) hint('exact', '목적지까지 앞으로 ' + dd + '칸! 완행 표로 ' + dd + '을(를) 고르면 "딱 맞게 도착"으로 상금 1.5배.', true);
       U.mode = 'action';
       const d = await ask('action');
       U.mode = null; U.sub = null; R.cands = null;
@@ -176,7 +176,7 @@
         R.cands = null;
         return { type: 'land', i: 0 };
       }
-      hint('landing', '光っている マスから、とまる 場所を えらんでね。マウスを のせると 通る道と、何が おきるかが 下に 出るよ。');
+      hint('landing', '빛나는 칸 중에서 멈출 곳을 골라 줘. 마우스를 올리면 지나는 길과 일어날 일이 아래에 나와.');
       U.mode = 'landing';
       const d = await ask('landing', { total: need.total });
       U.mode = null; R.cands = null;
@@ -191,14 +191,14 @@
       if (!U.panel || U.panel.kind !== 'station') {
         if (!free.length && !canTake) {
           const mono = E.monoOwner(G, need.st);
-          U.toast(s.name + '駅：' + (mono >= 0 ? KR.COMPANIES[mono].name + ' の 独占駅' : '名物は ぜんぶ 持ち主が いる'), '#6b4a2b');
+          U.toast(s.name + '역: ' + (mono >= 0 ? KR.COMPANIES[mono].name + ' 독점 역' : '명물은 전부 주인이 있다'), '#6b4a2b');
           await wait(0.7);
           return { type: 'done' };
         }
         U.panel = { kind: 'station', st: need.st, ro: !afford && !canTake };
-        hint('station', '駅では 名物が 買える。季節の おわりの「決算」で 値段の 5% が 入るよ。旬の 季節は 3倍、駅の 名物を ぜんぶ 持つと 独占で 2倍！');
+        hint('station', '역에서는 명물을 살 수 있다. 계절 끝의 "결산"에서 가격의 5%가 들어온다. 제철 계절은 3배, 역의 명물을 전부 가지면 독점으로 2배!');
         if (!afford && !canTake) {
-          U.panel.note = 'いま 買える 名物は ない';
+          U.panel.note = '지금 살 수 있는 명물이 없다';
           await wait(1.6);
           U.panel = null;
           return { type: 'done' };
@@ -249,7 +249,7 @@
       S.play('click');
       await wait(0.6);
     } else if (need.k === 'open') {
-      U.say(need.p, KR.REGIONS[d.r].name + 'を ひらこう！');
+      U.say(need.p, KR.REGIONS[d.r].name + ' 지방을 열자!');
       await wait(0.8);
     }
     return d;
@@ -274,13 +274,13 @@
           // さいごの 2ターン
           const rank = G.P.map((P, i) => ({ i, a: E.assets(G, i) })).sort((a, b) => b.a - a.a);
           const me = rank.findIndex((r) => r.i === 0);
-          const sub = me === 0 ? 'いま 1位！ このまま 逃げきろう' : '1位の ' + KR.COMPANIES[rank[0].i].short + ' まで あと ' + KR.yen(rank[0].a - rank[me].a);
-          U.setBanner('ラストスパート！ のこり 2ターン', { sub, col: '#c0392b', life: 2.2, big: true });
+          const sub = me === 0 ? '지금 1위! 이대로 도망치자' : '1위인 ' + KR.COMPANIES[rank[0].i].short + '까지 앞으로 ' + KR.yen(rank[0].a - rank[me].a);
+          U.setBanner('라스트 스퍼트! 남은 2턴', { sub, col: '#c0392b', life: 2.2, big: true });
           S.play('whistle'); await wait(1.9);
-        } else if (human) { U.setBanner(KR.turnLabel(e.turn) + '　あなたの番', { col: co.color, life: 1.1 }); S.play('turn'); await wait(0.6); }
+        } else if (human) { U.setBanner(KR.turnLabel(e.turn) + '　당신의 차례', { col: co.color, life: 1.1 }); S.play('turn'); await wait(0.6); }
         else {
-          U.setBanner(co.boss + '（' + co.name + '）の番', { col: co.color, life: 0.8 });
-          hint('ff', 'ライバルの 番は、クリックか スペースを おしたままで はやおくり できるよ。メニューで はやさも かえられる。');
+          U.setBanner(co.boss + ' (' + co.name + ')의 차례', { col: co.color, life: 0.8 });
+          hint('ff', '라이벌의 차례는 클릭하거나 스페이스를 누르고 있으면 빨리 감기가 돼. 메뉴에서 속도도 바꿀 수 있어.');
           await wait(0.45);
         }
         break;
@@ -290,11 +290,11 @@
         const cd = KR.CARDS[e.card];
         const t = R.tok[e.p];
         S.play('card');
-        if (!human) U.say(e.p, pickLine(e.p, e.card === 'fumikiri' ? 'fumikiri' : 'card') + '（' + cd.name + '）', 2.2);
+        if (!human) U.say(e.p, pickLine(e.p, e.card === 'fumikiri' ? 'fumikiri' : 'card') + ' (' + cd.name + ')', 2.2);
         if (e.card === 'daruma') { R.addText(t.x, t.y - 40, '+' + KR.yen(e.money).replace('+', ''), '#ffe66b', 26); R.burst(t.x, t.y, 'coin', 14); S.play('coin', e.money); }
-        if (e.card === 'fumikiri') { S.play('fumikiri'); U.toast(co.short + ' の ふみきり：' + KR.COMPANIES[e.target].name + ' は つぎの番、出目 1〜3', '#a0522d', 3.6); }
-        if (e.card === 'kakueki') U.toast(co.short + '：各停きっぷで ' + e.value + ' マス', co.dark);
-        if (e.card === 'tobinori') U.toast(co.short + '：とびのりきっぷ！', co.dark);
+        if (e.card === 'fumikiri') { S.play('fumikiri'); U.toast(co.short + ' 건널목: ' + KR.COMPANIES[e.target].name + ' 다음 차례 주사위 눈 1~3', '#a0522d', 3.6); }
+        if (e.card === 'kakueki') U.toast(co.short + ': 완행 표로 ' + e.value + '칸', co.dark);
+        if (e.card === 'tobinori') U.toast(co.short + ': 점프 표!', co.dark);
         await wait(human ? 0.35 : 0.8);
         break;
       }
@@ -347,16 +347,16 @@
         const cd = KR.CARDS[e.card];
         S.play('card');
         if (e.why === 'oikaze') {
-          U.toast('おいかぜ：目的地から いちばん遠い ' + co.name + ' に ' + cd.name, '#2f7a3a', 4);
-          if (human) hint('oikaze', '目的地から いちばん 遠いと「おいかぜ」で きっぷが もらえるよ。あきらめずに 追いかけよう！');
+          U.toast('순풍: 목적지에서 가장 먼 ' + co.name + '에게 ' + cd.name, '#2f7a3a', 4);
+          if (human) hint('oikaze', '목적지에서 가장 멀면 "순풍"으로 표를 받을 수 있어. 포기하지 말고 쫓아가자!');
         } else if (e.why !== 'event') {
-          R.addText(t.x, t.y - 44, cd.name + '！', '#e9ffe9', human ? 22 : 18, { out: '#24753f' });
-          if (human) U.toast(cd.name + ' を 手に入れた', '#24753f');
+          R.addText(t.x, t.y - 44, cd.name + '!', '#e9ffe9', human ? 22 : 18, { out: '#24753f' });
+          if (human) U.toast(cd.name + ' 획득', '#24753f');
         }
         await wait(human ? 0.6 : 0.35);
         break;
       }
-      case 'cardsold': U.toast(co.short + '：きっぷが いっぱい。' + KR.CARDS[e.card].name + ' を 換金 ' + KR.yen(e.money, true), '#6b4a2b'); await wait(0.4); break;
+      case 'cardsold': U.toast(co.short + ': 표가 가득 찼다. ' + KR.CARDS[e.card].name + ' 환전 ' + KR.yen(e.money, true), '#6b4a2b'); await wait(0.4); break;
       case 'arrive': await arriveAnim(G, e); break;
       case 'open': await openAnim(G, e); break;
       case 'dest': await destAnim(G, e); break;
@@ -369,11 +369,11 @@
           S.play('buy');
           if (prof.props.indexOf(e.prop) < 0) { prof.props.push(e.prop); D.newProps++; }
           if (U.panel && U.panel.rect) { const r = U.panel.rect; R.burst(r.x + r.w - 86, r.y + 140, 'ink', 10, { screen: true, cols: ['#e4502f'], speed: 120, up: 0, g: 0, life: 0.5 }); }
-          if (e.t === 'takeover') U.toast('買収！ ' + pr.name + ' を ' + KR.COMPANIES[e.from].name + ' から 買いとった', '#6f5bb5');
+          if (e.t === 'takeover') U.toast('매수! ' + pr.name + '을(를) ' + KR.COMPANIES[e.from].name + '에게서 사들였다', '#6f5bb5');
           await wait(0.35);
         } else {
           U.say(e.p, pickLine(e.p, 'buy'), 1.6);
-          U.toast(co.short + '：' + KR.STATIONS[pr.st].name + 'の「' + pr.name + '」を ' + (e.t === 'takeover' ? (e.from === 0 ? 'あなたから 買収！' : '買収') : '買った'), co.dark);
+          U.toast(co.short + ': ' + KR.STATIONS[pr.st].name + '의 "' + pr.name + '" ' + (e.t === 'takeover' ? (e.from === 0 ? '당신에게서 매수!' : '매수') : '구입'), co.dark);
           R.burst(sn.x, sn.y, 'ink', 8, { cols: [co.color], speed: 90 });
           S.play('stamp');
           await wait(0.45);
@@ -383,7 +383,7 @@
       }
       case 'sell': {
         const pr = M.props[e.prop];
-        U.toast(co.short + '：お金が たりず「' + pr.name + '」を 手放した（' + KR.yen(e.money, true) + '）', '#c0392b', 3.6);
+        U.toast(co.short + ': 돈이 모자라 "' + pr.name + '" 처분 (' + KR.yen(e.money, true) + ')', '#c0392b', 3.6);
         S.play('bad');
         await wait(0.6);
         break;
@@ -431,26 +431,26 @@
     const human = p === 0;
     if (m.kind === 'stamp') {
       S.play('stamp');
-      R.addText(n.x + 84 / R.cam.z, n.y - 6 / R.cam.z, 'スタンプ +' + m.money + '万', '#fff', human ? 18 : 14, { out: KR.REGIONS[M.nodes[m.st].r].ink, life: 1.2, rise: 30 });
+      R.addText(n.x + 84 / R.cam.z, n.y - 6 / R.cam.z, '스탬프 +' + m.money + '만', '#fff', human ? 18 : 14, { out: KR.REGIONS[M.nodes[m.st].r].ink, life: 1.2, rise: 30 });
       if (human) {
         if (prof.stamps.indexOf(m.st) < 0) { prof.stamps.push(m.st); D.newStamps++; }
         D.stampPop = { st: m.st, t: 0 };
-        hint('stamp', 'はじめて 通った 駅で スタンプ！ 地方の 駅を ぜんぶ 集めると ボーナス。スタンプ帳は メニューから 見られるよ。');
+        hint('stamp', '처음 지난 역에서 스탬프! 지방의 역을 전부 모으면 보너스. 스탬프 북은 메뉴에서 볼 수 있어.');
         await wait(0.25);
       }
     } else if (m.kind === 'region') {
       S.play('mono');
-      U.setBanner(KR.REGIONS[m.r].name + ' スタンプ制覇！', { col: KR.REGIONS[m.r].ink, sub: KR.COMPANIES[p].name, money: m.money, life: 1.8, p });
+      U.setBanner(KR.REGIONS[m.r].name + ' 스탬프 제패!', { col: KR.REGIONS[m.r].ink, sub: KR.COMPANIES[p].name, money: m.money, life: 1.8, p });
       await wait(human ? 1.4 : 0.8);
     } else if (m.kind === 'toll') {
       const g = M.gates[m.gate];
       const to = KR.COMPANIES[m.to];
-      R.addText(n.x + 90 / R.cam.z, n.y + 4 / R.cam.z, '通行料 −' + m.money + '万', '#ffd2c8', human ? 20 : 16, { out: '#7a1f12', rise: 30 });
+      R.addText(n.x + 90 / R.cam.z, n.y + 4 / R.cam.z, '통행료 −' + m.money + '만', '#ffd2c8', human ? 20 : 16, { out: '#7a1f12', rise: 30 });
       R.burst(n.x, n.y, 'coin', 10, { speed: 140 });
-      if (m.to === 0) { S.play('tollIn'); U.toast(g.name + '：' + KR.COMPANIES[p].short + ' から 通行料 +' + m.money + '万円', '#2f7a3a'); }
-      else { S.play('toll'); U.toast(KR.COMPANIES[p].short + ' → ' + to.short + '：' + g.name + 'の 通行料 ' + m.money + '万円', to.dark); }
+      if (m.to === 0) { S.play('tollIn'); U.toast(g.name + ': ' + KR.COMPANIES[p].short + '에게서 통행료 +' + m.money + '만 엔', '#2f7a3a'); }
+      else { S.play('toll'); U.toast(KR.COMPANIES[p].short + ' → ' + to.short + ': ' + g.name + ' 통행료 ' + m.money + '만 엔', to.dark); }
       if (m.to !== 0) U.say(m.to, pickLine(m.to, 'toll'), 1.4);
-      if (human) hint('toll', '関所は ひらいた 会社の もの。通るたびに 通行料を はらうよ。目的地に 一番乗りして、関所を 自分のものに しよう！');
+      if (human) hint('toll', '관문은 연 회사의 것. 지날 때마다 통행료를 내야 해. 목적지에 일등으로 도착해서 관문을 내 것으로 만들자!');
       await wait(human ? 0.45 : 0.3);
     }
   }
@@ -461,14 +461,14 @@
     const kinds = [['petal', ['#f8bfd0', '#f4a3bb', '#fff0f5']], ['leaf', ['#5fb05a', '#8ccf6a', '#3f9a4a']], ['leaf', ['#e0602f', '#f0a030', '#c94a2a']], ['snow', ['#fff']]];
     R.rain(kinds[s][0], 70, kinds[s][1]);
     const notes = [
-      '春の 名物（いちご・お花見・ほたるいか…）が 旬',
-      '夏の 名物（海水浴・まつり・うなぎ…）が 旬',
-      '秋の 名物（紅葉・ぶどう・りんご…）が 旬',
-      '冬の 名物（温泉・スキー場・かに…）が 旬',
+      '봄 명물 (딸기·꽃구경·반딧불오징어…)이 제철',
+      '여름 명물 (해수욕·축제·장어…)이 제철',
+      '가을 명물 (단풍·포도·사과…)이 제철',
+      '겨울 명물 (온천·스키장·게…)이 제철',
     ];
-    U.setBanner(KR.SEASONS[s].name + 'が きた', { sub: notes[s] + '。つぎの 決算で 3倍！', col: KR.SEASONS[s].color, life: 2.2, big: true });
+    U.setBanner(KR.SEASONS[s].name + '이 왔다', { sub: notes[s] + '. 다음 결산에서 3배!', col: KR.SEASONS[s].color, life: 2.2, big: true });
     await wait(2.0);
-    hint('shun', '季節が かわると「旬」の 名物が かわるよ。駅の 画面で「いまが旬！」の 名物は、つぎの 決算で 3倍の 収益！');
+    hint('shun', '계절이 바뀌면 "제철" 명물이 바뀌어. 역 화면에서 "지금이 제철!"인 명물은 다음 결산에서 3배 수익!');
   }
 
   async function arriveAnim(G, e) {
@@ -478,7 +478,7 @@
     const cols = ['#f3c64a', '#e4502f', '#fff', co.color, '#7fd0f0'];
     for (let i = 0; i < 3; i++) setTimeout(() => { R.burst(n.x + (Math.random() - 0.5) * 120, n.y - 60 - Math.random() * 60, 'star', 26, { cols, speed: 220, g: 120 }); R.ring(n.x, n.y, co.color, 120, 0.8); }, i * 380);
     R.rain('confetti', 60, cols);
-    U.setBanner('とうちゃく！', { sub: KR.STATIONS[e.st].name + '　一番乗りは ' + co.name + '（' + e.dist + 'マスの 旅）', col: co.color, big: true, life: 3.0, money: e.prize, p: e.p, stamp: e.exact ? 'ぴったり賞' : null });
+    U.setBanner('도착!', { sub: KR.STATIONS[e.st].name + '　일등은 ' + co.name + ' (' + e.dist + '칸의 여행)', col: co.color, big: true, life: 3.0, money: e.prize, p: e.p, stamp: e.exact ? '딱 맞게 상' : null });
     if (e.p !== 0) U.say(e.p, pickLine(e.p, 'arrive'), 2.6);
     await wait(2.9);
   }
@@ -492,10 +492,10 @@
     R.openAnim[r] = 0.001;
     S.play('open'); R.shake = 0.5;
     for (const gi of e.gates) { const gn = M.nodes[M.gates[gi].node]; R.ring(gn.x, gn.y, co.color, 140, 1.2); R.burst(gn.x, gn.y, 'star', 20, { cols: [co.color, '#fff', '#f3c64a'], speed: 200 }); }
-    const gnames = e.gates.map((gi) => M.gates[gi].name).join('・');
-    U.setBanner(reg.name + ' 開通！', { sub: '関所（' + gnames + '）は ' + co.name + ' のもの', col: reg.ink, big: true, life: 2.8, p: e.p });
+    const gnames = e.gates.map((gi) => M.gates[gi].name).join(', ');
+    U.setBanner(reg.name + ' 개통!', { sub: '관문 (' + gnames + ')은 ' + co.name + ' 소유', col: reg.ink, big: true, life: 2.8, p: e.p });
     await wait(2.8);
-    if (e.p !== 0) hint('open', '目的地に 着いた 会社が つぎの 地方を ひらいたよ。新しい 関所は その会社の もの：ほかの会社が 通るたびに 通行料が 入るんだ。');
+    if (e.p !== 0) hint('open', '목적지에 도착한 회사가 다음 지방을 열었어. 새 관문은 그 회사의 것: 다른 회사가 지날 때마다 통행료가 들어와.');
   }
   async function destAnim(G, e, first) {
     const n = M.nodes[e.st];
@@ -505,7 +505,7 @@
     R.ring(n.x, n.y, '#f3b21f', 110, 1.0);
     R.burst(n.x, n.y - 50, 'star', 18, { cols: ['#f3c64a', '#fff', '#e4402f'], speed: 160, g: 80 });
     const prize = Math.round((1000 + 120 * e.dist) * KR.inflation(G.turn) / 10) * 10;
-    U.setBanner((first ? 'さいしょの' : 'つぎの') + '目的地は ' + KR.STATIONS[e.st].name + '！', { sub: '一番乗りの 賞金 約' + KR.yen(prize) + '（' + KR.STATIONS[e.st].tag + '）', col: '#c0392b', life: 2.2 });
+    U.setBanner((first ? '첫' : '다음') + ' 목적지는 ' + KR.STATIONS[e.st].name + '!', { sub: '일등 상금 약 ' + KR.yen(prize) + ' (' + KR.STATIONS[e.st].tag + ')', col: '#c0392b', life: 2.2 });
     await wait(2.1);
     R.placeTokens(G);
     focus(G.cur, Math.max(0.75, R.cam.tz));
@@ -515,7 +515,7 @@
     S.play('mono');
     R.burst(n.x, n.y - 20, 'star', 30, { cols: [co.color, '#fff', '#f3c64a'], speed: 200, g: 100 });
     R.ring(n.x, n.y, co.color, 100, 0.9);
-    U.setBanner('独占！ ' + KR.STATIONS[st].name + '駅', { sub: co.name + '：この駅の 収益は 2倍', col: co.color, life: 1.8, p });
+    U.setBanner('독점! ' + KR.STATIONS[st].name + '역', { sub: co.name + ': 이 역의 수익은 2배', col: co.color, life: 1.8, p });
     if (p !== 0) U.say(p, pickLine(p, 'mono'), 2);
     await wait(p === 0 ? 1.6 : 1.1);
   }
@@ -536,7 +536,7 @@
     U.panel = { kind: 'settle', s: e.s, rows: e.rows, final: e.final, t: 0, ticks: 0 };
     S.play('register');
     R.rain('coin', 30, ['#f5c242']);
-    hint('settle', '決算！ 持っている 名物の 値段の 5% が 入るよ。旬の 名物は 3倍、独占した 駅は 2倍。', false);
+    hint('settle', '결산! 가진 명물 가격의 5%가 들어와. 제철 명물은 3배, 독점한 역은 2배.', false);
     await ask('settle');
     U.panel = null;
   }
@@ -624,7 +624,7 @@
       D.fast = true;
       if (D.screen === 'intro') { nextIntro(); return; }
       if (U.mode === 'landing' && U.kbSel >= 0 && D.human) { answer({ type: 'land', i: R.cands[U.kbSel].i }); return; }
-      const b = U.btns.slice().reverse().find((q) => q.key === 'スペース' && q.on);
+      const b = U.btns.slice().reverse().find((q) => q.key === '스페이스' && q.on);
       if (b) b.on();
       return;
     }
@@ -633,7 +633,7 @@
       else if (U.panel && (U.panel.kind === 'help' || U.panel.kind === 'book')) U.panel = U.panel.back || null;
       return;
     }
-    if (k === 'm' || k === 'M') { S.setMuted(!S.muted); prof.muted = S.muted; saveProf(); U.toast(S.muted ? '音：なし' : '音：あり'); return; }
+    if (k === 'm' || k === 'M') { S.setMuted(!S.muted); prof.muted = S.muted; saveProf(); U.toast(S.muted ? '소리: 끔' : '소리: 켬'); return; }
     if (k === 'Tab') { ev.preventDefault(); if (D.screen === 'play') toggleOverview(); return; }
     if (/^[1-9]$/.test(k)) {
       const b = U.btns.slice().reverse().find((q) => q.key === k && q.on);
@@ -776,7 +776,7 @@
     R.drawFx(false);
     if (D.screen === 'result') { drawResult(); R.drawFx(true); return; }
     // 画面の外の 目的地
-    if (G.dest >= 0 && !U.panel) { const n = M.nodes[G.dest]; R.edgeArrow(n.x, n.y, '#d6402e', '目的地'); }
+    if (G.dest >= 0 && !U.panel) { const n = M.nodes[G.dest]; R.edgeArrow(n.x, n.y, '#d6402e', '목적지'); }
     drawHUD(G);
     R.drawFx(true);
   }
@@ -789,15 +789,15 @@
     const pickable = U.sub && U.sub.kind === 'target' ? [1, 2] : null;
     U.drawCompanies(G, D.cur, pickable);
     // 小さな ボタン
-    U.btn('menu', 12, 98, 104, 34, 'メニュー', { size: 14, r: 10, on: togglePause, key: null });
-    U.btn('overview', 122, 98, 144, 34, D.overview ? '元にもどす' : '全体を見る', { size: 14, r: 10, on: toggleOverview });
+    U.btn('menu', 12, 98, 104, 34, '메뉴', { size: 14, r: 10, on: togglePause, key: null });
+    U.btn('overview', 122, 98, 144, 34, D.overview ? '원래대로' : '전체 보기', { size: 14, r: 10, on: toggleOverview });
     A.text(c, 'Esc', 100, 126, 9, '#9a7a5a', 'right', 700); A.text(c, 'Tab', 258, 126, 9, '#9a7a5a', 'right', 700);
     // サイコロの 出目
     if (D.dice) drawDice(D.dice);
     if (D.stepsLeft > 0) {
       const t = R.tok[D.cur];
       const [sx, sy] = R.w2s(t.x, t.y);
-      A.textOutline(c, 'あと' + D.stepsLeft, sx, sy - 70 * R.tokenScale(), 18, '#fff', KR.COMPANIES[D.cur].dark, 5, 'center', 900);
+      A.textOutline(c, '앞으로 ' + D.stepsLeft, sx, sy - 70 * R.tokenScale(), 18, '#fff', KR.COMPANIES[D.cur].dark, 5, 'center', 900);
     }
     if (D.stampPop) drawStampPop(D.stampPop);
     // あなたの 番の 操作
@@ -814,7 +814,7 @@
       if (st >= 0) drawStationTip(G, st);
     }
     if (D.cpuTurn && !U.panel && D.screen === 'play') {
-      const ff = D.fast ? '▶▶ はやおくり中' : 'CPUの番：クリックか スペースを おしたままで ▶▶ はやおくり';
+      const ff = D.fast ? '▶▶ 빨리 감기 중' : 'CPU 차례: 클릭하거나 스페이스를 누르고 있으면 ▶▶ 빨리 감기';
       c.font = KR.FONT(14, 800);
       const fw = c.measureText(ff).width + 32;
       c.fillStyle = D.fast ? 'rgba(228,80,47,0.92)' : 'rgba(255,250,238,0.9)'; A.rr(c, R.W / 2 - 70 - fw / 2, R.H - 42, fw, 30, 15); c.fill();
@@ -856,11 +856,11 @@
     if (x + w > R.W - 270) x = U.mouse.x - w - 18;
     if (y + h > R.H - 10) y = R.H - h - 10;
     U.box(x, y, w, h, { r: 10, plain: true, fill: '#fffdf6' });
-    A.text(c, s.name + '駅', x + 14, y + 20, 17, A.INK, 'left', 900);
+    A.text(c, s.name + '역', x + 14, y + 20, 17, A.INK, 'left', 900);
     c.font = KR.FONT(17, 900);
-    A.text(c, reg.name, x + 20 + c.measureText(s.name + '駅').width, y + 22, 11, reg.ink, 'left', 800);
+    A.text(c, reg.name, x + 20 + c.measureText(s.name + '역').width, y + 22, 11, reg.ink, 'left', 800);
     const mono = E.monoOwner(G, st);
-    if (mono >= 0) A.text(c, KR.COMPANIES[mono].short + 'の独占', x + w - 12, y + 20, 11, KR.COMPANIES[mono].dark, 'right', 900);
+    if (mono >= 0) A.text(c, KR.COMPANIES[mono].short + ' 독점', x + w - 12, y + 20, 11, KR.COMPANIES[mono].dark, 'right', 900);
     A.text(c, s.tag, x + 14, y + 42, 11, '#7a5a3a', 'left', 700);
     s.pi.forEach((pi, k) => {
       const pr = M.props[pi], o = G.own[pi];
@@ -877,9 +877,9 @@
     const s = U.sub, cd = KR.CARDS[P.cards[s.idx].id];
     const w = 380, h = 96, x = R.W / 2 - 70 - w / 2, y = R.H - 270;
     U.box(x, y, w, h, { fill: '#fffdf6' });
-    A.text(c, cd.name + ' を つかう？', x + w / 2, y + 28, 17, A.INK, 'center', 900);
-    U.btn('cfYes', x + 40, y + 48, 140, 36, 'つかう', { kind: 'primary', size: 16, key: '1', on: () => { const i = s.idx; U.sub = null; U.selCard = -1; answer({ type: 'card', idx: i }); } });
-    U.btn('cfNo', x + w - 180, y + 48, 140, 36, 'やめる', { size: 16, key: '2', on: () => { U.sub = null; U.selCard = -1; } });
+    A.text(c, cd.name + ' 사용할까?', x + w / 2, y + 28, 17, A.INK, 'center', 900);
+    U.btn('cfYes', x + 40, y + 48, 140, 36, '사용', { kind: 'primary', size: 16, key: '1', on: () => { const i = s.idx; U.sub = null; U.selCard = -1; answer({ type: 'card', idx: i }); } });
+    U.btn('cfNo', x + w - 180, y + 48, 140, 36, '취소', { size: 16, key: '2', on: () => { U.sub = null; U.selCard = -1; } });
   }
   function drawDice(d) {
     const c = R.c;
@@ -906,7 +906,7 @@
       }
     }
     if (d.done) {
-      const lab = d.mode === 'kakueki' ? '各停 ' + total + ' マス' : n > 1 ? '合計 ' + total : total + '';
+      const lab = d.mode === 'kakueki' ? '완행 ' + total + '칸' : n > 1 ? '합계 ' + total : total + '';
       A.textOutline(c, lab, cx, cy + KR.lerp(66, 34, k), KR.lerp(n > 1 || d.mode === 'kakueki' ? 30 : 36, 20, k), '#fff', KR.COMPANIES[d.p].dark, 6, 'center', 900);
     }
   }
@@ -920,7 +920,7 @@
     const x = bx + 56, y = by + 56;
     c.fillStyle = 'rgba(255,250,238,0.94)'; A.rr(c, bx, by, 112, 118, 12); c.fill();
     c.strokeStyle = '#6b4a2b'; c.lineWidth = 2; A.rr(c, bx, by, 112, 118, 12); c.stroke();
-    A.text(c, 'スタンプ！', x, by + 106, 12, '#6b4a2b', 'center', 900);
+    A.text(c, '스탬프!', x, by + 106, 12, '#6b4a2b', 'center', 900);
     c.translate(x, y); c.scale(1.6 - 0.6 * k, 1.6 - 0.6 * k);
     A.stamp(c, sp.st, 0, 0, 42);
     c.restore();
@@ -933,18 +933,18 @@
     if (p.kind === 'pause') {
       const w = 420, h = 470, x = R.W / 2 - w / 2, y = R.H / 2 - h / 2;
       U.box(x, y, w, h);
-      A.text(c, 'ひとやすみ', x + w / 2, y + 42, 28, A.INK, 'center', 900);
+      A.text(c, '잠깐 쉬기', x + w / 2, y + 42, 28, A.INK, 'center', 900);
       let yy = y + 76;
-      U.btn('resume', x + 60, yy, w - 120, 44, 'つづける', { kind: 'primary', size: 18, key: 'スペース', on: togglePause }); yy += 54;
-      U.btn('help', x + 60, yy, w - 120, 40, 'あそびかた', { size: 16, on: () => { U.panel = { kind: 'help', back: p }; D.helpPage = 0; } }); yy += 48;
-      U.btn('book', x + 60, yy, w - 120, 40, '駅スタンプ帳・名物帳', { size: 16, on: () => { U.panel = { kind: 'book', back: p }; D.bookTab = 0; D.bookPage = 0; } }); yy += 58;
+      U.btn('resume', x + 60, yy, w - 120, 44, '계속하기', { kind: 'primary', size: 18, key: '스페이스', on: togglePause }); yy += 54;
+      U.btn('help', x + 60, yy, w - 120, 40, '플레이 방법', { size: 16, on: () => { U.panel = { kind: 'help', back: p }; D.helpPage = 0; } }); yy += 48;
+      U.btn('book', x + 60, yy, w - 120, 40, '역 스탬프 북 · 명물 북', { size: 16, on: () => { U.panel = { kind: 'book', back: p }; D.bookTab = 0; D.bookPage = 0; } }); yy += 58;
       volRow(x + 40, yy, w - 80, 'BGM', 'bgm'); yy += 44;
-      volRow(x + 40, yy, w - 80, '効果音', 'sfx'); yy += 44;
-      A.text(c, 'CPUの 番の はやさ', x + 50, yy + 18, 15, A.INK, 'left', 800);
-      U.btn('spd1', x + w - 210, yy, 80, 36, 'ふつう', { size: 14, sel: prof.cpuSpeed === 1, on: () => { prof.cpuSpeed = 1; saveProf(); } });
-      U.btn('spd2', x + w - 120, yy, 80, 36, 'はやい', { size: 14, sel: prof.cpuSpeed !== 1, on: () => { prof.cpuSpeed = 1.8; saveProf(); } });
+      volRow(x + 40, yy, w - 80, '효과음', 'sfx'); yy += 44;
+      A.text(c, 'CPU 차례 속도', x + 50, yy + 18, 15, A.INK, 'left', 800);
+      U.btn('spd1', x + w - 210, yy, 80, 36, '보통', { size: 14, sel: prof.cpuSpeed === 1, on: () => { prof.cpuSpeed = 1; saveProf(); } });
+      U.btn('spd2', x + w - 120, yy, 80, 36, '빠름', { size: 14, sel: prof.cpuSpeed !== 1, on: () => { prof.cpuSpeed = 1.8; saveProf(); } });
       yy += 56;
-      U.btn('title', x + 60, yy, w - 120, 40, 'タイトルへ（とちゅうから 再開できる）', { size: 14, on: () => { D.paused = false; toTitle(); } });
+      U.btn('title', x + 60, yy, w - 120, 40, '타이틀로 (중간부터 재개할 수 있다)', { size: 14, on: () => { D.paused = false; toTitle(); } });
     } else if (p.kind === 'help') drawHelp(p);
     else if (p.kind === 'book') drawBook(p);
   }
@@ -960,31 +960,31 @@
   }
 
   const HELP = [
-    { title: 'めざすこと', lines: ['あなたは「あかつき鉄道」の 社長。ライバルは きつねの コン社長（ゆうぐれ急行）と、たぬきの ポン社長（つきよ交通）。', '4月から 3月まで、1年（24ターン）で 日本を 走りまわる。', '3月の おわりに「総資産」（お金 ＋ 持っている 名物の 値段）が いちばん 多い 会社の かち！'], pic: 'goal' },
-    { title: 'サイコロと 目的地', lines: ['サイコロを ふると、とまれる マスが 光る。好きな マスを クリック。', '目的地（赤い旗）に 一番乗りすると 賞金。とちゅうで 通っても とうちゃく。', '出目が 目的地までの マス数と ぴったり同じなら「ぴったり賞」で 賞金 1.5倍！'], pic: 'dice' },
-    { title: '地方を ひらく', lines: ['はじめは 関東と 東海だけ。ほかの 地方は 雲の 下。', '目的地に 一番乗りした 会社が、つぎに ひらく 地方を えらぶ。つぎの 目的地は その地方に 出る。', 'ひらいた 地方への 関所は その会社の もの。ほかの 会社が 通るたびに 通行料が 入る。'], pic: 'open' },
-    { title: '名物と 決算', lines: ['駅に とまると 名物を 買える。季節の おわり（6・9・12・3月）に「決算」。', '収益は 値段の 5%。名物の 旬の 季節なら 3倍。', '駅の 名物を ぜんぶ 持つと「独占」：その駅の 収益は 2倍。地図の 駅に マウスを のせると、名物と 持ち主が 見える。'], pic: 'buy' },
-    { title: 'マスと きっぷ', lines: ['晴れ：お金。雨：出費。きっぷ：きっぷ1まい。できごと：その土地の できごと（どうするか えらぶ）。', 'きっぷは 1ターンに 1まい。快速（サイコロ2こ）・特急（3こ）・各停（すきな数）・ふみきり（相手を おそく）など。', 'はじめて 通った 駅で スタンプ。地方の 駅を ぜんぶ 集めると ボーナス。'], pic: 'squares' },
-    { title: 'そうさ', lines: ['クリック：えらぶ・けってい。ドラッグ：地図を うごかす。ホイール：ズーム。', 'スペース：サイコロ・OK。Tab：全体を見る。Esc：メニュー。M：音の あり・なし。', 'CPUの 番は クリックや スペースを おしたままで はやおくり。進みぐあいは 自動で 保存。'], pic: 'keys' },
+    { title: '목표', lines: ['당신은 "새벽 철도"의 사장. 라이벌은 여우 콘 사장(해질녘 급행)과 너구리 폰 사장(달밤 교통).', '4월부터 3월까지, 1년(24턴) 동안 일본을 누빈다.', '3월 말에 "총자산"(돈 + 가진 명물의 가격)이 가장 많은 회사의 승리!'], pic: 'goal' },
+    { title: '주사위와 목적지', lines: ['주사위를 굴리면 멈출 수 있는 칸이 빛난다. 원하는 칸을 클릭.', '목적지(빨간 깃발)에 일등으로 도착하면 상금. 도중에 지나가도 도착으로 친다.', '주사위 눈이 목적지까지의 칸 수와 딱 같으면 "딱 맞게 상"으로 상금 1.5배!'], pic: 'dice' },
+    { title: '지방 열기', lines: ['처음에는 간토와 도카이만 열려 있다. 다른 지방은 구름 아래.', '목적지에 일등으로 도착한 회사가 다음에 열 지방을 고른다. 다음 목적지는 그 지방에 나온다.', '연 지방으로 가는 관문은 그 회사의 것. 다른 회사가 지날 때마다 통행료가 들어온다.'], pic: 'open' },
+    { title: '명물과 결산', lines: ['역에 멈추면 명물을 살 수 있다. 계절이 끝날 때(6·9·12·3월) "결산".', '수익은 가격의 5%. 명물이 제철이면 3배.', '역의 명물을 전부 가지면 "독점": 그 역의 수익은 2배. 지도의 역에 마우스를 올리면 명물과 주인이 보인다.'], pic: 'buy' },
+    { title: '칸과 표', lines: ['맑음: 돈. 비: 지출. 표: 표 1장. 이벤트: 그 고장의 이벤트(어떻게 할지 고른다).', '표는 1턴에 1장. 쾌속(주사위 2개)·특급(3개)·완행(원하는 수)·건널목(상대를 느리게) 등.', '처음 지난 역에서 스탬프. 지방의 역을 전부 모으면 보너스.'], pic: 'squares' },
+    { title: '조작', lines: ['클릭: 선택·결정. 드래그: 지도 이동. 휠: 확대/축소.', '스페이스: 주사위·OK. Tab: 전체 보기. Esc: 메뉴. M: 소리 켜기/끄기.', 'CPU 차례는 클릭이나 스페이스를 누르고 있으면 빨리 감기. 진행 상황은 자동 저장.'], pic: 'keys' },
   ];
   function drawHelp(p) {
     const c = R.c;
     const w = Math.min(900, R.W - 60), h = 560, x = R.W / 2 - w / 2, y = R.H / 2 - h / 2;
     U.box(x, y, w, h);
     const pg = HELP[D.helpPage];
-    A.text(c, 'あそびかた　' + (D.helpPage + 1) + ' / ' + HELP.length, x + 30, y + 34, 13, '#9a7a5a', 'left', 800);
+    A.text(c, '플레이 방법　' + (D.helpPage + 1) + ' / ' + HELP.length, x + 30, y + 34, 13, '#9a7a5a', 'left', 800);
     A.text(c, pg.title, x + w / 2, y + 66, 30, A.INK, 'center', 900);
     // 絵
     helpPic(pg.pic, x + w / 2, y + 190);
     let yy = y + 316;
     for (const l of pg.lines) {
       const ls = A.wrap(c, l, w - 120, 17, 700);
-      ls.forEach((s, i) => { A.text(c, (i ? '　' : '・') + s, x + 60, yy, 17, '#3a2a1c', 'left', 700); yy += 28; });
+      ls.forEach((s, i) => { A.text(c, (i ? '　' : '· ') + s, x + 60, yy, 17, '#3a2a1c', 'left', 700); yy += 28; });
       yy += 6;
     }
-    U.btn('hprev', x + 30, y + h - 60, 120, 40, '← まえ', { size: 16, disabled: D.helpPage === 0, on: () => { D.helpPage--; } });
-    U.btn('hnext', x + w - 150, y + h - 60, 120, 40, D.helpPage < HELP.length - 1 ? 'つぎ →' : 'とじる', { kind: 'primary', size: 16, key: 'スペース', on: () => { if (D.helpPage < HELP.length - 1) D.helpPage++; else U.panel = p.back || null; } });
-    U.btn('hclose', x + w / 2 - 60, y + h - 60, 120, 40, 'とじる', { size: 16, on: () => { U.panel = p.back || null; } });
+    U.btn('hprev', x + 30, y + h - 60, 120, 40, '← 이전', { size: 16, disabled: D.helpPage === 0, on: () => { D.helpPage--; } });
+    U.btn('hnext', x + w - 150, y + h - 60, 120, 40, D.helpPage < HELP.length - 1 ? '다음 →' : '닫기', { kind: 'primary', size: 16, key: '스페이스', on: () => { if (D.helpPage < HELP.length - 1) D.helpPage++; else U.panel = p.back || null; } });
+    U.btn('hclose', x + w / 2 - 60, y + h - 60, 120, 40, '닫기', { size: 16, on: () => { U.panel = p.back || null; } });
   }
   function helpPic(kind, x, y) {
     const c = R.c;
@@ -994,24 +994,24 @@
       A.die(c, x - 200, y, 70, 4, -0.15);
       for (let i = 0; i < 5; i++) { const sx = x - 110 + i * 60; c.fillStyle = A.SQ[['plus', 'card', 'event', 'plus', 'minus'][i]].col; A.circle(c, sx, y, 18); c.fill(); A.sqIcon(c, ['plus', 'card', 'event', 'plus', 'minus'][i], sx, y, 15); }
       c.save(); c.translate(x + 200, y + 30); c.strokeStyle = '#4a3626'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -70); c.stroke(); c.fillStyle = '#e4402f'; c.beginPath(); c.moveTo(1, -68); c.lineTo(50, -56); c.lineTo(1, -44); c.closePath(); c.fill(); c.restore();
-      A.text(c, 'ぴったり 1.5倍！', x + 200, y + 56, 15, '#c0392b', 'center', 900);
+      A.text(c, '딱 맞게 1.5배!', x + 200, y + 56, 15, '#c0392b', 'center', 900);
     } else if (kind === 'open') {
       c.fillStyle = '#f2efe8'; for (let i = 0; i < 7; i++) { A.circle(c, x + 90 + (i % 4) * 40, y - 30 + Math.floor(i / 4) * 50, 36); c.fill(); }
-      A.textOutline(c, '未開通', x + 150, y, 22, '#8a7a66', '#f8f6f1', 5);
+      A.textOutline(c, '미개통', x + 150, y, 22, '#8a7a66', '#f8f6f1', 5);
       c.strokeStyle = '#4a3a2c'; c.lineWidth = 7; c.beginPath(); c.moveTo(x - 260, y); c.lineTo(x + 40, y); c.stroke();
       c.strokeStyle = '#fbf3e2'; c.lineWidth = 3.4; c.setLineDash([11, 11]); c.stroke(); c.setLineDash([]);
       c.fillStyle = A.SQ.gate.col; A.circle(c, x - 40, y, 18); c.fill(); c.strokeStyle = KR.COMPANIES[0].color; c.lineWidth = 4; A.circle(c, x - 40, y, 18); c.stroke(); A.sqIcon(c, 'gate', x - 40, y, 14);
-      A.text(c, '関所：通行料', x - 40, y + 38, 14, A.INK, 'center', 900);
+      A.text(c, '관문: 통행료', x - 40, y + 38, 14, A.INK, 'center', 900);
       A.train(c, 1, x - 200, y - 20, 1.3, 1, 0);
     } else if (kind === 'buy') {
-      const sts = [[0, 'もんじゃ焼き屋', -1, 'food'], [1, '港の観覧車', 1, 'sight'], [2, '温泉旅館', 3, 'inn']];
+      const sts = [[0, '몬자야키 가게', -1, 'food'], [1, '항구의 관람차', 1, 'sight'], [2, '온천 여관', 3, 'inn']];
       sts.forEach((q, i) => { const sx = x - 220 + i * 220; c.fillStyle = q[2] < 0 ? '#b8ad9c' : KR.SEASONS[q[2]].color; A.circle(c, sx, y - 20, 34); c.fill(); A.catIcon(c, q[3], sx, y - 20, 22, '#fff'); A.text(c, q[1], sx, y + 34, 15, A.INK, 'center', 900); A.seasonBadge(c, q[2], sx - 22, y + 60, 20, q[2] === 1); });
     } else if (kind === 'squares') {
       ['plus', 'minus', 'card', 'event'].forEach((t, i) => { const sx = x - 240 + i * 120; c.fillStyle = A.SQ[t].col; A.circle(c, sx, y - 30, 26); c.fill(); c.strokeStyle = A.SQ[t].ring; c.lineWidth = 3; A.circle(c, sx, y - 30, 26); c.stroke(); A.sqIcon(c, t, sx, y - 30, 22); A.text(c, A.SQ[t].name, sx, y + 12, 14, A.INK, 'center', 900); });
       A.ticket(c, 'tokkyu', x + 230, y - 80, 74, 100, {});
       A.stamp(c, 0, x + 340, y - 30, 40);
     } else if (kind === 'keys') {
-      const keys = [['クリック', 'えらぶ'], ['ドラッグ', '地図'], ['スペース', 'サイコロ'], ['Tab', '全体'], ['Esc', 'メニュー'], ['M', '音']];
+      const keys = [['클릭', '선택'], ['드래그', '지도'], ['스페이스', '주사위'], ['Tab', '전체'], ['Esc', '메뉴'], ['M', '소리']];
       keys.forEach((k, i) => { const sx = x - 300 + i * 120; c.fillStyle = '#fff'; A.rr(c, sx - 48, y - 50, 96, 50, 10); c.fill(); c.strokeStyle = '#6b4a2b'; c.lineWidth = 2; A.rr(c, sx - 48, y - 50, 96, 50, 10); c.stroke(); A.text(c, k[0], sx, y - 25, 16, A.INK, 'center', 900); A.text(c, k[1], sx, y + 20, 14, '#7a5a3a', 'center', 800); });
     }
   }
@@ -1019,11 +1019,11 @@
     const c = R.c;
     const w = Math.min(1060, R.W - 40), h = 620, x = R.W / 2 - w / 2, y = R.H / 2 - h / 2;
     U.box(x, y, w, h);
-    U.btn('tab0', x + 24, y + 18, 190, 40, '駅スタンプ帳', { size: 16, sel: D.bookTab === 0, kind: D.bookTab === 0 ? 'gold' : 'paper', on: () => { D.bookTab = 0; D.bookPage = 0; } });
-    U.btn('tab1', x + 224, y + 18, 150, 40, '名物帳', { size: 16, sel: D.bookTab === 1, kind: D.bookTab === 1 ? 'gold' : 'paper', on: () => { D.bookTab = 1; D.bookPage = 0; } });
-    U.btn('bclose', x + w - 130, y + 18, 106, 40, 'とじる', { size: 16, key: 'スペース', on: () => { U.panel = p.back || null; } });
+    U.btn('tab0', x + 24, y + 18, 190, 40, '역 스탬프 북', { size: 16, sel: D.bookTab === 0, kind: D.bookTab === 0 ? 'gold' : 'paper', on: () => { D.bookTab = 0; D.bookPage = 0; } });
+    U.btn('tab1', x + 224, y + 18, 150, 40, '명물 북', { size: 16, sel: D.bookTab === 1, kind: D.bookTab === 1 ? 'gold' : 'paper', on: () => { D.bookTab = 1; D.bookPage = 0; } });
+    U.btn('bclose', x + w - 130, y + 18, 106, 40, '닫기', { size: 16, key: '스페이스', on: () => { U.panel = p.back || null; } });
     if (D.bookTab === 0) {
-      A.text(c, '集めた スタンプ ' + prof.stamps.length + ' / ' + KR.STATIONS.length + '（ゲームを こえて のこる）', x + w - 150, y + 38, 13, '#7a5a3a', 'right', 800);
+      A.text(c, '모은 스탬프 ' + prof.stamps.length + ' / ' + KR.STATIONS.length + ' (게임이 끝나도 남는다)', x + w - 150, y + 38, 13, '#7a5a3a', 'right', 800);
       // 地方ごとに 2列で ならべる
       KR.REGIONS.forEach((reg, ri) => {
         const col = ri < 5 ? 0 : 1, row = ri < 5 ? ri : ri - 5;
@@ -1044,7 +1044,7 @@
       const all = M.props;
       const pages = Math.ceil(all.length / per);
       D.bookPage = KR.clamp(D.bookPage, 0, pages - 1);
-      A.text(c, '持ったことの ある 名物 ' + prof.props.length + ' / ' + all.length, x + w - 150, y + 38, 13, '#7a5a3a', 'right', 800);
+      A.text(c, '가져 본 명물 ' + prof.props.length + ' / ' + all.length, x + w - 150, y + 38, 13, '#7a5a3a', 'right', 800);
       const list = all.slice(D.bookPage * per, D.bookPage * per + per);
       const colW = (w - 60) / 3;
       list.forEach((pr, k) => {
@@ -1055,11 +1055,11 @@
         A.circle(c, px + 10, py, 10); c.fill();
         if (has) A.catIcon(c, pr.cat, px + 10, py, 7, '#fff');
         A.text(c, KR.STATIONS[pr.st].name, px + 28, py, 11, '#9a7a5a', 'left', 700);
-        A.text(c, has ? pr.name : '？？？', px + 76, py, 13, has ? A.INK : '#b3a690', 'left', 800);
+        A.text(c, has ? pr.name : '???', px + 76, py, 13, has ? A.INK : '#b3a690', 'left', 800);
       });
-      U.btn('bprev', x + 30, y + h - 54, 110, 36, '← まえ', { size: 14, disabled: D.bookPage === 0, on: () => { D.bookPage--; } });
+      U.btn('bprev', x + 30, y + h - 54, 110, 36, '← 이전', { size: 14, disabled: D.bookPage === 0, on: () => { D.bookPage--; } });
       A.text(c, (D.bookPage + 1) + ' / ' + pages, x + w / 2, y + h - 36, 14, '#7a5a3a', 'center', 800);
-      U.btn('bnext', x + w - 140, y + h - 54, 110, 36, 'つぎ →', { size: 14, disabled: D.bookPage >= pages - 1, on: () => { D.bookPage++; } });
+      U.btn('bnext', x + w - 140, y + h - 54, 110, 36, '다음 →', { size: 14, disabled: D.bookPage >= pages - 1, on: () => { D.bookPage++; } });
     }
   }
 
@@ -1084,41 +1084,41 @@
     g.addColorStop(0, 'rgba(251,243,226,0.96)'); g.addColorStop(0.75, 'rgba(251,243,226,0.85)'); g.addColorStop(1, 'rgba(251,243,226,0)');
     c.fillStyle = g; c.fillRect(0, 0, 700, R.H);
     const x = 70;
-    A.text(c, 'ころころ、', x + 6, 120, 44, '#c0392b', 'left', 900);
-    A.textOutline(c, 'ひらけ列島', x, 196, 86, '#3a2a1c', '#fff', 10, 'left', 900);
-    A.text(c, '― 三つの鉄道と にっぽん開通すごろく ―', x + 6, 258, 20, '#7a5a3a', 'left', 800);
+    A.text(c, '데굴데굴,', x + 6, 120, 44, '#c0392b', 'left', 900);
+    A.textOutline(c, '열려라 열도', x, 196, 86, '#3a2a1c', '#fff', 10, 'left', 900);
+    A.text(c, '― 세 철도와 일본 개통 주사위판 ―', x + 6, 258, 20, '#7a5a3a', 'left', 800);
     [0, 1, 2].forEach((i) => A.train(c, i, x + 40 + i * 92, 312 + Math.sin(D.titleT * 3 + i) * 3, 1.3, 1, 0));
     const sv = store.get(SAVE_KEY);
     let by = 370;
-    U.btn('start', x, by, 300, 56, 'はじめから', { kind: 'primary', size: 22, key: sv ? null : 'スペース', on: () => { S.init(); S.play('click'); if (sv) { D.confirmNew = true; } else newGame(); } });
+    U.btn('start', x, by, 300, 56, '처음부터', { kind: 'primary', size: 22, key: sv ? null : '스페이스', on: () => { S.init(); S.play('click'); if (sv) { D.confirmNew = true; } else newGame(); } });
     by += 66;
     if (sv) {
       const G2 = sv.G;
-      U.btn('continue', x, by, 300, 56, 'つづきから', { kind: 'gold', size: 22, key: 'スペース', sub: KR.turnLabel(Math.min(G2.turn, 23)) + '・総資産 ' + KR.yenShort(E.assets(G2, 0)), on: () => { S.init(); S.play('click'); continueGame(); S.startBgm(R.season); } });
+      U.btn('continue', x, by, 300, 56, '이어서 하기', { kind: 'gold', size: 22, key: '스페이스', sub: KR.turnLabel(Math.min(G2.turn, 23)) + ' · 총자산 ' + KR.yenShort(E.assets(G2, 0)), on: () => { S.init(); S.play('click'); continueGame(); S.startBgm(R.season); } });
       by += 66;
     }
-    U.btn('thelp', x, by, 145, 44, 'あそびかた', { size: 16, on: () => { U.panel = { kind: 'help' }; D.helpPage = 0; } });
-    U.btn('tbook', x + 155, by, 145, 44, 'スタンプ帳', { size: 16, on: () => { U.panel = { kind: 'book' }; D.bookTab = 0; } });
+    U.btn('thelp', x, by, 145, 44, '플레이 방법', { size: 16, on: () => { U.panel = { kind: 'help' }; D.helpPage = 0; } });
+    U.btn('tbook', x + 155, by, 145, 44, '스탬프 북', { size: 16, on: () => { U.panel = { kind: 'book' }; D.bookTab = 0; } });
     by += 64;
-    A.text(c, 'スタンプ ' + prof.stamps.length + '/' + KR.STATIONS.length + '　名物 ' + prof.props.length + '/' + M.props.length + '　1位 ' + prof.wins + '回 / ' + prof.plays + '回', x + 4, by, 14, '#7a5a3a', 'left', 700);
-    A.text(c, 'PC の ブラウザ向け・音が 出ます（M で 消音）・1回 20〜30分ほど', x + 4, by + 24, 12, '#9a7a5a', 'left', 700);
+    A.text(c, '스탬프 ' + prof.stamps.length + '/' + KR.STATIONS.length + '　명물 ' + prof.props.length + '/' + M.props.length + '　1위 ' + prof.wins + '회 / ' + prof.plays + '회', x + 4, by, 14, '#7a5a3a', 'left', 700);
+    A.text(c, 'PC 브라우저용 · 소리가 납니다 (M으로 음소거) · 1회 약 20~30분', x + 4, by + 24, 12, '#9a7a5a', 'left', 700);
     if (D.confirmNew) {
       c.fillStyle = 'rgba(30,20,10,0.5)'; c.fillRect(0, 0, R.W, R.H);
       U.btns = [];
       const w = 460, h = 170, bx = R.W / 2 - w / 2, byy = R.H / 2 - h / 2;
       U.box(bx, byy, w, h);
-      A.text(c, 'とちゅうの 記録が 消えます。はじめから？', bx + w / 2, byy + 50, 17, A.INK, 'center', 900);
-      U.btn('cnYes', bx + 40, byy + 96, 170, 46, 'はじめから', { kind: 'primary', size: 17, on: () => { D.confirmNew = false; store.del(SAVE_KEY); newGame(); } });
-      U.btn('cnNo', bx + w - 210, byy + 96, 170, 46, 'やめる', { size: 17, key: 'スペース', on: () => { D.confirmNew = false; } });
+      A.text(c, '진행 중인 기록이 사라집니다. 처음부터 할까요?', bx + w / 2, byy + 50, 17, A.INK, 'center', 900);
+      U.btn('cnYes', bx + 40, byy + 96, 170, 46, '처음부터', { kind: 'primary', size: 17, on: () => { D.confirmNew = false; store.del(SAVE_KEY); newGame(); } });
+      U.btn('cnNo', bx + w - 210, byy + 96, 170, 46, '취소', { size: 17, key: '스페이스', on: () => { D.confirmNew = false; } });
     }
     if (U.panel) drawMenus(U.panel);
   }
 
   // ------------------------------------------------------------ はじめの話
   const INTRO = [
-    { p: 0, text: '4月1日。にっぽんの 線路は、まだ 東京の まわりと 東海だけ。ほかの 地方は 雲の 向こう。' },
-    { p: 1, text: '三つの 鉄道会社が、1年かけて 目的地を めざし、地方を ひらきながら 日本じゅうを 走る。' },
-    { p: 2, text: '3月の おわりに、いちばん 財産の 多い 会社が「にっぽん一の 鉄道会社」。さあ、出発しよう！' },
+    { p: 0, text: '4월 1일. 일본의 선로는 아직 도쿄 주변과 도카이뿐. 다른 지방은 구름 너머.' },
+    { p: 1, text: '세 철도 회사가 1년에 걸쳐 목적지를 향해 지방을 열며 일본 전국을 달린다.' },
+    { p: 2, text: '3월 말에 재산이 가장 많은 회사가 "일본 제일의 철도 회사". 자, 출발하자!' },
   ];
   function nextIntro() {
     S.play('click');
@@ -1138,8 +1138,8 @@
     A.portrait(c, pg.p, x + 90, y + 100, 60, 'happy');
     const lines = A.wrap(c, pg.text, w - 220, 22, 800);
     lines.forEach((l, i) => A.text(c, l, x + 180, y + 64 + i * 36, 22, A.INK, 'left', 800));
-    A.text(c, (D.introPage + 1) + ' / ' + INTRO.length + '　クリック・スペースで つぎへ', x + w - 20, y + h - 22, 12, '#9a7a5a', 'right', 700);
-    U.btn('skip', R.W - 150, 20, 130, 40, 'とばす', { size: 15, on: () => { D.introPage = INTRO.length - 1; nextIntro(); } });
+    A.text(c, (D.introPage + 1) + ' / ' + INTRO.length + '　클릭·스페이스로 다음으로', x + w - 20, y + h - 22, 12, '#9a7a5a', 'right', 700);
+    U.btn('skip', R.W - 150, 20, 130, 40, '건너뛰기', { size: 15, on: () => { D.introPage = INTRO.length - 1; nextIntro(); } });
   }
 
   // ------------------------------------------------------------ 結果の 画面
@@ -1151,9 +1151,9 @@
     U.box(x, y, w, h);
     const win = res.me === 1;
     c.fillStyle = win ? '#e4502f' : '#6b8cae'; A.rr(c, x + 10, y + 10, w - 20, 80, 12); c.fill();
-    A.textOutline(c, win ? 'にっぽん一の 鉄道会社！' : 'あかつき鉄道は ' + res.me + '位', x + w / 2, y + 42, 34, '#fff', 'rgba(40,20,10,0.5)', 7, 'center', 900);
+    A.textOutline(c, win ? '일본 제일의 철도 회사!' : '새벽 철도는 ' + res.me + '위', x + w / 2, y + 42, 34, '#fff', 'rgba(40,20,10,0.5)', 7, 'center', 900);
     const gap = res.rank[0].assets - E.assets(G, 0);
-    A.text(c, win ? '1年の 旅が おわった。3月末の 総資産で 1位！' : '1年の 旅が おわった。1位まで あと ' + KR.yen(gap), x + w / 2, y + 74, 14, '#fff', 'center', 800);
+    A.text(c, win ? '1년의 여행이 끝났다. 3월 말 총자산 1위!' : '1년의 여행이 끝났다. 1위까지 앞으로 ' + KR.yen(gap), x + w / 2, y + 74, 14, '#fff', 'center', 800);
     // 表彰台
     const order = [1, 0, 2];
     order.forEach((ri, k) => {
@@ -1163,7 +1163,7 @@
       const co = KR.COMPANIES[r.p];
       c.fillStyle = co.light; A.rr(c, px - 90, base - ph, 180, ph, 8); c.fill();
       c.strokeStyle = co.color; c.lineWidth = 3; A.rr(c, px - 90, base - ph, 180, ph, 8); c.stroke();
-      A.text(c, (ri + 1) + '位', px, base - ph + 30, 26, ri === 0 ? '#c0392b' : A.INK, 'center', 900);
+      A.text(c, (ri + 1) + '위', px, base - ph + 30, 26, ri === 0 ? '#c0392b' : A.INK, 'center', 900);
       A.text(c, KR.yen(r.assets), px, base - ph + 62, 17, A.INK, 'center', 900);
       A.portrait(c, r.p, px, base - ph - 48, 42, ri === 0 ? 'happy' : null);
       A.text(c, co.name, px, base + 18, 15, co.dark, 'center', 900);
@@ -1172,25 +1172,25 @@
     const P = G.P[0];
     const props = E.propsOf(G, 0).length;
     const stats = [
-      ['目的地 一番乗り', P.st.dest + '回（ぴったり ' + P.st.exact + '回）'],
-      ['あなたが ひらいた 地方', P.st.opened + 'つ'],
-      ['独占した 駅', E.monoCount(G, 0) + '駅'],
-      ['持っている 名物', props + '件'],
-      ['決算の 収益', KR.yen(P.st.income)],
-      ['通行料 収入', KR.yen(P.st.tollIn)],
-      ['スタンプ', P.stamps.length + '駅（はじめて ' + D.newStamps + '）'],
-      ['日本の 開通', G.open.filter((o) => o).length + ' / ' + KR.REGIONS.length + ' 地方' + (G.open.every((o) => o) ? '　全線 開通！' : '')],
+      ['목적지 일등', P.st.dest + '회 (딱 맞게 ' + P.st.exact + '회)'],
+      ['당신이 연 지방', P.st.opened + '곳'],
+      ['독점한 역', E.monoCount(G, 0) + '개 역'],
+      ['가진 명물', props + '건'],
+      ['결산 수익', KR.yen(P.st.income)],
+      ['통행료 수입', KR.yen(P.st.tollIn)],
+      ['스탬프', P.stamps.length + '개 역 (처음 ' + D.newStamps + ')'],
+      ['일본 개통', G.open.filter((o) => o).length + ' / ' + KR.REGIONS.length + ' 지방' + (G.open.every((o) => o) ? '　전선 개통!' : '')],
     ];
     const sx = x + 60, sy = y + 384;
-    A.text(c, 'あかつき鉄道の 1年', sx, sy, 15, '#e4502f', 'left', 900);
+    A.text(c, '새벽 철도의 1년', sx, sy, 15, '#e4502f', 'left', 900);
     stats.forEach((s, i) => {
       const col = i % 2, row = Math.floor(i / 2);
       const tx = sx + col * (w / 2 - 40), ty = sy + 34 + row * 34;
       A.text(c, s[0], tx, ty, 15, '#7a5a3a', 'left', 800);
       A.text(c, s[1], tx + 186, ty, 16, A.INK, 'left', 900);
     });
-    U.btn('again', x + w / 2 - 250, y + h - 66, 230, 48, 'もういちど あそぶ', { kind: 'primary', size: 18, key: 'スペース', on: () => { newGame(); } });
-    U.btn('rtitle', x + w / 2 + 20, y + h - 66, 230, 48, 'タイトルへ', { size: 18, on: () => { toTitle(); } });
+    U.btn('again', x + w / 2 - 250, y + h - 66, 230, 48, '한 번 더 하기', { kind: 'primary', size: 18, key: '스페이스', on: () => { newGame(); } });
+    U.btn('rtitle', x + w / 2 + 20, y + h - 66, 230, 48, '타이틀로', { size: 18, on: () => { toTitle(); } });
   }
 
   // ------------------------------------------------------------ 画面の 大きさ

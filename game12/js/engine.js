@@ -535,9 +535,9 @@
       const a = E.d6(G), b = E.d6(G);
       const m = r10(eff.duel * F);
       res.duel = { a, b, amt: 0 };
-      if (a > b) { const t = Math.min(m, Math.max(0, R.cash)); R.cash -= t; P.cash += t; res.money += t; res.duel.amt = t; res.duel.win = 1; res.say = 'サイコロ勝負に 勝った！'; }
-      else if (b > a) { P.cash -= m; R.cash += m; res.money -= m; res.duel.amt = m; res.duel.win = -1; res.say = 'サイコロ勝負に 負けた…'; }
-      else { res.duel.win = 0; res.say = 'あいこ。握手して わかれた。'; }
+      if (a > b) { const t = Math.min(m, Math.max(0, R.cash)); R.cash -= t; P.cash += t; res.money += t; res.duel.amt = t; res.duel.win = 1; res.say = '주사위 승부에서 이겼다!'; }
+      else if (b > a) { P.cash -= m; R.cash += m; res.money -= m; res.duel.amt = m; res.duel.win = -1; res.say = '주사위 승부에서 졌다…'; }
+      else { res.duel.win = 0; res.say = '무승부. 악수하고 헤어졌다.'; }
     }
     if (eff.dice) {
       const v = E.d6(G);

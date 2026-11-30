@@ -7,7 +7,7 @@
   const KR = root.KR;
   const A = KR.ART = {};
   const TAU = Math.PI * 2;
-  KR.FONT = (size, w) => (w || 700) + ' ' + Math.round(size) + 'px "Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif';
+  KR.FONT = (size, w) => (w || 700) + ' ' + Math.round(size) + 'px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Hiragino Maru Gothic ProN","BIZ UDPGothic",sans-serif';
   A.INK = '#3a2a1c';
   A.PAPER = '#fbf3e2';
 
@@ -38,7 +38,9 @@
       const t = line + ch;
       if (c.measureText(t).width > maxW && line) {
         // 句読点・小さい文字は 行頭に こないように
-        if ('、。」）！？ゃゅょっぁぃぅぇぉャュョッー'.indexOf(ch) >= 0) { out.push(t); line = ''; continue; }
+        if ('.,)!?」）'.indexOf(ch) >= 0) { out.push(t); line = ''; continue; }
+        const sp = line.lastIndexOf(' ');
+        if (sp > 0 && ch !== ' ') { out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; continue; }
         out.push(line); line = ch;
       } else line = t;
     }
@@ -165,11 +167,11 @@
 
   // ------------------------------------------------------------ マスの印
   A.SQ = {
-    plus: { col: '#f3b23a', ring: '#c47d12', name: '晴れマス', desc: 'お金が もらえる' },
-    minus: { col: '#5b8fd8', ring: '#2f5c9e', name: '雨マス', desc: 'お金を はらう' },
-    card: { col: '#47ad6a', ring: '#24753f', name: 'きっぷマス', desc: 'きっぷが 1まい もらえる' },
-    event: { col: '#a46acb', ring: '#6c3f8e', name: 'できごとマス', desc: 'その土地の できごと。どうするか えらぶ' },
-    gate: { col: '#efe3c8', ring: '#7a5a32', name: '関所', desc: 'お金が もらえる。持ち主でない会社は 通るたびに 通行料' },
+    plus: { col: '#f3b23a', ring: '#c47d12', name: '맑음 칸', desc: '돈을 받는다' },
+    minus: { col: '#5b8fd8', ring: '#2f5c9e', name: '비 칸', desc: '돈을 낸다' },
+    card: { col: '#47ad6a', ring: '#24753f', name: '표 칸', desc: '표를 1장 받는다' },
+    event: { col: '#a46acb', ring: '#6c3f8e', name: '이벤트 칸', desc: '그 고장의 이벤트. 어떻게 할지 고른다' },
+    gate: { col: '#efe3c8', ring: '#7a5a32', name: '관문', desc: '돈을 받는다. 주인이 아닌 회사는 지날 때마다 통행료' },
   };
   A.sqIcon = function (c, t, x, y, r) {
     c.save(); c.translate(x, y); const k = r / 12; c.scale(k, k);
@@ -199,7 +201,7 @@
   };
 
   // ------------------------------------------------------------ 名物の 種類の 印
-  A.CAT_NAME = { food: '食べもの', farm: '畑・果樹', sea: '海の幸', inn: '宿・温泉', sight: '見物', craft: '工房', fest: 'まつり', snow: '雪あそび' };
+  A.CAT_NAME = { food: '먹거리', farm: '밭·과수', sea: '해산물', inn: '숙소·온천', sight: '볼거리', craft: '공방', fest: '축제', snow: '눈놀이' };
   A.catIcon = function (c, cat, x, y, r, col) {
     c.save(); c.translate(x, y); const k = r / 12; c.scale(k, k);
     c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 1.8;
@@ -240,7 +242,7 @@
   };
   // 季節の しるし（春・夏・秋・冬・通年）
   A.seasonBadge = function (c, s, x, y, h, shun) {
-    const name = s < 0 ? '通年' : KR.SEASONS[s].name;
+    const name = s < 0 ? '연중' : KR.SEASONS[s].name;
     const col = s < 0 ? '#9b8e7e' : KR.SEASONS[s].color;
     c.font = KR.FONT(h * 0.62, 800);
     const w = c.measureText(name).width + h * 0.7;
@@ -268,7 +270,7 @@
     // 絵
     const cx = x + w / 2, cy = y + h * 0.66;
     A.cardPict(c, id, cx, cy, h * 0.22, opt.dim);
-    if (opt.n) A.text(c, 'のこり' + opt.n, x + w / 2, y + h - 9, 10, '#7a5a3a', 'center', 700);
+    if (opt.n) A.text(c, '남은 ' + opt.n, x + w / 2, y + h - 9, 10, '#7a5a3a', 'center', 700);
     c.restore();
   };
   A.cardPict = function (c, id, x, y, r, dim) {
@@ -299,7 +301,7 @@
       c.fillStyle = '#fff'; c.strokeStyle = ink; c.lineWidth = 1.6;
       A.rr(c, -9, -7, 18, 14, 2); c.fill(); c.stroke();
       c.fillStyle = dim ? '#bbb' : '#d33'; A.circle(c, 4, 2, 4.2); c.fill();
-      c.fillStyle = '#fff'; c.font = KR.FONT(5, 900); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('印', 4, 2.3);
+      c.fillStyle = '#fff'; c.font = KR.FONT(5, 900); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('인', 4, 2.3);
       c.strokeStyle = ink; c.lineWidth = 1.2; c.beginPath(); c.moveTo(-6, -3); c.lineTo(2, -3); c.moveTo(-6, 0); c.lineTo(-1, 0); c.stroke();
     } else if (id === 'fumikiri') {
       c.strokeStyle = ink; c.lineWidth = 2; c.beginPath(); c.moveTo(0, -9); c.lineTo(0, 10); c.stroke();
@@ -353,7 +355,7 @@
       A.catIcon(c, mainCat, 0, -r * 0.44, r * 0.24, ink);
       c.font = KR.FONT(r * (s.name.length >= 3 ? 0.36 : 0.44), 900); c.textAlign = 'center'; c.textBaseline = 'middle';
       c.fillText(s.name, 0, r * 0.06);
-      c.font = KR.FONT(r * 0.15, 700); c.fillText(reg.name + ' ・ 駅', 0, r * 0.52);
+      c.font = KR.FONT(r * 0.15, 700); c.fillText(reg.name + ' · 역', 0, r * 0.52);
       // かすれ
       c.globalCompositeOperation = 'destination-out';
       for (let i = 0; i < 26; i++) { c.globalAlpha = 0.5 + rnd() * 0.5; A.circle(c, (rnd() - 0.5) * r * 1.9, (rnd() - 0.5) * r * 1.9, r * (0.02 + rnd() * 0.05)); c.fill(); }

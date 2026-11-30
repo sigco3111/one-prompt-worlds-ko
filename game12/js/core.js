@@ -37,8 +37,8 @@
     let s;
     if (v >= 10000) {
       const oku = Math.floor(v / 10000), rest = v % 10000;
-      s = oku + '億' + (rest ? rest + '万' : '') + '円';
-    } else s = v + '万円';
+      s = oku + '억' + (rest ? ' ' + rest + '만' : '') + ' 엔';
+    } else s = v + '만 엔';
     if (neg) return '−' + s;
     return (sign && v > 0 ? '+' : '') + s;
   };
@@ -46,8 +46,8 @@
   KR.yenShort = function (man) {
     const neg = man < 0; const v = Math.abs(man);
     let s;
-    if (v >= 10000) s = (v / 10000).toFixed(v >= 100000 ? 1 : 2).replace(/\.?0+$/, '') + '億';
-    else s = Math.round(v) + '万';
+    if (v >= 10000) s = (v / 10000).toFixed(v >= 100000 ? 1 : 2).replace(/\.?0+$/, '') + '억';
+    else s = Math.round(v) + '만';
     return (neg ? '−' : '') + s;
   };
 })(typeof window !== 'undefined' ? window : globalThis);
