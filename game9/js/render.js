@@ -1112,7 +1112,7 @@
         ctx.fillStyle = '#c8323a'; rr(ctx, -11, -12, 22, 28, 4); ctx.fill();
         ctx.strokeStyle = '#f0c040'; ctx.lineWidth = 1.5; ctx.strokeRect(-8, -6, 16, 19);
         ctx.strokeStyle = '#f0c040'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(0, -15, 4, Math.PI, 0); ctx.stroke();
-        ctx.fillStyle = '#fff4d0'; ctx.font = 'bold 13px ' + FONT_SOFT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('水', 0, 4);
+        ctx.fillStyle = '#fff4d0'; ctx.font = 'bold 13px ' + FONT_SOFT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('물', 0, 4);
         break;
       }
       case 12: { // ビー玉
