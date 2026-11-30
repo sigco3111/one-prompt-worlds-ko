@@ -50,7 +50,7 @@
 
   // ---------- 保存 ----------
   function save(mode) {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ mode: mode, s: mode === 'night' ? V.snap : JSON.stringify(S), shopMode: V.shop ? V.shop.mode : null })); V.hasSave = true; } catch (e) { /* 保存できなくても遊べる */ }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ mode: mode, s: mode === 'night' ? V.snap : JSON.stringify(S), shopMode: V.shop ? V.shop.mode : null })); V.hasSave = true; } catch (e) { /* 저장하지 못해도 플레이할 수 있다 */ }
   }
   function clearSave() { try { localStorage.removeItem(SAVE_KEY); } catch (e) { /* noop */ } V.hasSave = false; }
   function loadBest() { try { V.best = JSON.parse(localStorage.getItem(BEST_KEY)) || {}; V.hasSave = !!localStorage.getItem(SAVE_KEY); } catch (e) { V.best = {}; } }
@@ -178,7 +178,7 @@
     if (V.phase !== 'aim' || c >= S.reels.length) return;
     const n = V.offs[c] + d, cost = usedTokens() - Math.abs(V.offs[c]) + Math.abs(n);
     if (Math.abs(n) > 3) { SND.deny(); return; }
-    if (cost > S.tokens) { SND.deny(); say('ゼンマイが足りない。'); return; }
+    if (cost > S.tokens) { SND.deny(); say('태엽이 부족하다.'); return; }
     V.offs[c] = n;
     const vr = V.reels[c];
     vr.tw = { from: vr.posf, to: S.reels[c].pos + n, t0: V.time, dur: 0.11, lin: true };
@@ -188,8 +188,8 @@
     if (V.phase !== 'ready' || c >= S.reels.length) return;
     if (V.holds[c]) { V.holds[c] = false; SND.hold(false); return; }
     const cnt = V.holds.filter(Boolean).length;
-    if (cnt + 1 > S.tokens) { SND.deny(); say('ゼンマイが足りない。'); return; }
-    if (cnt + 1 >= S.reels.length) { SND.deny(); say('すべてのリールは固定できない。'); return; }
+    if (cnt + 1 > S.tokens) { SND.deny(); say('태엽이 부족하다.'); return; }
+    if (cnt + 1 >= S.reels.length) { SND.deny(); say('모든 릴을 고정할 수는 없다.'); return; }
     V.holds[c] = true; SND.hold(true);
   }
 
@@ -224,8 +224,8 @@
       if (lk.op && lk.op !== 'x') pop(x, y - 34, lk.op, lk.op[0] === '×' ? '#aee8ff' : C.light, 22, 0.7);
       mx = Math.max(mx, lk.o);
       const cell = win[c][r];
-      if (cell._lag) { delete cell._lag; pop(x, y - 54, '育った！', '#b8ffb0', 18, 1.1); spark(x, y, 10, '#b8ffb0'); SND.grow(); }
-      if (cell._gull) { delete cell._gull; V.parts.push({ gull: true, x: x, y: y, vx: 160, vy: -260, t0: V.time, dur: 1.3 }); SND.gull(); pop(x, y - 54, 'カモメが飛び立った', '#fff', 16, 1.2); }
+      if (cell._lag) { delete cell._lag; pop(x, y - 54, '자랐다!', '#b8ffb0', 18, 1.1); spark(x, y, 10, '#b8ffb0'); SND.grow(); }
+      if (cell._gull) { delete cell._gull; V.parts.push({ gull: true, x: x, y: y, vx: 160, vy: -260, t0: V.time, dur: 1.3 }); SND.gull(); pop(x, y - 54, '갈매기가 날아올랐다', '#fff', 16, 1.2); }
       else if (lk.op === 'x') pop(x, y - 34, '…', '#cdd6ee', 22, 0.7);
     }
     if (mx > 0) SND.beam(mx, c);
@@ -233,7 +233,7 @@
   function exitArrive(ev) {
     const n = V.beam.n;
     if (ev.res.zoro.length) {
-      V.banner = { str: 'ゾロ目！', sub: '光が ' + ev.res.zmul + ' 倍', t0: V.time, dur: 1.5 };
+      V.banner = { str: '트리플!', sub: '빛이 ' + ev.res.zmul + '배', t0: V.time, dur: 1.5 };
       SND.zoro(); V.shake = 0.35;
       for (const r of ev.res.zoro) for (let c = 0; c < n; c++) { spark(R.cx(c), R.cy(r), 14, C.gold, 220); V.flashes[c + ':' + mod(S.reels[c].pos + r, S.reels[c].strip.length)] = V.time + 0.3; }
       after(0.7, () => { V.beam.sea = V.time; SND.shoot(ev.total); });
@@ -250,7 +250,7 @@
         const v = vship(h.id); if (!v) continue;
         const px = shipPos(v).x, py = R.cy(l);
         v.glow = 1;
-        if (h.swallowed != null) { pop(px, py - 78, '霧に飲まれた', '#cdd6ee', 17, 1.2); SND.swallow(); continue; }
+        if (h.swallowed != null) { pop(px, py - 78, '안개에 삼켜졌다', '#cdd6ee', 17, 1.2); SND.swallow(); continue; }
         any = true;
         if (v.type === 'liner') v.tParts = v.tParts || v.shownParts.slice(), v.tParts[l] = h.after;
         else if (v.type !== 'fog') v.tShown = h.after;
@@ -267,12 +267,12 @@
         v.state = 'guided'; v.t0 = V.time; if (v.type === 'liner') v.tParts = [0, 0, 0]; else v.tShown = 0;
         const p = shipPos(v); spark(p.x, p.y - 10, 18, C.light, 180); SND.guided(kk);
         const coin = LR.SHIP[sh.type].coin;
-        if (coin) pop(p.x, p.y - 84, '+' + coin + ' 貨', '#ffd166', 20, 1.3);
-        if (sh.type === 'cargo') pop(p.x, p.y - 108, '積み荷！', '#ffd18a', 18, 1.4);
+        if (coin) pop(p.x, p.y - 84, '+' + coin + ' 화', '#ffd166', 20, 1.3);
+        if (sh.type === 'cargo') pop(p.x, p.y - 108, '화물!', '#ffd18a', 18, 1.4);
       });
     }
-    if (ev.tokens > 0) after(0.5, () => { pop(R.RX0 + 90, 596, 'ゼンマイ +' + ev.tokens, C.gold, 18, 1.4); });
-    if (ev.guided.length >= 2) say(ev.guided.length + '隻をいちどに導いた！');
+    if (ev.tokens > 0) after(0.5, () => { pop(R.RX0 + 90, 596, '태엽 +' + ev.tokens, C.gold, 18, 1.4); });
+    if (ev.guided.length >= 2) say(ev.guided.length + '척을 한 번에 이끌었다!');
   }
   function doAdvance(ev) {
     V.beam = null;
@@ -281,13 +281,13 @@
       const v = vship(sh.id); if (!v) continue;
       v.state = 'wreck'; v.t0 = V.time + 0.4; v.target = 0;
     }
-    if (adv.wrecks.length) after(0.4, () => { SND.wreck(); V.shake = 0.5; say(adv.linerLost ? 'ひかり丸が岩礁に乗り上げてしまった……' : '舟が岩礁に乗り上げてしまった……'); });
+    if (adv.wrecks.length) after(0.4, () => { SND.wreck(); V.shake = 0.5; say(adv.linerLost ? '히카리마루가 암초에 얹히고 말았다……' : '배가 암초에 얹히고 말았다……'); });
     syncShips();
     for (const sh of adv.spawns) { const v = vship(sh.id); if (v) v.alpha = 0; }
     if (adv.spawns.length) { SND.spawn(); announce(adv.spawns); }
     if (adv.wound) after(0.3, () => pop(R.RX0 + 84 + (S.tokens - 1) * 30, R.Y0 + 3 * R.CELL + 112, '+1', C.gold, 18, 0.9));
-    for (const q of adv.gulls) after(0.2, () => { pop(R.cx(q.c), R.cy(q.r) - 54, 'カモメが降りてきた', '#fff', 16, 1.6); SND.gull(); });
-    if (adv.gulls.length && !(S.seen && S.seen.gull)) { S.seen = S.seen || { boat: 1 }; S.seen.gull = 1; say('【カモメ】部品にとまって、光をさえぎってしまう。' + LR.GULL_SHOO + '以上の光を当てれば飛び立つ。', 9); }
+    for (const q of adv.gulls) after(0.2, () => { pop(R.cx(q.c), R.cy(q.r) - 54, '갈매기가 내려앉았다', '#fff', 16, 1.6); SND.gull(); });
+    if (adv.gulls.length && !(S.seen && S.seen.gull)) { S.seen = S.seen || { boat: 1 }; S.seen.gull = 1; say('【갈매기】 부품에 앉아 빛을 가린다. ' + LR.GULL_SHOO + ' 이상의 빛을 비추면 날아간다.', 9); }
     after(adv.wrecks.length ? 1.2 : 0.55, () => {
       if (adv.failed) return openFail(adv);
       if (ev.cargo > 0) return openCargo(ev.cargo, adv);
@@ -349,30 +349,30 @@
   function shopCellClick(c, i) {
     const sh = V.shop, held = sh.held;
     if (sh.busy) return;
-    if (!held) { SND.click(); say('先に、右の部品か道具を選ぼう。'); return; }
+    if (!held) { SND.click(); say('먼저 오른쪽의 부품이나 도구를 고르자.'); return; }
     const cell = S.reels[c].strip[i];
     if (held.kind === 'offer') {
       const o = shopOffers()[held.k], free = sh.mode === 'cargo', price = free ? 0 : LR.PRICE[o.t];
       const res = LR.placeResult(cell, o.t);
-      if (!res) { SND.deny(); say('これ以上は強くできない。'); return; }
+      if (!res) { SND.deny(); say('더 이상 강하게 할 수 없다.'); return; }
       if (res === 'replace' && cell.t !== 'blank' && !(sh.confirm && sh.confirm.c === c && sh.confirm.i === i)) {
-        sh.confirm = { c: c, i: i }; SND.click(); say('もう一度押すと、今ある「' + LR.COMP[cell.t].name + '」と取り替える。', 5); return;
+        sh.confirm = { c: c, i: i }; SND.click(); say('한 번 더 누르면 지금 있는 「' + LR.COMP[cell.t].name + '」과(와) 교체한다.', 5); return;
       }
       S.coins -= price; LR.place(S, c, i, o.t); o.sold = true; sh.held = null; sh.confirm = null;
       SND.buy(); V.flashes['s' + c + ':' + i] = V.time;
-      say(res === 'upgrade' ? '重ねて強くなった！' : LR.COMP[o.t].name + 'を組みこんだ。');
+      say(res === 'upgrade' ? '겹쳐서 강해졌다!' : LR.COMP[o.t].name + '을(를) 끼워 넣었다.');
       if (free) { sh.busy = true; after(0.5, () => { if (V.shop === sh) { sh.busy = false; leaveShop(); } }); }
     } else if (held.kind === 'swap') {
       if (!held.a) { held.a = { c: c, i: i }; SND.click(); return; }
       if (held.a.c === c && held.a.i === i) { held.a = null; return; }
-      if (S.coins < LR.SWAP_PRICE) { SND.deny(); say('貨幣が足りない。'); return; }
+      if (S.coins < LR.SWAP_PRICE) { SND.deny(); say('화폐가 부족하다.'); return; }
       S.coins -= LR.SWAP_PRICE; LR.swap(S, held.a.c, held.a.i, c, i);
       V.flashes['s' + c + ':' + i] = V.time; V.flashes['s' + held.a.c + ':' + held.a.i] = V.time;
       held.a = null; SND.buy();
     } else if (held.kind === 'remove') {
-      if (!LR.canRemove(S, c)) { SND.deny(); say('このリールは、これ以上短くできない。'); return; }
-      if (S.coins < LR.REMOVE_PRICE) { SND.deny(); say('貨幣が足りない。'); return; }
-      S.coins -= LR.REMOVE_PRICE; LR.remove(S, c, i); sh.held = null; SND.buy(); say('コマをひとつ外した。リールが短くなった。');
+      if (!LR.canRemove(S, c)) { SND.deny(); say('이 릴은 더 이상 짧게 할 수 없다.'); return; }
+      if (S.coins < LR.REMOVE_PRICE) { SND.deny(); say('화폐가 부족하다.'); return; }
+      S.coins -= LR.REMOVE_PRICE; LR.remove(S, c, i); sh.held = null; SND.buy(); say('칸을 하나 뺐다. 릴이 짧아졌다.');
       syncReels();
     }
   }
@@ -499,7 +499,7 @@
       g.restore();
       if (V.holds[c] || V.heldSpin[c]) {
         R.rr(g, x - 1, R.Y0 - 2, R.CW + 2, 3 * R.CELL + 2, 12); g.lineWidth = 4; g.strokeStyle = C.gold; g.stroke();
-        R.text(g, '固定', x + R.CW / 2, R.Y0 + 14, 15, C.gold, 'center', '800', '#1a1230');
+        R.text(g, '고정', x + R.CW / 2, R.Y0 + 14, 15, C.gold, 'center', '800', '#1a1230');
       }
       if (V.offs[c]) R.text(g, (V.offs[c] > 0 ? '▲' : '▼') + Math.abs(V.offs[c]), x + R.CW - 18, R.Y0 + 14, 15, C.gold, 'center', '800', '#1a1230');
       if (interactive && (V.phase === 'aim' || V.phase === 'ready') && !vr.tw) {
@@ -511,11 +511,11 @@
     });
   }
   function cellInfo(cell) {
-    if (cell.gull) return { title: 'カモメ', desc: 'この部品にとまって、光をさえぎっている。' + LR.GULL_SHOO + '以上の光を当てると飛び立つ（その光は使われる）。夜明けには帰っていく。' };
+    if (cell.gull) return { title: '갈매기', desc: '이 부품에 앉아 빛을 가리고 있다. ' + LR.GULL_SHOO + ' 이상의 빛을 비추면 날아간다 (그 빛은 소모된다). 새벽이면 돌아간다.' };
     const d = LR.COMP[cell.t]; let extra = '';
-    if (cell.t === 'flame') extra = '（いまは +' + cell.lv + '）';
-    if (cell.t === 'ember') extra = '（いまは +' + cell.n + '）';
-    if (cell.t === 'lens') extra = '（いまは ×' + (cell.lv + 1) + '）';
+    if (cell.t === 'flame') extra = '(현재 +' + cell.lv + ')';
+    if (cell.t === 'ember') extra = '(현재 +' + cell.n + ')';
+    if (cell.t === 'lens') extra = '(현재 ×' + (cell.lv + 1) + ')';
     return { title: d.name, desc: d.desc + extra };
   }
   function drawBeamPaths(res, upto, alpha, dashed) {
@@ -568,7 +568,7 @@
       g.lineWidth = 3; g.strokeStyle = v ? C.gold : C.brassD; g.stroke();
       R.text(g, v == null ? '·' : String(v), ex, y + 1, (v != null && v >= 100 ? 17 : 22) * pulse, v ? (hot ? '#fff' : C.light) : 'rgba(255,255,255,0.35)', 'center', '800');
     }
-    if (V.phase === 'aim' && V.prev && V.prev.zoro.length) R.text(g, 'ゾロ目 ×' + V.prev.zmul, ex + 64, R.Y0 - 16, 18, C.gold, 'center', '800', '#1a1230');
+    if (V.phase === 'aim' && V.prev && V.prev.zoro.length) R.text(g, '트리플 ×' + V.prev.zmul, ex + 64, R.Y0 - 16, 18, C.gold, 'center', '800', '#1a1230');
   }
   function drawShips(interactive) {
     const t = V.time;
@@ -587,7 +587,7 @@
       if (interactive && v.state === 'sail') {
         const d = LR.SHIP[v.type];
         if (v.type === 'liner') item(x - 100, R.Y0, 300, 3 * R.CELL, { info: { title: d.name, desc: d.desc } });
-        else item(x - 44, y - 70, 88, 110, { info: { title: d.name, desc: d.desc + (v.danger ? '【！】この一手で導けないと、岩礁に乗り上げる。' : '') } });
+        else item(x - 44, y - 70, 88, 110, { info: { title: d.name, desc: d.desc + (v.danger ? '【!】 이번 한 수로 이끌지 못하면 암초에 얹힌다.' : '') } });
       }
     }
   }
@@ -596,22 +596,22 @@
     for (let c = 0; c < n; c++) {
       const x = R.RX0 + c * R.RP;
       const aim = V.phase === 'aim', ready = V.phase === 'ready';
-      button(x + 12, R.Y0 - 82, R.CW - 24, 30, '▲', () => nudge(c, 1), { disabled: !aim, size: 16, info: { title: 'ずらす', desc: 'リールを一コマ上へ送る。ゼンマイを一つ使う。光を放つまでは、何度でも戻せる。（キー：' + 'QWER'[c] + '）' } });
-      button(x + 12, R.Y0 + 3 * R.CELL + 50, R.CW - 24, 30, '▼', () => nudge(c, -1), { disabled: !aim, size: 16, info: { title: 'ずらす', desc: 'リールを一コマ下へ送る。ゼンマイを一つ使う。（キー：' + 'ASDF'[c] + '）' } });
-      button(x + 12, R.Y0 + 3 * R.CELL + 86, R.CW - 24, 30, V.holds[c] ? '固定中' : '固定', () => toggleHold(c), { disabled: !ready, active: V.holds[c], size: 15, info: { title: '固定', desc: '次に回すとき、このリールだけ回さずに残す。ゼンマイを一つ使う。（キー：' + (c + 1) + '）' } });
+      button(x + 12, R.Y0 - 82, R.CW - 24, 30, '▲', () => nudge(c, 1), { disabled: !aim, size: 16, info: { title: '밀기', desc: '릴을 한 칸 위로 보낸다. 태엽을 하나 쓴다. 빛을 쏘기 전까지는 몇 번이든 되돌릴 수 있다. (키: ' + 'QWER'[c] + ')' } });
+      button(x + 12, R.Y0 + 3 * R.CELL + 50, R.CW - 24, 30, '▼', () => nudge(c, -1), { disabled: !aim, size: 16, info: { title: '밀기', desc: '릴을 한 칸 아래로 보낸다. 태엽을 하나 쓴다. (키: ' + 'ASDF'[c] + ')' } });
+      button(x + 12, R.Y0 + 3 * R.CELL + 86, R.CW - 24, 30, V.holds[c] ? '고정 중' : '고정', () => toggleHold(c), { disabled: !ready, active: V.holds[c], size: 15, info: { title: '고정', desc: '다음에 돌릴 때 이 릴만 돌리지 않고 남긴다. 태엽을 하나 쓴다. (키: ' + (c + 1) + ')' } });
     }
     // ゼンマイ
     const used = V.phase === 'aim' ? usedTokens() : V.phase === 'ready' ? V.holds.filter(Boolean).length : 0;
     const tx = R.RX0, ty = R.Y0 + 3 * R.CELL + 134;
-    R.text(g, 'ゼンマイ', tx, ty, 15, C.cream, 'left', '700');
+    R.text(g, '태엽', tx, ty, 15, C.cream, 'left', '700');
     for (let i = 0; i < S.maxTokens; i++) {
       const on = i < S.tokens, spent = on && i >= S.tokens - used;
       g.globalAlpha = spent ? 0.45 + 0.25 * Math.sin(V.time * 8) : 1;
       R.spring(g, tx + 84 + i * 30, ty, 11, on); g.globalAlpha = 1;
       if (i === S.tokens && S.wind) R.spring(g, tx + 84 + i * 30, ty, 11, true, 0.5);
     }
-    item(tx, ty - 14, 84 + S.maxTokens * 30, 28, { info: { title: 'ゼンマイ', desc: 'リールをずらしたり固定したりする力。一手ごとに半分ずつ巻き戻り、夜のはじめには全部巻き直される。それ以外にも、巻き足される時がある。' } });
-    button(R.winRight(n) - 96, ty - 15, 100, 30, 'リール表', () => { V.overlay = { kind: 'strips', t0: V.time }; SND.click(); }, { size: 14, info: { title: 'リール表', desc: 'それぞれのリールに、何がどの順で並んでいるかを見る。' } });
+    item(tx, ty - 14, 84 + S.maxTokens * 30, 28, { info: { title: '태엽', desc: '릴을 밀거나 고정하는 힘. 한 수마다 절반씩 되감기고, 밤이 시작될 때 전부 다시 감긴다. 그 밖에도 더 감기는 때가 있다.' } });
+    button(R.winRight(n) - 96, ty - 15, 100, 30, '릴 표', () => { V.overlay = { kind: 'strips', t0: V.time }; SND.click(); }, { size: 14, info: { title: '릴 표', desc: '각 릴에 무엇이 어떤 순서로 늘어서 있는지 본다.' } });
   }
   function drawPops() {
     const t = V.time;
@@ -633,34 +633,34 @@
     const def = LR.NIGHTS[S.night - 1];
     const gr = g.createLinearGradient(0, 0, 0, 60); gr.addColorStop(0, 'rgba(6,9,24,0.75)'); gr.addColorStop(1, 'rgba(6,9,24,0)');
     g.fillStyle = gr; g.fillRect(480, 0, 800, 60);
-    R.text(g, '第' + '一二三四五'[S.night - 1] + '夜　' + def.name + (S.hard ? '（荒海）' : ''), 520, 28, 22, C.cream, 'left', '800');
+    R.text(g, '제' + '일이삼사오'[S.night - 1] + '밤　' + def.name + (S.hard ? ' (거친 바다)' : ''), 520, 28, 22, C.cream, 'left', '800');
     const left = S.sched.length + S.ships.length;
-    R.text(g, 'のこり ' + left + ' 隻', 800, 29, 17, 'rgba(246,236,210,0.8)', 'left', '700');
+    R.text(g, '남은 배 ' + left + '척', 800, 29, 17, 'rgba(246,236,210,0.8)', 'left', '700');
     for (let i = 0; i < 3; i++) R.heart(g, 930 + i * 28, 28, 22, i < S.hearts);
-    item(912, 10, 92, 36, { info: { title: '灯台への信頼', desc: '舟が岩礁に乗り上げると一つ減る。三つ失うと、その夜はやり直し。夜ごとに元へ戻る。' } });
+    item(912, 10, 92, 36, { info: { title: '등대에 대한 신뢰', desc: '배가 암초에 얹히면 하나 줄어든다. 셋을 잃으면 그 밤은 다시 시작. 밤마다 원래대로 돌아온다.' } });
     R.coin(g, 1040, 28, 11); R.text(g, String(Math.round(V.disp.coins)), 1058, 29, 20, '#ffd166', 'left', '800');
-    item(1024, 10, 76, 36, { info: { title: '貨幣', desc: '舟を導くともらえる。夜明けの工房で、部品と取り替えられる。' } });
+    item(1024, 10, 76, 36, { info: { title: '화폐', desc: '배를 이끌면 받는다. 새벽의 공방에서 부품과 바꿀 수 있다.' } });
     R.star(g, 1122, 28, 12); R.text(g, String(Math.round(V.disp.stars)), 1140, 29, 20, '#fff3a8', 'left', '800');
-    item(1106, 10, 84, 36, { info: { title: '星明かり', desc: 'どの舟にも当たらず沖へ抜けた光。空に昇って、記録として残る。' } });
-    button(1196, 12, 34, 32, SND.muted ? '×' : '♪', () => SND.setMuted(!SND.muted), { size: 16, info: { title: '音', desc: '音を鳴らす／止める。（キー：M）' } });
-    button(1236, 12, 34, 32, '？', () => { V.overlay = { kind: 'help', t0: V.time }; }, { size: 16 });
+    item(1106, 10, 84, 36, { info: { title: '별빛', desc: '어느 배에도 닿지 않고 먼바다로 빠져나간 빛. 하늘로 올라 기록으로 남는다.' } });
+    button(1196, 12, 34, 32, SND.muted ? '×' : '♪', () => SND.setMuted(!SND.muted), { size: 16, info: { title: '소리', desc: '소리를 켜기/끄기. (키: M)' } });
+    button(1236, 12, 34, 32, '?', () => { V.overlay = { kind: 'help', t0: V.time }; }, { size: 16 });
   }
   function hintText() {
     const n = S.night, t = S.turn;
     if (V.phase === 'ready') {
-      if (n === 1 && t === 0) return ['灯台守の心得', 'スペースキー（または右下のボタン）で、灯室のリールを回そう。止まった部品の並びが、そのまま光の通り道になる。'];
-      if (n === 1 && t === 3) return ['灯台守の心得', '回す前に「固定」を押すと、そのリールは回らずに残る。いい並びを取っておきたいときに。ゼンマイを一つ使う。'];
-      if (S.ships.some(sh => sh.dist - LR.SHIP[sh.type].speed <= 0.01)) return ['あぶない！', '赤い輪の舟は、次の光で導けないと岩礁に乗り上げてしまう。'];
-      return ['沖のようす', 'のこり ' + (S.sched.length + S.ships.length) + ' 隻。リールを回そう。'];
+      if (n === 1 && t === 0) return ['등대지기의 마음가짐', '스페이스 키(또는 오른쪽 아래 버튼)로 등실의 릴을 돌리자. 멈춘 부품의 배열이 그대로 빛의 길이 된다.'];
+      if (n === 1 && t === 3) return ['등대지기의 마음가짐', '돌리기 전에 「고정」을 누르면 그 릴은 돌지 않고 남는다. 좋은 배열을 남겨 두고 싶을 때. 태엽을 하나 쓴다.'];
+      if (S.ships.some(sh => sh.dist - LR.SHIP[sh.type].speed <= 0.01)) return ['위험해!', '붉은 고리의 배는 다음 빛으로 이끌지 못하면 암초에 얹히고 만다.'];
+      return ['먼바다 상황', '남은 배 ' + (S.sched.length + S.ships.length) + '척. 릴을 돌리자.'];
     }
-    if (V.phase === 'spin') return ['……', 'リールが回っている。'];
+    if (V.phase === 'spin') return ['……', '릴이 돌아가고 있다.'];
     if (V.phase === 'aim') {
-      if (n === 1 && t === 0) return ['灯台守の心得', '点線が、光の通り道。右の丸い数字が、それぞれの海路へ届く光の量だ。もう一度スペースで、光を放とう。'];
-      if (n === 1 && t === 1) return ['灯台守の心得', 'リールの上下にある ▲▼ で、一コマずつ、ずらせる。ゼンマイを一つ使うが、光を放つ前なら戻せる。試してみよう。'];
+      if (n === 1 && t === 0) return ['등대지기의 마음가짐', '점선이 빛의 길. 오른쪽의 둥근 숫자가 각 바닷길에 닿는 빛의 양이다. 스페이스를 한 번 더 눌러 빛을 쏘자.'];
+      if (n === 1 && t === 1) return ['등대지기의 마음가짐', '릴 위아래의 ▲▼로 한 칸씩 밀 수 있다. 태엽을 하나 쓰지만 빛을 쏘기 전이면 되돌릴 수 있다. 해 보자.'];
       const miss = S.ships.filter(sh => sh.dist - LR.SHIP[sh.type].speed <= 0.01 && !V.will[sh.id]);
-      if (miss.length) return ['あぶない！', '赤い輪の舟に、光が足りていない。▲▼ でリールをずらせないか、見てみよう。'];
+      if (miss.length) return ['위험해!', '붉은 고리의 배에 빛이 모자란다. ▲▼로 릴을 밀 수 있는지 살펴보자.'];
       const w = Object.keys(V.will).length;
-      return ['光の見こみ', (w ? w + ' 隻を導けそうだ。' : '') + 'スペースで光を放つ。▲▼ でずらすこともできる。'];
+      return ['빛의 전망', (w ? w + '척을 이끌 수 있을 것 같다. ' : '') + '스페이스로 빛을 쏜다. ▲▼로 밀 수도 있다.'];
     }
     return null;
   }
@@ -677,8 +677,8 @@
       R.para(g, desc, 536, title ? 644 : 628, 432, 16, C.cream, 24);
     }
     // 主ボタン
-    const lab = { ready: 'まわす', spin: 'とめる', aim: '光を放つ' }[V.phase];
-    button(1004, 596, 256, 104, lab || '……', primary, { primary: true, disabled: !lab, size: 32, sub: lab ? 'スペースキー' : null, r: 16 });
+    const lab = { ready: '돌리기', spin: '멈추기', aim: '빛 쏘기' }[V.phase];
+    button(1004, 596, 256, 104, lab || '……', primary, { primary: true, disabled: !lab, size: 32, sub: lab ? '스페이스 키' : null, r: 16 });
   }
   function drawBanner() {
     const b = V.banner; if (!b) return;
@@ -701,7 +701,7 @@
     drawReels(interactive);
     drawBeams();
     drawExits();
-    if (V.reach && V.phase === 'spin') R.text(g, 'リーチ！', R.exitX(n) + 64, R.Y0 - 16, 22 + 3 * Math.sin(t * 20), C.gold, 'center', '900', '#3a1a08');
+    if (V.reach && V.phase === 'spin') R.text(g, '리치!', R.exitX(n) + 64, R.Y0 - 16, 22 + 3 * Math.sin(t * 20), C.gold, 'center', '900', '#3a1a08');
     g.restore();
     if (V.lightning > 0) { g.fillStyle = 'rgba(220,230,255,' + V.lightning * 0.35 + ')'; g.fillRect(0, 0, W, H); }
   }
@@ -719,7 +719,7 @@
     const t = V.time, pitch = size + 4, colW = size + 34;
     S.reels.forEach((reel, c) => {
       const x = x0 + c * colW;
-      R.text(g, 'リール' + (c + 1), x + size / 2, y0 - 20, 15, C.cream, 'center', '700');
+      R.text(g, '릴' + (c + 1), x + size / 2, y0 - 20, 15, C.cream, 'center', '700');
       reel.strip.forEach((cell, i) => {
         const y = y0 + i * pitch;
         const f = V.flashes['s' + c + ':' + i], fl = f != null ? clamp(1 - (t - f) / 0.6, 0, 1) : 0;
@@ -737,7 +737,7 @@
       const def = LR.NIGHTS[S.night - 1];
       dim(0.45 * k);
       g.globalAlpha = k;
-      R.text(g, '第' + '一二三四五'[S.night - 1] + '夜', 860, 250, 34, C.gold, 'center', '800', '#0a1024');
+      R.text(g, '제' + '일이삼사오'[S.night - 1] + '밤', 860, 250, 34, C.gold, 'center', '800', '#0a1024');
       R.text(g, def.name, 860, 322, 78, C.cream, 'center', '900', '#0a1024');
       R.text(g, def.sub, 860, 400, 24, '#fff', 'center', '600', '#0a1024');
       g.globalAlpha = 1;
@@ -748,48 +748,48 @@
         const a = clamp((t - o.t0 - 0.8) / 0.5, 0, 1); g.globalAlpha = a;
         panel(650, 210, 460, 300);
         const last = S.night >= LR.NIGHTS.length;
-        R.text(g, last ? '嵐が去り、夜が明ける' : '夜が明けた', 880, 262, 34, C.gold, 'center', '900');
-        R.text(g, '導いた舟　' + S.guided + ' 隻（通算）', 880, 318, 19, C.cream, 'center', '600');
-        R.text(g, '難破　' + S.wrecks + ' 隻（通算）', 880, 350, 19, C.cream, 'center', '600');
-        if (!last) { R.coin(g, 800, 392, 11); R.text(g, '港からのお礼　+' + o.bonus, 820, 393, 19, '#ffd166', 'left', '700'); }
-        button(760, 430, 240, 58, last ? '朝を迎える' : '工房へ', overlayPrimary, { primary: true, size: 24 });
+        R.text(g, last ? '폭풍이 지나가고 날이 밝는다' : '날이 밝았다', 880, 262, 34, C.gold, 'center', '900');
+        R.text(g, '이끈 배　' + S.guided + '척 (누계)', 880, 318, 19, C.cream, 'center', '600');
+        R.text(g, '난파　' + S.wrecks + '척 (누계)', 880, 350, 19, C.cream, 'center', '600');
+        if (!last) { R.coin(g, 800, 392, 11); R.text(g, '항구의 사례　+' + o.bonus, 820, 393, 19, '#ffd166', 'left', '700'); }
+        button(760, 430, 240, 58, last ? '아침을 맞는다' : '공방으로', overlayPrimary, { primary: true, size: 24 });
         g.globalAlpha = 1;
       }
     } else if (o.kind === 'fail') {
       dim(0.6 * k);
       panel(630, 200, 500, 320);
-      R.text(g, o.liner ? 'ひかり丸を導けなかった' : '灯台への信頼が尽きた', 880, 256, 30, C.warn, 'center', '900');
-      R.para(g, 'でも、海はまた荒れる前の姿に戻る。港の人たちが差し入れ（貨幣 +' + retryGift() + '）を持ってきてくれた。工房で灯室を組み直して、同じ夜にもう一度挑もう。', 670, 310, 420, 17, C.cream, 27);
-      button(740, 436, 280, 60, '工房で準備し直す', overlayPrimary, { primary: true, size: 22 });
+      R.text(g, o.liner ? '히카리마루를 이끌지 못했다' : '등대에 대한 신뢰가 바닥났다', 880, 256, 30, C.warn, 'center', '900');
+      R.para(g, '하지만 바다는 다시 거칠어지기 전의 모습으로 돌아간다. 항구 사람들이 위문품(화폐 +' + retryGift() + ')을 가져다주었다. 공방에서 등실을 다시 짜서 같은 밤에 한 번 더 도전하자.', 670, 310, 420, 17, C.cream, 27);
+      button(740, 436, 280, 60, '공방에서 다시 준비', overlayPrimary, { primary: true, size: 22 });
     } else if (o.kind === 'strips') {
       dim(0.72);
       panel(300, 60, 680, 610);
-      R.text(g, 'リール表', 640, 96, 26, C.gold, 'center', '900');
-      R.text(g, '金色の枠が、いま灯室に見えている三コマ', 640, 128, 15, C.cream, 'center', '500');
+      R.text(g, '릴 표', 640, 96, 26, C.gold, 'center', '900');
+      R.text(g, '금색 테두리가 지금 등실에 보이는 세 칸', 640, 128, 15, C.cream, 'center', '500');
       const n = S.reels.length, size = 50, x0 = 640 - (n * (size + 34) - 34) / 2;
       stripView(x0, 170, size, null, (c, i) => { const len = S.reels[c].strip.length; const d = mod(i - S.reels[c].pos - V.offs[c], len); return d < 3; });
-      button(560, 618, 160, 40, 'とじる', overlayPrimary, { size: 17 });
+      button(560, 618, 160, 40, '닫기', overlayPrimary, { size: 17 });
       if (V.hover && V.hover.info) { R.text(g, V.hover.info.title, 330, 600, 16, C.gold, 'left', '800'); }
       item(0, 0, 1, 1, {});
     } else if (o.kind === 'help') {
       dim(0.72);
       panel(250, 70, 780, 580);
-      R.text(g, 'あそびかた', 640, 110, 28, C.gold, 'center', '900');
+      R.text(g, '플레이 방법', 640, 110, 28, C.gold, 'center', '900');
       const lines = [
-        ['まわす', 'スペースキー、または右下のボタン。止まった部品の並びが、光の通り道になる。'],
-        ['光を放つ', 'もう一度スペース。光は左から右へ進み、三つの海路へ出ていく。'],
-        ['ずらす', 'リールの上下の ▲▼（キー：QWER／ASDF）。ゼンマイを一つ使う。放つ前なら戻せる。'],
-        ['固定', '回す前に「固定」（キー：1〜4）。そのリールは回らない。ゼンマイを一つ使う。'],
-        ['舟', '数字のぶんの光を届ければ、港へ帰れる。岩礁まで来てしまうと難破。'],
-        ['工房', '夜が明けたら、貨幣で部品を手に入れ、リールの好きな場所へ組みこむ。'],
-        ['調べる', '部品や舟にマウスを重ねると、下の欄に説明が出る。'],
+        ['돌리기', '스페이스 키 또는 오른쪽 아래 버튼. 멈춘 부품의 배열이 빛의 길이 된다.'],
+        ['빛 쏘기', '스페이스를 한 번 더. 빛은 왼쪽에서 오른쪽으로 나아가 세 바닷길로 나간다.'],
+        ['밀기', '릴 위아래의 ▲▼ (키: QWER / ASDF). 태엽을 하나 쓴다. 쏘기 전이면 되돌릴 수 있다.'],
+        ['고정', '돌리기 전에 「고정」 (키: 1~4). 그 릴은 돌지 않는다. 태엽을 하나 쓴다.'],
+        ['배', '숫자만큼의 빛을 보내면 항구로 돌아간다. 암초까지 와 버리면 난파.'],
+        ['공방', '날이 밝으면 화폐로 부품을 얻어 릴의 원하는 자리에 끼워 넣는다.'],
+        ['살펴보기', '부품이나 배에 마우스를 올리면 아래 칸에 설명이 나온다.'],
       ];
       lines.forEach((ln, i) => {
         R.text(g, ln[0], 300, 172 + i * 58, 19, C.gold, 'left', '800');
         R.para(g, ln[1], 420, 172 + i * 58, 570, 16, C.cream, 24);
       });
-      button(480, 584, 150, 44, 'とじる', overlayPrimary, { size: 18 });
-      button(650, 584, 180, 44, 'タイトルへ戻る', () => { SND.click(); toTitle(); }, { size: 16 });
+      button(480, 584, 150, 44, '닫기', overlayPrimary, { size: 18 });
+      button(650, 584, 180, 44, '타이틀로 돌아가기', () => { SND.click(); toTitle(); }, { size: 16 });
     }
   }
 
@@ -800,58 +800,58 @@
     dim(cargo ? 0.6 : 0.42);
     V.items.length = 0;
     panel(30, 24, 500, 672, 0.88); panel(546, 24, 704, 672, 0.88);
-    R.text(g, cargo ? '積み荷が届いた' : sh.mode === 'retry' ? '仕切り直しの工房' : '夜明けの工房', 898, 62, 30, C.gold, 'center', '900');
+    R.text(g, cargo ? '화물이 도착했다' : sh.mode === 'retry' ? '다시 시작하는 공방' : '새벽의 공방', 898, 62, 30, C.gold, 'center', '900');
     if (!cargo) { R.coin(g, 1150, 62, 12); R.text(g, String(Math.round(V.disp.coins)), 1170, 63, 24, '#ffd166', 'left', '800'); }
     // リール
     const n = S.reels.length, size = 58, colW = size + 34, x0 = 280 - (n * colW - 34) / 2;
     const held = sh.held;
     stripView(x0, 110, size, shopCellClick, (c, i) => (held && held.kind === 'swap' && held.a && held.a.c === c && held.a.i === i) || (sh.confirm && sh.confirm.c === c && sh.confirm.i === i));
-    R.text(g, 'リールは輪になっていて、灯室には続いた三コマが見える', 280, 668, 14, 'rgba(246,236,210,0.7)', 'center', '500');
+    R.text(g, '릴은 고리 모양이라 등실에는 이어진 세 칸이 보인다', 280, 668, 14, 'rgba(246,236,210,0.7)', 'center', '500');
     // 部品
     const offers = shopOffers(), cw = 160, gap = 12, ox = 898 - (offers.length * (cw + gap) - gap) / 2;
-    R.text(g, cargo ? 'ひとつ選んで、左のリールの好きなコマへ' : '部品を選んで、左のリールの好きなコマへ', 898, 100, 16, C.cream, 'center', '600');
+    R.text(g, cargo ? '하나 골라서 왼쪽 릴의 원하는 칸으로' : '부품을 골라서 왼쪽 릴의 원하는 칸으로', 898, 100, 16, C.cream, 'center', '600');
     offers.forEach((o, k) => {
       const x = ox + k * (cw + gap), y = 122, h = 176;
       const price = cargo ? 0 : LR.PRICE[o.t], can = !o.sold && S.coins >= price;
       const sel = held && held.kind === 'offer' && held.k === k;
-      const it = item(x, y, cw, h, { cb: o.sold ? null : () => { if (!can) { SND.deny(); say('貨幣が足りない。'); return; } sh.held = sel ? null : { kind: 'offer', k: k }; sh.confirm = null; SND.click(); }, info: { title: LR.COMP[o.t].name, desc: LR.COMP[o.t].desc } });
+      const it = item(x, y, cw, h, { cb: o.sold ? null : () => { if (!can) { SND.deny(); say('화폐가 부족하다.'); return; } sh.held = sel ? null : { kind: 'offer', k: k }; sh.confirm = null; SND.click(); }, info: { title: LR.COMP[o.t].name, desc: LR.COMP[o.t].desc } });
       const hv = isHover(it);
       R.rr(g, x, y, cw, h, 12); g.fillStyle = sel ? '#4a3d24' : hv && !o.sold ? '#2e2a52' : '#1e1c3a'; g.fill();
       g.lineWidth = sel ? 4 : 2; g.strokeStyle = sel ? C.gold : 'rgba(210,162,76,0.6)'; g.stroke();
       g.globalAlpha = o.sold ? 0.25 : can ? 1 : 0.5;
       R.icon(g, o.t, x + cw / 2, y + 62, 92, t);
       R.text(g, LR.COMP[o.t].name, x + cw / 2, y + 126, 17, C.cream, 'center', '800');
-      if (cargo) R.text(g, 'もらう', x + cw / 2, y + 154, 16, C.good, 'center', '700');
+      if (cargo) R.text(g, '받기', x + cw / 2, y + 154, 16, C.good, 'center', '700');
       else { R.coin(g, x + cw / 2 - 16, y + 153, 9); R.text(g, String(price), x + cw / 2 + 2, y + 154, 18, '#ffd166', 'left', '800'); }
       g.globalAlpha = 1;
-      if (o.sold) R.text(g, '組みこみ済み', x + cw / 2, y + 88, 16, C.cream, 'center', '700');
+      if (o.sold) R.text(g, '장착 완료', x + cw / 2, y + 88, 16, C.cream, 'center', '700');
     });
     // 道具
     if (!cargo) {
       const ty = 322, bw = 160, tool = (k, label, sub, price, cb, o) => {
         const x = ox + k * (bw + gap);
-        button(x, ty, bw, 64, label, cb, Object.assign({ sub: sub + '　' + price + '貨', size: 17 }, o));
+        button(x, ty, bw, 64, label, cb, Object.assign({ sub: sub + '　' + price + '화', size: 17 }, o));
       };
       const wp = LR.wickPrice(S), zp = LR.zenPrice(S);
-      tool(0, '灯芯を太く', 'もとの光 ' + S.src + '→' + (S.src + 1), wp, () => {
-        if (S.coins < wp) { SND.deny(); say('貨幣が足りない。'); return; }
-        S.coins -= wp; S.src++; S.wickLv++; SND.buy(); say('灯芯を太くした。三つの海路へ入る、もとの光が強くなる。');
-      }, { disabled: S.src >= LR.MAX_SRC, info: { title: '灯芯を太く', desc: '三つの海路へ最初に入る光を、1 ずつ強くする。' } });
-      tool(1, 'ゼンマイ追加', '最大 ' + S.maxTokens + '→' + (S.maxTokens + 1), zp, () => {
-        if (S.coins < zp) { SND.deny(); say('貨幣が足りない。'); return; }
-        S.coins -= zp; S.maxTokens++; S.zenLv++; SND.buy(); say('ゼンマイを一つ増やした。');
-      }, { disabled: S.maxTokens >= LR.MAX_TOKENS, info: { title: 'ゼンマイ追加', desc: 'ずらし・固定に使えるゼンマイの数を、一つ増やす。' } });
-      tool(2, '入れ替え', '二つのコマを交換', LR.SWAP_PRICE, () => { sh.held = held && held.kind === 'swap' ? null : { kind: 'swap', a: null }; sh.confirm = null; SND.click(); },
-        { active: held && held.kind === 'swap', info: { title: '入れ替え', desc: '選んだ二つのコマを交換する。別のリール同士でもよい。一回ごとに ' + LR.SWAP_PRICE + ' 貨。' } });
-      tool(3, 'コマを外す', 'リールを短く', LR.REMOVE_PRICE, () => { sh.held = held && held.kind === 'remove' ? null : { kind: 'remove' }; sh.confirm = null; SND.click(); },
-        { active: held && held.kind === 'remove', info: { title: 'コマを外す', desc: '選んだコマを取りのぞき、そのリールを一コマ短くする（最短 ' + LR.MIN_STRIP + ' コマ）。' } });
+      tool(0, '등심 굵게', '기본 빛 ' + S.src + '→' + (S.src + 1), wp, () => {
+        if (S.coins < wp) { SND.deny(); say('화폐가 부족하다.'); return; }
+        S.coins -= wp; S.src++; S.wickLv++; SND.buy(); say('등심을 굵게 했다. 세 바닷길로 들어가는 기본 빛이 강해진다.');
+      }, { disabled: S.src >= LR.MAX_SRC, info: { title: '등심 굵게', desc: '세 바닷길로 처음 들어가는 빛을 1씩 강하게 한다.' } });
+      tool(1, '태엽 추가', '최대 ' + S.maxTokens + '→' + (S.maxTokens + 1), zp, () => {
+        if (S.coins < zp) { SND.deny(); say('화폐가 부족하다.'); return; }
+        S.coins -= zp; S.maxTokens++; S.zenLv++; SND.buy(); say('태엽을 하나 늘렸다.');
+      }, { disabled: S.maxTokens >= LR.MAX_TOKENS, info: { title: '태엽 추가', desc: '밀기·고정에 쓸 수 있는 태엽 수를 하나 늘린다.' } });
+      tool(2, '맞바꾸기', '두 칸을 교환', LR.SWAP_PRICE, () => { sh.held = held && held.kind === 'swap' ? null : { kind: 'swap', a: null }; sh.confirm = null; SND.click(); },
+        { active: held && held.kind === 'swap', info: { title: '맞바꾸기', desc: '고른 두 칸을 교환한다. 다른 릴끼리도 된다. 한 번에 ' + LR.SWAP_PRICE + ' 화.' } });
+      tool(3, '칸 빼기', '릴을 짧게', LR.REMOVE_PRICE, () => { sh.held = held && held.kind === 'remove' ? null : { kind: 'remove' }; sh.confirm = null; SND.click(); },
+        { active: held && held.kind === 'remove', info: { title: '칸 빼기', desc: '고른 칸을 제거해 그 릴을 한 칸 짧게 한다 (최소 ' + LR.MIN_STRIP + '칸).' } });
       const rp = LR.REROLL_PRICE + sh.rerolls;
-      button(ox, 400, bw, 40, '品ぞろえを替える　' + rp + '貨', () => {
-        if (S.coins < rp) { SND.deny(); say('貨幣が足りない。'); return; }
+      button(ox, 400, bw, 40, '진열 바꾸기　' + rp + '화', () => {
+        if (S.coins < rp) { SND.deny(); say('화폐가 부족하다.'); return; }
         S.coins -= rp; sh.rerolls++; LR.rollOffers(S); sh.held = null; SND.click();
-      }, { size: 14, info: { title: '品ぞろえを替える', desc: '並んでいる部品を、別のものに取り替えてもらう。頼むたびに、少しずつ高くなる。' } });
-      button(ox + bw + gap, 400, bw, 40, '最初からやり直す', () => { S = JSON.parse(sh.entry); sh.held = null; sh.confirm = null; sh.rerolls = 0; syncReels(); SND.click(); say('工房に入ったときの状態に戻した。'); },
-        { size: 14, info: { title: '最初からやり直す', desc: 'この工房に入ったときの状態へ戻す。貨幣も戻る。何度でも試してよい。' } });
+      }, { size: 14, info: { title: '진열 바꾸기', desc: '늘어선 부품을 다른 것으로 바꿔 달라고 한다. 부탁할 때마다 조금씩 비싸진다.' } });
+      button(ox + bw + gap, 400, bw, 40, '처음부터 다시', () => { S = JSON.parse(sh.entry); sh.held = null; sh.confirm = null; sh.rerolls = 0; syncReels(); SND.click(); say('공방에 들어왔을 때의 상태로 되돌렸다.'); },
+        { size: 14, info: { title: '처음부터 다시', desc: '이 공방에 들어왔을 때의 상태로 되돌린다. 화폐도 돌아온다. 몇 번이든 시도해도 좋다.' } });
     }
     // 案内
     panel(570, 462, 656, 132, 0.6);
@@ -860,20 +860,20 @@
     if (V.msg && t < V.msgT) desc = V.msg;
     else if (held && held.kind === 'offer' && V.hover && V.hover.ref) {
       const cell = S.reels[V.hover.ref.c].strip[V.hover.ref.i], tt = offers[held.k].t, res = LR.placeResult(cell, tt);
-      title = 'ここに組みこむと';
-      desc = !res ? 'これ以上は強くできない。' : res === 'upgrade' ? '同じ部品に重ねて、一段強くする。' : cell.t === 'blank' ? '素通しガラスのコマが、' + LR.COMP[tt].name + 'になる。' : '今ある「' + LR.COMP[cell.t].name + '」と取り替える。';
+      title = '여기에 끼우면';
+      desc = !res ? '더 이상 강하게 할 수 없다.' : res === 'upgrade' ? '같은 부품에 겹쳐 한 단계 강하게 한다.' : cell.t === 'blank' ? '투명 유리 칸이 ' + LR.COMP[tt].name + '이(가) 된다.' : '지금 있는 「' + LR.COMP[cell.t].name + '」과(와) 교체한다.';
     }
     else if (hv) { title = hv.title; desc = hv.desc; }
-    else if (held && held.kind === 'offer') { title = LR.COMP[offers[held.k].t].name + 'を持っている'; desc = '左のリールの、組みこみたいコマを押そう。素通しガラス以外に置くと、取り替えになる。（Esc でやめる）'; }
-    else if (held && held.kind === 'swap') { title = '入れ替え'; desc = held.a ? '交換する相手のコマを押そう。' : '一つめのコマを押そう。'; }
-    else if (held && held.kind === 'remove') { title = 'コマを外す'; desc = '取りのぞくコマを押そう。'; }
-    else if (cargo) { title = '貨物船からの贈りもの'; desc = '三つのうち一つを、ただで受け取れる。部品にマウスを重ねると、はたらきが読める。'; }
-    else { title = '灯室を組み直す'; desc = '部品にマウスを重ねると、はたらきが読める。リールのどこに置くかで、光の通り道が変わる。'; }
+    else if (held && held.kind === 'offer') { title = LR.COMP[offers[held.k].t].name + '을(를) 들고 있다'; desc = '왼쪽 릴에서 끼우고 싶은 칸을 누르자. 투명 유리 이외에 놓으면 교체가 된다. (Esc로 취소)'; }
+    else if (held && held.kind === 'swap') { title = '맞바꾸기'; desc = held.a ? '교환할 상대 칸을 누르자.' : '첫 번째 칸을 누르자.'; }
+    else if (held && held.kind === 'remove') { title = '칸 빼기'; desc = '제거할 칸을 누르자.'; }
+    else if (cargo) { title = '화물선의 선물'; desc = '셋 중 하나를 공짜로 받을 수 있다. 부품에 마우스를 올리면 기능을 읽을 수 있다.'; }
+    else { title = '등실 다시 짜기'; desc = '부품에 마우스를 올리면 기능을 읽을 수 있다. 릴의 어디에 놓느냐에 따라 빛의 길이 달라진다.'; }
     if (title) R.text(g, title, 592, 488, 17, C.gold, 'left', '800');
     R.para(g, desc, 592, title ? 518 : 500, 612, 16, C.cream, 25);
-    if (cargo) button(960, 616, 266, 60, '受け取らずに戻る', leaveShop, { size: 18 });
-    else button(960, 612, 266, 68, sh.mode === 'retry' ? 'もう一度、夜の海へ' : '次の夜の海へ', leaveShop, { primary: true, size: 24 });
-    if (!cargo) R.text(g, '次は　第' + '一二三四五'[sh.mode === 'retry' ? S.night - 1 : S.night] + '夜', 760, 646, 18, C.cream, 'center', '700');
+    if (cargo) button(960, 616, 266, 60, '받지 않고 돌아가기', leaveShop, { size: 18 });
+    else button(960, 612, 266, 68, sh.mode === 'retry' ? '한 번 더 밤바다로' : '다음 밤바다로', leaveShop, { primary: true, size: 24 });
+    if (!cargo) R.text(g, '다음은　제' + '일이삼사오'[sh.mode === 'retry' ? S.night - 1 : S.night] + '밤', 760, 646, 18, C.cream, 'center', '700');
     drawPops();
   }
 
@@ -886,13 +886,13 @@
     for (let l = 0; l < 3; l++) { const a = 0.25 + 0.2 * Math.sin(t * 0.9 + l * 2.1); R.beamLine(g, ex + 22, R.cy(l), 1300, R.cy(l), 2 + l, a, false); }
     dim(0.18);
     R.text(g, 'LUMEN REEL', 850, 250, 92, C.gold, 'center', '900', '#1a0f30');
-    R.text(g, 'ルーメンリール　― まわる灯台と三つの海路 ―', 850, 326, 24, C.cream, 'center', '700', '#0a1024');
-    button(710, 400, 280, 66, 'はじめる', () => { SND.init(); SND.click(); newGame(false); }, { primary: true, size: 28 });
+    R.text(g, '루멘 릴　― 도는 등대와 세 바닷길 ―', 850, 326, 24, C.cream, 'center', '700', '#0a1024');
+    button(710, 400, 280, 66, '시작하기', () => { SND.init(); SND.click(); newGame(false); }, { primary: true, size: 28 });
     let y = 480;
-    if (V.hasSave) { button(710, y, 280, 50, 'つづきから', () => { SND.init(); SND.click(); continueGame(); }, { size: 20 }); y += 62; }
-    if (V.best.n) { button(710, y, 280, 50, '荒海に挑む', () => { SND.init(); SND.click(); newGame(true); }, { size: 20, sub: null, info: { title: '荒海', desc: '舟の求める光が、すべて一・五倍になる。' } }); y += 62; }
-    if (V.best.n) R.text(g, '記録　難破 ' + V.best.n.wrecks + ' 隻 ／ 星明かり ' + V.best.n.stars + (V.best.h ? '　　荒海　難破 ' + V.best.h.wrecks + ' ／ 星明かり ' + V.best.h.stars : ''), 850, y + 14, 16, C.cream, 'center', '600', '#0a1024');
-    R.text(g, 'マウスとキーボードで遊べます　・　音が出ます', 850, 690, 14, 'rgba(246,236,210,0.7)', 'center', '500');
+    if (V.hasSave) { button(710, y, 280, 50, '이어하기', () => { SND.init(); SND.click(); continueGame(); }, { size: 20 }); y += 62; }
+    if (V.best.n) { button(710, y, 280, 50, '거친 바다에 도전', () => { SND.init(); SND.click(); newGame(true); }, { size: 20, sub: null, info: { title: '거친 바다', desc: '배가 요구하는 빛이 모두 1.5배가 된다.' } }); y += 62; }
+    if (V.best.n) R.text(g, '기록　난파 ' + V.best.n.wrecks + '척 / 별빛 ' + V.best.n.stars + (V.best.h ? '　　거친 바다　난파 ' + V.best.h.wrecks + ' / 별빛 ' + V.best.h.stars : ''), 850, y + 14, 16, C.cream, 'center', '600', '#0a1024');
+    R.text(g, '마우스와 키보드로 플레이할 수 있습니다　·　소리가 납니다', 850, 690, 14, 'rgba(246,236,210,0.7)', 'center', '500');
   }
   function drawEnding() {
     const t = V.time - V.endT0;
@@ -908,16 +908,16 @@
     if (t > 1.5) {
       const a = clamp((t - 1.5) / 0.8, 0, 1); g.globalAlpha = a;
       panel(560, 96, 640, 480, 0.86); g.translate(0, -54);
-      R.text(g, '朝が来た', 880, 200, 44, C.gold, 'center', '900');
-      R.text(g, '嵐の夜を越えて、ひかり丸も港へ帰ってきた。', 880, 250, 18, C.cream, 'center', '600');
+      R.text(g, '아침이 왔다', 880, 200, 44, C.gold, 'center', '900');
+      R.text(g, '폭풍의 밤을 넘어 히카리마루도 항구로 돌아왔다.', 880, 250, 18, C.cream, 'center', '600');
       R.text(g, LR.rank(S), 880, 306, 36, '#fff', 'center', '900');
-      const rows = [['導いた舟', S.guided + ' 隻'], ['難破させてしまった舟', S.wrecks + ' 隻'], ['星明かり', String(S.stars)], ['いちどに放った最大の光', String(S.bestShot)], ['ゾロ目', S.zoros + ' 回'], ['やり直した夜', S.retries + ' 回']];
+      const rows = [['이끈 배', S.guided + '척'], ['난파시키고 만 배', S.wrecks + '척'], ['별빛', String(S.stars)], ['한 번에 쏜 최대 빛', String(S.bestShot)], ['트리플', S.zoros + '회'], ['다시 한 밤', S.retries + '회']];
       rows.forEach((r, i) => { R.text(g, r[0], 640, 364 + i * 32, 18, C.cream, 'left', '600'); R.text(g, r[1], 1120, 364 + i * 32, 20, C.light, 'right', '800'); });
-      if (V.newBest) R.text(g, '★ 記録を更新 ★', 880, 560, 18, C.gold, 'center', '800');
+      if (V.newBest) R.text(g, '★ 기록 갱신 ★', 880, 560, 18, C.gold, 'center', '800');
       g.translate(0, 54);
-      button(600, 524, 180, 40, 'もう一度あそぶ', () => { SND.click(); newGame(false); }, { size: 16 });
-      button(790, 524, 180, 40, '荒海に挑む', () => { SND.click(); newGame(true); }, { size: 16, info: { title: '荒海', desc: '舟の求める光が、すべて一・五倍になる。' } });
-      button(980, 524, 180, 40, 'タイトルへ', () => { SND.click(); toTitle(); }, { size: 16 });
+      button(600, 524, 180, 40, '다시 플레이', () => { SND.click(); newGame(false); }, { size: 16 });
+      button(790, 524, 180, 40, '거친 바다에 도전', () => { SND.click(); newGame(true); }, { size: 16, info: { title: '거친 바다', desc: '배가 요구하는 빛이 모두 1.5배가 된다.' } });
+      button(980, 524, 180, 40, '타이틀로', () => { SND.click(); toTitle(); }, { size: 16 });
       g.globalAlpha = 1;
     }
   }

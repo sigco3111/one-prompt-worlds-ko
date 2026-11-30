@@ -10,7 +10,7 @@
   R.winRight = n => R.RX0 + n * R.RP - 4;
   R.exitX = n => R.winRight(n) + 36;
   R.shipX = d => 566 + (d - 0.5) * 114;
-  R.FONT = '"Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif';
+  R.FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Zen Maru Gothic","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic UI","Meiryo",sans-serif';
   R.C = { brass: '#d2a24c', brassD: '#8a6426', glass: '#101a36', glassL: '#1b2a52', light: '#ffe6a0', gold: '#ffc94d', cream: '#f6ecd2', red: '#d9503f', ink: '#0a1024', teal: '#2a7f8f', good: '#8fe3a0', warn: '#ff6b5a' };
 
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -36,7 +36,12 @@
     let line = '', yy = y;
     for (const ch of str) {
       // 行頭に句読点や閉じ括弧が来ないようにする
-      if (ch === '\n' || (g.measureText(line + ch).width > maxW && '。、）」！？・'.indexOf(ch) < 0)) { g.fillText(line, x, yy); yy += lh || size * 1.45; line = ch === '\n' ? '' : ch; }
+      if (ch === '\n') { g.fillText(line, x, yy); yy += lh || size * 1.45; line = ''; }
+      else if (g.measureText(line + ch).width > maxW && ch !== ' ' && '.,)!?'.indexOf(ch) < 0) {
+        const sp = line.lastIndexOf(' ');
+        if (sp > 0) { g.fillText(line.slice(0, sp), x, yy); yy += lh || size * 1.45; line = line.slice(sp + 1) + ch; }
+        else { g.fillText(line, x, yy); yy += lh || size * 1.45; line = ch; }
+      }
       else line += ch;
     }
     if (line) g.fillText(line, x, yy);
