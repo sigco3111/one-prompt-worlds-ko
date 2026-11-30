@@ -184,20 +184,20 @@
   function showTips() {
     const cfg = B.cfg, st = B.st;
     if (cfg.guide === 'fire' && st.turn === 0) {
-      B.tip = { text: '光っている 花火を なぞって つなごう（同じ玉を 3つ以上）。花火は となりの妖を おどかす！', t0: G.t, guide: [S.idx(2, 1), S.idx(2, 2), S.idx(2, 3)] };
+      B.tip = { text: '빛나는 불꽃을 훑어서 이어 보자 (같은 구슬 3개 이상). 불꽃은 옆의 요괴를 놀래킨다!', t0: G.t, guide: [S.idx(2, 1), S.idx(2, 2), S.idx(2, 3)] };
       return;
     }
     if (cfg.guide === 'ring' && st.turn === 0) {
-      B.tip = { text: '小判で 妖を ぐるっと かこもう。なぞりはじめの 玉に もどると 輪になって、中の妖が ともだちに！', t0: G.t, guide: [S.idx(3, 1), S.idx(4, 2), S.idx(3, 3), S.idx(2, 2)], ring: true };
+      B.tip = { text: '금화로 요괴를 빙 둘러싸 보자. 훑기 시작한 구슬로 돌아오면 고리가 되어 안의 요괴가 친구가 된다!', t0: G.t, guide: [S.idx(3, 1), S.idx(4, 2), S.idx(3, 3), S.idx(2, 2)], ring: true };
       return;
     }
     const ys = S.yokaiList(st).map(i => st.cells[i]);
     const rare = ys.find(y => D.SPECIES[y.sp].rare);
-    if (rare && !G.seen('tipRare')) { B.tip = { text: 'めずらしい妖！ 青い 数字が 0に なると にげてしまう。にげる前に 輪で むすぼう（花火で おいはらうと ともだちに できない）。', t0: G.t }; G.markSeen('tipRare'); return; }
-    if (st.boss && !G.seen('tipBoss')) { B.tip = { text: 'ぬしには 花火が 空から とどく（つないだ数だけ）。輪で むすんだ ともだちも、ぬしを くすぐって 手つだってくれる。', t0: G.t }; G.markSeen('tipBoss'); return; }
+    if (rare && !G.seen('tipRare')) { B.tip = { text: '희귀한 요괴! 파란 숫자가 0이 되면 도망친다. 도망가기 전에 고리로 묶자 (불꽃으로 쫓아내면 친구로 만들 수 없다).', t0: G.t }; G.markSeen('tipRare'); return; }
+    if (st.boss && !G.seen('tipBoss')) { B.tip = { text: '주인에게는 불꽃이 하늘에서 닿는다 (이은 개수만큼). 고리로 묶은 친구도 주인을 간질여서 도와준다.', t0: G.t }; G.markSeen('tipBoss'); return; }
     const hasJunk = st.cells.some(c => c && c.k === 'j');
-    if (hasJunk && !G.seen('tipJunk')) { B.tip = { text: 'おじゃまは つなげない。花火の となりで もえる。輪の 中に 入れても きえる。', t0: G.t }; G.markSeen('tipJunk'); return; }
-    if (B.ringIds.size && !G.seen('tipSpark')) { B.tip = { text: '紅白に 光る妖は、いま 輪で かこめる しるし。どの玉で かこめるか さがしてみよう。', t0: G.t }; G.markSeen('tipSpark'); return; }
+    if (hasJunk && !G.seen('tipJunk')) { B.tip = { text: '방해물은 이을 수 없다. 불꽃 옆에서 타 버린다. 고리 안에 넣어도 사라진다.', t0: G.t }; G.markSeen('tipJunk'); return; }
+    if (B.ringIds.size && !G.seen('tipSpark')) { B.tip = { text: '홍백으로 빛나는 요괴는 지금 고리로 둘러쌀 수 있다는 표시. 어떤 구슬로 둘러쌀 수 있는지 찾아보자.', t0: G.t }; G.markSeen('tipSpark'); return; }
     if (st.turn >= 1 && B.tip && !B.tip.keep) B.tip = null;
   }
 
@@ -240,8 +240,8 @@
     const info = S.preview(B.st, ch.path, ch.closed);
     if (!info.valid) {
       A.play('cancel');
-      if (ch.path.length === 2) addText(cpos(ch.path[1]).x, cpos(ch.path[1]).y - 30, '3つ以上 つなごう', { col: '#ffe0b0', size: 17 });
-      else if (ch.path.length >= 1 && !S.chainType(B.st, ch.path) && ch.path.length >= 3) addText(cpos(ch.path[0]).x, cpos(ch.path[0]).y - 30, '提灯だけでは つなげない', { col: '#ffe0b0', size: 17 });
+      if (ch.path.length === 2) addText(cpos(ch.path[1]).x, cpos(ch.path[1]).y - 30, '3개 이상 이어 보자', { col: '#ffe0b0', size: 17 });
+      else if (ch.path.length >= 1 && !S.chainType(B.st, ch.path) && ch.path.length >= 3) addText(cpos(ch.path[0]).x, cpos(ch.path[0]).y - 30, '초롱만으로는 이을 수 없다', { col: '#ffe0b0', size: 17 });
       return;
     }
     commit(ch.path, ch.closed);
@@ -289,7 +289,7 @@
         const cxm = pts.reduce((a, p) => a + p.x, 0) / pts.length, cym = pts.reduce((a, p) => a + p.y, 0) / pts.length;
         ringWave(cxm, cym, '#ffe08a', 140, 0.6);
         const nb = info.befriend.length;
-        addText(cxm, cym - 10, nb >= 2 ? nb + '体 いっしょに むすんだ！' : (nb ? 'むすんだ！' : 'ぐるり！'), { size: nb >= 2 ? 30 : 34, col: '#fff2c0', dur: 1.3, pop: true });
+        addText(cxm, cym - 10, nb >= 2 ? nb + '마리 한꺼번에 묶었다!' : (nb ? '묶었다!' : '빙글!'), { size: nb >= 2 ? 30 : 34, col: '#fff2c0', dur: 1.3, pop: true });
         A.play('close');
         B.shake = Math.max(B.shake, 4 + nb * 2);
         // 大きな 輪・たくさん むすんだ ときは 空にも 花火
@@ -340,7 +340,7 @@
         const tt = (lastHit[e.id] || hitT) + 0.16;
         sch.gone[e.id] = { t: tt, kind: 'defeat', dur: 0.45 };
         sch.appear[e.drop] = { t: tt + 0.15, kind: 'pop' };
-        B.at(tt, () => { const p = cpos(e.idx); A.play('defeat'); doron(p.x, p.y); addText(p.x, p.y - 8, 'おいはらった', { col: '#ffe8b0', size: 16, delay: 0.1 }); });
+        B.at(tt, () => { const p = cpos(e.idx); A.play('defeat'); doron(p.x, p.y); addText(p.x, p.y - 8, '쫓아냈다', { col: '#ffe8b0', size: 16, delay: 0.1 }); });
         tEnd = Math.max(tEnd, tt + 0.4);
       } else if (e.e === 'bossHit') {
         const tt = t0 + n * dt + 0.55;
@@ -349,7 +349,7 @@
           B.bossAnim = { t: G.t, kind: 'hit' };
           A.play('bossHit');
           addText(BOSS.x + 90, BOSS.y + 30, '-' + e.dmg, { col: '#ffb0a0', size: 30, pop: true });
-          if (e.byFriends) addText(BOSS.x - 110, BOSS.y + 40, 'ともだちが くすぐった！', { col: '#ffd0ec', size: 17 });
+          if (e.byFriends) addText(BOSS.x - 110, BOSS.y + 40, '친구가 간질였다!', { col: '#ffd0ec', size: 17 });
           B.shake = Math.max(B.shake, 5);
         });
         tEnd = Math.max(tEnd, tt + 0.3);
@@ -360,7 +360,7 @@
         for (let q = 0; q < nIcons; q++) fly('heart', last.x, last.y, HUD.hp.x, HUD.hp.y, tt - G.t + q * 0.05, 0.5);
         B.at(tt + 0.5, () => {
           B.disp.hp = B.P.hp; A.play('heal'); yuiMood('happy', 0.8);
-          addText(HUD.hp.x + 120, HUD.hp.y - 26, e.n > 0 ? '+' + e.n : 'まんぷく', { col: '#a8ff9a', size: 22 });
+          addText(HUD.hp.x + 120, HUD.hp.y - 26, e.n > 0 ? '+' + e.n : '배부름', { col: '#a8ff9a', size: 22 });
         });
       } else if (e.e === 'coins') {
         const tt = tEnd + 0.04;
@@ -391,7 +391,7 @@
     B.fx.push({ k: 'friend', sp, x0: x, y0: y, x1: 60 + (Object.keys(B.P.friends).length % 9) * 36, y1: 668, t0: G.t, dur: 0.9 });
     const first = !B.bookBefore[sp] && !(B.newSpecies || []).includes(sp);
     G.addBook(sp);
-    if (first) { (B.newSpecies = B.newSpecies || []).push(sp); B.at(G.t + 0.5, () => { A.play('newFriend'); addText(x, y - 50, 'はじめての ともだち！', { col: '#ffd0ec', size: 18, dur: 1.4 }); }); }
+    if (first) { (B.newSpecies = B.newSpecies || []).push(sp); B.at(G.t + 0.5, () => { A.play('newFriend'); addText(x, y - 50, '첫 친구!', { col: '#ffd0ec', size: 18, dur: 1.4 }); }); }
   }
 
   function doSettle() {
@@ -418,12 +418,12 @@
           if (L.old) sch.gone[L.old] = { t: tt + 0.35, kind: 'morph', dur: 0.15 };
           B.at(tt + 0.35, () => A.play('lantern'));
         }
-        if (D.SPECIES[e.sp].rare) B.at(tt + 0.1, () => addText(p.x, p.y - 44, 'めずらしい妖！', { col: '#fff0a0', size: 20, dur: 1.4, pop: true }));
+        if (D.SPECIES[e.sp].rare) B.at(tt + 0.1, () => addText(p.x, p.y - 44, '희귀한 요괴!', { col: '#fff0a0', size: 20, dur: 1.4, pop: true }));
       } else if (e.e === 'shuffle') {
         const tt = fallEnd + 0.1;
         for (const id of e.olds || []) sch.gone[id] = { t: tt, kind: 'fade', dur: 0.25 };
         sch.defT = tt + 0.25; sch.defKind = 'pop';
-        B.at(tt, () => { A.play('shuffle'); B.tip = { text: 'つなげる玉が なくなったので、まぜなおした。', t0: G.t }; });
+        B.at(tt, () => { A.play('shuffle'); B.tip = { text: '이을 구슬이 없어져서 다시 섞었다.', t0: G.t }; });
         fallEnd = tt + 0.4;
       }
     }
@@ -476,7 +476,7 @@
         if (e.kind === 'steal') {
           B.at(impact, () => { A.play('steal'); for (let q = 0; q < 3; q++) fly('coin', HUD.coin.x, HUD.coin.y, p.x, p.y, q * 0.06, 0.45); });
         }
-        if (e.kind === 'grow') B.at(impact, () => { A.play('grow'); if (vp) { vp.hp = e.hp; vp.grow = G.t; } addText(p.x, p.y - 36, 'のびた！', { col: '#c8f0a0', size: 16 }); });
+        if (e.kind === 'grow') B.at(impact, () => { A.play('grow'); if (vp) { vp.hp = e.hp; vp.grow = G.t; } addText(p.x, p.y - 36, '자랐다!', { col: '#c8f0a0', size: 16 }); });
         if (e.kind === 'azuki' || e.kind === 'chochin') {
           for (const q of e.put) {
             sch.appear[q.id] = { t: impact, kind: 'morph' };
@@ -493,14 +493,14 @@
           addText(YUI.x + 50, YUI.y - 90, '-' + e.n, { col: '#ff6a6a', size: 30, pop: true });
         });
       } else if (e.e === 'blocked') {
-        B.at(impact, () => { B.disp.blocks = e.left; A.play('blocked'); addText(YUI.x + 40, YUI.y - 90, 'ふせいだ！', { col: '#e8f0ff', size: 22, pop: true }); ringWave(YUI.x, YUI.y - 20, '#ffffff', 80, 0.4); });
+        B.at(impact, () => { B.disp.blocks = e.left; A.play('blocked'); addText(YUI.x + 40, YUI.y - 90, '막았다!', { col: '#e8f0ff', size: 22, pop: true }); ringWave(YUI.x, YUI.y - 20, '#ffffff', 80, 0.4); });
       } else if (e.e === 'stolen') {
         B.at(impact + 0.3, () => { B.disp.coins = e.coins; addText(HUD.coin.x + 60, HUD.coin.y - 24, '-' + e.n, { col: '#ffb070', size: 20 }); });
       } else if (e.e === 'flee') {
         const p = cpos(e.idx);
         sch.gone[e.id] = { t: tc, kind: 'flee', dur: 0.7 };
         sch.appear[e.newTile] = { t: tc + 0.35, kind: 'pop' };
-        B.at(tc, () => { A.play('flee'); addText(p.x, p.y - 40, 'にげてしまった…', { col: '#d8e0ff', size: 18, dur: 1.4 }); });
+        B.at(tc, () => { A.play('flee'); addText(p.x, p.y - 40, '도망쳐 버렸다…', { col: '#d8e0ff', size: 18, dur: 1.4 }); });
         tc += 0.7;
       } else if (e.e === 'bossAct') {
         const at = tc;
@@ -510,7 +510,7 @@
         tc += 0.62;
       } else if (e.e === 'junk') {
         for (const q of e.put) { sch.appear[q.id] = { t: tc, kind: 'morph' }; if (q.old) sch.gone[q.old] = { t: tc, kind: 'morph', dur: 0.15 }; }
-        const name = { leaf: '葉っぱに ばけた！', bubble: '泡で つつんだ！', rock: '石に なった！' }[e.t] || '';
+        const name = { leaf: '나뭇잎으로 둔갑했다!', bubble: '거품으로 감쌌다!', rock: '돌이 되었다!' }[e.t] || '';
         B.at(tc, () => { A.play('junk'); addText(BOSS.x - 250, BOSS.y + 30, name, { col: '#e0f0c0', size: 20, rise: 20 }); for (const q of e.put) { const p = cpos(q.idx); sparks(p.x, p.y, '#c0e0a0', 6, 100); } });
         tc += 0.4;
       } else if (e.e === 'gust') {
@@ -518,13 +518,13 @@
           const wrap = Math.abs(S.cx(m.from) - S.cx(m.to)) > 1;
           sch.move[m.id] = { t: tc, dur: 0.38, ease: 'slide', wrap };
         }
-        B.at(tc, () => { A.play('gust'); B.fx.push({ k: 'wind', y: BY + (e.row + 0.5) * C, dir: e.dir, t0: G.t, dur: 0.6 }); addText(BOSS.x - 250, BOSS.y + 30, 'うちわの 風！', { col: '#d0f0ff', size: 20, rise: 20 }); });
+        B.at(tc, () => { A.play('gust'); B.fx.push({ k: 'wind', y: BY + (e.row + 0.5) * C, dir: e.dir, t0: G.t, dur: 0.6 }); addText(BOSS.x - 250, BOSS.y + 30, '부채 바람!', { col: '#d0f0ff', size: 20, rise: 20 }); });
         tc += 0.55;
       } else if (e.e === 'summon') {
-        B.at(tc, () => addText(BOSS.x - 250, BOSS.y - 10, D.SPECIES[e.sp].name + 'を よんだ！', { col: '#ffe0c0', size: 18, rise: 20 }));
+        B.at(tc, () => addText(BOSS.x - 250, BOSS.y - 10, D.SPECIES[e.sp].name + '을(를) 불렀다!', { col: '#ffe0c0', size: 18, rise: 20 }));
         tc += 0.25;
       } else if (e.e === 'bossPhase') {
-        B.at(tc, () => { A.play('boss'); B.tip = { text: '大鬼が 本気に なった！ たいこが はやくなり、玉を 石に かえてくる。', t0: G.t }; });
+        B.at(tc, () => { A.play('boss'); B.tip = { text: '큰 오니가 진심이 되었다! 북이 빨라지고 구슬을 돌로 바꾼다.', t0: G.t }; });
         tc += 0.5;
       }
     }
@@ -542,7 +542,7 @@
     A.play('win');
     yuiMood('happy', 3);
     for (let k = 0; k < 6; k++) B.at(G.t + k * 0.22, () => { skyBurst(200 + Math.random() * 880, 70 + Math.random() * 120, FW_COLS[k % FW_COLS.length], 8); A.play('burst', { size: 6 }); });
-    B.fx.push({ k: 'banner', text: st.boss ? 'ぬしが おとなしく なった' : 'おさまった！', t0: G.t, dur: 1.8 });
+    B.fx.push({ k: 'banner', text: st.boss ? '주인이 얌전해졌다' : '진정되었다!', t0: G.t, dur: 1.8 });
     if (st.boss) {
       // ぬしの まわりの妖も ついてくる
       for (const vp of B.vis.values()) if (vp.k === 'y' && !vp.gone) { vp.gone = { t: G.t + 0.3, kind: 'befriend', dur: 0.1 }; const p = gpos(vp.x, vp.y); B.at(G.t + 0.3, () => befriendFx(vp.sp, p.x, p.y)); }
@@ -911,13 +911,13 @@
         R.rr(c, p.x - 26, p.y - C * 0.62 + bob, 52, 24, 12); c.fillStyle = tg.kill ? '#e0302a' : 'rgba(40,10,20,0.9)'; c.fill();
         c.lineWidth = 2; c.strokeStyle = '#ffb0a0'; c.stroke();
         R.text(c, '-' + tg.dmg, p.x, p.y - C * 0.62 + 12 + bob, { size: 17, color: '#fff' });
-        if (tg.kill) R.text(c, sp.rare ? 'にげちゃう' : 'おいはらう', p.x, p.y - C * 0.62 - 12 + bob, { size: 13, color: '#ffe0d0', stroke: 'rgba(0,0,0,0.8)', sw: 3 });
+        if (tg.kill) R.text(c, sp.rare ? '도망쳐요' : '쫓아내요', p.x, p.y - C * 0.62 - 12 + bob, { size: 13, color: '#ffe0d0', stroke: 'rgba(0,0,0,0.8)', sw: 3 });
         c.restore();
       }
       if (inRing) {
         const bob = Math.sin(G.t * 8) * 3;
         R.heart(c, p.x, p.y - C * 0.6 + bob, 26, '#ff8ab8');
-        R.text(c, 'ともだち', p.x, p.y - C * 0.6 - 20 + bob, { size: 14, color: '#ffe0f0', stroke: 'rgba(60,0,30,0.85)', sw: 3 });
+        R.text(c, '친구', p.x, p.y - C * 0.6 - 20 + bob, { size: 14, color: '#ffe0f0', stroke: 'rgba(60,0,30,0.85)', sw: 3 });
       }
     }
   }
@@ -978,15 +978,15 @@
     const tc = info && info.type ? R.TCOL[info.type].rim : '#ffe7bd';
     const bx = G.mouse.x + 22, by = G.mouse.y - 44;
     let label = ch.path.length + ' / ' + cord;
-    if (ch.closed) label = '輪 ×' + info.count;
+    if (ch.closed) label = '고리 ×' + info.count;
     R.rr(c, bx - 6, by - 16, 92, 32, 16); c.fillStyle = ch.closed ? 'rgba(120,70,0,0.92)' : 'rgba(30,14,24,0.92)'; c.fill();
     c.lineWidth = 2; c.strokeStyle = tc; c.stroke();
     R.cord(c, bx + 12, by, 20);
     R.text(c, label, bx + 52, by + 1, { size: 17, color: '#fff' });
-    if (ch.full && G.t - ch.full < 0.9) R.text(c, 'ひもが たりない', bx + 40, by - 30, { size: 15, color: '#ffd0a0', stroke: 'rgba(0,0,0,0.8)', sw: 3 });
+    if (ch.full && G.t - ch.full < 0.9) R.text(c, '끈이 모자라다', bx + 40, by - 30, { size: 15, color: '#ffd0a0', stroke: 'rgba(0,0,0,0.8)', sw: 3 });
     else if (!ch.closed && ch.path.length >= 3 && S.adj8(ch.path[0], ch.path[ch.path.length - 1]) && S.tryStep(B.st, ch.path, false, ch.path[0]) === 'close' && G.t % 1 < 0.7) {
       const p0 = pts[0];
-      R.text(c, 'もどると 輪！', p0.x, p0.y - 40, { size: 15, color: '#fff0b0', stroke: 'rgba(60,30,0,0.9)', sw: 3 });
+      R.text(c, '돌아오면 고리!', p0.x, p0.y - 40, { size: 15, color: '#fff0b0', stroke: 'rgba(60,30,0,0.9)', sw: 3 });
     }
   }
   function drawHintPath(c) {
@@ -1158,7 +1158,7 @@
       const jump = cheer ? Math.abs(Math.sin((G.t - B.cheer) * 8 + k)) * 8 : 0;
       R.drawYokai(c, sp, x, y - jump, D.SPECIES[sp].boss ? 34 : 38, G.t, { seed: k, happy: cheer, shadow: false });
     });
-    if (fr.length) R.text(c, 'ともだち', 30, 628, { size: 13, align: 'left', color: 'rgba(255,220,240,0.7)', weight: 'normal' });
+    if (fr.length) R.text(c, '친구', 30, 628, { size: 13, align: 'left', color: 'rgba(255,220,240,0.7)', weight: 'normal' });
     R.drawYui(c, YUI.x, YUI.y, YUI.s * 0.95, G.t, mood);
     // 体力
     const hx = 40, hy = HUD.hp.y;
@@ -1177,7 +1177,7 @@
     R.drawIcon(c, 'K', HUD.coin.x - 10, HUD.coin.y, 40);
     R.text(c, String(B.disp.coins), HUD.coin.x + 12, HUD.coin.y + 1, { size: 21, align: 'left', color: '#ffe08a', stroke: 'rgba(0,0,0,0.6)', sw: 3 });
     R.cord(c, HUD.cord.x - 14, HUD.cord.y, 30);
-    R.text(c, 'ひも ' + St.cord, HUD.cord.x + 6, HUD.cord.y + 1, { size: 18, align: 'left', stroke: 'rgba(0,0,0,0.6)', sw: 3 });
+    R.text(c, '끈 ' + St.cord, HUD.cord.x + 6, HUD.cord.y + 1, { size: 18, align: 'left', stroke: 'rgba(0,0,0,0.6)', sw: 3 });
     for (let k = 0; k < B.disp.blocks; k++) R.mask(c, HUD.mask.x + k * 30, HUD.mask.y, 26);
     // 鎖の 予告 または 玉の 説明
     drawPreviewCard(c, 24, 478, 350, 132);
@@ -1191,32 +1191,32 @@
       const t = info.type;
       R.drawIcon(c, t, x + 40, y + 40, 52);
       const nm = D.TILE[t].name;
-      const head = info.closed ? nm + 'の 輪　×' + info.count : nm + '　×' + (info.valid ? info.count : B.chain.path.length);
+      const head = info.closed ? nm + ' 고리　×' + info.count : nm + '　×' + (info.valid ? info.count : B.chain.path.length);
       R.text(c, head, x + 76, y + 34, { size: 22, align: 'left', color: R.TCOL[t].rim });
       const lines = [];
-      if (!info.valid) lines.push('あと ' + (3 - B.chain.path.length) + 'つ つなごう');
+      if (!info.valid) lines.push('앞으로 ' + (3 - B.chain.path.length) + '개 더 이어 보자');
       else {
         if (t === 'H') {
-          if (info.targets.length) lines.push('となりの 妖 ' + info.targets.length + '体に あたる（妖の 上の 数字）');
-          else if (!B.st.boss) lines.push('となりに 妖が いない（空に あがるだけ）');
-          if (B.st.boss) lines.push('ぬしに ' + info.bossDmg + ' とどく');
+          if (info.targets.length) lines.push('옆의 요괴 ' + info.targets.length + '마리에게 맞는다 (요괴 위의 숫자)');
+          else if (!B.st.boss) lines.push('옆에 요괴가 없다 (하늘로 올라갈 뿐)');
+          if (B.st.boss) lines.push('주인에게 ' + info.bossDmg + ' 닿는다');
         }
-        if (t === 'D') lines.push('体力 +' + info.heal + (info.healRaw > info.heal ? '（おなか いっぱい）' : ''));
-        if (info.coins) lines.push('小判 +' + info.coins);
-        if (info.befriend.length) lines.push('妖 ' + info.befriend.length + '体と ともだちに なる！');
-        if (info.closed && info.count > info.nChain && !info.befriend.length) lines.push('輪の 中の 玉も ' + D.TILE[t].name + 'として かぞえる');
-        if (info.burn.length) lines.push('おじゃまを ' + info.burn.length + 'つ けす');
+        if (t === 'D') lines.push('체력 +' + info.heal + (info.healRaw > info.heal ? ' (배가 가득 참)' : ''));
+        if (info.coins) lines.push('금화 +' + info.coins);
+        if (info.befriend.length) lines.push('요괴 ' + info.befriend.length + '마리와 친구가 된다!');
+        if (info.closed && info.count > info.nChain && !info.befriend.length) lines.push('고리 안의 구슬도 ' + D.TILE[t].name + '(으)로 센다');
+        if (info.burn.length) lines.push('방해물을 ' + info.burn.length + '개 지운다');
       }
       lines.slice(0, 3).forEach((ln, k) => R.text(c, ln, x + 22, y + 72 + k * 22, { size: 16, align: 'left', color: '#fff0dc', weight: 'normal' }));
     } else {
-      const items = [['H', '花火', 'となりの 妖に あたる'], ['D', '団子', '体力が もどる'], ['K', '小判', '夜店で つかう'], ['L', '提灯', 'どの玉とも つながる']];
+      const items = [['H', '불꽃', '옆의 요괴에게 맞는다'], ['D', '경단', '체력이 회복된다'], ['K', '금화', '노점에서 쓴다'], ['L', '초롱', '어떤 구슬과도 이어진다']];
       items.forEach(([t, nm, ds], k) => {
         const yy = y + 22 + k * 29;
         R.drawTile(c, t, x + 28, yy + 2, 30);
         R.text(c, nm, x + 52, yy + 2, { size: 16, align: 'left', color: R.TCOL[t].rim });
         R.text(c, ds, x + 100, yy + 2, { size: 15, align: 'left', color: '#f0e0d0', weight: 'normal' });
       });
-      R.text(c, 'ひも ' + St.cord + ' つぶんまで', x + w - 14, y + h - 14, { size: 12, align: 'right', color: 'rgba(255,230,200,0.6)', weight: 'normal' });
+      R.text(c, '끈 ' + St.cord + '칸까지', x + w - 14, y + h - 14, { size: 12, align: 'right', color: 'rgba(255,230,200,0.6)', weight: 'normal' });
     }
   }
 
@@ -1229,7 +1229,7 @@
     // 妖の 一覧
     const ys = S.yokaiList(st).map(i => st.cells[i]);
     R.panel(c, x, 70, w, 128, { r: 12 });
-    R.text(c, st.boss ? 'ぬしの なかま' : 'のこりの 妖', x + 18, 92, { size: 15, align: 'left', color: '#ffd8a8' });
+    R.text(c, st.boss ? '주인의 동료' : '남은 요괴', x + 18, 92, { size: 15, align: 'left', color: '#ffd8a8' });
     const all = ys.map(y => ({ sp: y.sp, on: true })).concat(st.queue.map(sp => ({ sp, on: false })));
     all.slice(0, 7).forEach((it, k) => {
       const xx = x + 40 + k * 46, yy = 150;
@@ -1237,7 +1237,7 @@
       if (!it.on) R.text(c, '?', xx, yy, { size: 15, color: 'rgba(255,255,255,0.45)' });
     });
     if (all.length > 7) R.text(c, '+' + (all.length - 7), x + w - 24, 150, { size: 16, color: '#ffd8a8' });
-    if (!all.length) R.text(c, st.boss ? '（いまは いない）' : 'もう いない', x + w / 2, 150, { size: 15, color: 'rgba(255,230,200,0.6)', weight: 'normal' });
+    if (!all.length) R.text(c, st.boss ? '(지금은 없다)' : '더는 없다', x + w / 2, 150, { size: 15, color: 'rgba(255,230,200,0.6)', weight: 'normal' });
     // 指している妖の 説明
     let target = null;
     if (B.hover >= 0 && st.cells[B.hover] && st.cells[B.hover].k === 'y') target = st.cells[B.hover];
@@ -1247,45 +1247,45 @@
       const sp = D.SPECIES[target.sp];
       R.drawYokai(c, target.sp, x + 60, 282, 78, G.t, { seed: 1 });
       R.text(c, sp.name, x + 112, 250, { size: 22, align: 'left', color: '#fff0dc' });
-      R.text(c, '体力 ' + Math.max(0, target.hp) + ' / ' + target.mhp, x + 112, 280, { size: 16, align: 'left', color: '#ffb0b0' });
-      const cdText = sp.rare ? 'あと ' + target.cd + ' で にげる' : (sp.act === 'hop' ? 'まいかい はねる・あと ' + target.cd + ' で こうげき' : 'あと ' + target.cd + ' で ' + actName(sp));
+      R.text(c, '체력 ' + Math.max(0, target.hp) + ' / ' + target.mhp, x + 112, 280, { size: 16, align: 'left', color: '#ffb0b0' });
+      const cdText = sp.rare ? '앞으로 ' + target.cd + '에 도망친다' : (sp.act === 'hop' ? '매번 뛴다 · 앞으로 ' + target.cd + '에 공격' : '앞으로 ' + target.cd + '에 ' + actName(sp));
       R.text(c, cdText, x + 112, 306, { size: 15, align: 'left', color: sp.rare ? '#b0d0ff' : '#ffd0a0', weight: 'normal' });
       const lines = G.wrap(c, abilityText(target.sp), w - 40, 'normal 15px ' + R.FONT);
       lines.slice(0, 5).forEach((ln, k) => R.text(c, ln, x + 20, 346 + k * 22, { size: 15, align: 'left', color: '#f0e2d0', weight: 'normal' }));
-      if (B.ringIds.has(target.id) && B.phase === 'input') R.text(c, '★ いま 輪で かこめる！', x + 20, 446, { size: 15, align: 'left', color: '#fff0a0' });
+      if (B.ringIds.has(target.id) && B.phase === 'input') R.text(c, '★ 지금 고리로 둘러쌀 수 있다!', x + 20, 446, { size: 15, align: 'left', color: '#fff0a0' });
     } else if (st.boss) {
       const lines = G.wrap(c, abilityText(st.boss.sp), w - 40, 'normal 15px ' + R.FONT);
       R.text(c, D.SPECIES[st.boss.sp].name, x + 20, 246, { size: 22, align: 'left', color: '#fff0dc' });
       lines.slice(0, 6).forEach((ln, k) => R.text(c, ln, x + 20, 286 + k * 24, { size: 15, align: 'left', color: '#f0e2d0', weight: 'normal' }));
     }
     // ボタン
-    G.button({ x: x + 10, y: 600, w: 160, h: 46, label: 'ヒント（H）', on: showHint, disabled: B.phase !== 'input', size: 18 });
-    G.button({ x: x + 190, y: 600, w: 160, h: 46, label: 'ひとやすみ', on: openPause, size: 18 });
-    R.text(c, 'なぞって はなす／右クリック：とりけし／Esc：ひとやすみ', x + w / 2, 670, { size: 14, color: 'rgba(255,236,210,0.85)', weight: 'normal', stroke: 'rgba(0,0,0,0.6)', sw: 3 });
-    if (B.attempt > 1) R.text(c, B.attempt + 'かいめ', x + w / 2, 690, { size: 12, color: 'rgba(255,230,200,0.45)', weight: 'normal' });
+    G.button({ x: x + 10, y: 600, w: 160, h: 46, label: '힌트 (H)', on: showHint, disabled: B.phase !== 'input', size: 18 });
+    G.button({ x: x + 190, y: 600, w: 160, h: 46, label: '잠깐 쉬기', on: openPause, size: 18 });
+    R.text(c, '훑고 놓기 / 우클릭: 취소 / Esc: 잠깐 쉬기', x + w / 2, 670, { size: 14, color: 'rgba(255,236,210,0.85)', weight: 'normal', stroke: 'rgba(0,0,0,0.6)', sw: 3 });
+    if (B.attempt > 1) R.text(c, B.attempt + '번째', x + w / 2, 690, { size: 12, color: 'rgba(255,230,200,0.45)', weight: 'normal' });
   }
   function actName(sp) {
-    return { hit: 'こうげき', steal: '小判を とる', grow: 'のびて こうげき', azuki: '小豆を まく', onibi: 'こうげき', chochin: 'まわりを 提灯に', hop: 'こうげき' }[sp.act] || 'こうげき';
+    return { hit: '공격', steal: '금화를 훔침', grow: '자라서 공격', azuki: '팥을 뿌림', onibi: '공격', chochin: '주변을 초롱으로', hop: '공격' }[sp.act] || '공격';
   }
   function abilityText(sp) {
     const s = D.SPECIES[sp];
     const t = {
-      mame: '数字が 0に なると 体力を 1 へらす。',
-      kooni: '数字が 0に なると 体力を 2 へらす。',
-      zashiki: 'めずらしい妖。こうげき しないが、数字が 0に なると かえってしまう。輪で むすぼう。',
-      kasa: 'まいかい となりの マスへ はねる。数字が 0に なると 体力を 1 へらす。',
-      takenoko: '数字が 0に なると のびて（体力 +1）、体力を 2 へらす。はやめに。',
-      kamaitachi: 'めずらしい妖。数字が 0に なると 風に きえる。輪で むすぼう。',
-      kappa: '数字が 0に なると 小判を 3まい とる（なければ 体力を 2 へらす）。',
-      azuki: '数字が 0に なると まわりに 小豆（おじゃま）を まき、体力を 1 へらす。',
-      ryu: 'めずらしい妖。数字が 0に なると 空へ かえる。輪で むすぼう。',
-      onibi: '花火で おいはらうと はじけて、まわりの妖にも 3 あたる。',
-      chochin: '数字が 0に なると まわりの玉を 提灯に かえ、体力を 2 へらす。かこむ チャンス。',
-      kitsune: 'めずらしい妖。数字が 0に なると 帰ってしまう。輪で むすぼう。',
-      danuki: '玉を 葉っぱ（おじゃま）に かえ、豆だぬきを よぶ。花火を つなぐほど 空から とどく。',
-      tengu: 'ときどき うちわの 風で 玉の 列を ずらす。唐傘や たけのこを よぶ。',
-      gama: '玉を 泡（おじゃま）で つつむ。河童や 小豆洗いを よぶ。',
-      oni: 'たいこで 大きく こうげきし、なかまを よぶ。体力が 半分を きると 本気に なる。'
+      mame: '숫자가 0이 되면 체력을 1 줄인다.',
+      kooni: '숫자가 0이 되면 체력을 2 줄인다.',
+      zashiki: '희귀한 요괴. 공격은 하지 않지만 숫자가 0이 되면 돌아가 버린다. 고리로 묶자.',
+      kasa: '매번 옆 칸으로 뛴다. 숫자가 0이 되면 체력을 1 줄인다.',
+      takenoko: '숫자가 0이 되면 자라서 (체력 +1) 체력을 2 줄인다. 서두르자.',
+      kamaitachi: '희귀한 요괴. 숫자가 0이 되면 바람에 사라진다. 고리로 묶자.',
+      kappa: '숫자가 0이 되면 금화를 3개 훔친다 (없으면 체력을 2 줄인다).',
+      azuki: '숫자가 0이 되면 주변에 팥(방해물)을 뿌리고 체력을 1 줄인다.',
+      ryu: '희귀한 요괴. 숫자가 0이 되면 하늘로 돌아간다. 고리로 묶자.',
+      onibi: '불꽃으로 쫓아내면 터져서 주변 요괴에게도 3이 맞는다.',
+      chochin: '숫자가 0이 되면 주변 구슬을 초롱으로 바꾸고 체력을 2 줄인다. 둘러쌀 기회.',
+      kitsune: '희귀한 요괴. 숫자가 0이 되면 돌아가 버린다. 고리로 묶자.',
+      danuki: '구슬을 나뭇잎(방해물)으로 바꾸고 콩너구리를 부른다. 불꽃을 이을수록 하늘에서 닿는다.',
+      tengu: '가끔 부채 바람으로 구슬 줄을 밀어낸다. 우산 도깨비와 죽순을 부른다.',
+      gama: '구슬을 거품(방해물)으로 감싼다. 갓파와 팥 씻기 요괴를 부른다.',
+      oni: '북으로 크게 공격하고 동료를 부른다. 체력이 절반 아래로 떨어지면 진심이 된다.'
     }[sp];
     return t || s.desc;
   }
@@ -1326,7 +1326,7 @@
     R.text(c, D.SPECIES[sp].name, 270, y + 26, { size: 18, align: 'left', color: '#ffb080' });
     const lines = G.wrap(c, tk.lines[tk.i], 740, 'bold 22px ' + R.FONT_SOFT);
     lines.forEach((ln, k) => R.text(c, ln, 270, y + 64 + k * 30, { size: 22, align: 'left', font: R.FONT_SOFT, color: '#fff4e6' }));
-    if (G.t % 1 < 0.6) R.text(c, '▼ クリック', 1010, y + h - 18, { size: 13, align: 'right', color: 'rgba(255,220,200,0.6)', weight: 'normal' });
+    if (G.t % 1 < 0.6) R.text(c, '▼ 클릭', 1010, y + h - 18, { size: 13, align: 'right', color: 'rgba(255,220,200,0.6)', weight: 'normal' });
   }
   function drawResult(c) {
     const r = B.result;
@@ -1334,23 +1334,23 @@
     c.fillStyle = 'rgba(8,4,16,' + Math.min(0.55, u * 2) + ')'; c.fillRect(0, 0, W, H);
     const w = 640, h = 420, x = (W - w) / 2, y = (H - h) / 2 - 10;
     R.panel(c, x, y, w, h);
-    R.text(c, B.st.boss ? 'ぬしと ともだちに なった' : 'おさまった！', W / 2, y + 48, { size: 32, font: R.FONT_TITLE, color: '#ffe2b0' });
+    R.text(c, B.st.boss ? '주인과 친구가 되었다' : '진정되었다!', W / 2, y + 48, { size: 32, font: R.FONT_TITLE, color: '#ffe2b0' });
     R.drawIcon(c, 'K', x + 70, y + 106, 44);
-    R.text(c, '小判 +' + r.coins + '（ぜんぶで ' + B.P.coins + '）', x + 100, y + 106, { size: 20, align: 'left', color: '#ffe08a' });
+    R.text(c, '금화 +' + r.coins + ' (전부 ' + B.P.coins + ')', x + 100, y + 106, { size: 20, align: 'left', color: '#ffe08a' });
     const fr = Object.keys(r.friends);
-    R.text(c, fr.length ? 'むすんだ ともだち' : 'こんどは だれとも むすべなかった', x + 40, y + 154, { size: 18, align: 'left', color: '#ffd0ec' });
+    R.text(c, fr.length ? '묶은 친구' : '이번에는 아무와도 묶지 못했다', x + 40, y + 154, { size: 18, align: 'left', color: '#ffd0ec' });
     fr.slice(0, 6).forEach((sp, k) => {
       const xx = x + 80 + k * 96, yy = y + 214;
       R.drawYokai(c, sp, xx, yy, D.SPECIES[sp].boss ? 58 : 64, G.t, { seed: k, happy: true });
       R.text(c, D.SPECIES[sp].name + (r.friends[sp] > 1 ? ' ×' + r.friends[sp] : ''), xx, yy + 46, { size: 13, color: '#fff0e0' });
-      if (r.newSpecies.includes(sp)) R.text(c, 'はじめて！', xx, yy - 44, { size: 13, color: '#ffe060', stroke: 'rgba(0,0,0,0.7)', sw: 3 });
+      if (r.newSpecies.includes(sp)) R.text(c, '처음!', xx, yy - 44, { size: 13, color: '#ffe060', stroke: 'rgba(0,0,0,0.7)', sw: 3 });
     });
     let yy = y + 300;
     for (const sp of r.newPerk.slice(0, 3)) {
-      R.text(c, '＋ ' + D.SPECIES[sp].name + '：' + D.SPECIES[sp].perkText, x + 40, yy, { size: 16, align: 'left', color: '#c8f0b0' });
+      R.text(c, '+ ' + D.SPECIES[sp].name + ': ' + D.SPECIES[sp].perkText, x + 40, yy, { size: 16, align: 'left', color: '#c8f0b0' });
       yy += 26;
     }
-    if (u > 0.6) G.button({ x: W / 2 - 110, y: y + h - 70, w: 220, h: 50, label: 'つぎへ', style: 'main', def: true, on: finishBattle });
+    if (u > 0.6) G.button({ x: W / 2 - 110, y: y + h - 70, w: 220, h: 50, label: '다음으로', style: 'main', def: true, on: finishBattle });
   }
   function drawLost(c) {
     const u = G.t - B.lostT;
@@ -1358,23 +1358,23 @@
     c.fillStyle = 'rgba(8,4,16,' + Math.min(0.6, (u - 0.8) * 2) + ')'; c.fillRect(0, 0, W, H);
     const w = 560, h = 300, x = (W - w) / 2, y = (H - h) / 2;
     R.panel(c, x, y, w, h);
-    R.text(c, 'ゆいは へとへと…', W / 2, y + 52, { size: 30, font: R.FONT_TITLE, color: '#ffd0c0' });
+    R.text(c, '유이는 녹초가 되었다…', W / 2, y + 52, { size: 30, font: R.FONT_TITLE, color: '#ffd0c0' });
     const mx = S.stats(B.snapP).maxHp;
     const hp = Math.max(B.snapP.hp, Math.ceil(mx * 0.6));
-    R.text(c, 'この 戦いを はじめから やりなおせます（体力 ' + hp + ' で）。', W / 2, y + 108, { size: 17, color: '#f0e0d0', weight: 'normal' });
-    R.text(c, 'むすんだ ともだちは そのまま。', W / 2, y + 136, { size: 17, color: '#f0e0d0', weight: 'normal' });
-    G.button({ x: x + 60, y: y + 190, w: 200, h: 52, label: 'もういちど', style: 'main', def: true, on: retry });
-    G.button({ x: x + 300, y: y + 190, w: 200, h: 52, label: 'タイトルへ', on: () => { G.store(); G.go('title'); } });
+    R.text(c, '이 싸움을 처음부터 다시 할 수 있습니다 (체력 ' + hp + '으로).', W / 2, y + 108, { size: 17, color: '#f0e0d0', weight: 'normal' });
+    R.text(c, '묶은 친구는 그대로.', W / 2, y + 136, { size: 17, color: '#f0e0d0', weight: 'normal' });
+    G.button({ x: x + 60, y: y + 190, w: 200, h: 52, label: '한 번 더', style: 'main', def: true, on: retry });
+    G.button({ x: x + 300, y: y + 190, w: 200, h: 52, label: '타이틀로', on: () => { G.store(); G.go('title'); } });
   }
 
   function openPause() {
     if (B.phase === 'result' || B.phase === 'lost') return;
     if (B.chain) { B.chain = null; }
     G.openMenu([
-      { label: 'つづける', on: () => { G.menu = null; } },
-      { label: 'この戦いを やりなおす', on: () => { G.menu = null; retryFromMenu(); } },
-      { label: '遊びかた', on: () => { G.menu = null; G.overlay = 'howto'; } },
-      { label: 'タイトルへ（この戦いは はじめから）', on: () => { G.menu = null; G.store(); G.go('title'); } }
+      { label: '계속하기', on: () => { G.menu = null; } },
+      { label: '이 싸움 다시 하기', on: () => { G.menu = null; retryFromMenu(); } },
+      { label: '플레이 방법', on: () => { G.menu = null; G.overlay = 'howto'; } },
+      { label: '타이틀로 (이 싸움은 처음부터)', on: () => { G.menu = null; G.store(); G.go('title'); } }
     ]);
   }
   function retryFromMenu() {

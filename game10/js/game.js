@@ -40,7 +40,7 @@
     G.save.book = G.save.book || {};
   };
   G.store = function () {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify(G.save)); } catch (e) { /* 保存できない環境でも 遊べる */ }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(G.save)); } catch (e) { /* 저장할 수 없는 환경에서도 플레이할 수 있다 */ }
   };
   G.addBook = function (sp, n) {
     G.save.book[sp] = (G.save.book[sp] || 0) + (n || 1);
@@ -130,7 +130,7 @@
     A.init(); applySettings();
     const p = toCanvas(e);
     G.mouse.x = p.x; G.mouse.y = p.y; G.mouse.down = true;
-    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* なくても よい */ }
+    try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* 없어도 된다 */ }
     if (e.button === 2) { const sc = G.scenes[G.scene]; if (sc && sc.rightClick) sc.rightClick(p.x, p.y); return; }
     G.hoverBtn = hitButton(p.x, p.y);
     if (G.hoverBtn >= 0) { G.pressBtn = G.hoverBtn; return; }
@@ -163,7 +163,7 @@
   window.addEventListener('keydown', e => {
     A.init(); applySettings();
     const k = e.key;
-    if (k === 'm' || k === 'M') { G.save.settings.muted = !G.save.settings.muted; applySettings(); G.store(); G.toastMsg(G.save.settings.muted ? '音を けしました（M）' : '音を だします（M）', 1.4); return; }
+    if (k === 'm' || k === 'M') { G.save.settings.muted = !G.save.settings.muted; applySettings(); G.store(); G.toastMsg(G.save.settings.muted ? '소리를 껐습니다 (M)' : '소리를 켭니다 (M)', 1.4); return; }
     if (G.menu) {
       if (k === 'Escape') { G.menu = null; A.play('ui'); }
       return;
@@ -190,24 +190,24 @@
     const w = 420, h = 110 + m.items.length * 62 + 120;
     const x = (W - w) / 2, y = (H - h) / 2;
     R.panel(ctx, x, y, w, h);
-    R.text(ctx, 'ひとやすみ', W / 2, y + 44, { size: 28, font: R.FONT_TITLE, color: '#ffe2b0' });
+    R.text(ctx, '잠깐 쉬기', W / 2, y + 44, { size: 28, font: R.FONT_TITLE, color: '#ffe2b0' });
     m.items.forEach((it, i) => {
       G.button({ x: x + 50, y: y + 84 + i * 62, w: w - 100, h: 50, label: it.label, on: it.on, style: i === 0 ? 'main' : 'normal', def: i === 0 });
     });
     // 音量
     const sy = y + 94 + m.items.length * 62;
     const s = G.save.settings;
-    const vols = [['効果音', 'vol'], ['BGM', 'bgm']];
+    const vols = [['효과음', 'vol'], ['BGM', 'bgm']];
     vols.forEach(([lb, key], j) => {
       const yy = sy + j * 40;
       R.text(ctx, lb, x + 60, yy + 16, { size: 16, align: 'left', color: '#ffe2b0' });
       for (let q = 0; q <= 4; q++) {
         const v = q / 4;
         const on = Math.round(s[key] * 4) === q;
-        G.button({ x: x + 150 + q * 46, y: yy, w: 40, h: 32, label: q === 0 ? '切' : String(q), size: 15, style: on ? 'main' : 'ghost', on: () => { s[key] = v; applySettings(); G.store(); if (key === 'vol') A.play('link', { n: 3, t: 'K' }); } });
+        G.button({ x: x + 150 + q * 46, y: yy, w: 40, h: 32, label: q === 0 ? '끔' : String(q), size: 15, style: on ? 'main' : 'ghost', on: () => { s[key] = v; applySettings(); G.store(); if (key === 'vol') A.play('link', { n: 3, t: 'K' }); } });
       }
     });
-    R.text(ctx, 'M キーで 音の あり・なし　／　Esc で とじる', W / 2, y + h - 22, { size: 13, color: 'rgba(255,230,200,0.6)', weight: 'normal' });
+    R.text(ctx, 'M 키로 소리 켜기/끄기　/　Esc로 닫기', W / 2, y + h - 22, { size: 13, color: 'rgba(255,230,200,0.6)', weight: 'normal' });
   }
 
   // ---------------------------------------------------------------- 毎フレーム
@@ -268,10 +268,10 @@
     R.drawIcon(c, 'K', x + 168, y + 26, 36);
     R.text(c, String(P.coins), x + 186, y + 27, { size: 19, align: 'left', color: '#ffe08a' });
     R.cord(c, x + 268, y + 26, 30);
-    R.text(c, 'ひも ' + St.cord, x + 290, y + 27, { size: 17, align: 'left' });
+    R.text(c, '끈 ' + St.cord, x + 290, y + 27, { size: 17, align: 'left' });
     const nf = Object.keys(P.friends).filter(k => P.friends[k] > 0).length;
     R.heart(c, x + 395, y + 27, 20, '#ffb0d0');
-    R.text(c, 'ともだち ' + nf, x + 412, y + 27, { size: 17, align: 'left', color: '#ffd8ec' });
+    R.text(c, '친구 ' + nf, x + 412, y + 27, { size: 17, align: 'left', color: '#ffd8ec' });
   };
 
   // 文字を 幅で おりかえす
@@ -284,7 +284,7 @@
       const t2 = line + ch;
       if (c.measureText(t2).width > maxW && line) {
         // 句読点は 行頭に こさせない
-        if ('、。」）！？'.includes(ch)) { out.push(t2); line = ''; continue; }
+        if ('.,)!?」）'.includes(ch)) { out.push(t2); line = ''; continue; }
         // わかち書きの 空白で 折りかえす（ことばの 途中で 切らない）
         const sp = Math.max(line.lastIndexOf(' '), line.lastIndexOf('　'));
         if (ch !== ' ' && ch !== '　' && sp > line.length * 0.45) { out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; continue; }
