@@ -775,7 +775,7 @@
     const p = G.prof, C = a.C;
     txt('리코의 의뢰첩', 120, 78, 28, '#f4ecd8');
     if (p.titles && p.titles.length) txt('칭호 「' + p.titles[p.titles.length - 1] + '」', 330, 76, 18, '#ffd860', 'left');
-    txt('달성한 의뢰 ' + Object.keys(p.done).length + ' / ' + D.REQUESTS.length + ' 전투 ' + p.stats.fights + '회 연계 ' + p.stats.combos + '회', 120, 108, 16, '#d8d0f0', 'left', 'normal');
+    txt('달성한 의뢰 ' + Object.keys(p.done).length + ' / ' + D.REQUESTS.length + ' · 전투 ' + p.stats.fights + '회 · 연계 ' + p.stats.combos + '회', 120, 108, 16, '#d8d0f0', 'left', 'normal');
     const allStamps = Object.values(D.STAMPS).reduce((n, l) => n + l.length, 0);
     const nl = C.nextLedger(p);
     txt('실력 시험 도장 ' + C.stampCount(p) + ' / ' + allStamps + (C.ledgerReady(p) ? ' 도라의 수첩에 받을 수 있는 보상이 있다' : nl ? ' 다음 보상까지 앞으로 ' + nl.left : ''), 640, 108, 16, '#ffe08a', 'left', 'normal');
@@ -972,7 +972,7 @@
     txt('현재 은화', 360, y + 12, 18, '#c8c0e0', 'left', 'normal'); txt(String(G.prof.coins - Math.round((r.coins + r.found + r.sackBonus) * (1 - c))), 920, y + 12, 24, '#ffe6a0', 'right');
     if (r.stamps && r.stamps.length) txt('도장은 전부 ' + r.stampTotal, 360, y + 40, 15, '#ffd860', 'left', 'normal');
     const party = (G.prof.done[r.req.id] || {}).party || [];
-    txt('동행: 리코, ' + party.map(id => S.HERO[id].name).join('·'), 640, 586, 16, '#a8a0c8', 'center', 'normal');
+    txt('동행: ' + ['리코'].concat(party.map(id => S.HERO[id].name)).join('·'), 640, 586, 16, '#a8a0c8', 'center', 'normal');
     if (c >= 1) button('resnext', '다음으로', 560, 598, 160, 42, nextStep, { pulse: true });
   }
   function drawRank() {
@@ -1070,7 +1070,7 @@
     txt(e.ch === 2 ? '제2장 끝' : '제1장 끝', 640, 250, 52, '#ffe08a', 'center');
     txt('― 의뢰첩은 아직 계속된다 ―', 640, 310, 26, '#e8e0f8', 'center', 'normal');
     const t = G.prof;
-    txt('지금까지의 시간 ' + Math.floor(t.time / 60) + '분 달성한 의뢰 ' + Object.keys(t.done).length + ' 연계 ' + t.stats.combos + '회', 640, 370, 18, '#c8c0e0', 'center', 'normal');
+    txt('지금까지의 시간 ' + Math.floor(t.time / 60) + '분 · 달성한 의뢰 ' + Object.keys(t.done).length + ' · 연계 ' + t.stats.combos + '회', 640, 370, 18, '#c8c0e0', 'center', 'normal');
     txt(e.ch === 2 ? '길드로 돌아가면 남겨 둔 의뢰를 받거나 제3장 예고를 볼 수 있다' : '길드로 돌아가면 의뢰 게시판에 제2장 "북쪽 고개의 바람" 의뢰가 나란히 선다. 다른 동료와 의뢰를 다시 받을 수도 있다', 640, 410, 16, '#a8a0c8', 'center', 'normal');
     ctx.globalAlpha = 1;
     if (e.t > 1) {
