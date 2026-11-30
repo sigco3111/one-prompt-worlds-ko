@@ -618,7 +618,7 @@
     // できないこと:いまの仲間(と、この依頼のゲスト)が持つ力のうち、連れていかないもの
     const known = ['push', 'freeze', 'blast'].concat(p.roster.includes('nagi') ? ['waft'] : []);
     const cant = known.filter(k => !v.has(k)).map(k => names[k]);
-    txt((goers.length >= 3 ? '이 세 명' : '이 두 명') + '으로 할 수 있는 것:' + can.join('·'), 90, ty, 18, '#a8ffb0', 'left');
+    txt((goers.length >= 3 ? '이 네 명' : '이 세 명') + '으로 할 수 있는 것:' + can.join('·'), 90, ty, 18, '#a8ffb0', 'left');
     if (cant.length && p.roster.length > 2) txt('할 수 없는 일:' + cant.join('·'), 90, ty + 26, 16, '#ffb0a0', 'left', 'normal');
     txt('단서:' + C.needText(p, r), 90, ty + 52, 16, '#bfe0ff', 'left', 'normal');
     if (fixedNow) txt('첫 의뢰는 지금 길드에서 손이 비어 있는 두 사람이 동행한다(달성한 뒤에는 누구와든 다시 받을 수 있다)', 90, ty + 78, 15, '#a8a0c8', 'left', 'normal');
