@@ -4,8 +4,8 @@
   var K = window.KIRI, DEFS = window.KIRI_LEVELS, LV = DEFS.map(K.parseLevel), AU = window.KIRI_AUDIO;
   var W = 1280, H = 720, TABLE_Y = 632;
   var cv = document.getElementById('c'), ctx = cv.getContext('2d');
-  var KANJI = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '自由'];
-  var FONT = '"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif';
+  var KANJI = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '자유'];
+  var FONT = '"Noto Serif KR","Batang","AppleMyungjo","Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif';
   var C = { ink: '#2b2420', bark: '#3b2d24', barkHi: '#7a604c', red: '#c8452f', redD: '#a53422', bud: '#b4d65e', pink: '#f4b3c2', pinkD: '#e58aa2', gold: '#f2c14e', water: '#5aa6c8', cream: '#f3ead6' };
   var LAST = LV.length - 2, FREE = LV.length - 1;   // 最後の鉢と自由鉢の番号
   var POTS = ['#34506b', '#5b6b4a', '#7a4a3a', '#4a4763', '#2f5d5a', '#6b5a3a'];
@@ -48,7 +48,7 @@
     for (var i = 0; i < s.length; i++) {
       var ch = s[i];
       if (ch === '、' || ch === '。') { ctx.fillText(ch, x + size * 0.62, y - size * 0.62); y += size * 0.45; }
-      else if (ch === '　') y += size * 0.6;
+      else if (ch === '　' || ch === ' ') y += size * 0.6;
       else { ctx.fillText(ch, x, y); y += size * 1.1; }
     }
     return y;
@@ -326,7 +326,7 @@
   function doSpring() {
     if (G.scene !== 'play' || G.cleared || G.t < G.lockUntil) return;
     var before = K.clone(G.S), grown = K.spring(G.S, G.L), lay = G.lay, bi = 0;
-    if (!grown.length) { G.S = before; AU.dud(); say('のびられる芽がない。どこかを切ってみよう'); return; }
+    if (!grown.length) { G.S = before; AU.dud(); say('자랄 수 있는 싹이 없다. 어딘가를 잘라 보자'); return; }
     G.undo.push(before);
     grown.forEach(function (g, i) {
       var d = i * 0.11, n = G.S.nodes[g.id];
@@ -365,7 +365,7 @@
     for (var k in G.S.nodes) { var n = G.S.nodes[k]; if (n.bloom) spawn('petal', G.lay.px(n.x), G.lay.py(n.y), 16, { speed: 150, up: 80, life: 3, size: 6 }); }
   }
   function displayFree() {   // 自由鉢を棚にかざる
-    if (Object.keys(G.S.nodes).length < 2) { say('まだ芽しかない。すこし育ててから'); AU.dud(); return; }
+    if (Object.keys(G.S.nodes).length < 2) { say('아직 싹뿐이다. 조금 키우고 나서'); AU.dud(); return; }
     save.cleared[FREE] = { years: G.S.year, nodes: packTree(G.S) }; store(); AU.clear(true); toTitle();
   }
   function next() {
@@ -478,7 +478,7 @@
       ctx.save(); ctx.translate(126, 102); ctx.rotate(-0.07); ctx.scale(sc, sc); ctx.globalAlpha = sp2 * (G.result.mei ? 0.92 : 0.8);
       ctx.fillStyle = G.result.mei ? C.red : '#b0705c'; rrect(-46, -46, 92, 92, 7); ctx.fill();
       ctx.strokeStyle = 'rgba(255,240,225,0.9)'; ctx.lineWidth = 2.5; rrect(-38, -38, 76, 76, 4); ctx.stroke();
-      var st = G.result.mei ? '名木' : '完成';
+      var st = G.result.mei ? '명품' : '완성';
       text(st[0], 0, -17, 34, '#fff3e6', 'center', true); text(st[1], 0, 19, 34, '#fff3e6', 'center', true);
       ctx.restore(); ctx.globalAlpha = 1;
     }
@@ -530,28 +530,28 @@
     ctx.strokeStyle = 'rgba(43,36,32,0.22)'; ctx.lineWidth = 1; rrect(x0 - 18, 24, 362, 600, 12); ctx.stroke();
     // 鉢の名（縦書き）
     vtext(L.name, 1264 - 40, 70, 38, C.ink, true);
-    vtext(L.free ? '自由' : KANJI[G.li] + 'の鉢', 1264 - 86, 62, 21, 'rgba(43,36,32,0.7)');
+    vtext(L.free ? '자유 화분' : KANJI[G.li] + '번 화분', 1264 - 86, 62, 21, 'rgba(43,36,32,0.7)');
     // 年
     var yp = clamp((G.t - (G.yearPulse || -9)) / 0.3, 0, 1), ys = 1 + 0.25 * (1 - yp);
-    text('春', x0, 66, 19, 'rgba(43,36,32,0.65)');
+    text('봄', x0, 66, 19, 'rgba(43,36,32,0.65)');
     ctx.save(); ctx.translate(x0 + 44, 100); ctx.scale(ys, ys); text(String(S.year), 0, 0, 66, C.ink, 'center', true); ctx.restore();
-    text('回め', x0 + 86, 112, 22, C.ink);
+    text('회째', x0 + 86, 112, 22, C.ink);
     if (!L.free) {
       var over = S.year > L.par;
-      text('名木のめやす', x0, 152, 16, 'rgba(43,36,32,0.6)');
-      text(L.par + '回まで', x0 + 104, 152, 18, over ? 'rgba(43,36,32,0.4)' : C.redD, 'left', true);
+      text('명품 기준', x0, 152, 16, 'rgba(43,36,32,0.6)');
+      text(L.par + '회까지', x0 + 104, 152, 18, over ? 'rgba(43,36,32,0.4)' : C.redD, 'left', true);
     }
     // 水
-    text('水', x0, 208, 19, 'rgba(43,36,32,0.65)');
+    text('물', x0, 208, 19, 'rgba(43,36,32,0.65)');
     var dp = clamp((G.t - (G.dewPulse || -9)) / 0.4, 0, 1);
     for (i = 0; i < vig; i++) {
       var r = 13 * (i === vig - 1 ? 1 + 0.5 * (1 - dp) : 1);
       dropShape(x0 + 50 + i * 38, 208, r, i < used ? C.water : null, i < used ? 'rgba(30,80,110,0.7)' : 'rgba(30,80,110,0.45)');
     }
-    text(used < vig ? '（' + (vig - used) + 'つ あまり）' : '', x0 + 50 + vig * 38, 210, 15, 'rgba(43,36,32,0.55)');
+    text(used < vig ? '(' + (vig - used) + '개 남음)' : '', x0 + 50 + vig * 38, 210, 15, 'rgba(43,36,32,0.55)');
     // 花
     if (!L.free) {
-      text('花', x0, 270, 19, 'rgba(43,36,32,0.65)');
+      text('꽃', x0, 270, 19, 'rgba(43,36,32,0.65)');
       var bl = K.bloomed(S, L);
       for (i = 0; i < L.suns.length; i++) {
         if (i < bl) flowerShape(x0 + 52 + i * 38, 270, 13, 0.3, 1);
@@ -561,26 +561,26 @@
     // 凡例（芽の見かた）
     var ly = 330;
     ctx.strokeStyle = 'rgba(43,36,32,0.15)'; ctx.beginPath(); ctx.moveTo(x0, ly - 22); ctx.lineTo(x0 + 250, ly - 22); ctx.stroke();
-    legendBud(x0 + 10, ly, 'grow'); text('のびる芽', x0 + 30, ly + 1, 15, 'rgba(43,36,32,0.7)');
-    legendBud(x0 + 110, ly, 'sleep'); text('眠る芽', x0 + 130, ly + 1, 15, 'rgba(43,36,32,0.7)');
+    legendBud(x0 + 10, ly, 'grow'); text('자라는 싹', x0 + 30, ly + 1, 15, 'rgba(43,36,32,0.7)');
+    legendBud(x0 + 110, ly, 'sleep'); text('잠든 싹', x0 + 130, ly + 1, 15, 'rgba(43,36,32,0.7)');
     ctx.strokeStyle = 'rgba(90,70,55,0.85)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0 + 200, ly - 7); ctx.lineTo(x0 + 200, ly + 7); ctx.stroke();
-    text('つかえ', x0 + 210, ly + 1, 15, 'rgba(43,36,32,0.7)');
+    text('막힘', x0 + 210, ly + 1, 15, 'rgba(43,36,32,0.7)');
 
     if (G.result && G.t >= G.stampAt) {
       var R = G.result;
-      text(R.years + '回の春で咲いた', x0, 380, 22, C.ink, 'left', true);
-      text(R.mei ? '見事な枝ぶり。名木の印。' : '名木のめやすは ' + L.par + '回。', x0, 410, 16, R.mei ? C.redD : 'rgba(43,36,32,0.65)');
-      button('next', x0, 432, 300, 76, G.li === LAST ? 'むすびへ' : 'つぎの鉢へ', 'Space', 'main', next);
-      button('undo', x0, 522, 144, 50, 'もどす', 'Z', '', doUndo);
-      button('again', x0 + 156, 522, 144, 50, 'もういちど', 'R', '', doRestart);
+      text(R.years + '번의 봄에 피었다', x0, 380, 22, C.ink, 'left', true);
+      text(R.mei ? '훌륭한 가지 모양. 명품의 표시.' : '명품 기준은 ' + L.par + '회.', x0, 410, 16, R.mei ? C.redD : 'rgba(43,36,32,0.65)');
+      button('next', x0, 432, 300, 76, G.li === LAST ? '마무리로' : '다음 화분으로', 'Space', 'main', next);
+      button('undo', x0, 522, 144, 50, '되돌리기', 'Z', '', doUndo);
+      button('again', x0 + 156, 522, 144, 50, '한 번 더', 'R', '', doRestart);
     } else {
-      if (L.free) button('disp', x0, 366, 300, 52, '棚にかざる', '', '', displayFree);
-      button('spring', x0, 432, 300, 76, '春を呼ぶ', 'Space', 'main', doSpring, G.cleared);
-      button('undo', x0, 522, 144, 50, 'もどす', 'Z', '', doUndo, !G.undo.length);
-      button('again', x0 + 156, 522, 144, 50, 'やりなおし', 'R', '', doRestart, G.cleared);
+      if (L.free) button('disp', x0, 366, 300, 52, '선반에 장식', '', '', displayFree);
+      button('spring', x0, 432, 300, 76, '봄 부르기', 'Space', 'main', doSpring, G.cleared);
+      button('undo', x0, 522, 144, 50, '되돌리기', 'Z', '', doUndo, !G.undo.length);
+      button('again', x0 + 156, 522, 144, 50, '다시 하기', 'R', '', doRestart, G.cleared);
     }
-    button('shelf', x0, 584, 144, 44 - 14, '棚へ', 'Esc', '', function () { AU.click(); toTitle(); });
-    button('mute', x0 + 156, 584, 144, 44 - 14, AU.isMuted() ? '音 なし' : '音 あり', 'M', '', toggleMute);
+    button('shelf', x0, 584, 144, 44 - 14, '선반으로', 'Esc', '', function () { AU.click(); toTitle(); });
+    button('mute', x0 + 156, 584, 144, 44 - 14, AU.isMuted() ? '소리 끔' : '소리 켬', 'M', '', toggleMute);
   }
   function legendBud(x, y, st) {
     ctx.save(); ctx.translate(x, y); ctx.rotate(-Math.PI / 2);
@@ -624,7 +624,7 @@
       }
       ctx.globalAlpha = un ? 1 : 0.35;
       text(KANJI[i], cx, y + 32, 17, 'rgba(243,234,214,0.9)', 'center');
-      if (c && !L.free && c.years <= L.par) { ctx.fillStyle = C.red; rrect(cx + 14, y + 23, 16, 16, 2); ctx.fill(); text('名', cx + 22, y + 31.5, 11, '#fff', 'center', true); }
+      if (c && !L.free && c.years <= L.par) { ctx.fillStyle = C.red; rrect(cx + 14, y + 23, 16, 16, 2); ctx.fill(); text('명', cx + 22, y + 31.5, 11, '#fff', 'center', true); }
       ctx.globalAlpha = 1;
     }
   }
@@ -653,19 +653,19 @@
     drawPot(470, 369, 1.05, POTS[0]);
     drawParts();
     // 題字
-    vtext('切りもどし', 1150, 96, 82, C.ink, true);
-    vtext('鋏と春の小さな鉢', 1066, 104, 24, 'rgba(43,36,32,0.75)');
-    ctx.save(); ctx.translate(1066, 356); ctx.rotate(0.04); ctx.fillStyle = C.red; rrect(-21, -21, 42, 42, 4); ctx.fill(); text('盆', 0, 1, 26, '#fff3e6', 'center', true); ctx.restore();
+    vtext('자르고 되돌리기', 1150, 90, 56, C.ink, true);
+    vtext('가위와 봄의 작은 화분', 1066, 104, 20, 'rgba(43,36,32,0.75)');
+    ctx.save(); ctx.translate(1066, 398); ctx.rotate(0.04); ctx.fillStyle = C.red; rrect(-21, -21, 42, 42, 4); ctx.fill(); text('분', 0, 1, 26, '#fff3e6', 'center', true); ctx.restore();
     // 棚（台の上）
     drawShelf(TABLE_Y - 14, true);
     var n = clearedCount();
     if (G.slotHover >= 0) {
       var i = G.slotHover, L = LV[i], c = save.cleared[i];
-      var s = (L.free ? '自由鉢' : KANJI[i] + 'の鉢　' + L.name) + (c && !L.free ? '　― ' + c.years + '回の春' + (c.years <= L.par ? '・名木' : '') : c ? '　― かざり中' : '');
+      var s = (L.free ? '자유 화분' : KANJI[i] + '번 화분　' + L.name) + (c && !L.free ? '　― ' + c.years + '번의 봄' + (c.years <= L.par ? ' · 명품' : '') : c ? '　― 장식 중' : '');
       text(s, 500, 694, 20, 'rgba(243,234,214,0.95)', 'center');
-    } else text('枝をクリックで切る　／　Space 春を呼ぶ　／　Z もどす', 500, 694, 18, 'rgba(243,234,214,0.75)', 'center');
-    button('start', 980, 520, 250, 78, n === 0 ? 'はじめる' : n > LAST ? '自由鉢をひらく' : 'つづきから', n > LAST ? '棚の鉢をえらぶと育てなおせる' : (KANJI[firstOpen()] + 'の鉢'), 'main', function () { AU.click(); startLevel(n > LAST ? FREE : firstOpen()); });
-    button('mute', 1086, 678, 144, 30, AU.isMuted() ? '音 なし' : '音 あり', 'M', 'light', toggleMute);
+    } else text('가지를 클릭해 자르기　/　Space 봄 부르기　/　Z 되돌리기', 500, 694, 18, 'rgba(243,234,214,0.75)', 'center');
+    button('start', 980, 520, 250, 78, n === 0 ? '시작하기' : n > LAST ? '자유 화분 열기' : '이어하기', n > LAST ? '선반의 화분을 고르면 다시 키울 수 있다' : (KANJI[firstOpen()] + '번 화분'), 'main', function () { AU.click(); startLevel(n > LAST ? FREE : firstOpen()); });
+    button('mute', 1086, 678, 144, 30, AU.isMuted() ? '소리 끔' : '소리 켬', 'M', 'light', toggleMute);
   }
 
   function drawEnding(dt) {
@@ -673,14 +673,14 @@
     var c = save.cleared[LAST], L = LV[LAST], e = G.t - G.startT;
     if (c) { drawStand(470, 478, 220, TABLE_Y - 14); var lay = miniLay(L, 470, 390, 56); drawTree(unpackTree(c.nodes), lay, { season: 0, potTop: 410 }); drawPot(470, 410, 1.1, POTS[LAST % POTS.length]); }
     drawParts();
-    ctx.globalAlpha = clamp(e / 1.2, 0, 1); vtext('十一の鉢が、棚にならんだ。', 1170, 80, 34, C.ink, true);
-    ctx.globalAlpha = clamp((e - 1.6) / 1.2, 0, 1); vtext('鋏を置いて、つぎの春を待つ。', 1100, 80, 34, C.ink, true);
-    ctx.globalAlpha = clamp((e - 3.4) / 1.2, 0, 1); vtext('おしまい', 1010, 80, 26, C.redD, true);
+    ctx.globalAlpha = clamp(e / 1.2, 0, 1); vtext('열한 개의 화분이 선반에 놓였다.', 1170, 80, 34, C.ink, true);
+    ctx.globalAlpha = clamp((e - 1.6) / 1.2, 0, 1); vtext('가위를 내려놓고 다음 봄을 기다린다.', 1100, 80, 34, C.ink, true);
+    ctx.globalAlpha = clamp((e - 3.4) / 1.2, 0, 1); vtext('끝', 1010, 80, 26, C.redD, true);
     ctx.globalAlpha = 1;
     drawShelf(TABLE_Y - 14, false);
     if (e > 4.2) {
-      text('棚に「自由鉢」がふえた。ひだまりのない鉢で、好きな形に育てられる。', 500, 694, 18, 'rgba(243,234,214,0.9)', 'center');
-      button('back', 980, 540, 250, 64, '棚へもどる', '', 'main', function () { AU.click(); toTitle(); });
+      text('선반에 「자유 화분」이 늘었다. 양지가 없는 화분에서 원하는 모양으로 키울 수 있다.', 500, 694, 18, 'rgba(243,234,214,0.9)', 'center');
+      button('back', 980, 540, 250, 64, '선반으로 돌아가기', '', 'main', function () { AU.click(); toTitle(); });
     }
   }
 
