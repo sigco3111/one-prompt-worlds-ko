@@ -871,7 +871,11 @@
       ctx.fillStyle = row.got ? 'rgba(40,60,44,0.85)' : row.ready ? 'rgba(90,70,30,0.95)' : 'rgba(30,26,46,0.85)';
       ctx.fillRect(110, y, 520, 44);
       txt('도장 ' + t.n, 124, y + 28, 17, row.got ? '#a8ffb0' : row.ready ? '#ffe08a' : '#a8a0c8', 'left');
-      txt(parts.join('+'), 196, y + 28, 15, row.got ? '#c8e8c8' : '#f4ecd8', 'left', 'normal');
+      const ps = parts.join('+');
+      let pfs = 15;
+      ctx.font = 'normal ' + pfs + 'px ' + a.FONT;
+      while (pfs > 11 && ctx.measureText(ps).width > 314) { pfs--; ctx.font = 'normal ' + pfs + 'px ' + a.FONT; }
+      txt(ps, 196, y + 28, pfs, row.got ? '#c8e8c8' : '#f4ecd8', 'left', 'normal');
       if (row.got) txt('받았다', 618, y + 28, 14, '#a8ffb0', 'right', 'normal');
       else if (row.ready) button('ledger_' + t.n, '받는다', 520, y + 5, 104, 34, () => {
         const r = C.claim(p, t.n);
