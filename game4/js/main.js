@@ -873,7 +873,7 @@
     R.para(g, desc, 592, title ? 518 : 500, 612, 16, C.cream, 25);
     if (cargo) button(960, 616, 266, 60, '받지 않고 돌아가기', leaveShop, { size: 18 });
     else button(960, 612, 266, 68, sh.mode === 'retry' ? '한 번 더 밤바다로' : '다음 밤바다로', leaveShop, { primary: true, size: 24 });
-    if (!cargo) R.text(g, '다음은　제' + '일이삼사오'[sh.mode === 'retry' ? S.night - 1 : S.night] + '밤', 760, 646, 18, C.cream, 'center', '700');
+    if (!cargo) R.text(g, '다음은　' + ['첫째','둘째','셋째','넷째','다섯째'][sh.mode === 'retry' ? S.night - 1 : S.night] + ' 밤', 760, 646, 18, C.cream, 'center', '700');
     drawPops();
   }
 
