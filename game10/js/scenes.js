@@ -30,9 +30,9 @@
       const ty = 200;
       c.save();
       c.shadowColor = 'rgba(255,120,80,0.8)'; c.shadowBlur = 30;
-      R.text(c, 'ぐるり、夜まつり', W / 2, ty, { size: 86, font: R.FONT_TITLE, color: '#fff0d6', stroke: 'rgba(120,20,20,0.9)', sw: 8 });
+      R.text(c, '빙글, 밤 마츠리', W / 2, ty, { size: 86, font: R.FONT_TITLE, color: '#fff0d6', stroke: 'rgba(120,20,20,0.9)', sw: 8 });
       c.restore();
-      R.text(c, '― ゆいと 妖（あやかし）の 参道 ―', W / 2, ty + 70, { size: 24, font: R.FONT_TITLE, color: '#ffd8b0', stroke: 'rgba(0,0,0,0.6)', sw: 4 });
+      R.text(c, '― 유이와 요괴의 참배길 ―', W / 2, ty + 70, { size: 24, font: R.FONT_TITLE, color: '#ffd8b0', stroke: 'rgba(0,0,0,0.6)', sw: 4 });
       // 紅白の ひもの 輪
       c.save(); c.translate(W / 2, ty + 112);
       c.lineWidth = 6; c.strokeStyle = '#e0323a'; c.beginPath(); c.ellipse(0, 0, 150, 10, 0, 0, TAU); c.stroke();
@@ -42,25 +42,25 @@
       let y = 360;
       if (run) {
         const area = D.AREAS[run.a];
-        G.button({ x: bx, y, w: 300, h: 60, label: 'つづきから', sub: area ? area.name + '（' + (run.n + 1) + 'ばんめ）' : '', style: 'main', def: true, on: () => { A.init(); G.go('map'); } });
+        G.button({ x: bx, y, w: 300, h: 60, label: '이어서 하기', sub: area ? area.name + ' (' + (run.n + 1) + '번째)' : '', style: 'main', def: true, on: () => { A.init(); G.go('map'); } });
         y += 74;
-        G.button({ x: bx, y, w: 300, h: 50, label: 'はじめから', on: () => { this.confirm = true; } });
+        G.button({ x: bx, y, w: 300, h: 50, label: '처음부터', on: () => { this.confirm = true; } });
       } else {
-        G.button({ x: bx, y, w: 300, h: 60, label: G.save.cleared ? 'もういちど あそぶ' : 'はじめる', style: 'main', def: true, on: startNew });
+        G.button({ x: bx, y, w: 300, h: 60, label: G.save.cleared ? '한 번 더 하기' : '시작하기', style: 'main', def: true, on: startNew });
       }
       y += run ? 62 : 74;
       const nb = D.SPECIES_ORDER.filter(sp => G.save.book[sp] > 0).length;
-      G.button({ x: bx, y, w: 145, h: 46, label: 'ともだち帳', sub: nb + ' / 16', size: 17, on: () => G.go('book', { back: 'title' }) });
-      G.button({ x: bx + 155, y, w: 145, h: 46, label: '遊びかた', size: 17, on: () => G.go('howto', { back: 'title' }) });
-      R.text(c, 'マウスで あそびます（なぞって はなす）　M：音の あり・なし　Esc：ひとやすみ', 1250, 704, { size: 14, align: 'right', color: 'rgba(255,230,200,0.6)', weight: 'normal' });
-      if (G.save.cleared) R.text(c, '夜まつりに たどりついた 回数：' + G.save.cleared, 1250, 24, { size: 13, align: 'right', color: 'rgba(255,230,200,0.6)', weight: 'normal' });
+      G.button({ x: bx, y, w: 145, h: 46, label: '친구 도감', sub: nb + ' / 16', size: 17, on: () => G.go('book', { back: 'title' }) });
+      G.button({ x: bx + 155, y, w: 145, h: 46, label: '플레이 방법', size: 17, on: () => G.go('howto', { back: 'title' }) });
+      R.text(c, '마우스로 플레이 (훑고 놓기)　M: 소리 켜기/끄기　Esc: 잠깐 쉬기', 1250, 704, { size: 14, align: 'right', color: 'rgba(255,230,200,0.6)', weight: 'normal' });
+      if (G.save.cleared) R.text(c, '밤 마츠리에 도착한 횟수: ' + G.save.cleared, 1250, 24, { size: 13, align: 'right', color: 'rgba(255,230,200,0.6)', weight: 'normal' });
       if (this.confirm) {
         c.fillStyle = 'rgba(8,4,16,0.7)'; c.fillRect(0, 0, W, H);
         R.panel(c, W / 2 - 280, 250, 560, 220);
-        R.text(c, 'はじめから やりなおしますか？', W / 2, 300, { size: 24, color: '#ffe2b0' });
-        R.text(c, 'いまの 道のりは きえます（ともだち帳は のこります）。', W / 2, 344, { size: 16, color: '#f0e0d0', weight: 'normal' });
-        G.button({ x: W / 2 - 230, y: 390, w: 210, h: 52, label: 'やりなおす', style: 'main', on: startNew });
-        G.button({ x: W / 2 + 20, y: 390, w: 210, h: 52, label: 'やめる', def: true, on: () => { this.confirm = false; } });
+        R.text(c, '처음부터 다시 하시겠습니까?', W / 2, 300, { size: 24, color: '#ffe2b0' });
+        R.text(c, '지금까지의 여정은 사라집니다 (친구 도감은 남습니다).', W / 2, 344, { size: 16, color: '#f0e0d0', weight: 'normal' });
+        G.button({ x: W / 2 - 230, y: 390, w: 210, h: 52, label: '다시 하기', style: 'main', on: startNew });
+        G.button({ x: W / 2 + 20, y: 390, w: 210, h: 52, label: '그만두기', def: true, on: () => { this.confirm = false; } });
       }
     },
     key(k) { if (k === 'Escape' && this.confirm) { this.confirm = false; return true; } return false; }
@@ -113,8 +113,8 @@
       const lines = G.wrap(c, ln, 760, 'bold 26px ' + R.FONT_SOFT);
       lines.forEach((l, k) => R.text(c, l, 410, 525 + k * 38, { size: 26, align: 'left', font: R.FONT_SOFT, color: '#fff4e6' }));
       c.globalAlpha = 1;
-      R.text(c, (this.i + 1) + ' / ' + this.lines.length + '　クリックで つぎへ', 1180, 600, { size: 13, align: 'right', color: 'rgba(255,220,200,0.6)', weight: 'normal' });
-      G.button({ x: 1120, y: 24, w: 130, h: 40, label: 'とばす', size: 16, style: 'ghost', on: () => { const n = this.next; this.next = null; if (n) n(); } });
+      R.text(c, (this.i + 1) + ' / ' + this.lines.length + '　클릭하면 다음으로', 1180, 600, { size: 13, align: 'right', color: 'rgba(255,220,200,0.6)', weight: 'normal' });
+      G.button({ x: 1120, y: 24, w: 130, h: 40, label: '건너뛰기', size: 16, style: 'ghost', on: () => { const n = this.next; this.next = null; if (n) n(); } });
     },
     down() { this.advance(); },
     key(k) { if (k === 'Enter' || k === ' ') { this.advance(); return true; } if (k === 'Escape') { const n = this.next; this.next = null; if (n) n(); return true; } return false; }
@@ -122,17 +122,17 @@
 
   // ================================================================ 道のり（地図）
   const NODE_INFO = {
-    battle: (bid) => { const b = D.BATTLES[bid]; const sps = [...new Set(b.queue)]; return { name: b.title, kind: 'battle', sub: '妖 ' + b.queue.length + '体', sps }; },
-    rest: () => ({ name: '休み処', kind: 'rest', sub: '体力が ぜんぶ もどる・小判 +4' }),
-    shop: (id) => ({ name: '夜店', kind: 'shop', sub: '買いものが できる' })
+    battle: (bid) => { const b = D.BATTLES[bid]; const sps = [...new Set(b.queue)]; return { name: b.title, kind: 'battle', sub: '요괴 ' + b.queue.length + '마리', sps }; },
+    rest: () => ({ name: '쉼터', kind: 'rest', sub: '체력 전부 회복 · 금화 +4' }),
+    shop: (id) => ({ name: '노점', kind: 'shop', sub: '물건을 살 수 있다' })
   };
   function nodeInfo(id) {
     if (id === 'rest') return NODE_INFO.rest();
     if (id.startsWith('shop')) return NODE_INFO.shop(id);
     const b = D.BATTLES[id];
     const inf = NODE_INFO.battle(id);
-    if (b.boss) { inf.kind = 'boss'; inf.sub = 'ぬし：' + (G.save.book[b.boss] ? D.SPECIES[b.boss].name : '？？？'); }
-    else if (b.rareFirst) { inf.kind = 'elite'; inf.sub = 'めずらしい妖が いるらしい（にげる前に むすぼう）'; }
+    if (b.boss) { inf.kind = 'boss'; inf.sub = '주인: ' + (G.save.book[b.boss] ? D.SPECIES[b.boss].name : '???'); }
+    else if (b.rareFirst) { inf.kind = 'elite'; inf.sub = '희귀한 요괴가 있는 모양이다 (도망가기 전에 묶자)'; }
     return inf;
   }
   function nodeLayout(area) {
@@ -173,8 +173,8 @@
       c.drawImage(bg.cv, 0, 0, W, H);
       R.bgAnim(c, area.id, G.t);
       c.fillStyle = 'rgba(6,3,12,0.35)'; c.fillRect(0, 0, W, H);
-      const kanji = ['一', '二', '三', '四'][run.a];
-      R.text(c, 'その' + kanji + '　' + area.name, 40, 52, { size: 36, align: 'left', font: R.FONT_TITLE, color: '#ffe2b0', stroke: 'rgba(0,0,0,0.6)', sw: 6 });
+      const kanji = ['첫째', '둘째', '셋째', '넷째'][run.a];
+      R.text(c, kanji + ' 참배길　' + area.name, 40, 52, { size: 36, align: 'left', font: R.FONT_TITLE, color: '#ffe2b0', stroke: 'rgba(0,0,0,0.6)', sw: 6 });
       R.text(c, area.sub, 44, 92, { size: 18, align: 'left', color: '#f0d8c0', stroke: 'rgba(0,0,0,0.6)', sw: 4, weight: 'normal' });
       // 社の 灯り（すすむほど ちかく）
       const prog = (run.a + run.n / area.nodes.length) / D.AREAS.length;
@@ -182,7 +182,7 @@
       const glow = c.createRadialGradient(gx, gy, 4, gx, gy, 60 + prog * 120);
       glow.addColorStop(0, 'rgba(255,200,120,' + (0.35 + prog * 0.4) + ')'); glow.addColorStop(1, 'rgba(255,150,80,0)');
       c.fillStyle = glow; c.beginPath(); c.arc(gx, gy, 60 + prog * 120, 0, TAU); c.fill();
-      R.text(c, '社まで あと ' + Math.round((1 - prog) * 100) + '%', gx, gy + 6, { size: 14, color: '#fff0d6', stroke: 'rgba(60,20,0,0.8)', sw: 3 });
+      R.text(c, '신사까지 앞으로 ' + Math.round((1 - prog) * 100) + '%', gx, gy + 6, { size: 14, color: '#fff0d6', stroke: 'rgba(60,20,0,0.8)', sw: 3 });
       const lay = nodeLayout(area);
       // 道
       c.save();
@@ -231,11 +231,11 @@
       if (this.hover) drawNodeTip(c, this.hover);
       else if (!this.walk && !this.intro) {
         const cur = area.nodes[run.n];
-        R.text(c, Array.isArray(cur) ? 'わかれ道。どちらへ 行く？（光っている ところを クリック）' : '光っている ところを クリックして すすもう', W / 2, 640, { size: 18, color: '#fff0dc', stroke: 'rgba(0,0,0,0.7)', sw: 4 });
+        R.text(c, Array.isArray(cur) ? '갈림길. 어느 쪽으로 갈까? (빛나는 곳을 클릭)' : '빛나는 곳을 클릭해서 나아가자', W / 2, 640, { size: 18, color: '#fff0dc', stroke: 'rgba(0,0,0,0.7)', sw: 4 });
       }
       G.drawStatusBar(c, run.P, 30, 660 - 4);
-      G.button({ x: 900, y: 656, w: 170, h: 48, label: 'ともだち帳', size: 17, on: () => G.go('book', { back: 'map' }) });
-      G.button({ x: 1084, y: 656, w: 170, h: 48, label: 'ひとやすみ', size: 17, on: openMapMenu });
+      G.button({ x: 900, y: 656, w: 170, h: 48, label: '친구 도감', size: 17, on: () => G.go('book', { back: 'map' }) });
+      G.button({ x: 1084, y: 656, w: 170, h: 48, label: '잠깐 쉬기', size: 17, on: openMapMenu });
       if (this.intro) drawAreaIntro(c, area);
     },
     down(x, y) {
@@ -257,9 +257,9 @@
   };
   function openMapMenu() {
     G.openMenu([
-      { label: 'つづける', on: () => { G.menu = null; } },
-      { label: '遊びかた', on: () => { G.menu = null; G.go('howto', { back: 'map' }); } },
-      { label: 'タイトルへ（ここまで 保存）', on: () => { G.menu = null; G.store(); G.go('title'); } }
+      { label: '계속하기', on: () => { G.menu = null; } },
+      { label: '플레이 방법', on: () => { G.menu = null; G.go('howto', { back: 'map' }); } },
+      { label: '타이틀로 (여기까지 저장)', on: () => { G.menu = null; G.store(); G.go('title'); } }
     ]);
   }
   function drawAreaIntro(c, area) {
@@ -269,14 +269,14 @@
     const h = 120 + lines.length * 34;
     const y = (H - h) / 2 - 20;
     R.panel(c, 240, y, 800, h, { fill: 'rgba(20,10,22,0.94)' });
-    const kanji = ['一', '二', '三', '四'][area.id - 1];
-    R.text(c, 'その' + kanji + '　' + area.name, W / 2, y + 44, { size: 26, font: R.FONT_TITLE, color: '#ffd8a8' });
+    const kanji = ['첫째', '둘째', '셋째', '넷째'][area.id - 1];
+    R.text(c, kanji + ' 참배길　' + area.name, W / 2, y + 44, { size: 26, font: R.FONT_TITLE, color: '#ffd8a8' });
     lines.forEach((l, k) => {
       c.globalAlpha = clamp((G.t - map.t0) * 3 - k * 0.6, 0, 1);
       R.text(c, l, W / 2, y + 96 + k * 34, { size: 22, font: R.FONT_SOFT, color: '#fff4e6' });
     });
     c.globalAlpha = 1;
-    R.text(c, 'クリックで すすむ', W / 2, y + h - 20, { size: 13, color: 'rgba(255,220,200,0.6)', weight: 'normal' });
+    R.text(c, '클릭하면 진행', W / 2, y + h - 20, { size: 13, color: 'rgba(255,220,200,0.6)', weight: 'normal' });
   }
   function nodeColor(kind) { return { battle: '#c84a3a', elite: '#d8a020', rest: '#4a9a6a', shop: '#c8508a', boss: '#8a2a8a' }[kind] || '#888'; }
   function drawNode(c, nd, state, hov) {
@@ -287,7 +287,7 @@
       c.beginPath(); c.arc(nd.x, nd.y, r, 0, TAU); c.fillStyle = 'rgba(30,24,34,0.8)'; c.fill();
       c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,0.3)'; c.setLineDash([4, 6]); c.stroke(); c.setLineDash([]);
       c.restore();
-      R.text(c, inf.name + '（とおらなかった）', nd.x, nd.y + r + 20, { size: 13, color: 'rgba(255,240,220,0.45)', stroke: 'rgba(0,0,0,0.6)', sw: 3, weight: 'normal' });
+      R.text(c, inf.name + ' (지나지 않음)', nd.x, nd.y + r + 20, { size: 13, color: 'rgba(255,240,220,0.45)', stroke: 'rgba(0,0,0,0.6)', sw: 3, weight: 'normal' });
       return;
     }
     c.save();
@@ -330,10 +330,10 @@
     const inf = nodeInfo(nd.id);
     const lines = [inf.sub];
     if (inf.kind === 'battle' || inf.kind === 'elite') {
-      const names = inf.sps.map(sp => G.save.book[sp] ? D.SPECIES[sp].name : '？？？');
-      lines.push('出る妖：' + names.join('・'));
+      const names = inf.sps.map(sp => G.save.book[sp] ? D.SPECIES[sp].name : '???');
+      lines.push('등장 요괴: ' + names.join(', '));
     }
-    if (inf.kind === 'boss') lines.push('花火を つなぐほど 空から とどく');
+    if (inf.kind === 'boss') lines.push('불꽃을 이을수록 하늘에서 닿는다');
     const w = 420, h = 50 + lines.length * 26;
     const x = clamp(nd.x - w / 2, 20, W - w - 20), y = nd.y < 400 ? nd.y + 74 : nd.y - h - 74;
     R.panel(c, x, y, w, h, { r: 12 });
@@ -387,11 +387,11 @@
       const fr = Object.keys(run.P.friends).filter(k => run.P.friends[k] > 0);
       fr.forEach((sp, k) => R.drawYokai(c, sp, 440 + (k % 8) * 60, 560 + Math.floor(k / 8) * 50, 56, G.t, { seed: k, happy: true }));
       R.panel(c, 290, 90, 700, 150);
-      R.text(c, 'お地蔵さまの 休み処', W / 2, 132, { size: 28, font: R.FONT_TITLE, color: '#ffe2b0' });
-      R.text(c, 'みんなで ひとやすみ。体力が ぜんぶ もどった（' + this.before + ' → ' + run.P.hp + '）。', W / 2, 178, { size: 18, color: '#f0e0d0', weight: 'normal' });
-      R.text(c, 'おそなえの おさがりで 小判 +4。', W / 2, 206, { size: 18, color: '#ffe08a', weight: 'normal' });
+      R.text(c, '지장보살님의 쉼터', W / 2, 132, { size: 28, font: R.FONT_TITLE, color: '#ffe2b0' });
+      R.text(c, '다 같이 잠깐 쉬었다. 체력이 전부 회복되었다 (' + this.before + ' → ' + run.P.hp + ').', W / 2, 178, { size: 18, color: '#f0e0d0', weight: 'normal' });
+      R.text(c, '공양물을 나눠 받아 금화 +4.', W / 2, 206, { size: 18, color: '#ffe08a', weight: 'normal' });
       G.drawStatusBar(c, run.P, 30, 656);
-      if (G.t - this.t0 > 0.5) G.button({ x: W / 2 - 120, y: 600, w: 240, h: 52, label: '道に もどる', style: 'main', def: true, on: () => G.go('map') });
+      if (G.t - this.t0 > 0.5) G.button({ x: W / 2 - 120, y: 600, w: 240, h: 52, label: '길로 돌아가기', style: 'main', def: true, on: () => G.go('map') });
     }
   };
 
@@ -436,13 +436,13 @@
     update() {},
     buy(k) {
       const run = G.run(), P = run.P, it = D.SHOP_ITEMS[k];
-      if (P.coins < it.price) { A.play('nope'); this.msg = { text: '小判が たりない…', t: G.t }; return; }
+      if (P.coins < it.price) { A.play('nope'); this.msg = { text: '금화가 모자라…', t: G.t }; return; }
       P.coins -= it.price;
       this.bought[k] = true;
       if (k === 'takoyaki') P.hp = S.stats(P).maxHp;
       else { P.items[k] = (P.items[k] || 0) + 1; if (k === 'ringoame') P.hp += 3; }
       A.play('buy');
-      this.msg = { text: it.name + ' を かった！', t: G.t };
+      this.msg = { text: it.name + '을(를) 샀다!', t: G.t };
       G.store();
     },
     draw(c) {
@@ -454,11 +454,11 @@
       c.fillStyle = 'rgba(6,3,12,0.45)'; c.fillRect(0, 0, W, H);
       // やたいの のれん
       for (let k = 0; k < 16; k++) { c.fillStyle = k % 2 ? '#fff4ea' : '#d8302a'; c.beginPath(); c.moveTo(k * 80, 0); c.lineTo(k * 80 + 80, 0); c.lineTo(k * 80 + 80, 60); c.quadraticCurveTo(k * 80 + 40, 80, k * 80, 60); c.fill(); }
-      R.text(c, '夜店', W / 2, 118, { size: 36, font: R.FONT_TITLE, color: '#ffe2b0', stroke: 'rgba(0,0,0,0.6)', sw: 6 });
+      R.text(c, '노점', W / 2, 118, { size: 36, font: R.FONT_TITLE, color: '#ffe2b0', stroke: 'rgba(0,0,0,0.6)', sw: 6 });
       const kp = SHOPKEEP[this.id] || 'mame';
       R.drawYokai(c, kp, 170, 220, 110, G.t, { seed: 1, happy: true });
       R.panel(c, 240, 160, 380, 70, { r: 14 });
-      R.text(c, G.save.book[kp] ? '「' + D.SPECIES[kp].name + 'の 店だよ。見てって！」' : '「いらっしゃい。妖の 店だよ。」', 430, 196, { size: 17, color: '#fff0dc', font: R.FONT_SOFT });
+      R.text(c, G.save.book[kp] ? '"' + D.SPECIES[kp].name + '의 가게예요. 구경하고 가세요!"' : '"어서 오세요. 요괴 가게예요."', 430, 196, { size: 17, color: '#fff0dc', font: R.FONT_SOFT });
       const items = D.SHOPS[this.id];
       items.forEach((k, i) => {
         const it = D.SHOP_ITEMS[k];
@@ -469,17 +469,17 @@
         R.text(c, it.name, x + w / 2, y + 150, { size: 22, color: '#ffe2b0' });
         const lines = G.wrap(c, it.text, w - 30, 'normal 16px ' + R.FONT);
         lines.forEach((l, q) => R.text(c, l, x + w / 2, y + 186 + q * 22, { size: 16, color: '#f0e0d0', weight: 'normal' }));
-        if (k === 'takoyaki') R.text(c, 'いまの 体力 ' + P.hp + ' / ' + S.stats(P).maxHp, x + w / 2, y + 220, { size: 13, color: 'rgba(255,220,200,0.6)', weight: 'normal' });
+        if (k === 'takoyaki') R.text(c, '현재 체력 ' + P.hp + ' / ' + S.stats(P).maxHp, x + w / 2, y + 220, { size: 13, color: 'rgba(255,220,200,0.6)', weight: 'normal' });
         const sold = this.bought[k] || owned;
         const full = k === 'takoyaki' && P.hp >= S.stats(P).maxHp;
-        G.button({ x: x + 30, y: y + h - 62, w: w - 60, h: 46, label: sold ? (owned ? 'もっている' : 'うりきれ') : (full ? '体力は まんたん' : '小判 ' + it.price + ' で かう'), size: 17,
+        G.button({ x: x + 30, y: y + h - 62, w: w - 60, h: 46, label: sold ? (owned ? '가지고 있음' : '품절') : (full ? '체력이 가득 참' : '금화 ' + it.price + '에 사기'), size: 17,
           disabled: sold || full || P.coins < it.price, style: 'main', on: () => this.buy(k) });
       });
       if (this.msg && G.t - this.msg.t < 1.6) R.text(c, this.msg.text, W / 2, 600, { size: 20, color: '#fff0a0', stroke: 'rgba(0,0,0,0.7)', sw: 4 });
       G.drawStatusBar(c, P, 30, 656);
-      G.button({ x: 1000, y: 650, w: 250, h: 54, label: '道に もどる', def: true, on: () => { G.advance(); G.store(); G.go('map'); } });
+      G.button({ x: 1000, y: 650, w: 250, h: 54, label: '길로 돌아가기', def: true, on: () => { G.advance(); G.store(); G.go('map'); } });
     },
-    key(k) { if (k === 'Escape') { G.openMenu([{ label: 'つづける', on: () => { G.menu = null; } }, { label: 'タイトルへ（ここまで 保存）', on: () => { G.menu = null; G.store(); G.go('title'); } }]); return true; } return false; }
+    key(k) { if (k === 'Escape') { G.openMenu([{ label: '계속하기', on: () => { G.menu = null; } }, { label: '타이틀로 (여기까지 저장)', on: () => { G.menu = null; G.store(); G.go('title'); } }]); return true; } return false; }
   };
 
   // ================================================================ ともだち帳
@@ -492,8 +492,8 @@
       c.fillStyle = 'rgba(6,3,12,0.55)'; c.fillRect(0, 0, W, H);
       const bk = G.save.book;
       const n = D.SPECIES_ORDER.filter(sp => bk[sp] > 0).length;
-      R.text(c, 'ともだち帳', 60, 52, { size: 34, align: 'left', font: R.FONT_TITLE, color: '#ffe2b0' });
-      R.text(c, n + ' / ' + D.SPECIES_ORDER.length + ' しゅるい', 290, 56, { size: 18, align: 'left', color: '#ffd0ec' });
+      R.text(c, '친구 도감', 60, 52, { size: 34, align: 'left', font: R.FONT_TITLE, color: '#ffe2b0' });
+      R.text(c, n + ' / ' + D.SPECIES_ORDER.length + '종류', 290, 56, { size: 18, align: 'left', color: '#ffd0ec' });
       const cw = 150, ch = 132;
       let hov = null;
       D.SPECIES_ORDER.forEach((sp, i) => {
@@ -506,9 +506,9 @@
         const sel = this.sel === sp;
         R.panel(c, x, y, cw, ch, { r: 12, border: sel ? '#ffe08a' : (s.rare ? 'rgba(255,224,120,0.6)' : (s.boss ? 'rgba(220,120,220,0.6)' : 'rgba(255,214,150,0.35)')), fill: isHov ? 'rgba(50,30,50,0.92)' : 'rgba(20,14,30,0.86)' });
         R.drawYokai(c, sp, x + cw / 2, y + 58, s.boss ? 70 : 80, G.t, { seed: i, silhouette: known ? null : 'rgba(10,6,16,0.95)', still: !known, shadow: false });
-        R.text(c, known ? s.name : '？？？', x + cw / 2, y + ch - 18, { size: 15, color: known ? '#fff0dc' : 'rgba(255,255,255,0.4)' });
+        R.text(c, known ? s.name : '???', x + cw / 2, y + ch - 18, { size: 15, color: known ? '#fff0dc' : 'rgba(255,255,255,0.4)' });
         if (s.rare) R.text(c, '★', x + 16, y + 18, { size: 16, color: '#ffe060' });
-        if (s.boss) R.text(c, 'ぬし', x + 22, y + 18, { size: 12, color: '#f0b0f0' });
+        if (s.boss) R.text(c, '주인', x + 22, y + 18, { size: 12, color: '#f0b0f0' });
       });
       this.hov = hov;
       const sp = this.sel || hov;
@@ -517,24 +517,24 @@
       if (sp) {
         const s = D.SPECIES[sp], known = bk[sp] > 0;
         R.drawYokai(c, sp, x + 140, y + 160, s.boss ? 190 : 200, G.t, { seed: 3, silhouette: known ? null : 'rgba(10,6,16,0.95)', happy: known });
-        R.text(c, known ? s.name : '？？？', x + 270, y + 70, { size: 30, align: 'left', font: R.FONT_TITLE, color: '#ffe2b0' });
-        R.text(c, D.AREAS[s.area - 1].name + (s.rare ? '・めずらしい' : '') + (s.boss ? '・ぬし' : ''), x + 272, y + 110, { size: 16, align: 'left', color: '#f0c8a0', weight: 'normal' });
+        R.text(c, known ? s.name : '???', x + 270, y + 70, { size: 30, align: 'left', font: R.FONT_TITLE, color: '#ffe2b0' });
+        R.text(c, D.AREAS[s.area - 1].name + (s.rare ? ' · 희귀' : '') + (s.boss ? ' · 주인' : ''), x + 272, y + 110, { size: 16, align: 'left', color: '#f0c8a0', weight: 'normal' });
         if (known) {
-          R.text(c, 'むすんだ数　' + bk[sp], x + 272, y + 140, { size: 16, align: 'left', color: '#ffd0ec', weight: 'normal' });
+          R.text(c, '묶은 횟수　' + bk[sp], x + 272, y + 140, { size: 16, align: 'left', color: '#ffd0ec', weight: 'normal' });
           const lines = G.wrap(c, s.desc, w - 60, 'normal 18px ' + R.FONT_SOFT);
           lines.forEach((l, k) => R.text(c, l, x + 30, y + 300 + k * 30, { size: 18, align: 'left', font: R.FONT_SOFT, color: '#fff4e6', weight: 'normal' }));
-          R.text(c, 'ともだちの ちから', x + 30, y + 470, { size: 16, align: 'left', color: '#c8f0b0' });
-          R.text(c, s.perkText + '（その 周回で むすぶと）', x + 30, y + 500, { size: 17, align: 'left', color: '#e8ffe0', weight: 'normal' });
+          R.text(c, '친구의 힘', x + 30, y + 470, { size: 16, align: 'left', color: '#c8f0b0' });
+          R.text(c, s.perkText + ' (이번 회차에서 묶으면)', x + 30, y + 500, { size: 17, align: 'left', color: '#e8ffe0', weight: 'normal' });
         } else {
-          const hint = s.boss ? D.AREAS[s.area - 1].name + 'の さいごに いる ぬし。' : (s.rare ? D.AREAS[s.area - 1].name + 'の ★の 道に あらわれるらしい。すぐ にげるので、輪で むすぼう。' : D.AREAS[s.area - 1].name + 'で 見かけるらしい。輪で かこむと ともだちに なる。');
+          const hint = s.boss ? D.AREAS[s.area - 1].name + '의 마지막에 있는 주인.' : (s.rare ? D.AREAS[s.area - 1].name + '의 ★ 길에 나타난다고 한다. 금방 도망가니 고리로 묶자.' : D.AREAS[s.area - 1].name + '에서 볼 수 있다고 한다. 고리로 둘러싸면 친구가 된다.');
           const lines = G.wrap(c, hint, w - 60, 'normal 18px ' + R.FONT_SOFT);
           lines.forEach((l, k) => R.text(c, l, x + 30, y + 300 + k * 30, { size: 18, align: 'left', font: R.FONT_SOFT, color: 'rgba(255,240,220,0.75)', weight: 'normal' }));
         }
       } else {
-        R.text(c, '妖に マウスを のせると くわしく 見られます', x + w / 2, y + h / 2, { size: 17, color: 'rgba(255,230,200,0.7)', weight: 'normal' });
+        R.text(c, '요괴에 마우스를 올리면 자세히 볼 수 있습니다', x + w / 2, y + h / 2, { size: 17, color: 'rgba(255,230,200,0.7)', weight: 'normal' });
       }
-      G.button({ x: 50, y: 662, w: 220, h: 46, label: 'もどる', def: true, size: 18, on: () => G.go(this.back) });
-      R.text(c, 'クリックで えらぶ ／ Esc で もどる', 290, 686, { size: 13, align: 'left', color: 'rgba(255,230,200,0.55)', weight: 'normal' });
+      G.button({ x: 50, y: 662, w: 220, h: 46, label: '돌아가기', def: true, size: 18, on: () => G.go(this.back) });
+      R.text(c, '클릭으로 선택 / Esc로 돌아가기', 290, 686, { size: 13, align: 'left', color: 'rgba(255,230,200,0.55)', weight: 'normal' });
     },
     down(x, y) {
       const cw = 150, ch = 132;
@@ -550,12 +550,12 @@
   function drawHowto(c, onClose) {
     c.fillStyle = 'rgba(6,3,12,0.75)'; c.fillRect(0, 0, W, H);
     R.panel(c, 50, 30, 1180, 660);
-    R.text(c, '遊びかた', W / 2, 70, { size: 30, font: R.FONT_TITLE, color: '#ffe2b0' });
+    R.text(c, '플레이 방법', W / 2, 70, { size: 30, font: R.FONT_TITLE, color: '#ffe2b0' });
     const secs = [
-      { t: '① なぞって つなぐ', d: '同じ 玉を、たて・よこ・ななめに 3つ以上 なぞって はなす。提灯は どの玉とも つながる。ひもの 長さ（はじめは 6）まで つなげる。', pic: 'chain' },
-      { t: '② 花火で おどかす', d: 'つないだ 花火は 1つずつ はじけて、となり（ななめも）の 妖に 1ずつ あたる。妖の まわりを 多く 通るほど 大きく へる。体力が なくなると おいはらう（小判を おとす）。', pic: 'fire' },
-      { t: '③ ぐるっと むすぶ', d: 'なぞりはじめの 玉に もどると「輪」。輪の 中の 妖は ともだちに なり、中の 玉も ぜんぶ 輪の 色として もらえる。', pic: 'ring' },
-      { t: '④ 妖の 数字', d: '1手ごとに へって、0で こうげき。赤い 数字は つぎに くる。青い 数字の めずらしい妖は、0で にげる。', pic: 'cd' }
+      { t: '① 훑어서 잇기', d: '같은 구슬을 가로·세로·대각선으로 3개 이상 훑고 놓는다. 초롱은 어떤 구슬과도 이어진다. 끈의 길이(처음엔 6)까지 이을 수 있다.', pic: 'chain' },
+      { t: '② 불꽃으로 놀래키기', d: '이은 불꽃은 하나씩 터져서 옆(대각선 포함)의 요괴에게 1씩 맞는다. 요괴 주변을 많이 지날수록 크게 줄어든다. 체력이 없어지면 쫓아낸다 (금화를 떨어뜨린다).', pic: 'fire' },
+      { t: '③ 빙 둘러 묶기', d: '훑기 시작한 구슬로 돌아오면 "고리"가 된다. 고리 안의 요괴는 친구가 되고, 안의 구슬도 전부 고리의 색으로 얻는다.', pic: 'ring' },
+      { t: '④ 요괴의 숫자', d: '한 수마다 줄어들고 0이 되면 공격한다. 빨간 숫자는 다음에 온다. 파란 숫자의 희귀한 요괴는 0이 되면 도망간다.', pic: 'cd' }
     ];
     secs.forEach((s, i) => {
       const x = 80 + (i % 2) * 570, y = 110 + ((i / 2) | 0) * 250;
@@ -564,8 +564,8 @@
       const lines = G.wrap(c, s.d, 330, 'normal 17px ' + R.FONT);
       lines.forEach((l, k) => R.text(c, l, x + 200, y + 60 + k * 26, { size: 17, align: 'left', color: '#fff0dc', weight: 'normal' }));
     });
-    R.text(c, '団子で 体力が もどり、小判は 夜店で つかえる。ともだちに なった 妖は、その 周回の あいだ 力を かしてくれる。', W / 2, 620, { size: 16, color: '#f0d8c0', weight: 'normal' });
-    G.button({ x: W / 2 - 110, y: 636, w: 220, h: 46, label: 'とじる', def: true, size: 18, on: onClose });
+    R.text(c, '경단으로 체력이 회복되고, 금화는 노점에서 쓸 수 있다. 친구가 된 요괴는 그 회차 동안 힘을 빌려 준다.', W / 2, 620, { size: 16, color: '#f0d8c0', weight: 'normal' });
+    G.button({ x: W / 2 - 110, y: 636, w: 220, h: 46, label: '닫기', def: true, size: 18, on: onClose });
   }
   function drawHowPic(c, kind, x, y) {
     const s = 44;
@@ -654,29 +654,29 @@
         c.globalAlpha = a;
         R.text(c, ln, W / 2, 515, { size: 26, font: R.FONT_SOFT, color: '#fff4e6', stroke: 'rgba(0,0,0,0.6)', sw: 4 });
         c.globalAlpha = 1;
-        R.text(c, 'クリックで つぎへ', W / 2, 548, { size: 13, color: 'rgba(255,220,200,0.6)', weight: 'normal' });
+        R.text(c, '클릭하면 다음으로', W / 2, 548, { size: 13, color: 'rgba(255,220,200,0.6)', weight: 'normal' });
       } else {
         R.panel(c, 330, 70, 620, 330, { fill: 'rgba(20,10,22,0.9)' });
-        R.text(c, 'ぐるり、夜まつり', W / 2, 118, { size: 36, font: R.FONT_TITLE, color: '#ffe2b0' });
-        R.text(c, 'おしまい', W / 2, 158, { size: 20, font: R.FONT_TITLE, color: '#f0c8a0' });
+        R.text(c, '빙글, 밤 마츠리', W / 2, 118, { size: 36, font: R.FONT_TITLE, color: '#ffe2b0' });
+        R.text(c, '끝', W / 2, 158, { size: 20, font: R.FONT_TITLE, color: '#f0c8a0' });
         if (run) {
           const total = D.SPECIES_ORDER.length;
           const nb = D.SPECIES_ORDER.filter(sp => G.save.book[sp] > 0).length;
           const mm = Math.floor((run.time || 0) / 60), ss = Math.floor((run.time || 0) % 60);
           const rows = [
-            ['この夜に むすんだ 妖', (fr.length + 1) + ' しゅるい'],
-            ['ともだち帳', nb + ' / ' + total],
-            ['輪を つくった 回数', String(run.stats.rings || 0)],
-            ['いちばん 大きな 輪', (run.stats.bigRing || 0) + ' 玉'],
-            ['戦いの 時間（めやす）', mm + '分' + String(ss).padStart(2, '0') + '秒']
+            ['이 밤에 묶은 요괴', (fr.length + 1) + '종류'],
+            ['친구 도감', nb + ' / ' + total],
+            ['고리를 만든 횟수', String(run.stats.rings || 0)],
+            ['가장 큰 고리', (run.stats.bigRing || 0) + ' 구슬'],
+            ['전투 시간 (대략)', mm + '분' + String(ss).padStart(2, '0') + '초']
           ];
           rows.forEach(([a2, b2], k) => {
             R.text(c, a2, 400, 204 + k * 34, { size: 18, align: 'left', color: '#f0e0d0', weight: 'normal' });
             R.text(c, b2, 880, 204 + k * 34, { size: 19, align: 'right', color: '#ffe08a' });
           });
         }
-        G.button({ x: 380, y: 420, w: 240, h: 52, label: 'ともだち帳を 見る', size: 18, on: () => G.go('book', { back: 'title' }) });
-        G.button({ x: 660, y: 420, w: 240, h: 52, label: 'タイトルへ', style: 'main', def: true, size: 18, on: () => G.go('title') });
+        G.button({ x: 380, y: 420, w: 240, h: 52, label: '친구 도감 보기', size: 18, on: () => G.go('book', { back: 'title' }) });
+        G.button({ x: 660, y: 420, w: 240, h: 52, label: '타이틀로', style: 'main', def: true, size: 18, on: () => G.go('title') });
       }
     },
     advance() {

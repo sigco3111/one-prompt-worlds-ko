@@ -5,7 +5,7 @@
 (function (root) {
   'use strict';
   const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","BIZ UDPGothic","Yu Gothic UI","Yu Gothic","Meiryo","Hiragino Kaku Gothic ProN",sans-serif';
-  const FONT_SOFT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","UD デジタル 教科書体 NK-R","UD Digi Kyokasho NK-R","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif';
+  const FONT_SOFT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Hiragino Maru Gothic ProN","BIZ UDPGothic","Yu Gothic",sans-serif';
   const FONT_TITLE = '"Noto Serif KR","Batang","AppleMyungjo","Yu Mincho","YuMincho","Hiragino Mincho ProN","BIZ UDPMincho","MS PMincho",serif';
   const TAU = Math.PI * 2;
 
