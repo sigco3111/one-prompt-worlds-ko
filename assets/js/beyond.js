@@ -43,17 +43,17 @@
  *     changelog: 'https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/blob/main/beyond1/CHANGELOG.md',
  *     thumbnail: 'assets/thumbs/beyond1.webp',
  *     thumbnailSmall: 'assets/thumbs/beyond1-640.webp',
- *     controls: 'マウス',
+ *     controls: '마우스',
  *     ai: 'Claude Opus 5.5',
  *     accent: '#ffb85c'
  *   }
  */
 window.OPW_BEYOND = [
   {
-    title: '賽駆け 天下',
-    subtitle: '戦国すごろく全国版',
-    genre: 'サイコロ行軍・全国国盗り',
-    description: '永禄三年、奥羽から九州までの 八十五か国に 五十九の大名家が ひしめく。賽の目を 軍勢に配り、進軍させるか、城で 徴兵・開墾・築城を 命じるか。十年ごとの区切りを 延長しながら、天下統一を めざす。',
+    title: '주사위 질주 천하',
+    subtitle: '전국 주사위판 전국판',
+    genre: '주사위 행군·전국 영토 쟁탈',
+    description: '에이로쿠 3년, 오우에서 규슈까지 여든다섯 나라에 쉰아홉 다이묘 가문이 북적인다. 주사위 눈을 군세에 나눠 주고, 진군시킬지 성에서 징병·개간·축성을 명할지 정한다. 10년마다의 마디를 늘려 가며 천하통일을 노린다.',
     path: 'beyond1/index.html',
     basedOn: ['game15'],
     status: 'dev',
@@ -62,15 +62,15 @@ window.OPW_BEYOND = [
     changelog: 'https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/blob/main/beyond1/CHANGELOG.md',
     thumbnail: 'assets/thumbs/beyond1.webp',
     thumbnailSmall: 'assets/thumbs/beyond1-640.webp',
-    thumbnailAlt: '瀬戸内海を挟んで中国・四国の城と軍勢が並ぶ。毛利家が安芸の軍勢に二つの賽を割り当て、進軍できるマスが水色に光っている。',
-    controls: 'マウス',
+    thumbnailAlt: '세토 내해를 사이에 두고 주고쿠·시코쿠의 성과 군세가 늘어서 있다. 모리 가문이 아키의 군세에 주사위 두 개를 배정했고, 진군할 수 있는 칸이 하늘색으로 빛나고 있다.',
+    controls: '마우스',
     ai: 'Claude Opus 5.5',
     accent: '#e3b955'
   },
   {
     title: 'GUILDWARD',
-    genre: 'ギルドRPG・クォータービュー攻略',
-    description: '丘の町カザミの 冒険者ギルド「風見鶏」。正式な冒険者に なったばかりの 少年斥候リコが、依頼板から 依頼を選び、同行する 仲間を 二人 選んで 出かける。押す、凍らせる、吹き飛ばす。連れていく 仲間しだいで、攻略の 道すじが 変わる。腕だめしの 印を 集め、仲間に お守りを 持たせ、こなした 依頼にも 別の 二人で 挑める。第一章を 終えたら、雪の 峠を こえる 第二章へ。峠の 依頼を こなすと、仲間の 道具も もう一段 鍛えられる。第二章は、峠の 頂で ひと区切り。重なって 見える 相手は、F キーで 選び分けられる。',
+    genre: '길드 RPG·쿼터뷰 공략',
+    description: '언덕 마을 카자미의 모험가 길드 「바람개비」. 막 정식 모험가가 된 소년 척후 리코가 의뢰 게시판에서 의뢰를 고르고, 함께 갈 동료 두 명을 골라 떠난다. 밀기, 얼리기, 날려 보내기. 데려가는 동료에 따라 공략의 길이 달라진다. 실력 시험의 징표를 모으고, 동료에게 부적을 들려 주고, 끝낸 의뢰에도 다른 두 명으로 다시 도전할 수 있다. 제1장을 마치면 눈 덮인 고개를 넘는 제2장으로. 고개의 의뢰를 끝내면 동료의 도구도 한 단계 더 단련된다. 제2장은 고개 정상에서 한 매듭을 짓는다. 겹쳐 보이는 상대는 F 키로 골라 선택할 수 있다.',
     path: 'beyond2/index.html',
     basedOn: ['game21'],
     status: 'dev',
@@ -79,8 +79,8 @@ window.OPW_BEYOND = [
     changelog: 'https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/blob/main/beyond2/CHANGELOG.md',
     thumbnail: 'assets/thumbs/beyond2.webp',
     thumbnailSmall: 'assets/thumbs/beyond2-640.webp',
-    thumbnailAlt: '「GUILDWARD」のタイトル画面。夕焼けの丘に浮かぶ小さな高台に、斥候リコ・重戦士ガルド・氷の術師セナと荷馬車が並び、右上で金色の風見鶏が回っている。',
-    controls: 'マウス',
+    thumbnailAlt: '「GUILDWARD」 타이틀 화면. 노을 진 언덕에 떠 있는 작은 고지에 척후 리코, 중전사 갈드, 얼음 술사 세나와 짐마차가 서 있고, 오른쪽 위에서 금빛 바람개비가 돌고 있다.',
+    controls: '마우스',
     ai: 'Claude Opus 5.5',
     accent: '#e8c860'
   }

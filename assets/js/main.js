@@ -7,8 +7,8 @@
   var SVG_NS = 'http://www.w3.org/2000/svg';
 
   var STATUS = {
-    dev: { label: '開発中', badge: '改修中', cls: 'is-dev' },
-    released: { label: '完成', badge: '完成版', cls: 'is-released' }
+    dev: { label: '개발 중', badge: '개선 중', cls: 'is-dev' },
+    released: { label: '완성', badge: '완성판', cls: 'is-released' }
   };
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
@@ -41,7 +41,7 @@
       svg.setAttribute('stroke-linecap', 'round');
       return svg;
     };
-    if (/キーボード/.test(text)) {
+    if (/키보드/.test(text)) {
       return stroke(svgIcon('0 0 16 16', 'M1.5 4.5h13v7h-13zM4 7h.01M6.5 7h.01M9 7h.01M11.5 7h.01M5 9.5h6'));
     }
     return stroke(svgIcon('0 0 16 16', 'M8 1.5c-2.5 0-4 1.8-4 4.2v4.6c0 2.4 1.5 4.2 4 4.2s4-1.8 4-4.2V5.7c0-2.4-1.5-4.2-4-4.2zM8 1.5V6'));
@@ -87,7 +87,7 @@
     }
     img.width = 1280;
     img.height = 720;
-    img.alt = game.thumbnailAlt || ('「' + game.title + '」のゲーム画面');
+    img.alt = game.thumbnailAlt || ('「' + game.title + '」 게임 화면');
     img.decoding = 'async';
     if (i >= 3) img.loading = 'lazy';
     img.addEventListener('error', function () { thumb.classList.add('is-missing'); });
@@ -110,7 +110,7 @@
       var ctl = el('li', 'tag tag-controls');
       ctl.appendChild(controlsIcon(game.controls));
       ctl.appendChild(document.createTextNode(game.controls));
-      ctl.title = '主な操作';
+      ctl.title = '주요 조작';
       tags.appendChild(ctl);
     }
     return tags;
@@ -125,7 +125,7 @@
   function footPart(game, dateIso, dateSuffix) {
     var foot = el('div', 'card-foot');
     var maker = el('p', 'maker');
-    maker.appendChild(el('span', 'maker-label', '制作AI'));
+    maker.appendChild(el('span', 'maker-label', '제작 AI'));
     maker.appendChild(el('span', 'maker-name', game.ai || 'Claude'));
     if (dateIso) {
       var date = el('time', 'maker-date', shortDate(dateIso) + ' ' + dateSuffix);
@@ -136,7 +136,7 @@
 
     var play = el('a', 'play');
     play.href = game.path;
-    play.setAttribute('aria-label', '「' + fullTitle(game) + '」をプレイ');
+    play.setAttribute('aria-label', '「' + fullTitle(game) + '」 플레이');
     play.appendChild(svgIcon('0 0 10 12', 'M0 0l10 6-10 6z', 'play-icon'));
     play.appendChild(document.createTextNode('PLAY'));
     foot.appendChild(play);
@@ -166,7 +166,7 @@
         var no = beyondNo(r.entry, r.index);
         var a = el('a', 'beyond-link ' + st.cls);
         a.href = 'beyond.html#' + beyondId(r.entry, r.index);
-        a.setAttribute('aria-label', '「' + game.title + '」の改修版 BEYOND ' + pad(no) + '（' + st.label + '）を見る');
+        a.setAttribute('aria-label', '「' + game.title + '」의 개선판 BEYOND ' + pad(no) + ' (' + st.label + ') 보기');
         a.appendChild(el('span', 'beyond-link-status', st.badge));
         a.appendChild(document.createTextNode('BEYOND ' + pad(no)));
         a.appendChild(el('span', 'beyond-link-arrow', '→'));
@@ -179,7 +179,7 @@
     li.appendChild(tagsPart(game));
     li.appendChild(titlePart(game));
     li.appendChild(el('p', 'card-desc', game.description || ''));
-    li.appendChild(footPart(game, game.createdDate, '作成'));
+    li.appendChild(footPart(game, game.createdDate, '작성'));
     return li;
   }
 
@@ -188,7 +188,7 @@
     var count = document.getElementById('world-count');
     if (!list) return;
     if (!games.length) {
-      var empty = el('li', 'notice', '作品リストを読み込めませんでした。ページを再読み込みしてください。');
+      var empty = el('li', 'notice', '작품 목록을 불러오지 못했습니다. 페이지를 새로고침해 주세요.');
       list.appendChild(empty);
       return;
     }
@@ -205,26 +205,26 @@
     var p = el('p', 'card-origin');
     var origins = toList(entry.basedOn);
     if (origins.length) {
-      p.appendChild(el('span', 'card-origin-label', '原型'));
+      p.appendChild(el('span', 'card-origin-label', '원형'));
       origins.forEach(function (folder, k) {
         var idx = -1;
         for (var j = 0; j < games.length; j++) {
           if (folderOf(games[j].path) === folder) { idx = j; break; }
         }
-        if (k > 0) p.appendChild(el('span', 'card-origin-sep', '・'));
+        if (k > 0) p.appendChild(el('span', 'card-origin-sep', '·'));
         if (idx === -1) {
           p.appendChild(document.createTextNode(folder));
           return;
         }
         var a = el('a', null, 'WORLD ' + pad(idx + 1) + ' ' + games[idx].title);
         a.href = games[idx].path;
-        a.setAttribute('aria-label', '原型「' + fullTitle(games[idx]) + '」をプレイ');
+        a.setAttribute('aria-label', '원형 「' + fullTitle(games[idx]) + '」 플레이');
         p.appendChild(a);
       });
     }
     if (entry.changelog) {
-      if (origins.length) p.appendChild(el('span', 'card-origin-sep', '／'));
-      var log = el('a', null, '更新履歴');
+      if (origins.length) p.appendChild(el('span', 'card-origin-sep', ' / '));
+      var log = el('a', null, '업데이트 내역');
       log.href = entry.changelog;
       p.appendChild(log);
     }
@@ -248,7 +248,7 @@
     if (toList(entry.basedOn).length || entry.changelog) body.appendChild(originPart(entry));
     li.appendChild(body);
 
-    li.appendChild(footPart(entry, entry.updatedDate, '更新'));
+    li.appendChild(footPart(entry, entry.updatedDate, '업데이트'));
     return li;
   }
 

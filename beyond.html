@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BEYOND ONE PROMPT | ONE PROMPT WORLDS</title>
-<meta name="description" content="1プロンプトで生まれたゲームの中から有望な作品を選び、人間と Claude が改修を重ねて完成品をめざす場所です。開発中の作品も、そのまま遊べます。">
+<meta name="description" content="1프롬프트로 태어난 게임 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거듭해 완성품을 목표로 하는 곳입니다. 개발 중인 작품도 그대로 플레이할 수 있습니다. (한글화판)">
 <meta name="theme-color" content="#07060d">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="BEYOND ONE PROMPT | ONE PROMPT WORLDS">
-<meta property="og:description" content="ひとつのプロンプトの、その先へ。1プロンプトで生まれたゲームを、改修を重ねて完成品に。">
+<meta property="og:description" content="하나의 프롬프트, 그 너머로. 1프롬프트로 태어난 게임을 개선을 거듭해 완성품으로.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
@@ -19,7 +19,7 @@
   <canvas class="motes" id="motes"></canvas>
 </div>
 
-<nav class="site-nav" aria-label="ギャラリーの切り替え">
+<nav class="site-nav" aria-label="갤러리 전환">
   <div class="wrap site-nav-inner">
     <a class="site-brand" href="index.html"><img src="assets/favicon.svg" alt="" width="20" height="20"><span class="site-brand-text">ONE PROMPT WORLDS</span></a>
     <ul class="tabs">
@@ -36,21 +36,21 @@
       <span class="title-line">BEYOND</span>
       <span class="title-line"><span class="title-worlds title-beyond">ONE PROMPT</span><span class="caret" aria-hidden="true"></span></span>
     </h1>
-    <p class="tagline">ひとつのプロンプトの、<wbr>その先へ。</p>
+    <p class="tagline">하나의 프롬프트, <wbr>그 너머로.</p>
     <div class="intro">
-      <p class="intro-lead">1プロンプトで生まれた世界を、最後まで遊べる一本に。</p>
-      <p>WORLDS から手応えのあった作品を選び、人間が遊んで感想を伝え、Claude が改修を重ねています。</p>
-      <p>ここでは、「1プロンプトだけ」の約束を外しています。</p>
-      <p>開発中の作品もそのまま公開。原型は WORLDS に残してあるので、遊び比べもできます。</p>
+      <p class="intro-lead">1프롬프트로 태어난 세계를, 끝까지 즐길 수 있는 한 편으로.</p>
+      <p>WORLDS에서 반응이 좋았던 작품을 골라, 사람이 플레이하고 감상을 전하면 Claude가 개선을 거듭하고 있습니다.</p>
+      <p>여기서는 「프롬프트는 하나뿐」이라는 약속을 풀었습니다.</p>
+      <p>개발 중인 작품도 그대로 공개합니다. 원형은 WORLDS에 남아 있어서 비교하며 플레이할 수도 있습니다.</p>
     </div>
   </div>
 </header>
 
-<main class="gallery" id="beyond" aria-label="BEYOND ONE PROMPT の作品">
+<main class="gallery" id="beyond" aria-label="BEYOND ONE PROMPT 작품">
   <div class="wrap">
     <section class="beyond-section" id="beyond-released" aria-labelledby="released-heading" hidden>
       <div class="gallery-head">
-        <h2 class="gallery-title" id="released-heading">RELEASED<span class="gallery-title-ja">完成</span></h2>
+        <h2 class="gallery-title" id="released-heading">RELEASED<span class="gallery-title-ja">완성</span></h2>
         <span class="gallery-rule" aria-hidden="true"></span>
         <span class="gallery-count"></span>
       </div>
@@ -59,7 +59,7 @@
 
     <section class="beyond-section" id="beyond-dev" aria-labelledby="dev-heading" hidden>
       <div class="gallery-head">
-        <h2 class="gallery-title" id="dev-heading">IN DEVELOPMENT<span class="gallery-title-ja">開発中</span></h2>
+        <h2 class="gallery-title" id="dev-heading">IN DEVELOPMENT<span class="gallery-title-ja">개발 중</span></h2>
         <span class="gallery-rule" aria-hidden="true"></span>
         <span class="gallery-count"></span>
       </div>
@@ -67,23 +67,23 @@
     </section>
 
     <div class="empty" id="beyond-empty" hidden>
-      <p class="empty-title">最初の作品を準備中です</p>
-      <p class="empty-text">改修を始めた作品は、開発中のままここに並びます。それまでは、原型の WORLDS で遊んでみてください。</p>
-      <a class="empty-link" href="index.html">WORLDS の作品を見る <span aria-hidden="true">&rarr;</span></a>
+      <p class="empty-title">첫 작품을 준비 중입니다</p>
+      <p class="empty-text">개선을 시작한 작품은 개발 중인 상태로 여기에 늘어섭니다. 그때까지는 원형인 WORLDS에서 플레이해 보세요.</p>
+      <a class="empty-link" href="index.html">WORLDS 작품 보기 <span aria-hidden="true">&rarr;</span></a>
     </div>
 
     <noscript>
-      <p class="notice">ギャラリーの表示とゲームのプレイには JavaScript が必要です。</p>
+      <p class="notice">갤러리 표시와 게임 플레이에는 JavaScript가 필요합니다.</p>
     </noscript>
 
-    <p class="note">各作品は PC のブラウザ（Chrome / Edge 推奨）で遊ぶことを想定して作られています。音が出ます。開発中の作品は、更新で内容やセーブデータが変わることがあります。</p>
+    <p class="note">각 작품은 PC 브라우저(Chrome / Edge 권장)에서 플레이하는 것을 전제로 만들어졌습니다. 소리가 납니다.개발 중인 작품은 업데이트로 내용이나 세이브 데이터가 바뀔 수 있습니다.</p>
   </div>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-inner">
     <span class="footer-brand"><img src="assets/favicon.svg" alt="" width="20" height="20"> ONE PROMPT WORLDS</span>
-    <span class="footer-copy">ひとつのプロンプトの、その先へ。</span>
+    <span class="footer-copy">하나의 프롬프트, 그 너머로.</span>
   </div>
 </footer>
 
