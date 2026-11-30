@@ -117,9 +117,9 @@
     const walls = s.b.walls.filter(w => w.id && !w.broken);
     if (kind === 'quiet') {
       BS.ready = false;
-      BS.banner = { text: R.name + '（静か）', sub: '魔物はいない。壁を狙って、何度でも詠唱できる', t: 0 };
+      BS.banner = { text: R.name + '(고요)', sub: '마물은 없다. 벽을 노려 몇 번이든 영창할 수 있다', t: 0 };
     } else {
-      BS.banner = { text: R.name, sub: walls.length ? walls.map(w => G.WALL[w.kind].name + '（' + (w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.need] + 'の行で') + ' ' + w.th + '以上）').join('・') : '魔物 ' + s.b.en.length + '体', t: 0 };
+      BS.banner = { text: R.name, sub: walls.length ? walls.map(w => G.WALL[w.kind].name + ' (' + (w.need === 'any' ? '어떤 문양이든' : V.EL_NAME[w.need] + ' 줄로') + ' ' + w.th + ' 이상)').join(', ') : '마물 ' + s.b.en.length + '체', t: 0 };
     }
     BS.msg = readyMsg();
   }
@@ -127,24 +127,24 @@
     const s = S(), b = s.b;
     if (b.kind === 'quiet') {
       const w = b.walls.find(x => x.id && !x.broken);
-      let m = '魔物のいない部屋。壁に届く行をそろえて「放つ」。何度でもためせる（静かな部屋は魔力+2）。';
+      let m = '마물이 없는 방. 벽에 닿는 줄을 맞춰 "쏘기". 몇 번이든 시험할 수 있다(고요한 방은 마력+2).';
       if (w && w.accum) m += `
-${G.WALL[w.kind].name}：どの紋でも、届いた力が積み重なり、合わせて ${w.th} で崩れる（いま ${w.dmg || 0}）。一撃で届かせれば、いちばん気持ちいい。`;
+${G.WALL[w.kind].name}：어떤 문양이든 닿은 힘이 쌓여 합쳐서 ${w.th}이면 무너진다(현재 ${w.dmg || 0}). 한 방에 닿게 하면 가장 통쾌하다.`;
       else if (w) m += `
-${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.need] + 'の行で'}、一撃 ${w.th} 以上。`;
-      if (s.forge > 0 || s.bag.some(c => c.k !== 'sword')) m += '　「組む」で紋を刻んだり鍛えたりできる。';
+${G.WALL[w.kind].name}：${w.need === 'any' ? '어떤 문양이든' : V.EL_NAME[w.need] + ' 줄로'} 한 방에 ${w.th} 이상.`;
+      if (s.forge > 0 || s.bag.some(c => c.k !== 'sword')) m += '　"짜기"로 문양을 새기거나 단련할 수 있다.';
       return m + wallAdvice(w);
     }
-    if (b.kind === 'practice') return practiceMsg() || '試し詠唱：回して、ずらして、放つ。的は回すたびに元にもどる。「同じ回転で」で、組み替える前と同じ止まり方にできる。';
+    if (b.kind === 'practice') return practiceMsg() || '시험 영창: 돌리고, 밀고, 쏜다. 표적은 돌릴 때마다 원래대로 돌아온다. "같은 회전으로"로 다시 짜기 전과 같은 멈춤으로 할 수 있다.';
     const walls = b.walls.filter(w => w.id && !w.broken);
-    let m = '「回す」で詠唱輪が回る。';
+    let m = '"돌리기"로 영창륜이 돈다.';
     if (walls.length) {
       const w = walls[0];
-      m += `段の奥に${G.WALL[w.kind].name}。${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.need] + 'の行で'}、魔物を貫いて余った力が ${w.th} 以上届けば崩れる。`;
-      if (w.nest) m += '崩すまで、奥から魔物が出てくる。';
+      m += `단 안쪽에 ${G.WALL[w.kind].name}. ${w.need === 'any' ? '어떤 문양이든' : V.EL_NAME[w.need] + ' 줄로'} 마물을 꿰뚫고 남은 힘이 ${w.th} 이상 닿으면 무너진다.`;
+      if (w.nest) m += '무너뜨릴 때까지 안쪽에서 마물이 나온다.';
       m += wallAdvice(w);
     }
-    if (s.bag.length) m += '（持ち物の紋は「詠唱輪を組む」で刻める）';
+    if (s.bag.length) m += '(가진 문양은 "영창륜 짜기"로 새길 수 있다)';
     return m;
   }
   // 壁に届かない組み方のとき、理由を示す
@@ -153,14 +153,14 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     if (!w || w.accum) return '';
     const NM = k => `「${V.EL_NAME[k]}」`;
     if (w.need !== 'any') {
-      if (!s.reels[0].strip.some(c => c.k === w.need || c.k === 'star')) return `\n※1本目のリールに${NM(w.need)}がないので、${NM(w.need)}の行ができない。「詠唱輪を組む」で1本目にも刻もう。`;
+      if (!s.reels[0].strip.some(c => c.k === w.need || c.k === 'star')) return `\n※1번 릴에 ${NM(w.need)}(이)가 없어서 ${NM(w.need)} 줄을 만들 수 없다. "영창륜 짜기"로 1번 릴에도 새기자.`;
       const mx = G.maxLine(s, w.need);
-      if (mx.power < w.th) return `\n※いまの組み方では、${NM(w.need)}の行は最大でも ${mx.power}（${w.th} 要る）。左のリールから順に${NM(w.need)}を刻むか、鍛えると届く。`;
+      if (mx.power < w.th) return `\n※지금의 짜임으로는 ${NM(w.need)} 줄은 최대 ${mx.power}(${w.th} 필요). 왼쪽 릴부터 차례로 ${NM(w.need)}(을)를 새기거나 단련하면 닿는다.`;
       return '';
     }
     let best = 0;
     for (const el of ['sword', 'fire', 'ice', 'bolt', 'light']) best = Math.max(best, G.maxLine(s, el).power);
-    if (best < w.th) return `\n※いまの組み方では、どの紋の行も最大 ${best}（${w.th} 要る）。リールがふえたり、紋を鍛えたりすると届くようになる。`;
+    if (best < w.th) return `\n※지금의 짜임으로는 어떤 문양의 줄도 최대 ${best}(${w.th} 필요). 릴이 늘거나 문양을 단련하면 닿게 된다.`;
     return '';
   }
   function startPractice(fromRoom) {
@@ -176,7 +176,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     syncDM(true); syncWalls();
     App.scene = 'battle';
     App.overlay = null;
-    BS.banner = { text: '試し詠唱', sub: R ? 'この部屋の様子で試す（本番ではない）' : 'わら人形を的に試す', t: 0 };
+    BS.banner = { text: '시험 영창', sub: R ? '이 방의 상태로 시험(실전 아님)' : '짚인형을 표적으로 시험', t: 0 };
     BS.msg = readyMsg();
   }
   function endPractice() {
@@ -266,17 +266,17 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     if (BS.teach) {
       const t = BS.teach, i = t.reel;
       const c = G.winCell(s, i, t.dir < 0 ? -1 : 3);
-      const where = `${i + 1}本目のリールの${t.dir < 0 ? '上' : '下'}にはみ出した「${V.EL_NAME[c.k] || '空き'}」`;
-      if (t.kind === 'tut1') BS.coach = { text: '横の行は、左から読む。同じ紋が2つ以上つづくと呪文になり、その段へ飛ぶ。\nいま中の行は「剣・剣」。' + where + 'を押すと窓に入って「剣×3」になり、力が2から6に伸びる。', reel: i, dir: t.dir };
+      const where = `${i + 1}번 릴의 ${t.dir < 0 ? '위' : '아래'}로 삐져나온 "${V.EL_NAME[c.k] || '빈칸'}"`;
+      if (t.kind === 'tut1') BS.coach = { text: '가로줄은 왼쪽부터 읽는다. 같은 문양이 2개 이상 이어지면 주문이 되어 그 단으로 날아간다.\n지금 가운데 줄은 "검·검". ' + where + '(을)를 누르면 창으로 들어와 "검×3"이 되어 힘이 2에서 6으로 늘어난다.', reel: i, dir: t.dir };
       // 一コマずらすと、どの紋がどの行に入るか
       const R = s.reels[i];
-      const ROWN = ['上', '中', '下'];
-      const into = row => { const k = R.strip[mod(R.pos + t.dir + row, R.strip.length)].k; return `「${V.EL_NAME[k] || '空き'}」が${ROWN[row]}の行に入り`; };
-      const press = `${i + 1}本目のリールの${t.dir < 0 ? '上' : '下'}の札を押すと、リールが一コマ${t.dir < 0 ? '下' : '上'}にずれて`;
+      const ROWN = ['위', '가운데', '아래'];
+      const into = row => { const k = R.strip[mod(R.pos + t.dir + row, R.strip.length)].k; return `"${V.EL_NAME[k] || '빈칸'}"(이)가 ${ROWN[row]} 줄에 들어와`; };
+      const press = `${i + 1}번 릴의 ${t.dir < 0 ? '위' : '아래'} 패를 누르면 릴이 한 칸 ${t.dir < 0 ? '아래' : '위'}로 밀려`;
       const keyRow = (r1, pred) => { const ev = r1 && r1.evs.find(pred); return ev ? ev.line.row : 1; };
-      if (t.kind === 'tut2') BS.coach = { text: press + into(keyRow(t.r1, e => e.hits.some(h => h.kill))) + '、行がそろって魔物に届く。\n（はみ出した札を押すと、その紋が窓に入る。魔力を1使う。毎手番もどる）', reel: i, dir: t.dir };
-      else if (t.kind === 'wall') BS.coach = { text: press + into(keyRow(t.r1, e => e.wall && e.wall.ok)) + '、行がそろう。魔物を貫いて、' + G.WALL[t.wall.kind].name + 'まで届く！', reel: i, dir: t.dir };
-      else if (t.kind === 'new') BS.coach = { text: '刻んだ紋（新）を使える並び。' + press + into(keyRow(t.r1, e => e.line.cells.some(ci => { const RR = s.reels[ci]; const off = ci === i ? t.dir : 0; return RR.strip[mod(RR.pos + off + e.line.row, RR.strip.length)].nw; }))) + '、' + (t.r1.kills ? t.r1.kills + '体倒せる' : '力が伸びる') + '。', reel: i, dir: t.dir };
+      if (t.kind === 'tut2') BS.coach = { text: press + into(keyRow(t.r1, e => e.hits.some(h => h.kill))) + ', 줄이 맞아 마물에게 닿는다.\n(삐져나온 패를 누르면 그 문양이 창으로 들어온다. 마력을 1 쓴다. 매 턴 돌아온다)', reel: i, dir: t.dir };
+      else if (t.kind === 'wall') BS.coach = { text: press + into(keyRow(t.r1, e => e.wall && e.wall.ok)) + ', 줄이 맞는다. 마물을 꿰뚫고 ' + G.WALL[t.wall.kind].name + '에 닿는다!', reel: i, dir: t.dir };
+      else if (t.kind === 'new') BS.coach = { text: '새긴 문양(신)을 쓸 수 있는 배열. ' + press + into(keyRow(t.r1, e => e.line.cells.some(ci => { const RR = s.reels[ci]; const off = ci === i ? t.dir : 0; return RR.strip[mod(RR.pos + off + e.line.row, RR.strip.length)].nw; }))) + ', ' + (t.r1.kills ? t.r1.kills + '체 쓰러뜨릴 수 있다' : '힘이 늘어난다') + '.', reel: i, dir: t.dir };
     }
     if (lines.length) A.play('line', { n: Math.max.apply(null, lines.map(l => l.n)) });
   }
@@ -299,13 +299,13 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       A.play('nudge', { dir: dir });
       BS.predKey = '';
       if (BS.coach && !(BS.coach.reel === i && BS.coach.dir === dir)) BS.coach = null;
-      else if (BS.coach) BS.coach = { text: BS.coach.reel === i ? '見こみが変わった。魔物の上の「倒す」「−数字」、段の奥の壁の札を見て、「放つ」（スペース）。' : '', done: true };
+      else if (BS.coach) BS.coach = { text: BS.coach.reel === i ? '예상이 바뀌었다. 마물 위의 "처치"·"−숫자"와 단 안쪽 벽의 패를 보고 "쏘기"(스페이스).' : '', done: true };
       BS.hint = null;
       const ls = G.lines(s);
       if (ls.length > before || ls.some(l => l.n >= 3)) A.play('line', { n: Math.max(2, Math.max.apply(null, ls.map(l => l.n).concat([2]))) });
     } else {
       A.play('deny');
-      toast('魔力が足りない（ずらしは魔力1につき一コマ。右クリックで全部もどせる）', 2.2);
+      toast('마력이 부족하다(밀기는 마력 1당 한 칸. 오른쪽 클릭으로 전부 되돌릴 수 있다)', 2.2);
     }
   }
   function resetShift() {
@@ -321,19 +321,19 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     BS.hint = { offs: best.offs, res: best.res, t: 0 };
     const cur = b.offs;
     const parts = [];
-    best.offs.forEach((o, i) => { const d = o - cur[i]; if (d) parts.push(`${i + 1}本目を${d < 0 ? '上' : '下'}の札で${Math.abs(d)}回`); });
+    best.offs.forEach((o, i) => { const d = o - cur[i]; if (d) parts.push(`${i + 1}번을 ${d < 0 ? '위' : '아래'} 패로 ${Math.abs(d)}회`); });
     const r = best.res;
-    BS.coach = { text: 'ヒント：' + (parts.length ? parts.join('、') : 'このまま放つのがいちばん') + ' → ' + resText(r) };
+    BS.coach = { text: '힌트: ' + (parts.length ? parts.join(', ') : '이대로 쏘는 게 최선') + ' → ' + resText(r) };
     A.play('chime', { i: 7 });
   }
   function resText(r) {
     const a = [];
-    if (r.kills) a.push(r.kills + '体倒す');
-    else if (r.dmg) a.push('合計 ' + r.dmg + ' の傷');
-    for (const ev of r.evs) if (ev.wall) a.push(ev.wall.ok ? G.WALL[ev.wall.kind].name + 'が崩れる！' : (ev.wall.fits ? G.WALL[ev.wall.kind].name + 'に ' + ev.wall.power + '（' + ev.wall.th + '要る）' : ''));
-    if (r.bossDead) a.push('主を倒す！');
-    if (!r.evs.length) return '行がそろわない';
-    return a.filter(x => x).join('・') || '当たらない';
+    if (r.kills) a.push(r.kills + '체 처치');
+    else if (r.dmg) a.push('합계 ' + r.dmg + ' 피해');
+    for (const ev of r.evs) if (ev.wall) a.push(ev.wall.ok ? G.WALL[ev.wall.kind].name + ' 붕괴!' : (ev.wall.fits ? G.WALL[ev.wall.kind].name + '에 ' + ev.wall.power + '(' + ev.wall.th + ' 필요)' : ''));
+    if (r.bossDead) a.push('우두머리 처치!');
+    if (!r.evs.length) return '줄이 맞지 않는다';
+    return a.filter(x => x).join(', ') || '맞지 않는다';
   }
 
   // ======================================================================
@@ -349,7 +349,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       const best = G.bestShift(s);
       if (best && best.v > G.score(s, cur) + 12) {
         BS.missNote = true;
-        BS.coach = { text: 'このままでも放てるが、ずらすともっと効く並びがある（ヒント：H）。もう一度「放つ」でそのまま詠唱。' };
+        BS.coach = { text: '이대로도 쏠 수 있지만 밀면 더 잘 먹히는 배열이 있다(힌트: H). 한 번 더 "쏘기"를 누르면 그대로 영창.' };
         A.play('deny');
         return;
       }
@@ -379,7 +379,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     let ki = 0, hi = 0;
     BS.lit = [[], [], []];
     if (!res.evs.length) {
-      at(tl, 0.05, () => { A.play('deny'); BS.pops.push({ x: L.PX + 30, y: rowCY(1), text: '行がそろわなかった', col: '#d8c8b0', t: 0 }); });
+      at(tl, 0.05, () => { A.play('deny'); BS.pops.push({ x: L.PX + 30, y: rowCY(1), text: '줄이 맞지 않았다', col: '#d8c8b0', t: 0 }); });
       tl.end = 0.5;
     }
     for (const ev of res.evs) {
@@ -410,14 +410,14 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     }
     if (res.fled && res.fled.length) at(tl, t0 + 0.05, () => {
       for (const id of res.fled) { const d = BS.dm[id]; if (d) d.flee = 1; }
-      BS.big = { text: '主が倒れた！', sub: '取り巻きの魔物が逃げていく', t: 0, col: '#ffe9b0' };
+      BS.big = { text: '우두머리 쓰러짐!', sub: '수하 마물이 도망친다', t: 0, col: '#ffe9b0' };
       A.play('big'); BS.flash = 0.6;
     });
     const total = res.kills;
     at(tl, t0 + 0.1, () => {
       if (!res.walls.length && !(res.fled && res.fled.length)) {
-        if (total >= 6) { BS.big = { text: `ごっそり ${total}体！`, sub: '一手で ' + res.dmg, t: 0, col: '#ffe27a' }; A.play('big'); BS.flash = 0.5; }
-        else if (total >= 4) { BS.big = { text: `${total}体まとめて！`, sub: '', t: 0, col: '#ffe9b0', small: true }; A.play('big'); }
+        if (total >= 6) { BS.big = { text: `우르르 ${total}체!`, sub: '한 턴에 ' + res.dmg, t: 0, col: '#ffe27a' }; A.play('big'); BS.flash = 0.5; }
+        else if (total >= 4) { BS.big = { text: `${total}체 한꺼번에!`, sub: '', t: 0, col: '#ffe9b0', small: true }; A.play('big'); }
       }
     });
     tl.end = Math.max(tl.end, t0 + (res.walls.length ? 1.4 : (total >= 4 ? 0.55 : 0.15)));
@@ -433,9 +433,9 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       d.flash = 0.16;
       if (h.kill) d.dying = 1;
     }
-    BS.pops.push({ x: x, y: y - 20, text: h.dmg ? '−' + h.dmg : 'はじかれた', col: h.kill ? '#fff' : '#ffd6c0', t: 0, big: h.dmg >= 20 });
-    if (h.m > 1) BS.pops.push({ x: x + 26, y: y - 44, text: '弱点！', col: col, t: -0.05, small: true });
-    else if (h.m < 1) BS.pops.push({ x: x + 26, y: y - 44, text: '半分', col: '#c8c0b8', t: -0.05, small: true });
+    BS.pops.push({ x: x, y: y - 20, text: h.dmg ? '−' + h.dmg : '튕겨 나감', col: h.kill ? '#fff' : '#ffd6c0', t: 0, big: h.dmg >= 20 });
+    if (h.m > 1) BS.pops.push({ x: x + 26, y: y - 44, text: '약점!', col: col, t: -0.05, small: true });
+    else if (h.m < 1) BS.pops.push({ x: x + 26, y: y - 44, text: '절반', col: '#c8c0b8', t: -0.05, small: true });
     if (h.kill) {
       A.play('kill', { i: idx });
       for (let i = 0; i < 9; i++) BS.fx.push({ k: 'spark', col: col, x: x, y: y, vx: (Math.random() - 0.5) * 280, vy: -Math.random() * 240, t: 0, d: 0.5 + Math.random() * 0.3 });
@@ -455,11 +455,11 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       for (let i = 0; i < 26; i++) BS.fx.push({ k: 'rock', x: x + (Math.random() - 0.5) * 100, y: y + (Math.random() - 0.5) * 80, vx: -Math.random() * 260 + 40, vy: -Math.random() * 200, t: 0, d: 0.9 + Math.random() * 0.5, col: V.BG[D.BATTLES[S().b.bid] ? D.BATTLES[S().b.bid].bg : 'mine'].ledge });
       BS.fx.push({ k: 'rays', x: x, y: y, t: 0, d: 1.6 });
       const name = G.WALL[w.kind].name;
-      const verb = { thorn: 'が燃え落ちた！', lake: 'が凍りついた！', gear: 'が動き出した！', seal: 'がとけた！', crack: 'が崩れた！', final: 'が崩れた！' }[w.kind] || 'が崩れた！';
-      BS.big = { text: name + verb, sub: '奥に、新しい道が見えた', t: 0, col: '#ffe9b0', wall: true };
+      const verb = { thorn: ' 불타 무너짐!', lake: ' 얼어붙음!', gear: ' 움직이기 시작!', seal: ' 풀림!', crack: ' 붕괴!', final: ' 붕괴!' }[w.kind] || ' 붕괴!';
+      BS.big = { text: name + verb, sub: '안쪽에 새 길이 보인다', t: 0, col: '#ffe9b0', wall: true };
       if (w.kind === 'final') {
         // 最後の壁：空白の向こうの光
-        BS.big = { text: '最後の壁が崩れた！', sub: '空白の向こうから、光があふれてくる', t: 0, col: '#fff2c0', wall: true, final: true };
+        BS.big = { text: '마지막 벽이 무너졌다!', sub: '공백 너머에서 빛이 쏟아져 나온다', t: 0, col: '#fff2c0', wall: true, final: true };
         BS.whiteout = 0.01;
         setTimeout(() => A.play('reveal'), 500);
         setTimeout(() => A.play('big'), 1100);
@@ -472,13 +472,13 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     } else if (w.fits) {
       v.shake = 0.4;
       A.play('clang');
-      BS.pops.push({ x: x - 20, y: y - 50, text: w.kind === 'final' ? `ひびが広がった　あと ${w.th - (w.acc || 0) - w.power}` : `${w.power}　あと ${w.th - w.power}`, col: '#ffe0a0', t: 0 });
+      BS.pops.push({ x: x - 20, y: y - 50, text: w.kind === 'final' ? `금이 퍼졌다　앞으로 ${w.th - (w.acc || 0) - w.power}` : `${w.power}　앞으로 ${w.th - w.power}`, col: '#ffe0a0', t: 0 });
       BS.fx.push({ k: 'dust', x: x - 30, y: y, t: 0, d: 0.6, col: V.EL_COL[ev.line.el] });
     } else {
       v.shake = 0.25;
       A.play('block');
       const need = G.WALL[w.kind].need;
-      BS.pops.push({ x: x - 20, y: y - 50, text: `はじかれた（${V.EL_NAME[need]}が要る）`, col: '#d8d0c8', t: 0 });
+      BS.pops.push({ x: x - 20, y: y - 50, text: `튕겨 나감(${V.EL_NAME[need]} 필요)`, col: '#d8d0c8', t: 0 });
     }
   }
   function afterCast(res) {
@@ -522,14 +522,14 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
   function practiceMsg() {
     const c = BS && BS.cmp;
     if (!c || !c.last) return '';
-    const sum = x => `倒した ${x.kills}体・傷の合計 ${x.dmg}${x.walls ? '・壁が崩れた' : ''}`;
-    let m = '今回：' + sum(c.last);
+    const sum = x => `처치 ${x.kills}체, 피해 합계 ${x.dmg}${x.walls ? ', 벽 붕괴' : ''}`;
+    let m = '이번: ' + sum(c.last);
     if (c.prev && c.prev.spin.join() === c.last.spin.join()) {
       const changed = c.prev.reels !== c.last.reels;
-      m = `同じ止まり方で比べると：${changed ? '組み替え前' : '前回'}　${sum(c.prev)}\n　　　　　　　　　　→ ${changed ? '組み替え後' : '今回'}　${sum(c.last)}`;
+      m = `같은 멈춤으로 비교하면: ${changed ? '다시 짜기 전' : '지난번'}　${sum(c.prev)}\n　　　　　　　　　　→ ${changed ? '다시 짠 뒤' : '이번'}　${sum(c.last)}`;
       if (changed) {
         const a = c.prev.kills * 100 + c.prev.dmg + c.prev.walls * 1000, z = c.last.kills * 100 + c.last.dmg + c.last.walls * 1000;
-        m += z > a ? '　強くなった！' : (z < a ? '　前のほうが強かった' : '　変わらない（変えたマスが窓に入っていないかも）');
+        m += z > a ? '　강해졌다!' : (z < a ? '　이전이 더 강했다' : '　변함없음(바꾼 칸이 창에 들어오지 않았을 수도)');
       }
     }
     return m;
@@ -555,11 +555,11 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
           at(tl, tt + 0.14, () => ouch(e.dmg, e.big));
         }
       } else if (e.k === 'thaw') { if (d) d.frz = 0; }
-      else if (e.k === 'rest') { if (d) BS.pops.push({ x: d.x, y: d.y - 86, text: 'ひと休み', col: '#c8c0b0', t: 0, small: true }); }
+      else if (e.k === 'rest') { if (d) BS.pops.push({ x: d.x, y: d.y - 86, text: '한숨 돌리기', col: '#c8c0b0', t: 0, small: true }); }
     }
     at(tl, 0.04, () => A.play('step'));
     const sp = ev.filter(e => e.k === 'spawn');
-    if (sp.length) at(tl, 0.3 + hits * 0.16, () => { A.play('spawn'); if (sp.some(e => e.nest)) BS.pops.push({ x: L.WX + 40, y: L.Y - 8, text: '奥から魔物が出てきた', col: '#ffb0a0', t: 0, small: true }); });
+    if (sp.length) at(tl, 0.3 + hits * 0.16, () => { A.play('spawn'); if (sp.some(e => e.nest)) BS.pops.push({ x: L.WX + 40, y: L.Y - 8, text: '안쪽에서 마물이 나왔다', col: '#ffb0a0', t: 0, small: true }); });
     tl.end = 0.32 + hits * 0.12;
     tl.done = () => {
       syncDM();
@@ -641,7 +641,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       M.tgt = clamp((Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2 - 330, 0, D.MAP_H - H);
       fresh.forEach((id, i) => { M.anim[id] = { k: 'sketch', t: -0.5 - i * 0.25 }; App.seenK.add(id); });
       setTimeout(() => A.play('sketch'), 400);
-      M.shell = { text: fresh.some(id => G.room(id).hidden) ? '壁の向こうに、地図にない部屋だ！ 描きこんでおけよ。' : '道がひらけたな。', t: 0 };
+      M.shell = { text: fresh.some(id => G.room(id).hidden) ? '벽 너머에 지도에 없는 방이다! 그려 넣어 두거라.' : '길이 열렸구나.', t: 0 };
     } else M.tgt = clamp(G.room(s.at).y - 330, 0, D.MAP_H - H);
     A.music('map' + stOf(s.at));
   }
@@ -683,10 +683,10 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       const o = G.other(e, id);
       if (e.gate && !G.edgeOpen(s, e) && G.visited(s, o)) {
         const wd = Object.values(D.BATTLES).map(b => (b.walls || []).find(w => w && w.id === e.gate)).find(x => x);
-        if (wd) return `${G.WALL[wd.kind].name}にさえぎられて行けない（${G.room(o).name}の戦場の奥。${wd.kind === 'crack' || wd.kind === 'final' ? 'どの紋でも' : V.EL_NAME[G.WALL[wd.kind].need] + 'の行で'} ${wd.th} 以上）`;
+        if (wd) return `${G.WALL[wd.kind].name}에 막혀 갈 수 없다(${G.room(o).name}의 전장 안쪽. ${wd.kind === 'crack' || wd.kind === 'final' ? '어떤 문양이든' : V.EL_NAME[G.WALL[wd.kind].need] + ' 줄로'} ${wd.th} 이상)`;
       }
     }
-    return 'まだそこへの道が見つかっていない';
+    return '아직 그곳으로 가는 길을 찾지 못했다';
   }
   function roomAction(id) {
     const s = S();
@@ -733,7 +733,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     App.overlay = null;
     const runes = got.some(it => it.rune) || got.some(it => it.reel);
     if (runes) openEditor({ after: got });
-    else if (got.some(it => it.forge)) toast('鍛え石を手に入れた。「詠唱輪を組む」で紋を鍛えられる', 3);
+    else if (got.some(it => it.forge)) toast('단련석을 얻었다. "영창륜 짜기"에서 문양을 단련할 수 있다', 3);
   }
 
   // ======================================================================
@@ -746,7 +746,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     if (opt && opt.after && opt.after.some(it => it.rune)) {
       const k = opt.after.find(it => it.rune).rune;
       const has0 = s.reels[0].strip.some(c => c.k === k || c.k === 'star');
-      App.overlay.msg = has0 ? `「${V.EL_NAME[k]}」をリールに刻もう。` : `「${V.EL_NAME[k]}」の行を作るには、1本目のリールにも「${V.EL_NAME[k]}」が要る（行は左から読む）。空きのマスに置こう。`;
+      App.overlay.msg = has0 ? `"${V.EL_NAME[k]}"(을)를 릴에 새기자.` : `"${V.EL_NAME[k]}" 줄을 만들려면 1번 릴에도 "${V.EL_NAME[k]}"(이)가 필요하다(줄은 왼쪽부터 읽는다). 빈칸에 놓자.`;
     }
   }
   function closeEditor() {
@@ -761,8 +761,8 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     const s = S(), o = App.overlay;
     const c = s.reels[ri].strip[ci];
     if (o.forge) {
-      if (G.forgeUp(s, c)) { A.play('forge'); o.msg = `「${V.EL_NAME[c.k]}」を鍛えた（Lv${c.lv}）。行の力は、そろった紋の Lv の合計で決まる。`; if (!s.forge) o.forge = false; }
-      else { A.play('deny'); o.msg = s.forge ? 'このマスは鍛えられない（空き・星・Lv3 は不可）' : '鍛え石がない'; }
+      if (G.forgeUp(s, c)) { A.play('forge'); o.msg = `"${V.EL_NAME[c.k]}" 단련 완료(Lv${c.lv}). 줄의 힘은 맞춘 문양의 Lv 합계로 정해진다.`; if (!s.forge) o.forge = false; }
+      else { A.play('deny'); o.msg = s.forge ? '이 칸은 단련할 수 없다(빈칸·별·Lv3 불가)' : '단련석이 없다'; }
       return;
     }
     if (o.held && o.held.from === 'bag') {
@@ -770,8 +770,8 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       G.place(s, o.held.i, ri, ci);
       A.play('place');
       o.held = null;
-      o.msg = `${ri + 1}本目のリールに「${V.EL_NAME[k]}」を刻んだ。`;
-      if (ri > 0 && !s.reels[0].strip.some(x => x.k === k || x.k === 'star')) o.msg += `　※1本目にも「${V.EL_NAME[k]}」がないと、この紋の行はできない。`;
+      o.msg = `${ri + 1}번 릴에 "${V.EL_NAME[k]}"(을)를 새겼다.`;
+      if (ri > 0 && !s.reels[0].strip.some(x => x.k === k || x.k === 'star')) o.msg += `　※1번에도 "${V.EL_NAME[k]}"(이)가 없으면 이 문양의 줄은 만들어지지 않는다.`;
       return;
     }
     if (o.held && o.held.from === 'reel') {
@@ -779,13 +779,13 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       G.swap(s, o.held.ri, o.held.ci, ri, ci);
       A.play('place');
       o.held = null;
-      o.msg = '入れかえた。';
+      o.msg = '교체했다.';
       return;
     }
-    if (c.k === 'gap') { o.msg = '空きのマス。持ち物の紋を押してから、ここを押すと刻める。'; return; }
+    if (c.k === 'gap') { o.msg = '빈칸. 가진 문양을 누른 뒤 여기를 누르면 새길 수 있다.'; return; }
     o.held = { from: 'reel', ri: ri, ci: ci };
     A.play('click');
-    o.msg = `「${V.EL_NAME[c.k]}」を持ち上げた。ほかのマスを押すと入れかわる。持ち物の欄を押すと外せる。`;
+    o.msg = `"${V.EL_NAME[c.k]}"(을)를 들어 올렸다. 다른 칸을 누르면 교체된다. 가진 것 칸을 누르면 뺄 수 있다.`;
   }
 
   // ======================================================================
@@ -875,7 +875,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
   }
   function sysButtons(y) {
     y = y || 10;
-    btn({ x: W - 150, y: y, w: 40, h: 34, label: '？', kind: 'ghost', size: 17, key: 'help', on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; A.play('page'); } });
+    btn({ x: W - 150, y: y, w: 40, h: 34, label: '?', kind: 'ghost', size: 17, key: 'help', on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; A.play('page'); } });
     btn({ x: W - 104, y: y, w: 40, h: 34, label: cfg.mute ? '♪×' : '♪', kind: 'ghost', size: 16, key: 'mute', on: toggleMute });
     btn({ x: W - 58, y: y, w: 46, h: 34, label: '≡', kind: 'ghost', size: 20, key: 'menu', on: () => { App.overlay = { kind: 'menu', t: 0 }; A.play('click'); } });
   }
@@ -910,15 +910,15 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     ctx.beginPath(); ctx.moveTo(628, 280); ctx.lineTo(628, 450); ctx.moveTo(652, 280); ctx.lineTo(652, 450); ctx.stroke();
     for (let y = 294; y < 450; y += 18) { ctx.beginPath(); ctx.moveTo(628, y); ctx.lineTo(652, y); ctx.stroke(); }
     V.mio(ctx, 596, 281, t, { s: 1.1 });
-    V.text(ctx, 'がらり、迷宮ひらき', W / 2, 108, { align: 'center', size: 66, weight: 800, serif: true, color: '#ffe9b8', stroke: '#2a1a0a', sw: 8 });
-    V.text(ctx, '― 詠唱輪と地図の空白 ―', W / 2, 168, { align: 'center', size: 24, weight: 600, serif: true, color: '#e8d6b0', stroke: '#1a1008', sw: 5 });
+    V.text(ctx, '와르르, 미궁 열기', W / 2, 108, { align: 'center', size: 66, weight: 800, serif: true, color: '#ffe9b8', stroke: '#2a1a0a', sw: 8 });
+    V.text(ctx, '― 영창륜과 지도의 공백 ―', W / 2, 168, { align: 'center', size: 24, weight: 600, serif: true, color: '#e8d6b0', stroke: '#1a1008', sw: 5 });
     const has = !!load(SAVE);
     const bx = W / 2 - 130;
-    btn({ x: bx, y: 470, w: 260, h: 56, label: 'はじめから', kind: 'main', size: 22, key: 'new', on: () => { A.init(); confirmNew(); } });
-    btn({ x: bx, y: 538, w: 260, h: 48, label: 'つづきから', disabled: !has, key: 'cont', on: () => { A.init(); continueGame(); } });
-    btn({ x: bx, y: 598, w: 260, h: 42, label: 'あそびかた', kind: 'ghost', key: 'help', on: () => { A.init(); App.overlay = { kind: 'help', page: 0, t: 0 }; } });
-    if (rec.cleared) V.text(ctx, '★ 底まで描いた', bx + 130, 660, { align: 'center', size: 15, color: '#ffe27a' });
-    V.text(ctx, 'マウスで遊べる（キーボードも使える）・音が出ます（M で消音）', W / 2, 700, { align: 'center', size: 14, color: 'rgba(232,214,176,.7)' });
+    btn({ x: bx, y: 470, w: 260, h: 56, label: '처음부터', kind: 'main', size: 22, key: 'new', on: () => { A.init(); confirmNew(); } });
+    btn({ x: bx, y: 538, w: 260, h: 48, label: '이어하기', disabled: !has, key: 'cont', on: () => { A.init(); continueGame(); } });
+    btn({ x: bx, y: 598, w: 260, h: 42, label: '게임 방법', kind: 'ghost', key: 'help', on: () => { A.init(); App.overlay = { kind: 'help', page: 0, t: 0 }; } });
+    if (rec.cleared) V.text(ctx, '★ 바닥까지 그렸다', bx + 130, 660, { align: 'center', size: 15, color: '#ffe27a' });
+    V.text(ctx, '마우스로 즐길 수 있습니다(키보드도 가능) · 소리가 납니다(M으로 음소거)', W / 2, 700, { align: 'center', size: 14, color: 'rgba(232,214,176,.7)' });
     sysButtons();
   }
   // ---------- 物語 ----------
@@ -936,7 +936,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       ctx.strokeStyle = 'rgba(90,70,50,.6)'; ctx.lineWidth = 1.5;
       for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.ellipse(-200 + (i % 3) * 200 + V.hash(i) * 40, -110 + Math.floor(i / 3) * 80, 50, 20, 0, 0, 7); ctx.stroke(); }
       ctx.setLineDash([6, 5]); ctx.beginPath(); ctx.rect(-120, 92, 240, 34); ctx.stroke(); ctx.setLineDash([]);
-      V.text(ctx, '？', 0, 108, { align: 'center', size: 22, serif: true, color: 'rgba(90,70,50,.7)' });
+      V.text(ctx, '?', 0, 108, { align: 'center', size: 22, serif: true, color: 'rgba(90,70,50,.7)' });
       ctx.restore();
       V.oldman(ctx, 300, 520, t, 1.6);
       V.mio(ctx, 980, 520, t, { s: 1.6, flip: true });
@@ -945,7 +945,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     if (ln.who) V.text(ctx, ln.who, 170, 576, { size: 18, weight: 700, color: '#ffd98a', serif: true });
     const k = Math.min(ln.text.length, Math.floor(st.t * 40));
     V.para(ctx, ln.text.slice(0, k), 170, ln.who ? 600 : 584, 940, { size: 21, color: '#f6ead2', serif: true, lh: 34 });
-    V.text(ctx, 'クリック／スペースで次へ　（Esc でとばす）', 1120, 684, { align: 'right', size: 13, color: 'rgba(255,236,200,.5)' });
+    V.text(ctx, '클릭/스페이스로 다음　(Esc로 건너뛰기)', 1120, 684, { align: 'right', size: 13, color: 'rgba(255,236,200,.5)' });
     btn({ x: 0, y: 0, w: W, h: H, invisible: true, key: 'story', on: storyNext });
   }
   function drawSky(t) {
@@ -981,7 +981,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     }
     // 地上
     ctx.fillStyle = 'rgba(90,110,60,.35)'; ctx.fillRect(0, 0, MAPW, 60);
-    V.text(ctx, '地上（師匠の家）', 452, 30, { align: 'center', size: 14, serif: true, color: 'rgba(70,60,40,.7)' });
+    V.text(ctx, '지상(스승의 집)', 452, 30, { align: 'center', size: 14, serif: true, color: 'rgba(70,60,40,.7)' });
     ctx.strokeStyle = 'rgba(90,70,40,.6)'; ctx.lineWidth = 2; ctx.setLineDash([4, 4]);
     ctx.beginPath(); ctx.moveTo(440, 60); ctx.lineTo(440, 112); ctx.stroke(); ctx.setLineDash([]);
     // 空白
@@ -1018,7 +1018,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
           ctx.fillStyle = '#f0b030';
           ctx.beginPath(); for (let q = 0; q < 8; q++) { const aa = q * Math.PI / 4, rad = q % 2 ? 2 : 6; ctx.lineTo(sx + Math.cos(aa) * rad, sy + Math.sin(aa) * rad); } ctx.closePath(); ctx.fill();
         }
-        V.text(ctx, '新しく見えた！', r.x, r.y - r.ry - 22, { align: 'center', size: 17, weight: 800, serif: true, color: '#8a4a10', stroke: 'rgba(250,240,210,.9)', sw: 4 });
+        V.text(ctx, '새로 보였다!', r.x, r.y - r.ry - 22, { align: 'center', size: 17, weight: 800, serif: true, color: '#8a4a10', stroke: 'rgba(250,240,210,.9)', sw: 4 });
         ctx.restore();
       }
     }
@@ -1038,7 +1038,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     // 上の帯
     const st = D.STRATA[stOf(s.at) - 1];
     ctx.fillStyle = 'rgba(240,226,196,.0)';
-    V.text(ctx, '部屋を押すと歩く・ホイールやドラッグで地図を上下に動かせる', 14, H - 16, { size: 13, color: 'rgba(80,60,40,.75)' });
+    V.text(ctx, '방을 누르면 걸어간다 · 휠이나 드래그로 지도를 위아래로 움직일 수 있다', 14, H - 16, { size: 13, color: 'rgba(80,60,40,.75)' });
     drawMapPanel(st);
     // 部屋の説明
     const hv = App.overlay ? null : roomAt(App.mx, App.my);
@@ -1048,26 +1048,26 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       tip(r.x - r.rx, r.y - r.ry - M.cam, r.rx * 2, r.ry * 2, roomTitle(hv), roomDesc(hv));
     }
   }
-  function roomTitle(id) { const s = S(); return G.visited(s, id) || G.room(id).pre ? G.room(id).name : '？（まだ見ていない部屋）'; }
+  function roomTitle(id) { const s = S(); return G.visited(s, id) || G.room(id).pre ? G.room(id).name : '?(아직 보지 못한 방)'; }
   function roomDesc(id) {
     const s = S(), R = G.room(id), st = G.rs(s, id);
     const a = [];
     if (!G.visited(s, id)) {
-      if (R.note && R.pre) a.push('師匠のメモ：「' + R.note + '」');
-      if (R.lookText) a.push('気配：' + R.lookText);
-      if (R.battle) a.push('魔物の気配がする');
-      if (R.items && !R.pre) a.push('何かありそうだ');
+      if (R.note && R.pre) a.push('스승의 메모: "' + R.note + '"');
+      if (R.lookText) a.push('기척: ' + R.lookText);
+      if (R.battle) a.push('마물의 기척이 느껴진다');
+      if (R.items && !R.pre) a.push('뭔가 있을 것 같다');
     } else {
-      if (R.battle && !st.c) a.push('魔物がいる。押すと戦いに挑む');
-      if (R.battle && st.c) a.push('魔物は追いはらった');
-      if (R.items && !st.t) a.push('まだ調べていない宝がある');
+      if (R.battle && !st.c) a.push('마물이 있다. 누르면 전투에 도전');
+      if (R.battle && st.c) a.push('마물은 쫓아냈다');
+      if (R.items && !st.t) a.push('아직 살피지 않은 보물이 있다');
       const ws = G.roomWalls(s, id);
-      for (const w of ws) a.push(`崩していない壁：${G.WALL[w.kind].name}（${w.kind === 'crack' || w.kind === 'final' ? 'どの紋でも' : V.EL_NAME[G.WALL[w.kind].need] + 'の行で'} ${w.th} 以上）`);
-      if (ws.length && st.c) a.push('いまいる部屋なら、押すと静かに壁を狙える');
+      for (const w of ws) a.push(`무너뜨리지 않은 벽: ${G.WALL[w.kind].name}(${w.kind === 'crack' || w.kind === 'final' ? '어떤 문양이든' : V.EL_NAME[G.WALL[w.kind].need] + ' 줄로'} ${w.th} 이상)`);
+      if (ws.length && st.c) a.push('지금 있는 방이라면 누르면 조용히 벽을 노릴 수 있다');
     }
     const p = findPath(s.at, id);
-    if (!p && id !== s.at) a.push('（いまは行けない）');
-    return a.join('\n') || '何もない部屋';
+    if (!p && id !== s.at) a.push('(지금은 갈 수 없다)');
+    return a.join('\n') || '아무것도 없는 방';
   }
   function drawBlank(t) {
     const s = S();
@@ -1076,8 +1076,8 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     ctx.save();
     ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(90,70,50,.45)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.ellipse(r.x, r.y, r.rx, r.ry, 0, 0, 7); ctx.stroke(); ctx.setLineDash([]);
-    V.text(ctx, '空 白', r.x, r.y - 6, { align: 'center', size: 34, serif: true, weight: 700, color: 'rgba(90,70,50,.35)' });
-    V.text(ctx, '師匠のメモ：「底は、見たやつが描け」', r.x, r.y + 34, { align: 'center', size: 14, serif: true, color: 'rgba(90,70,50,.6)' });
+    V.text(ctx, '공 백', r.x, r.y - 6, { align: 'center', size: 34, serif: true, weight: 700, color: 'rgba(90,70,50,.35)' });
+    V.text(ctx, '스승의 메모: "바닥은 본 놈이 그려라"', r.x, r.y + 34, { align: 'center', size: 14, serif: true, color: 'rgba(90,70,50,.6)' });
     ctx.restore();
   }
   function edgePts(e) {
@@ -1182,7 +1182,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       if (G.roomDone(s, id) && (r.battle || r.items)) icons.push('done');
       icons.forEach((ic, i) => V.roomIcon(ctx, ic, r.x + (i - (icons.length - 1) / 2) * 30, r.y + r.ry * 0.36, t));
       if (G.roomWalls(s, id).length && st.c) {
-        V.text(ctx, '壁が残っている', r.x, r.y + r.ry + 12, { align: 'center', size: 12, color: 'rgba(120,60,30,.85)' });
+        V.text(ctx, '벽이 남아 있다', r.x, r.y + r.ry + 12, { align: 'center', size: 12, color: 'rgba(120,60,30,.85)' });
       }
     } else if (r.pre) {
       ctx.globalAlpha = k;
@@ -1217,41 +1217,41 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     let nv = 0, nh = 0, nhv = 0;
     const ids = Object.keys(D.ROOMS);
     for (const id of ids) { if (G.visited(s, id)) nv++; if (D.ROOMS[id].hidden) { nh++; if (G.visited(s, id)) nhv++; } }
-    V.text(ctx, `描いた部屋 ${nv} / ${ids.length}　　隠し部屋 ${nhv} / ${nh}`, X + 22, 102, { size: 14, color: '#d8c8a8' });
+    V.text(ctx, `그린 방 ${nv} / ${ids.length}　　숨은 방 ${nhv} / ${nh}`, X + 22, 102, { size: 14, color: '#d8c8a8' });
     // 伝声貝
     V.panel(ctx, X + 14, 120, PW - 28, 120, { r: 10 });
     V.shell(ctx, X + 40, 146, 14);
-    V.text(ctx, '師匠（伝声貝）', X + 62, 146, { size: 13, weight: 700, color: '#6a4a2a' });
+    V.text(ctx, '스승(전성 소라)', X + 62, 146, { size: 13, weight: 700, color: '#6a4a2a' });
     if (M.shell) {
       const k = Math.min(M.shell.text.length, Math.floor(M.shell.t * 36));
       V.para(ctx, M.shell.text.slice(0, k), X + 30, 164, PW - 60, { size: 15, color: '#3a2a18', serif: true, lh: 22 });
     } else V.text(ctx, '……', X + 30, 176, { size: 15, color: '#8a7a60' });
     // いる部屋
     const R = G.room(s.at), rs = G.rs(s, s.at);
-    V.text(ctx, 'いる部屋：' + R.name, X + 22, 266, { size: 16, weight: 700, color: '#f0e0c0' });
+    V.text(ctx, '있는 방: ' + R.name, X + 22, 266, { size: 16, weight: 700, color: '#f0e0c0' });
     const ws = G.roomWalls(s, s.at);
     let by = 286;
     if (ws.length && rs.c) {
       const w = ws[0];
-      V.text(ctx, `${G.WALL[w.kind].name}が残っている（${w.kind === 'crack' || w.kind === 'final' ? 'どの紋でも' : V.EL_NAME[G.WALL[w.kind].need] + 'の行で'} ${w.th} 以上）`, X + 22, by + 8, { size: 13, color: '#e8c890' });
-      btn({ x: X + 22, y: by + 22, w: PW - 44, h: 38, label: '壁を狙って詠唱する', kind: 'blue', size: 16, key: 'quiet', on: () => startBattle(s.at, 'quiet') });
+      V.text(ctx, `${G.WALL[w.kind].name} 남아 있음(${w.kind === 'crack' || w.kind === 'final' ? '어떤 문양이든' : V.EL_NAME[G.WALL[w.kind].need] + ' 줄로'} ${w.th} 이상)`, X + 22, by + 8, { size: 13, color: '#e8c890' });
+      btn({ x: X + 22, y: by + 22, w: PW - 44, h: 38, label: '벽을 노려 영창하기', kind: 'blue', size: 16, key: 'quiet', on: () => startBattle(s.at, 'quiet') });
       by += 68;
     }
     // 詠唱輪
     const top = by + 10;
-    V.text(ctx, '詠唱輪', X + 22, top + 8, { size: 15, weight: 700, color: '#ffe2a8' });
-    V.text(ctx, `魔力 ${s.mpMax}・心 ${s.hpMax}・鍛え石 ${s.forge}`, X + PW - 22, top + 8, { align: 'right', size: 13, color: '#d8c8a8' });
+    V.text(ctx, '영창륜', X + 22, top + 8, { size: 15, weight: 700, color: '#ffe2a8' });
+    V.text(ctx, `마력 ${s.mpMax} · 심장 ${s.hpMax} · 단련석 ${s.forge}`, X + PW - 22, top + 8, { align: 'right', size: 13, color: '#d8c8a8' });
     const n = s.reels.length, cw = 36, ch = 25;
     const gx = X + (PW - n * (cw + 6)) / 2;
     s.reels.forEach((R2, i) => {
       R2.strip.forEach((c, j) => V.rune(ctx, c, gx + i * (cw + 6), top + 22 + j * (ch + 1), cw, ch, t, { label: false, name: false, newMark: false }));
     });
-    tip(gx, top + 22, n * (cw + 6), 8 * (ch + 1), '詠唱輪', 'リールの紋の並び（上から下へ、くるりと一周）。戦いでは、このうち3つずつが窓に出る。');
+    tip(gx, top + 22, n * (cw + 6), 8 * (ch + 1), '영창륜', '릴의 문양 배열(위에서 아래로 한 바퀴). 전투에서는 이 중 3개씩 창에 나온다.');
     const bagN = s.bag.length;
     const newIn = s.bag.some(c => c.nw);
-    btn({ x: X + 22, y: 610, w: PW - 44, h: 46, label: '詠唱輪を組む', sub: bagN ? `持ち物の紋 ${bagN}` : '', kind: newIn ? 'main' : undefined, glow: newIn, size: 18, key: 'editor', on: () => openEditor() });
-    btn({ x: X + 22, y: 664, w: (PW - 52) / 2, h: 36, label: 'あそびかた', kind: 'ghost', size: 14, key: 'help', on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; } });
-    btn({ x: X + 30 + (PW - 52) / 2, y: 664, w: (PW - 52) / 2, h: 36, label: 'メニュー', kind: 'ghost', size: 14, key: 'menu', on: () => { App.overlay = { kind: 'menu', t: 0 }; } });
+    btn({ x: X + 22, y: 610, w: PW - 44, h: 46, label: '영창륜 짜기', sub: bagN ? `가진 문양 ${bagN}` : '', kind: newIn ? 'main' : undefined, glow: newIn, size: 18, key: 'editor', on: () => openEditor() });
+    btn({ x: X + 22, y: 664, w: (PW - 52) / 2, h: 36, label: '게임 방법', kind: 'ghost', size: 14, key: 'help', on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; } });
+    btn({ x: X + 30 + (PW - 52) / 2, y: 664, w: (PW - 52) / 2, h: 36, label: '메뉴', kind: 'ghost', size: 14, key: 'menu', on: () => { App.overlay = { kind: 'menu', t: 0 }; } });
     btn({ x: W - 96, y: 14, w: 40, h: 32, label: cfg.mute ? '♪×' : '♪', kind: 'ghost', size: 15, key: 'mute', on: toggleMute });
     btn({ x: W - 50, y: 14, w: 40, h: 32, label: '≡', kind: 'ghost', size: 18, key: 'menu2', on: () => { App.overlay = { kind: 'menu', t: 0 }; } });
     // 地図の部屋のボタン（押せる場所）
@@ -1306,21 +1306,21 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     g.addColorStop(0, 'rgba(10,8,6,.85)'); g.addColorStop(1, 'rgba(10,8,6,.4)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, 56);
     const R = G.room(b.room);
-    const title = b.kind === 'practice' ? '試し詠唱' : (R ? R.name : '');
+    const title = b.kind === 'practice' ? '시험 영창' : (R ? R.name : '');
     V.text(ctx, title, 24, 28, { size: 22, weight: 800, serif: true, color: '#ffe2a8' });
-    if (b.kind === 'battle') V.text(ctx, `${b.turn}手番`, 24 + ctx.measureText(title).width + 22, 30, { size: 15, color: '#d8c8a8' });
+    if (b.kind === 'battle') V.text(ctx, `${b.turn}턴`, 24 + ctx.measureText(title).width + 22, 30, { size: 15, color: '#d8c8a8' });
     // 心と魔力
     if (b.kind === 'battle') {
       for (let i = 0; i < s.hpMax; i++) V.heart(ctx, 360 + i * 26, 28, 9, i < b.hp);
     }
     const mx = 360 + (b.kind === 'battle' ? s.hpMax * 26 + 30 : 0);
-    V.text(ctx, '魔力', mx, 28, { size: 14, color: '#bcd8ff' });
+    V.text(ctx, '마력', mx, 28, { size: 14, color: '#bcd8ff' });
     const mpAll = G.mpOf(s);
     for (let i = 0; i < mpAll; i++) V.orb(ctx, mx + 44 + i * 22, 28, 8, i < b.mp, App.t);
-    if (b.mpBonus) V.text(ctx, '静かな部屋 +' + b.mpBonus, mx + 52 + mpAll * 22, 28, { size: 12, color: '#bcd8ff' });
-    V.text(ctx, 'そろう数：2つ×1・3つ×2・4つ×4・5つ×8', 1118, 28, { align: 'right', size: 13, color: 'rgba(232,214,176,.75)' });
-    tip(mx, 14, 44 + mpAll * 22, 28, '魔力', 'はみ出した札を押して一コマずらすたびに1使う。毎手番、満タンにもどる。');
-    if (b.kind === 'battle') tip(350, 14, s.hpMax * 26 + 10, 28, '心', 'ミオの体力。魔物がミオの前まで来ると減る。なくなると逃げ帰る（地図にもどり、また挑める）。');
+    if (b.mpBonus) V.text(ctx, '고요한 방 +' + b.mpBonus, mx + 52 + mpAll * 22, 28, { size: 12, color: '#bcd8ff' });
+    V.text(ctx, '맞춘 개수: 2개×1 · 3개×2 · 4개×4 · 5개×8', 1118, 28, { align: 'right', size: 13, color: 'rgba(232,214,176,.75)' });
+    tip(mx, 14, 44 + mpAll * 22, 28, '마력', '삐져나온 패를 눌러 한 칸 밀 때마다 1 쓴다. 매 턴 가득 찬다.');
+    if (b.kind === 'battle') tip(350, 14, s.hpMax * 26 + 10, 28, '심장', '미오의 체력. 마물이 미오 앞까지 오면 줄어든다. 바닥나면 도망쳐 돌아간다(지도로 돌아가 다시 도전할 수 있다).');
     sysButtons(11);
   }
   function drawReels(pred) {
@@ -1363,7 +1363,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       ctx.restore();
       if (BS.stopFlash[i] > 0) { ctx.fillStyle = `rgba(255,240,200,${BS.stopFlash[i] * 0.4})`; ctx.fillRect(x, L.Y, L.RW, L.RH * 3); }
       ctx.strokeStyle = 'rgba(200,160,100,.4)'; ctx.lineWidth = 1; ctx.strokeRect(x + 0.5, L.Y + 0.5, L.RW - 1, L.RH * 3 - 1);
-      if (R.nw) V.text(ctx, '新', x + L.RW / 2, L.Y - L.PK - 24, { align: 'center', size: 13, weight: 800, color: '#ff8a6a' });
+      if (R.nw) V.text(ctx, '신', x + L.RW / 2, L.Y - L.PK - 24, { align: 'center', size: 13, weight: 800, color: '#ff8a6a' });
       // はみ出した札（押すと入る）
       if (!BS.spin) {
         const off = b.offs[i] || 0;
@@ -1375,7 +1375,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       // 窓のマスの説明
       for (let r = 0; r < 3; r++) {
         const c = G.winCell(s, i, r);
-        tip(x, rowY(r), L.RW, L.RH, (V.EL_NAME[c.k] || '空き') + (c.lv > 1 ? ' Lv' + c.lv : ''), G.R[c.k].desc);
+        tip(x, rowY(r), L.RW, L.RH, (V.EL_NAME[c.k] || '빈칸') + (c.lv > 1 ? ' Lv' + c.lv : ''), G.R[c.k].desc);
       }
     }
     // 行の横の線
@@ -1399,7 +1399,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     if (coach || hint) { ctx.shadowColor = '#ffe27a'; ctx.shadowBlur = 14; }
     ctx.stroke(); ctx.shadowBlur = 0;
     if (c.k !== 'gap') V.elIcon(ctx, c.k, x + 20, y + L.PK / 2, 9, V.EL_COL[c.k]);
-    V.text(ctx, (dir < 0 ? '▼' : '▲') + ' ' + (V.EL_NAME[c.k] || '空き'), x + (c.k !== 'gap' ? 50 : L.RW / 2), y + L.PK / 2 + 1, { align: 'center', size: 13, weight: 700, color: c.k === 'gap' ? 'rgba(220,190,140,.5)' : '#f6e6c8' });
+    V.text(ctx, (dir < 0 ? '▼' : '▲') + ' ' + (V.EL_NAME[c.k] || '빈칸'), x + (c.k !== 'gap' ? 50 : L.RW / 2), y + L.PK / 2 + 1, { align: 'center', size: 13, weight: 700, color: c.k === 'gap' ? 'rgba(220,190,140,.5)' : '#f6e6c8' });
     ctx.restore();
     if (coach && aiming && !(BS.coach && BS.coach.done)) {
       const bob = Math.sin(App.t * 6) * 4;
@@ -1410,10 +1410,10 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       if (dir < 0) { ctx.moveTo(x + L.RW / 2, ay); ctx.lineTo(x + L.RW / 2 - 12, ay - 14); ctx.lineTo(x + L.RW / 2 + 12, ay - 14); }
       else { ctx.moveTo(x + L.RW / 2, ay); ctx.lineTo(x + L.RW / 2 - 12, ay + 14); ctx.lineTo(x + L.RW / 2 + 12, ay + 14); }
       ctx.closePath(); ctx.fill(); ctx.stroke();
-      V.text(ctx, 'ここを押す', x + L.RW / 2, dir < 0 ? ay - 26 : ay + 26, { align: 'center', size: 13, weight: 800, color: '#ffe27a', stroke: 'rgba(0,0,0,.8)', sw: 4 });
+      V.text(ctx, '여기를 누르기', x + L.RW / 2, dir < 0 ? ay - 26 : ay + 26, { align: 'center', size: 13, weight: 800, color: '#ffe27a', stroke: 'rgba(0,0,0,.8)', sw: 4 });
       ctx.restore();
     }
-    tip(x, y, L.RW, L.PK, (dir < 0 ? '上' : '下') + 'にはみ出した札', `押すと「${V.EL_NAME[c.k] || '空き'}」が窓の${dir < 0 ? '上の行' : '下の行'}に入る（リールが一コマ${dir < 0 ? '下' : '上'}へ）。魔力を1使う。`);
+    tip(x, y, L.RW, L.PK, (dir < 0 ? '위' : '아래') + '로 삐져나온 패', `누르면 "${V.EL_NAME[c.k] || '빈칸'}"(이)가 창의 ${dir < 0 ? '위 줄' : '아래 줄'}에 들어온다(릴이 한 칸 ${dir < 0 ? '아래' : '위'}로). 마력을 1 쓴다.`);
   }
   function drawPlates(pred) {
     const s = S(), b = s.b;
@@ -1435,7 +1435,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
         V.text(ctx, '―', x + w / 2, y + h / 2, { align: 'center', size: 18, color: 'rgba(220,190,140,.4)' });
       }
       ctx.restore();
-      if (ln) tip(x, y, w, h, `${V.EL_NAME[ln.line.el]}の行 ×${ln.line.n}`, `そろった紋の Lv の合計 ${ln.line.lv} × そろった数の倍率 ${ln.line.mult}${ln.line.stars ? ' × 星 2' : ''} = 力 ${ln.line.power}。手前の魔物から順に貫き、余った力が奥の壁に届く。`);
+      if (ln) tip(x, y, w, h, `${V.EL_NAME[ln.line.el]} 줄 ×${ln.line.n}`, `맞춘 문양의 Lv 합계 ${ln.line.lv} × 맞춘 개수 배율 ${ln.line.mult}${ln.line.stars ? ' × 별 2' : ''} = 힘 ${ln.line.power}. 앞쪽 마물부터 차례로 꿰뚫고 남은 힘이 안쪽 벽에 닿는다.`);
     }
   }
   function drawPreview(pred) {
@@ -1476,21 +1476,21 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       V.text(ctx, String(d.hp), x + bw / 2 + 4, by + 4, { size: 12, weight: 700, color: '#ffe8d8', stroke: 'rgba(0,0,0,.7)', sw: 3 });
       if (T.every) {
         const e = b.en.find(q => q.id === d.id);
-        if (e) V.text(ctx, e.cd <= 1 ? '次に振りおろす！' : `あと ${e.cd} 手番で一撃`, x, by + 22, { align: 'center', size: 12, weight: 700, color: e.cd <= 1 ? '#ff8a6a' : '#d8c8b8', stroke: 'rgba(0,0,0,.7)', sw: 3 });
+        if (e) V.text(ctx, e.cd <= 1 ? '다음에 내리친다!' : `${e.cd}턴 뒤 일격`, x, by + 22, { align: 'center', size: 12, weight: 700, color: e.cd <= 1 ? '#ff8a6a' : '#d8c8b8', stroke: 'rgba(0,0,0,.7)', sw: 3 });
       }
       // 見こみ
       const p = hits[d.id];
       if (p && !BS.tl) {
         const yy = Math.max(d.y - 76 * sc, rowY(d.lane) + 14);
-        if (p.flee) badge(x, yy, '逃げる', '#8ad0ff', true);
-        else if (p.kill) badge(x, yy, '倒す', '#7ae06a', true);
+        if (p.flee) badge(x, yy, '도망', '#8ad0ff', true);
+        else if (p.kill) badge(x, yy, '처치', '#7ae06a', true);
         else if (p.dmg) badge(x, yy, '−' + p.dmg, '#ffb04a', false);
-        else badge(x, yy, 'はじく', '#b8b0a8', false);
-        if (p.frz && !p.kill) badge(x, yy - 24, '凍る', '#8fe2ff', false);
+        else badge(x, yy, '튕김', '#b8b0a8', false);
+        if (p.frz && !p.kill) badge(x, yy - 24, '얼음', '#8fe2ff', false);
       }
       const e = b.en.find(q => q.id === d.id);
-      const wk = (T.weak || []).map(k => V.EL_NAME[k]).join('・'), rs = (T.resist || []).map(k => V.EL_NAME[k]).join('・');
-      tip(x - 30 * sc, d.y - 74 * sc, 60 * sc, 80 * sc, `${T.name}　体力 ${d.hp}/${d.max}`, T.desc + (wk ? `\n弱点：${wk}（2倍）` : '') + (rs ? `\n半分：${rs}` : '') + (T.atk ? `\nミオの前まで来ると、心を ${T.atk} 減らす。` : '') + (e && e.frozen ? '\n凍っていて、次の一歩を止めている。' : ''));
+      const wk = (T.weak || []).map(k => V.EL_NAME[k]).join(', '), rs = (T.resist || []).map(k => V.EL_NAME[k]).join(', ');
+      tip(x - 30 * sc, d.y - 74 * sc, 60 * sc, 80 * sc, `${T.name}　체력 ${d.hp}/${d.max}`, T.desc + (wk ? `\n약점: ${wk}(2배)` : '') + (rs ? `\n절반: ${rs}` : '') + (T.atk ? `\n미오 앞까지 오면 심장을 ${T.atk} 깎는다.` : '') + (e && e.frozen ? '\n얼어서 다음 한 걸음을 멈추고 있다.' : ''));
     }
   }
   function badge(x, y, text, col, strong) {
@@ -1513,7 +1513,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       V.wall(ctx, w.kind, L.WX + sx, y, L.WW, h, t, { broken: v.broken, t: v.t, glimpse: v.glimpse, lightCol: v.lightCol, spin: v.spin });
       if (w.id) {
         const name = G.WALL[w.kind].name;
-        const need = w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.need] + 'の行で';
+        const need = w.need === 'any' ? '어떤 문양이든' : V.EL_NAME[w.need] + ' 줄로';
         if (!v.broken) {
           const chip = w.accum && w.dmg ? `${need} ${w.dmg}/${w.th}` : `${need} ${w.th}`;
           ctx.font = V.font(13, 700);
@@ -1522,19 +1522,19 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
           ctx.fillStyle = 'rgba(20,14,10,.85)'; ctx.fill(); ctx.strokeStyle = w.need === 'any' ? '#e8c890' : V.EL_COL[w.need]; ctx.lineWidth = 1.5; ctx.stroke();
           V.elIcon(ctx, w.need, L.WX + L.WW - cw + 6, y + h - 15, 7, w.need === 'any' ? '#e8c890' : V.EL_COL[w.need]);
           V.text(ctx, chip, L.WX + L.WW - cw + 18, y + h - 14, { size: 13, weight: 700, color: '#f6e6c8' });
-          if (w.nest) V.text(ctx, `奥から魔物（あと${w.nest.left}）`, L.WX + L.WW - 10, y + h - 38, { align: 'right', size: 12, color: '#ffb0a0', stroke: 'rgba(0,0,0,.6)', sw: 3 });
+          if (w.nest) V.text(ctx, `안쪽에서 마물(앞으로 ${w.nest.left})`, L.WX + L.WW - 10, y + h - 38, { align: 'right', size: 12, color: '#ffb0a0', stroke: 'rgba(0,0,0,.6)', sw: 3 });
           // 見こみ
           const ev = pred && pred.evs.find(e => e.wall && e.wall.lane === l);
           if (ev && !BS.tl) {
-            if (ev.wall.ok) badge(L.WX + L.WW / 2, y + 26, { thorn: '燃える！', lake: '凍る！', gear: '動き出す！', seal: 'とける！' }[w.kind] || '崩れる！', '#ffe27a', true);
-            else if (ev.wall.fits) badge(L.WX + L.WW / 2, y + 26, `届く ${ev.wall.power}（あと${ev.wall.th - (ev.wall.acc || 0) - ev.wall.power}）`, '#ffd08a', false);
-            else badge(L.WX + L.WW / 2, y + 26, `${V.EL_NAME[w.need]}でないと…`, '#b8b0a8', false);
+            if (ev.wall.ok) badge(L.WX + L.WW / 2, y + 26, { thorn: '불탄다!', lake: '언다!', gear: '움직인다!', seal: '풀린다!' }[w.kind] || '붕괴!', '#ffe27a', true);
+            else if (ev.wall.fits) badge(L.WX + L.WW / 2, y + 26, `닿음 ${ev.wall.power}(앞으로 ${ev.wall.th - (ev.wall.acc || 0) - ev.wall.power})`, '#ffd08a', false);
+            else badge(L.WX + L.WW / 2, y + 26, `${V.EL_NAME[w.need]}(이)가 아니면…`, '#b8b0a8', false);
           }
         } else if (v.t < 99) {
-          V.text(ctx, '新しい道', L.WX + L.WW / 2, y + h - 12, { align: 'center', size: 15, weight: 800, color: '#ffe9b0', stroke: 'rgba(0,0,0,.7)', sw: 4 });
+          V.text(ctx, '새 길', L.WX + L.WW / 2, y + h - 12, { align: 'center', size: 15, weight: 800, color: '#ffe9b0', stroke: 'rgba(0,0,0,.7)', sw: 4 });
         }
-        tip(L.WX, y, L.WW, h, name, (G.WALL[w.kind].desc || '') + (v.broken ? '\n崩れた。地図に新しい道が描かれる。' : `\n${need}、魔物を貫いて余った力が一撃で ${w.th} 以上届けば崩れる。`) + (w.nest && !v.broken ? '\n崩すまで、奥から魔物が出てくる。' : ''));
-      } else if (w.kind === 'exit') tip(L.WX, y, L.WW, h, '抜け道', 'となりの部屋へ続く道。余った力は抜けていく。');
+        tip(L.WX, y, L.WW, h, name, (G.WALL[w.kind].desc || '') + (v.broken ? '\n무너졌다. 지도에 새 길이 그려진다.' : `\n${need} 마물을 꿰뚫고 남은 힘이 한 방에 ${w.th} 이상 닿으면 무너진다.`) + (w.nest && !v.broken ? '\n무너뜨릴 때까지 안쪽에서 마물이 나온다.' : ''));
+      } else if (w.kind === 'exit') tip(L.WX, y, L.WW, h, '샛길', '옆방으로 이어지는 길. 남은 힘은 빠져나간다.');
     }
   }
   function drawBottom(pred) {
@@ -1544,42 +1544,42 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     const busy = BS.spin || BS.tl;
     if (BS.coach && BS.coach.text) text = BS.coach.text;
     else if (b.phase === 'aim' && !busy && pred) {
-      if (!pred.evs.length) text = '行がそろっていない。窓の上下にはみ出した札を押すと、その紋が窓に入る（魔力1）。';
-      else text = '見こみ：' + resText(pred) + '。　よければ「放つ」（スペース）。ずらすと見こみが変わる。';
+      if (!pred.evs.length) text = '줄이 맞지 않았다. 창의 위아래로 삐져나온 패를 누르면 그 문양이 창으로 들어온다(마력 1).';
+      else text = '예상: ' + resText(pred) + '.　괜찮으면 "쏘기"(스페이스). 밀면 예상이 바뀐다.';
       if (b.kind === 'practice') text = (practiceMsg() ? practiceMsg() + '\n' : '') + text;
-    } else if (busy && BS.tl) text = '詠唱中…（スペース・「早送り」で速くできる）';
-    else if (busy) text = '回っている…';
-    else if (b.phase === 'spin' && !text) text = b.kind === 'battle' ? '「回す」（スペース）で次の手番。' : '「回す」（スペース）で回す。';
+    } else if (busy && BS.tl) text = '영창 중…(스페이스·"빨리감기"로 빠르게)';
+    else if (busy) text = '도는 중…';
+    else if (b.phase === 'spin' && !text) text = b.kind === 'battle' ? '"돌리기"(스페이스)로 다음 턴.' : '"돌리기"(스페이스)로 돌린다.';
     V.para(ctx, text || '', 42, 576, 950, { size: 16, color: '#f2e6d0', lh: 26 });
     // ボタン
     const x = 1028, w = 228;
-    let label = '回す', on = () => doSpin(), dis = false;
-    if (BS.tl) { label = '早送り'; on = () => { BS.rush = true; }; }
-    else if (BS.spin) { label = '止める'; on = stopSpinNow; }
-    else if (b.phase === 'aim') { label = '放つ'; on = doCast; }
+    let label = '돌리기', on = () => doSpin(), dis = false;
+    if (BS.tl) { label = '빨리감기'; on = () => { BS.rush = true; }; }
+    else if (BS.spin) { label = '멈추기'; on = stopSpinNow; }
+    else if (b.phase === 'aim') { label = '쏘기'; on = doCast; }
     if (BS.over) dis = true;
     btn({ x: x, y: 560, w: w, h: 74, label: label, kind: 'main', size: 28, key: 'main', disabled: dis, glow: !dis && !busy && (b.phase === 'spin' || (BS.coach && BS.coach.done)), on: on });
     const sw = (w - 8) / 2;
     if (BS.ready && b.kind === 'battle') {
-      btn({ x: x, y: 642, w: w, h: 40, label: '詠唱輪を組む', size: 16, key: 'editor', glow: s.bag.some(c => c.nw), on: () => openEditor() });
-      V.text(ctx, '戦いの前なら組み替えられる', x + w / 2, 696, { align: 'center', size: 12, color: '#bba888' });
+      btn({ x: x, y: 642, w: w, h: 40, label: '영창륜 짜기', size: 16, key: 'editor', glow: s.bag.some(c => c.nw), on: () => openEditor() });
+      V.text(ctx, '전투 전이라면 다시 짤 수 있다', x + w / 2, 696, { align: 'center', size: 12, color: '#bba888' });
     } else if (b.kind === 'practice') {
       const ch = changedCells();
-      btn({ x: x, y: 642, w: sw, h: 30, label: '同じ回転で', size: 14, key: 'same', disabled: !(BS.cmp && BS.cmp.last) || b.phase !== 'spin' || !!busy, on: () => doSpin(BS.cmp.last.spin) });
-      btn({ x: x + sw + 8, y: 642, w: sw, h: 30, label: '変えた紋で', size: 14, key: 'changed', disabled: !ch.length || b.phase !== 'spin' || !!busy, on: () => doSpin(changedSpin(ch[0])) });
-      tip(x + sw + 8, 642, sw, 30, '変えた紋で', '組み替えたマスが窓の中の行に来るように回す（ほかのリールは前の回転のまま）。');
+      btn({ x: x, y: 642, w: sw, h: 30, label: '같은 회전으로', size: 14, key: 'same', disabled: !(BS.cmp && BS.cmp.last) || b.phase !== 'spin' || !!busy, on: () => doSpin(BS.cmp.last.spin) });
+      btn({ x: x + sw + 8, y: 642, w: sw, h: 30, label: '바꾼 문양으로', size: 14, key: 'changed', disabled: !ch.length || b.phase !== 'spin' || !!busy, on: () => doSpin(changedSpin(ch[0])) });
+      tip(x + sw + 8, 642, sw, 30, '바꾼 문양으로', '다시 짠 칸이 창 안의 줄에 오도록 돌린다(다른 릴은 이전 회전 그대로).');
       const tw = (w - 16) / 3;
-      btn({ x: x, y: 678, w: tw, h: 28, label: 'ヒント', size: 13, key: 'hint', disabled: b.phase !== 'aim' || !!busy, on: showHint });
-      btn({ x: x + tw + 8, y: 678, w: tw, h: 28, label: '組みかえる', size: 13, key: 'edit', disabled: !!busy, on: () => { endPractice(); } });
-      btn({ x: x + (tw + 8) * 2, y: 678, w: tw, h: 28, label: '終わる', kind: 'ghost', size: 13, key: 'endpr', disabled: !!busy, on: () => { endPractice(); App.overlay = null; } });
+      btn({ x: x, y: 678, w: tw, h: 28, label: '힌트', size: 13, key: 'hint', disabled: b.phase !== 'aim' || !!busy, on: showHint });
+      btn({ x: x + tw + 8, y: 678, w: tw, h: 28, label: '다시 짜기', size: 13, key: 'edit', disabled: !!busy, on: () => { endPractice(); } });
+      btn({ x: x + (tw + 8) * 2, y: 678, w: tw, h: 28, label: '끝내기', kind: 'ghost', size: 13, key: 'endpr', disabled: !!busy, on: () => { endPractice(); App.overlay = null; } });
     } else if (b.kind === 'quiet') {
       const tw = (w - 16) / 3;
-      btn({ x: x, y: 642, w: tw, h: 40, label: '戻す', size: 14, key: 'reset', disabled: b.phase !== 'aim' || !!busy, on: resetShift });
-      btn({ x: x + tw + 8, y: 642, w: tw, h: 40, label: '組む', size: 14, key: 'editor', glow: s.bag.some(c => c.nw) || s.forge > 0, disabled: !!busy, on: () => openEditor() });
-      btn({ x: x + (tw + 8) * 2, y: 642, w: tw, h: 40, label: '地図へ', size: 14, key: 'leave', disabled: !!busy, on: () => leaveBattle() });
+      btn({ x: x, y: 642, w: tw, h: 40, label: '되돌리기', size: 14, key: 'reset', disabled: b.phase !== 'aim' || !!busy, on: resetShift });
+      btn({ x: x + tw + 8, y: 642, w: tw, h: 40, label: '짜기', size: 14, key: 'editor', glow: s.bag.some(c => c.nw) || s.forge > 0, disabled: !!busy, on: () => openEditor() });
+      btn({ x: x + (tw + 8) * 2, y: 642, w: tw, h: 40, label: '지도로', size: 14, key: 'leave', disabled: !!busy, on: () => leaveBattle() });
     } else {
-      btn({ x: x, y: 642, w: sw, h: 40, label: '戻す', size: 15, key: 'reset', disabled: b.phase !== 'aim' || !!busy || !b.offs.some(o => o), on: resetShift });
-      btn({ x: x + sw + 8, y: 642, w: sw, h: 40, label: 'ヒント', size: 15, key: 'hint', disabled: b.phase !== 'aim' || !!busy, on: showHint });
+      btn({ x: x, y: 642, w: sw, h: 40, label: '되돌리기', size: 15, key: 'reset', disabled: b.phase !== 'aim' || !!busy || !b.offs.some(o => o), on: resetShift });
+      btn({ x: x + sw + 8, y: 642, w: sw, h: 40, label: '힌트', size: 15, key: 'hint', disabled: b.phase !== 'aim' || !!busy, on: showHint });
     }
   }
   function drawBanner() {
@@ -1610,11 +1610,11 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     ctx.restore();
   }
   function itemText(it) {
-    if (it.rune) return `${V.EL_NAME[it.rune]}の紋石${it.lv > 1 ? ' Lv' + it.lv : ''} ×${it.n || 1}`;
-    if (it.reel) return '古い輪（リールが1本ふえる）';
-    if (it.mp) return `魔力の指輪（魔力 +${it.mp}）`;
-    if (it.hp) return `命の泉（心 +${it.hp}）`;
-    if (it.forge) return `鍛え石 ×${it.forge}`;
+    if (it.rune) return `${V.EL_NAME[it.rune]} 문양석${it.lv > 1 ? ' Lv' + it.lv : ''} ×${it.n || 1}`;
+    if (it.reel) return '낡은 고리(릴이 1개 늘어난다)';
+    if (it.mp) return `마력의 반지(마력 +${it.mp})`;
+    if (it.hp) return `생명의 샘(심장 +${it.hp})`;
+    if (it.forge) return `단련석 ×${it.forge}`;
     if (it.lore) return D.LORE[it.lore].name;
     return '';
   }
@@ -1626,53 +1626,53 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       ctx.fillStyle = 'rgba(8,6,4,.55)'; ctx.fillRect(0, 0, W, H);
       const x = 330, y = 150, w = 620, h = 380;
       V.panel(ctx, x, y, w, h);
-      V.text(ctx, 'ミオは逃げ帰った…', x + w / 2, y + 56, { align: 'center', size: 30, weight: 800, serif: true, color: '#3a2410' });
-      V.para(ctx, '魔物にミオの前まで来られると、心が減る。崩した壁と手に入れたものは、そのまま残っている。' + (s.b && s.b.scarred ? '\n主に与えた傷も残っている。次の挑戦は、その傷から始まる。' : '') + '\n組み替えるなら、新しい紋を1本目のリールにも刻むと、その紋の行がそろいやすい。', x + 40, y + 104, w - 80, { size: 16, color: '#4a3420', lh: 26 });
-      btn({ x: x + 30, y: y + h - 80, w: 180, h: 54, label: 'もう一度挑む', kind: 'main', size: 18, key: 'retry', on: () => { const id = s.b.room; startBattle(id); } });
-      btn({ x: x + 220, y: y + h - 80, w: 180, h: 54, label: '組み直す', size: 18, key: 'editor', on: () => openEditor() });
-      btn({ x: x + 410, y: y + h - 80, w: 180, h: 54, label: '地図へもどる', size: 18, key: 'leave', on: () => leaveBattle() });
+      V.text(ctx, '미오는 도망쳐 돌아왔다…', x + w / 2, y + 56, { align: 'center', size: 30, weight: 800, serif: true, color: '#3a2410' });
+      V.para(ctx, '마물이 미오 앞까지 오면 심장이 줄어든다. 무너뜨린 벽과 얻은 것은 그대로 남아 있다.' + (s.b && s.b.scarred ? '\n우두머리에게 입힌 상처도 남아 있다. 다음 도전은 그 상처에서 시작된다.' : '') + '\n다시 짠다면 새 문양을 1번 릴에도 새기면 그 문양의 줄이 맞춰지기 쉽다.', x + 40, y + 104, w - 80, { size: 16, color: '#4a3420', lh: 26 });
+      btn({ x: x + 30, y: y + h - 80, w: 180, h: 54, label: '다시 도전', kind: 'main', size: 18, key: 'retry', on: () => { const id = s.b.room; startBattle(id); } });
+      btn({ x: x + 220, y: y + h - 80, w: 180, h: 54, label: '다시 짜기', size: 18, key: 'editor', on: () => openEditor() });
+      btn({ x: x + 410, y: y + h - 80, w: 180, h: 54, label: '지도로 돌아가기', size: 18, key: 'leave', on: () => leaveBattle() });
       ctx.restore();
       return;
     }
     // 勝ったとき：戦場（崩れた壁の向こう）が見えるよう、下の帯に出す
     const x = 20, y = 548, w = 1240, h = 162;
     V.panel(ctx, x, y, w, h);
-    let title = '部屋が静かになった！';
-    if (o.kind === 'opened') title = BS.opened.indexOf('w_final') >= 0 ? '最後の壁が崩れた！' : '壁が崩れた！';
-    if (o.final) title = '番人が崩れ落ちた！';
+    let title = '방이 조용해졌다!';
+    if (o.kind === 'opened') title = BS.opened.indexOf('w_final') >= 0 ? '마지막 벽이 무너졌다!' : '벽이 무너졌다!';
+    if (o.final) title = '파수꾼이 무너져 내렸다!';
     V.text(ctx, title, x + 30, y + 36, { size: 28, weight: 800, serif: true, color: '#3a2410' });
-    if (o.kind === 'win') V.text(ctx, `倒した魔物 ${o.kills}体・いちばん強い一行 ${o.best}・${o.turns}手番`, x + 32, y + 72, { size: 15, color: '#5a4026' });
+    if (o.kind === 'win') V.text(ctx, `쓰러뜨린 마물 ${o.kills}체 · 가장 강한 한 줄 ${o.best} · ${o.turns}턴`, x + 32, y + 72, { size: 15, color: '#5a4026' });
     let yy = y + 102;
     const opened = o.kind === 'opened' || (o.opened && o.opened.length);
     const pick = s.b && s.b.pick;
     const tw = pick ? 470 : 760;
-    if (opened) { V.para(ctx, '崩れた壁の向こうに、新しい道が見える。地図に描きこもう！', x + 32, yy - 10, tw, { size: 16, weight: 700, color: '#8a3a10', lh: 22 }); yy += 30; }
-    if (o.got && o.got.length) V.para(ctx, '手に入れたもの：' + o.got.map(itemText).join('、'), x + 32, yy - 10, tw, { size: 16, weight: 700, color: '#2a1a0a', lh: 22 });
-    else if (o.remain && !opened) V.para(ctx, '崩していない壁がまだある。いまなら魔物なしで、静かに狙える（魔力+2）。', x + 32, yy - 10, tw, { size: 15, color: '#6a4a2a', lh: 22 });
+    if (opened) { V.para(ctx, '무너진 벽 너머에 새 길이 보인다. 지도에 그려 넣자!', x + 32, yy - 10, tw, { size: 16, weight: 700, color: '#8a3a10', lh: 22 }); yy += 30; }
+    if (o.got && o.got.length) V.para(ctx, '얻은 것: ' + o.got.map(itemText).join(', '), x + 32, yy - 10, tw, { size: 16, weight: 700, color: '#2a1a0a', lh: 22 });
+    else if (o.remain && !opened) V.para(ctx, '무너뜨리지 않은 벽이 아직 있다. 지금이라면 마물 없이 조용히 노릴 수 있다(마력+2).', x + 32, yy - 10, tw, { size: 15, color: '#6a4a2a', lh: 22 });
     // 持ち帰る紋をえらぶ
     if (pick) {
       const px = x + 540;
-      V.text(ctx, '持ち帰る紋を、ひとつ選ぶ', px, y + 20, { size: 15, weight: 700, color: '#6a4a2a' });
+      V.text(ctx, '가져갈 문양을 하나 고른다', px, y + 20, { size: 15, weight: 700, color: '#6a4a2a' });
       pick.forEach((it, i) => {
         const cx = px + i * 222, cy = y + 36, cw = 210, chh = 116;
-        const b = btn({ x: cx, y: cy, w: cw, h: chh, kind: 'light', key: 'pick' + i, label: '', glow: o.t > 0.6, on: () => { const got = G.takePick(s, i); if (got) { A.play('pickup'); o.picked = got; toast(itemText(got) + 'を持ち帰った。地図の「詠唱輪を組む」で刻める', 3); saveGame(); } } });
+        const b = btn({ x: cx, y: cy, w: cw, h: chh, kind: 'light', key: 'pick' + i, label: '', glow: o.t > 0.6, on: () => { const got = G.takePick(s, i); if (got) { A.play('pickup'); o.picked = got; toast(itemText(got) + ' 획득. 지도의 "영창륜 짜기"에서 새길 수 있다', 3); saveGame(); } } });
         V.rune(ctx, G.cell(it.rune, it.lv), cx + 10, cy + 12, 64, 60, App.t, { name: false });
         V.text(ctx, itemText(it), cx + 82, cy + 26, { size: 15, weight: 800, color: '#2a1a0a' });
         V.para(ctx, G.R[it.rune].desc, cx + 82, cy + 40, cw - 90, { size: 11, color: '#5a4026', lh: 15 });
-        V.text(ctx, (i + 1) + ' キー', cx + cw - 10, cy + chh - 12, { align: 'right', size: 11, color: '#8a6a3c' });
+        V.text(ctx, (i + 1) + ' 키', cx + cw - 10, cy + chh - 12, { align: 'right', size: 11, color: '#8a6a3c' });
         if (b.hot) tip(cx, cy, cw, chh, V.EL_NAME[it.rune] + (it.lv > 1 ? ' Lv' + it.lv : ''), G.R[it.rune].desc);
       });
-    } else if (o.picked) V.text(ctx, '持ち帰った：' + itemText(o.picked), x + 560, y + 80, { size: 17, weight: 700, color: '#2a1a0a' });
+    } else if (o.picked) V.text(ctx, '가져왔다: ' + itemText(o.picked), x + 560, y + 80, { size: 17, weight: 700, color: '#2a1a0a' });
     const bx = x + w - 260;
     if (o.final) {
-      V.para(ctx, '番人の心核は、鍛え石3つ分の力を持っていた。「組む」で紋を鍛えてから、最後の壁を狙おう。', x + 540, y + 40, 420, { size: 16, color: '#3a2410', lh: 24 });
-      btn({ x: bx, y: y + 50, w: 240, h: 64, label: '最後の壁を狙う', kind: 'main', size: 20, key: 'next', on: () => { s.b = null; startBattle(s.at, 'quiet'); } });
+      V.para(ctx, '파수꾼의 심핵은 단련석 3개분의 힘을 갖고 있었다. "짜기"로 문양을 단련한 뒤 마지막 벽을 노리자.', x + 540, y + 40, 420, { size: 16, color: '#3a2410', lh: 24 });
+      btn({ x: bx, y: y + 50, w: 240, h: 64, label: '마지막 벽 노리기', kind: 'main', size: 20, key: 'next', on: () => { s.b = null; startBattle(s.at, 'quiet'); } });
     } else if (o.kind === 'opened' && BS.opened.indexOf('w_final') >= 0) {
-      btn({ x: bx, y: y + 40, w: 240, h: 70, label: '空白へ', kind: 'main', size: 26, key: 'next', on: () => { leaveBattle(); App.map.auto = { id: 's4_blank', t: 1.6 }; } });
+      btn({ x: bx, y: y + 40, w: 240, h: 70, label: '공백으로', kind: 'main', size: 26, key: 'next', on: () => { leaveBattle(); App.map.auto = { id: 's4_blank', t: 1.6 }; } });
     } else {
-      btn({ x: bx, y: y + 24, w: 240, h: 58, label: '地図へ', kind: 'main', size: 22, key: 'next', disabled: !!pick, on: () => leaveBattle() });
-      if (pick) V.text(ctx, '先に紋を選ぶ', bx + 120, y + 96, { align: 'center', size: 13, color: '#8a6a3c' });
-      if (o.remain) btn({ x: bx, y: y + 106, w: 240, h: 44, label: '壁を狙う（静かに）', kind: 'blue', size: 16, key: 'quiet', disabled: !!pick, on: () => { const id = s.b.room; s.b = null; startBattle(id, 'quiet'); } });
+      btn({ x: bx, y: y + 24, w: 240, h: 58, label: '지도로', kind: 'main', size: 22, key: 'next', disabled: !!pick, on: () => leaveBattle() });
+      if (pick) V.text(ctx, '먼저 문양을 고른다', bx + 120, y + 96, { align: 'center', size: 13, color: '#8a6a3c' });
+      if (o.remain) btn({ x: bx, y: y + 106, w: 240, h: 44, label: '벽 노리기(조용히)', kind: 'blue', size: 16, key: 'quiet', disabled: !!pick, on: () => { const id = s.b.room; s.b = null; startBattle(id, 'quiet'); } });
     }
     ctx.restore();
   }
@@ -1773,14 +1773,14 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     ctx.restore();
     const X = 300;
     V.panel(ctx, X, 40, 940, 640);
-    V.text(ctx, '底なし洞の地図', X + 470, 90, { align: 'center', size: 34, weight: 800, serif: true, color: '#3a2410' });
+    V.text(ctx, '바닥없는 동굴의 지도', X + 470, 90, { align: 'center', size: 34, weight: 800, serif: true, color: '#3a2410' });
     let nv = 0, nh = 0, nhv = 0; const ids = Object.keys(D.ROOMS);
     for (const id of ids) { if (G.visited(s, id)) nv++; if (D.ROOMS[id].hidden) { nh++; if (G.visited(s, id)) nhv++; } }
     const st = s.stats;
-    V.text(ctx, `描いた部屋 ${nv} / ${ids.length}　・　隠し部屋 ${nhv} / ${nh}　・　崩した壁 ${st.walls}`, X + 470, 136, { align: 'center', size: 18, color: '#4a3420' });
-    V.text(ctx, `倒した魔物 ${st.kills}体　・　${st.turns}手番　・　逃げ帰った回数 ${st.losses}`, X + 470, 166, { align: 'center', size: 16, color: '#5a4026' });
+    V.text(ctx, `그린 방 ${nv} / ${ids.length}　·　숨은 방 ${nhv} / ${nh}　·　무너뜨린 벽 ${st.walls}`, X + 470, 136, { align: 'center', size: 18, color: '#4a3420' });
+    V.text(ctx, `쓰러뜨린 마물 ${st.kills}체　·　${st.turns}턴　·　도망쳐 돌아온 횟수 ${st.losses}`, X + 470, 166, { align: 'center', size: 16, color: '#5a4026' });
     // 層ごとの、いちばん強い一行
-    V.text(ctx, '層ごとの「いちばん強い一行」', X + 470, 214, { align: 'center', size: 17, weight: 700, color: '#6a4a2a' });
+    V.text(ctx, '층별 "가장 강한 한 줄"', X + 470, 214, { align: 'center', size: 17, weight: 700, color: '#6a4a2a' });
     const by = st.bestBy || {};
     const vals = [1, 2, 3, 4].map(k => by[k] || 0);
     const mx = Math.max(1, Math.max.apply(null, vals));
@@ -1791,11 +1791,11 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
       V.text(ctx, String(v), bx + 40, 456 - bh, { align: 'center', size: 20, weight: 800, color: '#2a1a0a' });
       V.text(ctx, D.STRATA[i].name.split('　')[1] || '', bx + 40, 492, { align: 'center', size: 14, serif: true, color: '#4a3420' });
     });
-    if (vals[0] && vals[3]) V.text(ctx, `最後の一行は、第一層の ${Math.round(vals[3] / vals[0])} 倍`, X + 470, 532, { align: 'center', size: 18, weight: 700, color: '#8a3a10' });
+    if (vals[0] && vals[3]) V.text(ctx, `마지막 한 줄은 제1층의 ${Math.round(vals[3] / vals[0])}배`, X + 470, 532, { align: 'center', size: 18, weight: 700, color: '#8a3a10' });
     const missing = nh - nhv;
-    V.text(ctx, missing ? `まだ描いていない隠し部屋が ${missing} つある。地図にもどって探せる。` : '隠し部屋も、すべて描きあげた！', X + 470, 570, { align: 'center', size: 16, color: '#5a4026' });
-    btn({ x: X + 220, y: 604, w: 240, h: 52, label: '地図にもどる', size: 18, key: 'tomap', on: () => { App.map = null; App.seenK = null; openMap(); } });
-    btn({ x: X + 480, y: 604, w: 240, h: 52, label: 'タイトルへ', kind: 'main', size: 18, key: 'title', on: () => { App.scene = 'title'; A.music('title'); } });
+    V.text(ctx, missing ? `아직 그리지 않은 숨은 방이 ${missing}개 있다. 지도로 돌아가 찾을 수 있다.` : '숨은 방도 모두 그려냈다!', X + 470, 570, { align: 'center', size: 16, color: '#5a4026' });
+    btn({ x: X + 220, y: 604, w: 240, h: 52, label: '지도로 돌아가기', size: 18, key: 'tomap', on: () => { App.map = null; App.seenK = null; openMap(); } });
+    btn({ x: X + 480, y: 604, w: 240, h: 52, label: '타이틀로', kind: 'main', size: 18, key: 'title', on: () => { App.scene = 'title'; A.music('title'); } });
   }
 
   // ---------- 重ねる画面 ----------
@@ -1805,34 +1805,34 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     if (o.kind === 'help') {
       const pg = D.HELP[o.page];
       V.panel(ctx, 190, 100, 900, 500);
-      V.text(ctx, `あそびかた　${o.page + 1} / ${D.HELP.length}`, 640, 140, { align: 'center', size: 15, color: '#6a4a2a' });
+      V.text(ctx, `게임 방법　${o.page + 1} / ${D.HELP.length}`, 640, 140, { align: 'center', size: 15, color: '#6a4a2a' });
       V.text(ctx, pg.title, 640, 184, { align: 'center', size: 28, weight: 800, serif: true, color: '#3a2410' });
       V.para(ctx, pg.text, 250, 222, 780, { size: 17, color: '#2a1a0a', lh: 29 });
       drawHelpArt(o.page, 640, 430);
-      btn({ x: 250, y: 520, w: 150, h: 46, label: '← まえ', disabled: o.page === 0, key: 'prev', on: () => { o.page--; A.play('page'); } });
-      btn({ x: 880, y: 520, w: 150, h: 46, label: o.page < D.HELP.length - 1 ? 'つぎ →' : 'とじる', kind: 'main', key: 'nextp', on: () => { if (o.page < D.HELP.length - 1) { o.page++; A.play('page'); } else App.overlay = null; } });
-      btn({ x: 565, y: 520, w: 150, h: 46, label: 'とじる', kind: 'light', key: 'close', on: () => { App.overlay = null; } });
+      btn({ x: 250, y: 520, w: 150, h: 46, label: '← 이전', disabled: o.page === 0, key: 'prev', on: () => { o.page--; A.play('page'); } });
+      btn({ x: 880, y: 520, w: 150, h: 46, label: o.page < D.HELP.length - 1 ? '다음 →' : '닫기', kind: 'main', key: 'nextp', on: () => { if (o.page < D.HELP.length - 1) { o.page++; A.play('page'); } else App.overlay = null; } });
+      btn({ x: 565, y: 520, w: 150, h: 46, label: '닫기', kind: 'light', key: 'close', on: () => { App.overlay = null; } });
     } else if (o.kind === 'menu') {
       V.panel(ctx, 440, 130, 400, 460);
-      V.text(ctx, 'メニュー', 640, 170, { align: 'center', size: 26, weight: 800, serif: true, color: '#3a2410' });
+      V.text(ctx, '메뉴', 640, 170, { align: 'center', size: 26, weight: 800, serif: true, color: '#3a2410' });
       const row = (y, label, val, on, key) => { V.text(ctx, label, 480, y + 20, { size: 17, color: '#3a2410' }); btn({ x: 650, y: y, w: 150, h: 40, label: val, kind: 'light', size: 16, key: key, on: on }); };
-      row(200, '音', cfg.mute ? 'なし' : 'あり', toggleMute, 'm_mute');
-      row(250, '音量', Math.round(cfg.vol * 10) + ' / 10', () => { cfg.vol = cfg.vol >= 1 ? 0.2 : Math.round((cfg.vol + 0.1) * 10) / 10; A.setVol(cfg.vol); saveCfg(); A.play('click'); }, 'm_vol');
-      row(300, '演出', cfg.fast ? 'はやい' : 'ふつう', () => { cfg.fast = !cfg.fast; saveCfg(); }, 'm_fast');
-      row(350, '自動で回す', cfg.auto ? 'する' : 'しない', () => { cfg.auto = !cfg.auto; saveCfg(); }, 'm_auto');
-      btn({ x: 480, y: 410, w: 320, h: 44, label: 'あそびかた', kind: 'light', key: 'm_help', on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; } });
-      if (App.scene !== 'title') btn({ x: 480, y: 462, w: 320, h: 44, label: 'タイトルへもどる', kind: 'light', key: 'm_title', on: () => { if (App.s) { if (App.s.b && App.practiceBack) { App.s.b = null; App.practiceBack = null; } App.s.b = null; saveGame(); } BS = null; App.overlay = null; App.scene = 'title'; A.music('title'); } });
-      btn({ x: 540, y: 524, w: 200, h: 44, label: 'とじる', kind: 'main', key: 'm_close', on: () => { App.overlay = null; } });
+      row(200, '소리', cfg.mute ? '끔' : '켬', toggleMute, 'm_mute');
+      row(250, '음량', Math.round(cfg.vol * 10) + ' / 10', () => { cfg.vol = cfg.vol >= 1 ? 0.2 : Math.round((cfg.vol + 0.1) * 10) / 10; A.setVol(cfg.vol); saveCfg(); A.play('click'); }, 'm_vol');
+      row(300, '연출', cfg.fast ? '빠름' : '보통', () => { cfg.fast = !cfg.fast; saveCfg(); }, 'm_fast');
+      row(350, '자동 돌리기', cfg.auto ? '켬' : '끔', () => { cfg.auto = !cfg.auto; saveCfg(); }, 'm_auto');
+      btn({ x: 480, y: 410, w: 320, h: 44, label: '게임 방법', kind: 'light', key: 'm_help', on: () => { App.overlay = { kind: 'help', page: 0, t: 0 }; } });
+      if (App.scene !== 'title') btn({ x: 480, y: 462, w: 320, h: 44, label: '타이틀로 돌아가기', kind: 'light', key: 'm_title', on: () => { if (App.s) { if (App.s.b && App.practiceBack) { App.s.b = null; App.practiceBack = null; } App.s.b = null; saveGame(); } BS = null; App.overlay = null; App.scene = 'title'; A.music('title'); } });
+      btn({ x: 540, y: 524, w: 200, h: 44, label: '닫기', kind: 'main', key: 'm_close', on: () => { App.overlay = null; } });
     } else if (o.kind === 'confirm') {
       V.panel(ctx, 400, 240, 480, 220);
-      V.para(ctx, '前の冒険の記録は消える。\nはじめから描きなおしますか？', 440, 280, 400, { size: 19, color: '#3a2410', lh: 32 });
-      btn({ x: 440, y: 380, w: 190, h: 50, label: 'はじめから', kind: 'main', key: 'yes', on: () => { App.overlay = null; newGame(); } });
-      btn({ x: 650, y: 380, w: 190, h: 50, label: 'やめる', key: 'no', on: () => { App.overlay = null; } });
+      V.para(ctx, '이전 모험의 기록은 사라진다.\n처음부터 다시 그리겠습니까?', 440, 280, 400, { size: 19, color: '#3a2410', lh: 32 });
+      btn({ x: 440, y: 380, w: 190, h: 50, label: '처음부터', kind: 'main', key: 'yes', on: () => { App.overlay = null; newGame(); } });
+      btn({ x: 650, y: 380, w: 190, h: 50, label: '취소', key: 'no', on: () => { App.overlay = null; } });
     } else if (o.kind === 'items') {
       const R = G.room(o.room);
       V.panel(ctx, 340, 150, 600, 400);
       V.text(ctx, R.name, 640, 194, { align: 'center', size: 26, weight: 800, serif: true, color: '#3a2410' });
-      V.text(ctx, '見つけたもの', 640, 232, { align: 'center', size: 15, color: '#6a4a2a' });
+      V.text(ctx, '찾아낸 것', 640, 232, { align: 'center', size: 15, color: '#6a4a2a' });
       let y = 272;
       for (const it of R.items) {
         if (it.rune) V.rune(ctx, G.cell(it.rune), 430, y - 24, 56, 50, App.t, { name: false });
@@ -1842,7 +1842,7 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
         if (it.rune) V.text(ctx, G.R[it.rune].desc, 504, y + 24, { size: 13, color: '#5a4026' });
         y += it.lore ? 92 : 64;
       }
-      btn({ x: 520, y: 480, w: 240, h: 52, label: '受け取る', kind: 'main', size: 20, key: 'take', on: takeItems });
+      btn({ x: 520, y: 480, w: 240, h: 52, label: '받기', kind: 'main', size: 20, key: 'take', on: takeItems });
     } else if (o.kind === 'editor') drawEditor(o);
   }
   // あそびかたの小さな図
@@ -1857,101 +1857,101 @@ ${G.WALL[w.kind].name}：${w.need === 'any' ? 'どの紋でも' : V.EL_NAME[w.ne
     };
     ctx.save();
     if (page === 0) {
-      const rooms = [{ x: cx - 220, y: cy - 30, rx: 70, ry: 30, st: 1, name: '広間', ink: true }, { x: cx, y: cy + 20, rx: 66, ry: 28, st: 1, name: '茨の間', pre: true }, { x: cx + 220, y: cy - 20, rx: 60, ry: 26, st: 1, look: true }];
+      const rooms = [{ x: cx - 220, y: cy - 30, rx: 70, ry: 30, st: 1, name: '대광장', ink: true }, { x: cx, y: cy + 20, rx: 66, ry: 28, st: 1, name: '가시덤불 방', pre: true }, { x: cx + 220, y: cy - 20, rx: 60, ry: 26, st: 1, look: true }];
       ctx.strokeStyle = 'rgba(70,46,24,.8)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(cx - 150, cy - 20); ctx.lineTo(cx - 66, cy + 14); ctx.stroke();
       ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(cx + 66, cy + 14); ctx.lineTo(cx + 160, cy - 14); ctx.stroke(); ctx.setLineDash([]);
       for (const r of rooms) {
         V.blobPath(ctx, r, 1);
         if (r.ink) { ctx.fillStyle = '#7a8a4a99'; ctx.fill(); ctx.strokeStyle = '#4c5a2a'; ctx.lineWidth = 2.5; ctx.stroke(); V.text(ctx, r.name, r.x, r.y, { align: 'center', size: 15, weight: 700, serif: true, color: '#2e2012' }); }
-        else if (r.pre) { ctx.strokeStyle = 'rgba(90,80,70,.7)'; ctx.lineWidth = 1.3; ctx.stroke(); V.text(ctx, r.name, r.x, r.y - 6, { align: 'center', size: 14, serif: true, color: 'rgba(70,60,50,.8)' }); V.text(ctx, '茨の奥に光…', r.x, r.y + 12, { align: 'center', size: 11, serif: true, color: 'rgba(80,74,66,.8)' }); }
+        else if (r.pre) { ctx.strokeStyle = 'rgba(90,80,70,.7)'; ctx.lineWidth = 1.3; ctx.stroke(); V.text(ctx, r.name, r.x, r.y - 6, { align: 'center', size: 14, serif: true, color: 'rgba(70,60,50,.8)' }); V.text(ctx, '가시덤불 안쪽에 빛…', r.x, r.y + 12, { align: 'center', size: 11, serif: true, color: 'rgba(80,74,66,.8)' }); }
         else { ctx.setLineDash([5, 4]); ctx.strokeStyle = 'rgba(90,80,70,.6)'; ctx.lineWidth = 1.3; ctx.stroke(); ctx.setLineDash([]); V.lookIcon(ctx, 'glint', r.x, r.y - 4, t); }
       }
       V.mio(ctx, cx - 190, cy, t, { s: 0.5 });
-      V.text(ctx, '描いた部屋', cx - 220, cy + 30, { align: 'center', size: 12, color: '#6a4a2a' });
-      V.text(ctx, '師匠の下書き', cx, cy + 66, { align: 'center', size: 12, color: '#6a4a2a' });
-      V.text(ctx, 'まだ見ていない部屋の気配', cx + 220, cy + 30, { align: 'center', size: 12, color: '#6a4a2a' });
+      V.text(ctx, '그린 방', cx - 220, cy + 30, { align: 'center', size: 12, color: '#6a4a2a' });
+      V.text(ctx, '스승의 밑그림', cx, cy + 66, { align: 'center', size: 12, color: '#6a4a2a' });
+      V.text(ctx, '아직 보지 못한 방의 기척', cx + 220, cy + 30, { align: 'center', size: 12, color: '#6a4a2a' });
     } else if (page === 1) {
       const x0 = cx - 250;
       ['sword', 'sword', 'sword'].forEach((k, i) => V.rune(ctx, G.cell(k), x0 + i * 74, cy - 34, 70, 68, t, { lit: true, name: false }));
       V.rune(ctx, G.cell('fire'), x0 + 3 * 74, cy - 34, 70, 68, t, { name: false });
-      V.text(ctx, '剣・剣・剣 → 3つそろって ×2', x0 + 150, cy + 52, { align: 'center', size: 14, weight: 700, color: '#3a2410' });
+      V.text(ctx, '검·검·검 → 3개 맞춰 ×2', x0 + 150, cy + 52, { align: 'center', size: 14, weight: 700, color: '#3a2410' });
       arrow(x0 + 300, cy, cx + 120, cy);
       V.enemy(ctx, 'goblin', cx + 180, cy + 30, t);
-      V.text(ctx, '力 6 がその段へ', cx + 180, cy + 52, { align: 'center', size: 14, weight: 700, color: '#3a2410' });
+      V.text(ctx, '힘 6이 그 단으로', cx + 180, cy + 52, { align: 'center', size: 14, weight: 700, color: '#3a2410' });
     } else if (page === 2) {
       const x = cx - 160, y = cy - 70;
       V.rr(ctx, x - 8, y - 46, 92, 196, 10); ctx.fillStyle = 'rgba(30,20,14,.9)'; ctx.fill();
       V.rr(ctx, x, y - 40, 76, 32, 8); ctx.fillStyle = '#2e2218'; ctx.fill(); ctx.strokeStyle = `rgba(255,230,140,${0.6 + 0.4 * Math.sin(t * 6)})`; ctx.lineWidth = 3; ctx.stroke();
-      V.elIcon(ctx, 'fire', x + 18, y - 24, 9, V.EL_COL.fire); V.text(ctx, '▼ 炎', x + 50, y - 23, { align: 'center', size: 13, weight: 700, color: '#f6e6c8' });
+      V.elIcon(ctx, 'fire', x + 18, y - 24, 9, V.EL_COL.fire); V.text(ctx, '▼ 불꽃', x + 50, y - 23, { align: 'center', size: 13, weight: 700, color: '#f6e6c8' });
       ['sword', 'gap', 'sword'].forEach((k, i) => V.rune(ctx, G.cell(k), x, y + i * 46, 76, 46, t, { name: false, label: false }));
       arrow(x + 120, y - 24, x + 200, y - 24);
-      V.text(ctx, 'はみ出した札を押すと', x + 300, y - 34, { align: 'center', size: 14, color: '#3a2410' });
-      V.text(ctx, 'その紋が窓に入る（魔力1）', x + 300, y - 12, { align: 'center', size: 14, color: '#3a2410' });
-      V.text(ctx, '魔物の上の「倒す」「−数字」が', x + 300, y + 40, { align: 'center', size: 14, color: '#3a2410' });
-      V.text(ctx, 'その場で変わる', x + 300, y + 62, { align: 'center', size: 14, color: '#3a2410' });
+      V.text(ctx, '삐져나온 패를 누르면', x + 300, y - 34, { align: 'center', size: 14, color: '#3a2410' });
+      V.text(ctx, '그 문양이 창에 들어온다(마력 1)', x + 300, y - 12, { align: 'center', size: 14, color: '#3a2410' });
+      V.text(ctx, '마물 위의 "처치"·"−숫자"가', x + 300, y + 40, { align: 'center', size: 14, color: '#3a2410' });
+      V.text(ctx, '그 자리에서 바뀐다', x + 300, y + 62, { align: 'center', size: 14, color: '#3a2410' });
     } else if (page === 3) {
       const y = cy;
       ctx.strokeStyle = V.EL_COL.fire; ctx.lineWidth = 8; ctx.shadowColor = V.EL_COL.fire; ctx.shadowBlur = 12;
       ctx.beginPath(); ctx.moveTo(cx - 300, y - 26); ctx.lineTo(cx + 150, y - 26); ctx.stroke(); ctx.shadowBlur = 0;
-      V.text(ctx, '炎 6', cx - 300, y - 50, { size: 16, weight: 800, color: '#8a3a10' });
+      V.text(ctx, '불꽃 6', cx - 300, y - 50, { size: 16, weight: 800, color: '#8a3a10' });
       V.enemy(ctx, 'thornling', cx - 120, y + 10, t);
-      V.text(ctx, '−2（弱点）', cx - 120, y + 30, { align: 'center', size: 13, color: '#3a2410' });
+      V.text(ctx, '−2(약점)', cx - 120, y + 30, { align: 'center', size: 13, color: '#3a2410' });
       V.enemy(ctx, 'goblin', cx, y + 10, t);
       V.text(ctx, '−2', cx, y + 30, { align: 'center', size: 13, color: '#3a2410' });
       V.wall(ctx, 'thorn', cx + 120, y - 70, 160, 90, t, {});
-      V.text(ctx, '残り2 → 茨が燃える', cx + 200, y + 34, { align: 'center', size: 14, weight: 700, color: '#8a3a10' });
+      V.text(ctx, '남은 2 → 가시덤불이 탄다', cx + 200, y + 34, { align: 'center', size: 14, weight: 700, color: '#8a3a10' });
     } else if (page === 4) {
-      V.text(ctx, '持ち物', cx - 230, cy - 50, { align: 'center', size: 13, color: '#6a4a2a' });
+      V.text(ctx, '가진 것', cx - 230, cy - 50, { align: 'center', size: 13, color: '#6a4a2a' });
       V.rune(ctx, G.cell('fire'), cx - 265, cy - 36, 70, 64, t, { lit: true, name: false });
       arrow(cx - 180, cy - 4, cx - 40, cy - 4);
       ['sword', 'gap', 'sword'].forEach((k, i) => V.rune(ctx, G.cell(k), cx - 20 + i * 76, cy - 36, 72, 64, t, { name: false }));
       ctx.strokeStyle = `rgba(255,190,90,${0.6 + 0.4 * Math.sin(t * 6)})`; ctx.lineWidth = 3; V.rr(ctx, cx + 58, cy - 34, 68, 60, 9); ctx.stroke();
-      V.text(ctx, '1本目のリールにも刻むと、その紋の行ができる', cx, cy + 50, { align: 'center', size: 14, weight: 700, color: '#3a2410' });
+      V.text(ctx, '1번 릴에도 새기면 그 문양의 줄이 만들어진다', cx, cy + 50, { align: 'center', size: 14, weight: 700, color: '#3a2410' });
     }
     ctx.restore();
   }
   function drawEditor(o) {
     const s = S(), t = App.t;
     V.panel(ctx, 30, 30, 1220, 660, { dark: true });
-    V.text(ctx, '詠唱輪を組む', 60, 66, { size: 26, weight: 800, serif: true, color: '#ffe2a8' });
-    V.text(ctx, 'リール（上から下へ、くるりと一周する並び）', ED.X, 104, { size: 14, color: '#d8c8a8' });
+    V.text(ctx, '영창륜 짜기', 60, 66, { size: 26, weight: 800, serif: true, color: '#ffe2a8' });
+    V.text(ctx, '릴(위에서 아래로 한 바퀴 도는 배열)', ED.X, 104, { size: 14, color: '#d8c8a8' });
     const held = o.held;
     s.reels.forEach((R, ri) => {
-      V.text(ctx, `${ri + 1}本目`, ED.X + ri * (ED.CW + ED.GAP) + ED.CW / 2, ED.Y + 8 * (ED.CH + 2) + 16, { align: 'center', size: 13, color: '#d8c8a8' });
+      V.text(ctx, `${ri + 1}번`, ED.X + ri * (ED.CW + ED.GAP) + ED.CW / 2, ED.Y + 8 * (ED.CH + 2) + 16, { align: 'center', size: 13, color: '#d8c8a8' });
       R.strip.forEach((c, ci) => {
         const r = edCellRect(ri, ci);
         const isHeld = held && held.from === 'reel' && held.ri === ri && held.ci === ci;
         const canTarget = (held && !isHeld) || (o.forge && G.canForge(s, c));
-        const b = btn({ x: r.x, y: r.y, w: r.w, h: r.h, invisible: true, key: `cell${ri}_${ci}`, on: () => edClickCell(ri, ci), onRight: () => { if (G.unplace(s, ri, ci)) { A.play('click'); o.msg = '外して持ち物にもどした。'; } } });
+        const b = btn({ x: r.x, y: r.y, w: r.w, h: r.h, invisible: true, key: `cell${ri}_${ci}`, on: () => edClickCell(ri, ci), onRight: () => { if (G.unplace(s, ri, ci)) { A.play('click'); o.msg = '빼서 가진 것으로 되돌렸다.'; } } });
         V.rune(ctx, c, r.x, r.y, r.w, r.h, t, { lit: isHeld, name: false });
         if (canTarget) { ctx.strokeStyle = `rgba(255,226,140,${0.5 + 0.4 * Math.sin(t * 6)})`; ctx.lineWidth = 2; V.rr(ctx, r.x + 2, r.y + 2, r.w - 4, r.h - 4, 9); ctx.stroke(); }
         if (b.hot) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; V.rr(ctx, r.x + 1, r.y + 1, r.w - 2, r.h - 2, 10); ctx.stroke(); }
-        tip(r.x, r.y, r.w, r.h, (V.EL_NAME[c.k] || '空き') + (c.lv > 1 ? ' Lv' + c.lv : ''), G.R[c.k].desc + '\n押すと持ち上げる／右クリックで外す');
+        tip(r.x, r.y, r.w, r.h, (V.EL_NAME[c.k] || '빈칸') + (c.lv > 1 ? ' Lv' + c.lv : ''), G.R[c.k].desc + '\n누르면 들어 올림 / 오른쪽 클릭으로 뺌');
       });
     });
     // 持ち物
-    V.text(ctx, '持ち物の紋（押して持ち、リールのマスを押すと刻める）', 548, 128, { size: 14, color: '#d8c8a8' });
+    V.text(ctx, '가진 문양(눌러서 들고, 릴 칸을 누르면 새겨진다)', 548, 128, { size: 14, color: '#d8c8a8' });
     const bagArea = { x: 540, y: 140, w: 500, h: 210 };
-    btn({ x: bagArea.x, y: bagArea.y, w: bagArea.w, h: bagArea.h, invisible: true, key: 'bag', on: () => { if (o.held && o.held.from === 'reel') { if (G.unplace(s, o.held.ri, o.held.ci)) { A.play('click'); o.msg = '外して持ち物にもどした。'; } o.held = null; } } });
+    btn({ x: bagArea.x, y: bagArea.y, w: bagArea.w, h: bagArea.h, invisible: true, key: 'bag', on: () => { if (o.held && o.held.from === 'reel') { if (G.unplace(s, o.held.ri, o.held.ci)) { A.play('click'); o.msg = '빼서 가진 것으로 되돌렸다.'; } o.held = null; } } });
     ctx.strokeStyle = 'rgba(200,160,100,.3)'; ctx.lineWidth = 1; V.rr(ctx, bagArea.x, bagArea.y, bagArea.w, bagArea.h, 10); ctx.stroke();
-    if (!s.bag.length) V.text(ctx, '（なし）', bagArea.x + bagArea.w / 2, bagArea.y + bagArea.h / 2, { align: 'center', size: 16, color: 'rgba(220,190,140,.5)' });
+    if (!s.bag.length) V.text(ctx, '(없음)', bagArea.x + bagArea.w / 2, bagArea.y + bagArea.h / 2, { align: 'center', size: 16, color: 'rgba(220,190,140,.5)' });
     s.bag.slice(0, 21).forEach((c, i) => {
       const r = edBagRect(i);
       const isHeld = held && held.from === 'bag' && held.i === i;
-      btn({ x: r.x, y: r.y, w: r.w, h: r.h, invisible: true, key: 'bag' + i, on: () => { if (o.forge) { if (G.forgeUp(s, c)) { A.play('forge'); o.msg = `「${V.EL_NAME[c.k]}」を鍛えた（Lv${c.lv}）。`; if (!s.forge) o.forge = false; } else A.play('deny'); return; } if (o.held && o.held.from === 'reel') { G.unplace(s, o.held.ri, o.held.ci); o.held = null; A.play('click'); return; } o.held = isHeld ? null : { from: 'bag', i: i }; A.play('click'); o.msg = o.held ? `「${V.EL_NAME[c.k]}」を持った。リールのマスを押すと刻める（前の紋は持ち物にもどる）。` : ''; } });
+      btn({ x: r.x, y: r.y, w: r.w, h: r.h, invisible: true, key: 'bag' + i, on: () => { if (o.forge) { if (G.forgeUp(s, c)) { A.play('forge'); o.msg = `"${V.EL_NAME[c.k]}" 단련 완료(Lv${c.lv}).`; if (!s.forge) o.forge = false; } else A.play('deny'); return; } if (o.held && o.held.from === 'reel') { G.unplace(s, o.held.ri, o.held.ci); o.held = null; A.play('click'); return; } o.held = isHeld ? null : { from: 'bag', i: i }; A.play('click'); o.msg = o.held ? `"${V.EL_NAME[c.k]}"(을)를 들었다. 릴 칸을 누르면 새겨진다(이전 문양은 가진 것으로 돌아간다).` : ''; } });
       V.rune(ctx, c, r.x, r.y, r.w, r.h, t, { lit: isHeld, name: false });
       tip(r.x, r.y, r.w, r.h, V.EL_NAME[c.k] + (c.lv > 1 ? ' Lv' + c.lv : ''), G.R[c.k].desc);
     });
     // 説明と鍛える
     const ix = 548;
-    V.text(ctx, `鍛え石 ${s.forge}`, ix, 382, { size: 16, weight: 700, color: '#ffe2a8' });
-    btn({ x: ix + 110, y: 364, w: 150, h: 38, label: o.forge ? '鍛えるのをやめる' : '鍛える', kind: o.forge ? 'main' : undefined, disabled: !s.forge && !o.forge, size: 15, key: 'forge', on: () => { o.forge = !o.forge; o.held = null; o.msg = o.forge ? '鍛える紋を押す（Lv が1上がり、行の力が増える）。' : ''; } });
-    V.para(ctx, '・行は左から読む。1本目のリールにない紋の行はできない。\n・リールは1本ずつ別々に止まり、8マスのうち となり合う3マスが窓に出る。刻む高さはそろえなくてよい（そろえるのは、戦いでずらして）。\n・同じ紋を同じリールにいくつも刻むと、その紋が窓に出やすくなる。\n・行の力 ＝ そろった紋の Lv（札の左上の点の数）の合計 × そろった数の倍率（2つ×1、3つ×2、4つ×4、5つ×8）。\n・星はどの紋の代わりにもなり、星が入った行は力が2倍。', ix, 410, 680, { size: 14, color: '#e8dcc4', lh: 21 });
+    V.text(ctx, `단련석 ${s.forge}`, ix, 382, { size: 16, weight: 700, color: '#ffe2a8' });
+    btn({ x: ix + 110, y: 364, w: 150, h: 38, label: o.forge ? '단련 그만두기' : '단련', kind: o.forge ? 'main' : undefined, disabled: !s.forge && !o.forge, size: 15, key: 'forge', on: () => { o.forge = !o.forge; o.held = null; o.msg = o.forge ? '단련할 문양을 누른다(Lv이 1 오르고 줄의 힘이 늘어난다).' : ''; } });
+    V.para(ctx, '· 줄은 왼쪽부터 읽는다. 1번 릴에 없는 문양의 줄은 만들어지지 않는다.\n· 릴은 하나씩 따로 멈추며, 8칸 중 이웃한 3칸이 창에 나온다. 새기는 높이는 맞추지 않아도 된다(맞추는 것은 전투에서 밀어서).\n· 같은 문양을 같은 릴에 여러 개 새기면 그 문양이 창에 나오기 쉬워진다.\n· 줄의 힘 ＝ 맞춘 문양의 Lv(패 왼쪽 위 점의 개수) 합계 × 맞춘 개수 배율(2개×1, 3개×2, 4개×4, 5개×8).\n· 별은 어떤 문양의 대신도 되며, 별이 들어간 줄은 힘이 2배.', ix, 410, 680, { size: 14, color: '#e8dcc4', lh: 21 });
     if (o.msg) { V.panel(ctx, ix - 8, 534, 690, 58, { r: 8 }); V.para(ctx, o.msg, ix + 8, 544, 660, { size: 14, color: '#3a2410', lh: 20 }); }
     const inBattle = App.scene === 'battle' && BS && S().b && S().b.kind === 'battle';
-    btn({ x: ix, y: 604, w: 250, h: 56, label: '試す（試し詠唱）', size: 18, key: 'practice', on: () => { App.overlay = null; saveGame(); startPractice(inBattle ? S().b.room : null); } });
-    btn({ x: ix + 430, y: 604, w: 240, h: 56, label: 'とじる', kind: 'main', size: 20, key: 'close', on: closeEditor });
+    btn({ x: ix, y: 604, w: 250, h: 56, label: '시험(시험 영창)', size: 18, key: 'practice', on: () => { App.overlay = null; saveGame(); startPractice(inBattle ? S().b.room : null); } });
+    btn({ x: ix + 430, y: 604, w: 240, h: 56, label: '닫기', kind: 'main', size: 20, key: 'close', on: closeEditor });
   }
 
   // ======================================================================

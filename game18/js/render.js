@@ -2,13 +2,13 @@
 (function (root) {
   'use strict';
   const V = {};
-  V.SERIF = '"Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho","MS PMincho",serif';
-  V.SANS = '"Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","BIZ UDPGothic",sans-serif';
+  V.SERIF = '"Noto Serif KR","Batang","Nanum Myeongjo","Hiragino Mincho ProN","Yu Mincho","YuMincho","BIZ UDPMincho","MS PMincho",serif';
+  V.SANS = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","NanumGothic","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","BIZ UDPGothic",sans-serif';
   V.font = (px, w, serif) => `${w || 600} ${px}px ${serif ? V.SERIF : V.SANS}`;
 
   V.EL_COL = { sword: '#dfe6ef', fire: '#ff7a36', ice: '#8fe2ff', bolt: '#ffd84a', light: '#fff2a6', star: '#f6a8ff' };
   V.EL_DARK = { sword: '#4e5d72', fire: '#8a2a10', ice: '#1b5a82', bolt: '#7a5a08', light: '#8a7420', star: '#6a2a7a' };
-  V.EL_NAME = { sword: '剣', fire: '炎', ice: '氷', bolt: '雷', light: '光', star: '星', any: 'どの紋でも' };
+  V.EL_NAME = { sword: '검', fire: '불꽃', ice: '얼음', bolt: '번개', light: '빛', star: '별', any: '어떤 문양이든' };
 
   function rr(ctx, x, y, w, h, r) {
     r = Math.max(0, Math.min(r, w / 2, h / 2));
@@ -36,7 +36,9 @@
       let line = '';
       for (const ch of para) {
         if (ctx.measureText(line + ch).width > maxW && line) {
-          if ('、。」）！？…'.indexOf(ch) >= 0) { line += ch; continue; }
+          if ('.,!?)」…'.indexOf(ch) >= 0) { line += ch; continue; }
+          const sp = line.lastIndexOf(' ');
+          if (ch !== ' ' && sp > 0) { out.push(line.slice(0, sp)); line = line.slice(sp + 1) + ch; continue; }
           out.push(line); line = ch;
         } else line += ch;
       }
@@ -168,7 +170,7 @@
       rr(ctx, x + 3, y + 3, w - 6, h - 6, 10);
       ctx.fillStyle = 'rgba(20,14,10,.55)'; ctx.fill();
       ctx.setLineDash([5, 5]); ctx.lineWidth = 1.5; ctx.strokeStyle = 'rgba(200,170,120,.35)'; ctx.stroke(); ctx.setLineDash([]);
-      if (o.label !== false && h > 40) V.text(ctx, '空き', x + w / 2, y + h / 2, { align: 'center', size: Math.min(14, h * 0.2), color: 'rgba(210,180,130,.45)' });
+      if (o.label !== false && h > 40) V.text(ctx, '빈칸', x + w / 2, y + h / 2, { align: 'center', size: Math.min(14, h * 0.2), color: 'rgba(210,180,130,.45)' });
       ctx.restore();
       return;
     }
@@ -200,7 +202,7 @@
     if (c.nw && o.newMark !== false) {
       ctx.fillStyle = '#e8402a';
       rr(ctx, x + w - 26, y + 5, 21, 17, 5); ctx.fill();
-      V.text(ctx, '新', x + w - 15.5, y + 14, { align: 'center', size: 12, weight: 800, color: '#fff' });
+      V.text(ctx, '신', x + w - 15.5, y + 14, { align: 'center', size: 12, weight: 800, color: '#fff' });
     }
     ctx.restore();
   };
@@ -791,7 +793,7 @@
     } else if (look === 'ghost') {
       ctx.beginPath(); ctx.arc(0, -2, 7, Math.PI, 0); ctx.lineTo(7, 7); ctx.lineTo(3, 4); ctx.lineTo(0, 7); ctx.lineTo(-3, 4); ctx.lineTo(-7, 7); ctx.closePath(); ctx.stroke();
     } else {
-      ctx.font = V.font(18, 700, true); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('？', 0, 1);
+      ctx.font = V.font(18, 700, true); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, 1);
     }
     ctx.restore();
   };

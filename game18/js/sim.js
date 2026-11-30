@@ -17,13 +17,13 @@
 
   // ---------- 紋（リールのコマ） ----------
   G.R = {
-    sword: { name: '剣', el: true, desc: 'ふつうの一撃。手前の魔物から順に貫き、余った力は奥へ進む。' },
-    fire: { name: '炎', el: true, desc: '茨を焼く。草木と氷の魔物に2倍。' },
-    ice: { name: '氷', el: true, desc: '当たった列で生き残った魔物を凍らせ、次の一歩を止める。水を凍らせて道にする。炎の魔物に2倍。' },
-    bolt: { name: '雷', el: true, desc: '列の魔物すべてに、同じ力でいっぺんに当たる。古い歯車を動かす。水と石の魔物に2倍。' },
-    light: { name: '光', el: true, desc: '封印をとく。骸骨と亡霊に2倍。' },
-    star: { name: '星', wild: true, desc: 'どの紋の代わりにもなる。星が入った行は力が2倍。' },
-    gap: { name: '空き', blank: true, desc: '何も刻まれていないマス。ここで行が途切れる。' },
+    sword: { name: '검', el: true, desc: '평범한 일격. 앞쪽 마물부터 차례로 꿰뚫고 남은 힘은 안쪽으로 나아간다.' },
+    fire: { name: '불꽃', el: true, desc: '가시덤불을 태운다. 초목과 얼음 마물에 2배.' },
+    ice: { name: '얼음', el: true, desc: '맞은 줄에서 살아남은 마물을 얼려 다음 한 걸음을 멈춘다. 물을 얼려 길로 만든다. 불꽃 마물에 2배.' },
+    bolt: { name: '번개', el: true, desc: '줄의 마물 모두에게 같은 힘으로 한꺼번에 맞는다. 낡은 톱니바퀴를 움직인다. 물과 돌 마물에 2배.' },
+    light: { name: '빛', el: true, desc: '봉인을 푼다. 해골과 망령에 2배.' },
+    star: { name: '별', wild: true, desc: '어떤 문양의 대신도 된다. 별이 들어간 줄은 힘이 2배.' },
+    gap: { name: '빈칸', blank: true, desc: '아무것도 새겨지지 않은 칸. 여기서 줄이 끊긴다.' },
   };
   G.EL_ORDER = ['sword', 'fire', 'ice', 'bolt', 'light', 'star'];
   G.cell = (k, lv) => ({ k: k, lv: k === 'gap' ? 0 : (lv || 1) });
@@ -33,21 +33,21 @@
 
   // ---------- 魔物 ----------
   G.EN = {
-    goblin: { name: '小鬼', hp: 2, atk: 1, spd: 1, desc: 'まっすぐ歩いてくる。' },
-    bat: { name: 'コウモリ', hp: 1, atk: 1, spd: 2, desc: '一度に二歩すすむ。' },
-    archer: { name: '弓小鬼', hp: 2, atk: 1, spd: 1, range: 3, desc: '三歩の距離まで来ると、そこから矢を射る。' },
-    chief: { name: '小鬼の親分', hp: 16, atk: 2, spd: 1, slow: true, boss: true, desc: '一手おきに歩く。倒すと子分は逃げ出す。' },
-    thornling: { name: '茨っこ', hp: 3, atk: 1, spd: 1, weak: ['fire'], desc: '茨から生まれた小さな魔物。炎に弱い。' },
-    crab: { name: '水晶ガニ', hp: 6, atk: 1, spd: 1, resist: ['sword'], weak: ['bolt'], desc: 'かたい殻で剣は半分。雷に弱い。' },
-    slime: { name: '氷スライム', hp: 5, atk: 1, spd: 1, weak: ['fire'], resist: ['ice'], desc: '炎に弱く、氷は半分。' },
-    fish: { name: '半魚人', hp: 5, atk: 1, spd: 1, weak: ['bolt'], desc: '湖から上がってくる。雷に弱い。' },
-    golem: { name: '水晶ゴーレム', hp: 48, atk: 3, spd: 1, slow: true, boss: true, resist: ['sword'], weak: ['bolt'], desc: '一手おきに歩く。剣は半分、雷に弱い。倒すと取り巻きも崩れる。' },
-    skel: { name: '骸骨兵', hp: 10, atk: 1, spd: 1, weak: ['light'], desc: '光に弱い。' },
-    ghost: { name: '亡霊', hp: 9, atk: 1, spd: 1, weak: ['light'], resist: ['sword', 'fire'], desc: '剣と炎は半分。光に弱い。' },
-    book: { name: '石の司書', hp: 22, atk: 2, spd: 1, slow: true, resist: ['sword', 'fire'], weak: ['bolt'], desc: '一手おきに歩く。剣と炎は半分、雷に弱い。' },
-    dummy: { name: 'わら人形', hp: 3, atk: 0, spd: 0, dummy: true, desc: '試し詠唱の的。' },
-    arm: { name: '番人の腕', hp: 100, atk: 1, spd: 0, every: 3, nofreeze: true, resist: ['sword'], desc: '動かない。数手ごとに大きく振り下ろす。剣は半分。' },
-    heart: { name: '番人の胸', hp: 180, atk: 2, spd: 0, every: 5, nofreeze: true, boss: true, weak: ['light'], desc: '番人の心臓。光に弱い。腕が残っていると、石の殻で力が半分になる。' },
+    goblin: { name: '꼬마 도깨비', hp: 2, atk: 1, spd: 1, desc: '곧장 걸어온다.' },
+    bat: { name: '박쥐', hp: 1, atk: 1, spd: 2, desc: '한 번에 두 걸음 나아간다.' },
+    archer: { name: '활 도깨비', hp: 2, atk: 1, spd: 1, range: 3, desc: '세 걸음 거리까지 오면 거기서 화살을 쏜다.' },
+    chief: { name: '꼬마 도깨비 우두머리', hp: 16, atk: 2, spd: 1, slow: true, boss: true, desc: '한 턴 걸러 걷는다. 쓰러뜨리면 부하는 도망친다.' },
+    thornling: { name: '가시순이', hp: 3, atk: 1, spd: 1, weak: ['fire'], desc: '가시덤불에서 태어난 작은 마물. 불꽃에 약하다.' },
+    crab: { name: '수정 게', hp: 6, atk: 1, spd: 1, resist: ['sword'], weak: ['bolt'], desc: '단단한 껍질에 검은 절반. 번개에 약하다.' },
+    slime: { name: '얼음 슬라임', hp: 5, atk: 1, spd: 1, weak: ['fire'], resist: ['ice'], desc: '불꽃에 약하고 얼음은 절반.' },
+    fish: { name: '어인', hp: 5, atk: 1, spd: 1, weak: ['bolt'], desc: '호수에서 올라온다. 번개에 약하다.' },
+    golem: { name: '수정 골렘', hp: 48, atk: 3, spd: 1, slow: true, boss: true, resist: ['sword'], weak: ['bolt'], desc: '한 턴 걸러 걷는다. 검은 절반, 번개에 약하다. 쓰러뜨리면 수하들도 무너진다.' },
+    skel: { name: '해골병', hp: 10, atk: 1, spd: 1, weak: ['light'], desc: '빛에 약하다.' },
+    ghost: { name: '망령', hp: 9, atk: 1, spd: 1, weak: ['light'], resist: ['sword', 'fire'], desc: '검과 불꽃은 절반. 빛에 약하다.' },
+    book: { name: '돌 사서', hp: 22, atk: 2, spd: 1, slow: true, resist: ['sword', 'fire'], weak: ['bolt'], desc: '한 턴 걸러 걷는다. 검과 불꽃은 절반, 번개에 약하다.' },
+    dummy: { name: '짚인형', hp: 3, atk: 0, spd: 0, dummy: true, desc: '시험 영창의 표적.' },
+    arm: { name: '파수꾼의 팔', hp: 100, atk: 1, spd: 0, every: 3, nofreeze: true, resist: ['sword'], desc: '움직이지 않는다. 몇 턴마다 크게 내리친다. 검은 절반.' },
+    heart: { name: '파수꾼의 가슴', hp: 180, atk: 2, spd: 0, every: 5, nofreeze: true, boss: true, weak: ['light'], desc: '파수꾼의 심장. 빛에 약하다. 팔이 남아 있으면 돌 껍질로 힘이 절반이 된다.' },
   };
   G.mult = function (el, e) {
     const T = G.EN[e.t];
@@ -62,14 +62,14 @@
 
   // ---------- 壁 ----------
   G.WALL = {
-    rock: { name: '岩壁', need: null },
-    exit: { name: '抜け道', need: null },
-    thorn: { name: '茨の壁', need: 'fire', desc: '炎の行で焼ける。' },
-    crack: { name: 'ひびの入った壁', need: 'any', desc: 'どの紋でも、一撃で決まった力以上が届けば崩れる。' },
-    lake: { name: '地底湖', need: 'ice', desc: '氷の行で凍らせれば、渡れる。' },
-    gear: { name: '止まった歯車', need: 'bolt', desc: '雷の行で動き出す。' },
-    seal: { name: '封印の扉', need: 'light', desc: '光の行でとける。' },
-    final: { name: '最後の壁', need: 'any', desc: 'どの紋でも、届いた力が積み重なり、決まった力に達すると崩れる。' },
+    rock: { name: '암벽', need: null },
+    exit: { name: '샛길', need: null },
+    thorn: { name: '가시덤불 벽', need: 'fire', desc: '불꽃 줄로 태울 수 있다.' },
+    crack: { name: '금 간 벽', need: 'any', desc: '어떤 문양이든 한 방에 정해진 힘 이상이 닿으면 무너진다.' },
+    lake: { name: '지하호', need: 'ice', desc: '얼음 줄로 얼리면 건널 수 있다.' },
+    gear: { name: '멈춘 톱니바퀴', need: 'bolt', desc: '번개 줄로 움직이기 시작한다.' },
+    seal: { name: '봉인의 문', need: 'light', desc: '빛 줄로 풀린다.' },
+    final: { name: '마지막 벽', need: 'any', desc: '어떤 문양이든 닿은 힘이 쌓여 정해진 힘에 이르면 무너진다.' },
   };
   G.wallFits = (w, el) => w.need === 'any' || w.need === el || el === 'star';
 
