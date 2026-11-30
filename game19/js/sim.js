@@ -6,17 +6,17 @@
   const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
   const HERO_IDS = ['gard', 'riko', 'sena'];
   const HERO = {
-    gard: { name: 'ガルド', role: '盾の戦士', hp: 9, mov: 3, verb: 'push', verbName: '押す', color: '#ef8a45' },
-    riko: { name: 'リコ', role: '斥候', hp: 6, mov: 4, verb: 'shoot', verbName: '射る・鉤縄', color: '#8fd45e' },
-    sena: { name: 'セナ', role: '氷の術師', hp: 6, mov: 3, verb: 'freeze', verbName: '凍らせる', color: '#72cdff' },
+    gard: { name: '갈드', role: '방패 전사', hp: 9, mov: 3, verb: 'push', verbName: '밀기', color: '#ef8a45' },
+    riko: { name: '리코', role: '척후', hp: 6, mov: 4, verb: 'shoot', verbName: '쏘기·갈고리 밧줄', color: '#8fd45e' },
+    sena: { name: '세나', role: '얼음 술사', hp: 6, mov: 3, verb: 'freeze', verbName: '얼리기', color: '#72cdff' },
   };
   const ENEMY = {
-    goblin: { name: '小鬼', hp: 3, mov: 3, atk: 2, range: 1 },
-    archer: { name: '骨の射手', hp: 2, mov: 2, atk: 1, range: 4, ranged: true },
-    slime: { name: '粘体', hp: 4, mov: 2, atk: 1, range: 1 },
-    bat: { name: '洞コウモリ', hp: 2, mov: 4, atk: 1, range: 1, fly: true },
-    golem: { name: '岩人形', hp: 8, mov: 2, atk: 2, range: 1, heavy: true },
-    wisp: { name: '水霊', hp: 3, mov: 3, atk: 2, range: 3, ranged: true, swim: true },
+    goblin: { name: '꼬마 도깨비', hp: 3, mov: 3, atk: 2, range: 1 },
+    archer: { name: '해골 궁수', hp: 2, mov: 2, atk: 1, range: 4, ranged: true },
+    slime: { name: '점액체', hp: 4, mov: 2, atk: 1, range: 1 },
+    bat: { name: '굴박쥐', hp: 2, mov: 4, atk: 1, range: 1, fly: true },
+    golem: { name: '바위 인형', hp: 8, mov: 2, atk: 2, range: 1, heavy: true },
+    wisp: { name: '물의 정령', hp: 3, mov: 3, atk: 2, range: 3, ranged: true, swim: true },
   };
   const RANGE = { shoot: 5, rope: 5, rope2: 8, freeze: 4 };
   const OBJ_H = { crate: 1, block: 1, iceblock: 1, beam: 1, boulder: 1, pillar: 3, door: 3, lantern: 2, statue: 2 };
@@ -231,21 +231,21 @@
   function pushInfo(st, ref) {
     let ent, kind;
     if (ref.u) { ent = unitById(st, ref.u); kind = 'u'; } else { ent = objById(st, ref.o); kind = 'o'; }
-    if (!ent || ent.gone || ent.ko) return { ok: false, why: 'ない' };
+    if (!ent || ent.gone || ent.ko) return { ok: false, why: '없음' };
     if (kind === 'u') {
-      if (isHero(ent)) return { ok: false, why: '仲間は押さない' };
-      if (ENEMY[ent.k].heavy && !(ent.frozen > 0)) return { ok: false, why: '重すぎて動かない（凍らせれば、すべるかも）', heavy: true };
-      if (ENEMY[ent.k].swim) return { ok: false, why: '水霊には手ごたえがない（水ごと凍らせれば閉じこめられる）' };
+      if (isHero(ent)) return { ok: false, why: '동료는 밀 수 없다' };
+      if (ENEMY[ent.k].heavy && !(ent.frozen > 0)) return { ok: false, why: '너무 무거워서 움직이지 않는다(얼리면 미끄러질지도)', heavy: true };
+      if (ENEMY[ent.k].swim) return { ok: false, why: '물의 정령은 손에 잡히지 않는다(물째로 얼리면 가둘 수 있다)' };
       return { ok: true, ent, kind };
     }
     if (ent.k === 'pillar') {
-      if (!st.up.gauntlet) return { ok: false, why: '重すぎて動かない', heavy: true };
+      if (!st.up.gauntlet) return { ok: false, why: '너무 무거워서 움직이지 않는다', heavy: true };
       return { ok: true, ent, kind, topple: true };
     }
-    if (!(ent.k === 'crate' || ent.k === 'block' || ent.k === 'iceblock' || ent.k === 'boulder')) return { ok: false, why: '押せない' };
-    for (const o of st.objs) if (!o.gone && o !== ent && o.x === ent.x && o.y === ent.y && o.z > ent.z && (o.k === 'pillar' || o.k === 'boulder' || o.k === 'lantern')) return { ok: false, why: '上に重い物がのっている' };
+    if (!(ent.k === 'crate' || ent.k === 'block' || ent.k === 'iceblock' || ent.k === 'boulder')) return { ok: false, why: '밀 수 없다' };
+    for (const o of st.objs) if (!o.gone && o !== ent && o.x === ent.x && o.y === ent.y && o.z > ent.z && (o.k === 'pillar' || o.k === 'boulder' || o.k === 'lantern')) return { ok: false, why: '위에 무거운 것이 얹혀 있다' };
     const u = unitAt(st, ent.x, ent.y);
-    if (u) return { ok: false, why: '上にだれかが立っている' };
+    if (u) return { ok: false, why: '위에 누군가 서 있다' };
     return { ok: true, ent, kind };
   }
 
@@ -253,9 +253,9 @@
   // intent: {k:'move',x,y} {k:'push',ref,dir} {k:'shoot',ref} {k:'rope',o} {k:'freeze',x,y|ref} {k:'light'}
   function plan(st, heroId, intent) {
     const u = unitById(st, heroId);
-    if (!u || u.ko) return { ok: false, why: '動けない' };
+    if (!u || u.ko) return { ok: false, why: '움직일 수 없다' };
     const combat = st.mode === 'combat';
-    if (combat && u.acted && intent.k !== 'move') return { ok: false, why: 'この手番は行動ずみ' };
+    if (combat && u.acted && intent.k !== 'move') return { ok: false, why: '이번 턴에는 이미 행동했다' };
     const max = combat ? u.mv : 999;
     const dist = reach(st, u, { max, ignoreUnits: !combat, linkCost: combat ? 2 : 1 });
     const okStand = (i) => {
@@ -278,64 +278,64 @@
     };
 
     if (intent.k === 'move') {
-      if (!inside(st, intent.x, intent.y)) return { ok: false, why: '外' };
+      if (!inside(st, intent.x, intent.y)) return { ok: false, why: '밖' };
       const i = idx(st, intent.x, intent.y);
       if (!dist.has(i)) { const why = whyNot(st, u, intent.x, intent.y, combat); return { ok: false, why, whyAt: whyNot.at }; }
-      if (!okStand(i)) return { ok: false, why: 'そこには立てない' };
+      if (!okStand(i)) return { ok: false, why: '거기에는 설 수 없다' };
       return res(i);
     }
     if (intent.k === 'push') {
-      if (heroId !== 'gard') return { ok: false, why: '押せるのはガルド' };
+      if (heroId !== 'gard') return { ok: false, why: '밀 수 있는 건 갈드' };
       const pi = pushInfo(st, intent.ref);
       if (!pi.ok) return { ok: false, why: pi.why, heavy: pi.heavy };
       const e = pi.ent;
       const [dx, dy] = DIRS[intent.dir];
       const sx = e.x - dx, sy = e.y - dy;
-      if (!inside(st, sx, sy)) return { ok: false, why: 'そちら側に回れない' };
+      if (!inside(st, sx, sy)) return { ok: false, why: '그쪽으로 돌아갈 수 없다' };
       const ss = surface(st, sx, sy);
-      if (!ss.stand) return { ok: false, why: 'そちら側に立てない' };
+      if (!ss.stand) return { ok: false, why: '그쪽에 설 수 없다' };
       const ez = e.z;
-      if (Math.abs(ss.z - ez) > 1) return { ok: false, why: '高さがちがって押せない' };
+      if (Math.abs(ss.z - ez) > 1) return { ok: false, why: '높이가 달라서 밀 수 없다' };
       const i = idx(st, sx, sy);
-      if (!dist.has(i) || !okStand(i)) return { ok: false, why: combat ? 'そこまで歩けない' : 'そちら側に回れない' };
+      if (!dist.has(i) || !okStand(i)) return { ok: false, why: combat ? '거기까지 걸어갈 수 없다' : '그쪽으로 돌아갈 수 없다' };
       return res(i, { topple: !!pi.topple });
     }
     if (intent.k === 'shoot' || intent.k === 'rope' || intent.k === 'freeze') {
       const need = intent.k === 'freeze' ? 'sena' : 'riko';
-      if (heroId !== need) return { ok: false, why: need === 'sena' ? '凍らせられるのはセナ' : '射られるのはリコ' };
+      if (heroId !== need) return { ok: false, why: need === 'sena' ? '얼릴 수 있는 건 세나' : '쏠 수 있는 건 리코' };
       let tx, ty, tz, R, extra = {};
       if (intent.k === 'rope') {
         const a = objById(st, intent.o);
-        if (!a || a.k !== 'anchor') return { ok: false, why: 'ない' };
+        if (!a || a.k !== 'anchor') return { ok: false, why: '없음' };
         tx = a.x; ty = a.y; tz = surface(st, tx, ty).z;
         R = st.up.rope2 ? RANGE.rope2 : RANGE.rope;
-        if (unitAt(st, tx, ty, u)) return { ok: false, why: '輪の下にだれかいる' };
-        if (u.x === tx && u.y === ty) return { ok: false, why: 'もう輪のところにいる' };
+        if (unitAt(st, tx, ty, u)) return { ok: false, why: '고리 아래에 누군가 있다' };
+        if (u.x === tx && u.y === ty) return { ok: false, why: '이미 고리 앞에 있다' };
       } else if (intent.k === 'shoot') {
         R = RANGE.shoot;
         if (intent.ref.u) {
           const t = unitById(st, intent.ref.u);
-          if (!t || t.ko || isHero(t)) return { ok: false, why: '射る相手がいない' };
+          if (!t || t.ko || isHero(t)) return { ok: false, why: '쏠 상대가 없다' };
           tx = t.x; ty = t.y; tz = t.z;
         } else {
           const o = objById(st, intent.ref.o);
-          if (!o || o.k !== 'target' || o.hit) return { ok: false, why: 'もう当たっている' };
+          if (!o || o.k !== 'target' || o.hit) return { ok: false, why: '이미 맞았다' };
           tx = o.x; ty = o.y; tz = o.z;
         }
       } else {
         R = RANGE.freeze + (st.up.ring ? 1 : 0);
         if (intent.ref && intent.ref.u) {
           const t = unitById(st, intent.ref.u);
-          if (!t || t.ko || isHero(t)) return { ok: false, why: 'ない' };
+          if (!t || t.ko || isHero(t)) return { ok: false, why: '없음' };
           tx = t.x; ty = t.y; tz = t.z;
         } else if (intent.ref && intent.ref.o) {
           const o = objById(st, intent.ref.o);
-          if (!o || o.k !== 'fall' || o.frozen) return { ok: false, why: 'もう凍っている' };
-          if (o.strong) return { ok: false, why: '水の勢いが強すぎて、凍らせても砕ける', strong: true };
+          if (!o || o.k !== 'fall' || o.frozen) return { ok: false, why: '이미 얼어 있다' };
+          if (o.strong) return { ok: false, why: '물살이 너무 세서 얼려도 부서진다', strong: true };
           tx = o.bx; ty = o.by; tz = o.bz;
         } else {
           tx = intent.x; ty = intent.y; tz = st.h[idx(st, tx, ty)];
-          if (!freezeCells(st, tx, ty).length) return { ok: false, why: '凍らせる水がない' };
+          if (!freezeCells(st, tx, ty).length) return { ok: false, why: '얼릴 물이 없다' };
         }
       }
       const cands = [];
@@ -353,15 +353,15 @@
         return d.z >= tz + 2 ? -0.6 : 0;
       };
       const best = pick(cands, score);
-      if (best === null && tooHigh) return { ok: false, why: '輪が高すぎる（鉤縄は2段上までしか届かない）', range: R };
-      if (best === null) return { ok: false, why: combat ? 'この手番では届かない（距離' + R + 'まで）' : '届く場所がない（距離' + R + 'まで）', range: R };
+      if (best === null && tooHigh) return { ok: false, why: '고리가 너무 높다(갈고리 밧줄은 2단 위까지만 닿는다)', range: R };
+      if (best === null) return { ok: false, why: combat ? '이번 턴에는 닿지 않는다(거리 ' + R + '이내)' : '닿는 곳이 없다(거리 ' + R + '이내)', range: R };
       return res(best, Object.assign(extra, { tx, ty, tz, range: R }));
     }
     if (intent.k === 'light') {
       const L = st.objs.find(o => o.k === 'lantern' && !o.lit);
-      if (!L) return { ok: false, why: 'ない' };
+      if (!L) return { ok: false, why: '없음' };
       const near = heroes(st).every(h => !h.ko && Math.abs(h.x - L.x) + Math.abs(h.y - L.y) <= 2);
-      if (!near) return { ok: false, why: '三人そろって灯籠のそばへ' };
+      if (!near) return { ok: false, why: '셋이서 등롱 곁으로' };
       return { ok: true, hero: heroId, intent, stand: [u.x, u.y], path: [idx(st, u.x, u.y)], cost: 0 };
     }
     return { ok: false, why: '?' };
@@ -370,11 +370,11 @@
   function whyNot(st, u, x, y, combat) {
     whyNot.at = null;
     const s = surface(st, x, y);
-    if (s.void) return '足場がない';
-    if (s.fast) return '流れの速い水。凍らせられない（重い物を沈めれば飛び石になる）';
-    if (s.water) return '深い水。歩いては渡れない';
-    if (s.wall || s.block) return '立てない';
-    if (combat) return 'この手番では届かない';
+    if (s.void) return '발판이 없다';
+    if (s.fast) return '물살 빠른 물. 얼릴 수 없다(무거운 것을 가라앉히면 징검돌이 된다)';
+    if (s.water) return '깊은 물. 걸어서는 건널 수 없다';
+    if (s.wall || s.block) return '설 수 없다';
+    if (combat) return '이번 턴에는 닿지 않는다';
     // 行ける範囲のふちで、目的地にいちばん近い「越えられない境目」を説明する
     const r = reach(st, u, { ignoreUnits: true });
     let best = null, bd = 1e9;
@@ -389,18 +389,18 @@
         if (d < bd) { bd = d; best = { a, n, at: [ax, ay, a.z, nx, ny] }; }
       }
     }
-    if (!best) return 'いまは行く道がない';
+    if (!best) return '지금은 갈 길이 없다';
     const { a, n } = best;
     whyNot.at = best.at;
-    if (n.void) return '谷にさえぎられて行けない';
-    if (n.fast) return '流れの速い水にさえぎられて行けない';
-    if (n.water) return '深い水にさえぎられて行けない';
-    if (n.block) return '物にふさがれて行けない';
-    if (n.wall) return '壁にさえぎられて行けない';
+    if (n.void) return '골짜기에 막혀 갈 수 없다';
+    if (n.fast) return '물살 빠른 물에 막혀 갈 수 없다';
+    if (n.water) return '깊은 물에 막혀 갈 수 없다';
+    if (n.block) return '물체에 막혀 갈 수 없다';
+    if (n.wall) return '벽에 막혀 갈 수 없다';
     const dz = n.z - a.z;
-    if (dz >= 2) return '段差が高い（' + dz + '段）。のぼれるのは1段まで';
-    if (dz <= -3) return '下りるには高すぎる（' + (-dz) + '段）。飛びおりられるのは2段まで';
-    return 'いまは行く道がない';
+    if (dz >= 2) return '단차가 높다(' + dz + '단). 오를 수 있는 건 1단까지';
+    if (dz <= -3) return '내려가기엔 너무 높다(' + (-dz) + '단). 뛰어내릴 수 있는 건 2단까지';
+    return '지금은 갈 길이 없다';
   }
 
   function freezeCells(st, tx, ty) {
@@ -434,7 +434,7 @@
         partyWalk(st, u, p.path, evs);
         const ce = evs.find(e => e.k === 'combat');
         if (ce) {
-          if (p.intent.k !== 'move') ce.cancel = { who: u.id, verb: VERB[p.intent.k] || '行動' };
+          if (p.intent.k !== 'move') ce.cancel = { who: u.id, verb: VERB[p.intent.k] || '행동' };
           postCheck(st, evs, before, null); return evs;
         }
       }
@@ -457,7 +457,7 @@
     return evs;
   }
 
-  const VERB = { push: '押す', shoot: '射る', rope: '鉤縄で渡る', freeze: '凍らせる', light: '灯す' };
+  const VERB = { push: '밀기', shoot: '쏘기', rope: '갈고리 밧줄로 건너기', freeze: '얼리기', light: '불 밝히기' };
   function objOrUnitPos(st, ref) {
     const e = ref.u ? unitById(st, ref.u) : objById(st, ref.o);
     return [e.x, e.y];
@@ -580,7 +580,7 @@
     for (const h of heroes(st)) {
       if (h === u) continue;
       const dist = reach(st, h, { ignoreUnits: true });
-      if (!dist.has(goal)) { evs.push({ k: 'say', who: u.id, text: HERO[h.k].name + 'が、ここまで来られない。みんなで行こう' }); return; }
+      if (!dist.has(goal)) { evs.push({ k: 'say', who: u.id, text: HERO[h.k].name + ' 여기까지 올 수 없다. 다 같이 가자' }); return; }
       const pth = pathTo(st, dist, goal);
       if (pth.length > 1) group.push({ k: 'walk', id: h.id, path: cellsXYZ(st, pth), follow: true });
       h.x = ex.x; h.y = ex.y; h.z = standZ(st, h.x, h.y, h);
@@ -613,7 +613,7 @@
   function doPush(st, g, ref, dir, evs, credit) {
     st.stats.push++;
     const pi = pushInfo(st, ref);
-    if (!pi.ok) { credit.text = '押せなかった（' + pi.why + '）'; return; }
+    if (!pi.ok) { credit.text = '밀지 못했다(' + pi.why + ')'; return; }
     const ent = pi.ent;
     evs.push({ k: 'act', id: g.id, verb: 'push', tx: ent.x, ty: ent.y, tz: ent.z, dir });
     if (pi.topple) return topple(st, g, ent, dir, evs, credit);
@@ -712,26 +712,26 @@
     const name = isU ? ENEMY[ent.k].name : objName(ent);
     const moved = path ? path.length - 1 : 0;
     let t = '';
-    if (end === 'void' && iceUsed && moved > 1) t = name + 'は氷の上をすべって、谷底へ落ちていった';
-    else if (end === 'void') t = name + 'は谷底へ落ちていった';
-    else if (end === 'drown') t = name + 'は水に沈んだ';
+    if (end === 'void' && iceUsed && moved > 1) t = name + ' 얼음 위를 미끄러져 골짜기 바닥으로 떨어졌다';
+    else if (end === 'void') t = name + ' 골짜기 바닥으로 떨어졌다';
+    else if (end === 'drown') t = name + ' 물에 가라앉았다';
     else if (end === 'sink' && credit.sinkLabel) t = credit.sinkLabel;
-    else if (end === 'sink' && iceUsed && moved > 1) t = name + 'は氷の上をすべり、水に沈んで飛び石になった';
-    else if (end === 'sink') t = name + 'が水に沈んで、飛び石になった';
-    else if (end === 'rock') t = name + 'を落として、下の敵にぶつけた';
-    else if (end === 'fall') t = ent.ko ? name + 'は段の下へ落ちて倒れた' : name + 'は段の下へ落ちた';
-    else if (end === 'bump') t = moved ? name + 'はすべって、ぶつかった' : name + 'はぶつかって止まった';
-    else if (end === 'plate') t = name + 'が床の仕掛けにのった';
-    else if (!isU && ent.z !== undefined && path && path.length > 1 && path[0][2] > ent.z) t = name + 'が段の下へ落ちて、足場になった';
-    else if (iceUsed && moved > 1) t = name + 'は氷の上をすべっていった';
-    else t = name + 'を押した';
-    if (crushed) t = name + 'が転がり、' + crushed + '体をなぎ倒した';
-    if (isU && ent.ko && end === 'bump') t = name + 'はぶつかって倒れた';
+    else if (end === 'sink' && iceUsed && moved > 1) t = name + ' 얼음 위를 미끄러져 물에 가라앉아 징검돌이 되었다';
+    else if (end === 'sink') t = name + ' 물에 가라앉아 징검돌이 되었다';
+    else if (end === 'rock') t = name + ' 떨어뜨려 아래의 적에게 맞혔다';
+    else if (end === 'fall') t = ent.ko ? name + ' 단 아래로 떨어져 쓰러졌다' : name + ' 단 아래로 떨어졌다';
+    else if (end === 'bump') t = moved ? name + ' 미끄러져 부딪혔다' : name + ' 부딪혀 멈췄다';
+    else if (end === 'plate') t = name + ' 바닥 장치를 밟았다';
+    else if (!isU && ent.z !== undefined && path && path.length > 1 && path[0][2] > ent.z) t = name + ' 단 아래로 떨어져 발판이 되었다';
+    else if (iceUsed && moved > 1) t = name + ' 얼음 위를 미끄러져 갔다';
+    else t = name + ' 밀었다';
+    if (crushed) t = name + ' 굴러서 ' + crushed + '체를 쓰러뜨렸다';
+    if (isU && ent.ko && end === 'bump') t = name + ' 부딪혀 쓰러졌다';
     credit.text = t;
   }
 
   function objName(o) {
-    return { crate: '木箱', block: '石のブロック', iceblock: '氷のかたまり', boulder: '大岩', pillar: '石柱' }[o.k] || '物';
+    return { crate: '나무 상자', block: '돌 블록', iceblock: '얼음덩어리', boulder: '큰 바위', pillar: '돌기둥' }[o.k] || '물체';
   }
 
   function sink(st, o, evs, credit) {
@@ -776,8 +776,8 @@
       st.objs.push(b); beams.push(b);
     }
     evs.push({ k: 'topple', o: p.id, dir, x: p.x, y: p.y, z: p.z, beams: clone(beams) });
-    credit.text = cells.length >= 2 ? '石柱が倒れて、橋になった' : '石柱が倒れた';
-    if (credit.kills) credit.text = '石柱が倒れて、' + credit.kills + '体を押しつぶした';
+    credit.text = cells.length >= 2 ? '돌기둥이 쓰러져 다리가 되었다' : '돌기둥이 쓰러졌다';
+    if (credit.kills) credit.text = '돌기둥이 쓰러져 ' + credit.kills + '체를 짓눌렀다';
   }
 
   // ---------- リコ：射る・鉤縄 ----------
@@ -793,7 +793,7 @@
       evs.push({ k: 'act', id: r.id, verb: 'shoot', tx: t.x, ty: t.y, tz: t.z });
       evs.push({ k: 'arrow', from: [r.x, r.y, r.z], to: [t.x, t.y, t.z], hit: true });
       hurt(st, t, n, 'arrow', evs, credit);
-      credit.text = ENEMY[t.k].name + 'を射た' + (high ? '（高所から）' : '') + (shatter ? '（凍って砕けやすい）' : '') + (t.ko ? '。倒れた' : '');
+      credit.text = ENEMY[t.k].name + ' 사격했다' + (high ? '(높은 곳에서)' : '') + (shatter ? '(얼어서 깨지기 쉽다)' : '') + (t.ko ? '. 쓰러졌다' : '');
       return;
     }
     const o = objById(st, ref.o);
@@ -801,7 +801,7 @@
     evs.push({ k: 'arrow', from: [r.x, r.y, r.z], to: [o.x, o.y, o.z], hit: true, target: o.id });
     o.hit = true;
     evs.push({ k: 'target', o: o.id });
-    credit.text = o.label || '的を射ぬいた';
+    credit.text = o.label || '과녁을 맞혔다';
     runOn(st, o.on, evs, credit);
   }
 
@@ -817,7 +817,7 @@
     r.face = faceTo(r.x, r.y, a.x, a.y, r.face);
     r.x = a.x; r.y = a.y; r.z = standZ(st, a.x, a.y, r);
     evs.push({ k: 'zip', id: r.id, from, to: [r.x, r.y, r.z] });
-    credit.text = '鉄の輪に鉤縄をかけて渡った。縄はみんなの道になる';
+    credit.text = '쇠고리에 갈고리 밧줄을 걸어 건넜다. 밧줄은 모두의 길이 된다';
     collectAt(st, r, evs);
   }
 
@@ -835,7 +835,7 @@
         evs.push({ k: 'ko', id: t.id, how: 'ice' });
         evs.push({ k: 'iceblock', o: clone(b) });
         credit.kills++; st.stats.kills.sena++;
-        credit.text = '粘体が凍って、氷のかたまりになった（押せる・のれる）';
+        credit.text = '점액체가 얼어 얼음덩어리가 되었다(밀 수 있고 올라설 수 있다)';
         return;
       }
       t.frozen = 1; t.frozenBy = 'sena';
@@ -845,20 +845,20 @@
         // 飛べなくなって落ちる
         const sf = surface(st, t.x, t.y);
         const from = [t.x, t.y, t.z];
-        if (sf.void) { evs.push({ k: 'fall', ref: { u: t.id }, from, to: [t.x, t.y, t.z - 14], drop: 14 }); ko(st, t, 'void', evs, credit); credit.text = ENEMY[t.k].name + 'が凍って、谷へ落ちた'; return; }
-        if (sf.water) { evs.push({ k: 'fall', ref: { u: t.id }, from, to: [t.x, t.y, sf.z], drop: t.z - sf.z }); ko(st, t, 'drown', evs, credit); credit.text = ENEMY[t.k].name + 'が凍って、水に落ちた'; return; }
+        if (sf.void) { evs.push({ k: 'fall', ref: { u: t.id }, from, to: [t.x, t.y, t.z - 14], drop: 14 }); ko(st, t, 'void', evs, credit); credit.text = ENEMY[t.k].name + ' 얼어서 골짜기로 떨어졌다'; return; }
+        if (sf.water) { evs.push({ k: 'fall', ref: { u: t.id }, from, to: [t.x, t.y, sf.z], drop: t.z - sf.z }); ko(st, t, 'drown', evs, credit); credit.text = ENEMY[t.k].name + ' 얼어서 물에 떨어졌다'; return; }
         const drop = t.z - sf.z;
         t.z = sf.z;
         if (drop > 0) evs.push({ k: 'fall', ref: { u: t.id }, from, to: [t.x, t.y, sf.z], drop });
         if (drop >= 2) hurt(st, t, fallDmg(drop), 'fall', evs, credit);
-        credit.text = ENEMY[t.k].name + 'が凍って、落ちた';
+        credit.text = ENEMY[t.k].name + ' 얼어서 떨어졌다';
         return;
       }
       if (!t.ko && ENEMY[t.k].swim) {
         const i = idx(st, t.x, t.y);
-        if (st.t[i] === 'w') { st.t[i] = 'i'; st.by[i] = 'sena'; evs.push({ k: 'freezeCells', cells: [[t.x, t.y]], by: 'sena' }); ko(st, t, 'ice', evs, credit); credit.text = '水霊ごと、水を凍らせた'; return; }
+        if (st.t[i] === 'w') { st.t[i] = 'i'; st.by[i] = 'sena'; evs.push({ k: 'freezeCells', cells: [[t.x, t.y]], by: 'sena' }); ko(st, t, 'ice', evs, credit); credit.text = '물의 정령째로 물을 얼렸다'; return; }
       }
-      credit.text = t.ko ? ENEMY[t.k].name + 'は凍りついて倒れた' : ENEMY[t.k].name + 'を凍らせた（次の手番うごけない・押すとすべる）';
+      credit.text = t.ko ? ENEMY[t.k].name + ' 얼어붙어 쓰러졌다' : ENEMY[t.k].name + ' 얼렸다(다음 턴 움직일 수 없음, 밀면 미끄러진다)';
       return;
     }
     if (I.ref && I.ref.o) {
@@ -873,7 +873,7 @@
       const cells = freezeCells(st, f.bx, f.by);
       for (const [x, y] of cells) { const i = idx(st, x, y); st.t[i] = 'i'; st.by[i] = 'sena'; }
       evs.push({ k: 'freezeFall', o: f.id, link: clone(L), cells, final: !!f.final });
-      credit.text = f.label || '滝が凍って、のぼれる氷の段になった';
+      credit.text = f.label || '폭포가 얼어 오를 수 있는 얼음 계단이 되었다';
       if (f.frozenSay) for (const s2 of f.frozenSay) evs.push({ k: 'say', who: s2[0], text: s2[1] });
       return;
     }
@@ -884,7 +884,7 @@
     evs.push({ k: 'freezeCells', cells, by: 'sena', cx: I.x, cy: I.y });
     // 水にいた水霊は閉じこめられる
     for (const [x, y] of cells) { const e = unitAt(st, x, y); if (e && !isHero(e) && ENEMY[e.k].swim) ko(st, e, 'ice', evs, credit); }
-    credit.text = '水が凍って、歩ける氷の床になった' + (credit.kills ? '（水霊を閉じこめた）' : '');
+    credit.text = '물이 얼어 걸을 수 있는 얼음 바닥이 되었다' + (credit.kills ? '(물의 정령을 가뒀다)' : '');
   }
 
   function doLight(st, u, evs, credit) {
@@ -892,7 +892,7 @@
     L.lit = true;
     credit.who = HERO_IDS.slice(); credit.combo = true; credit.noMoment = true;
     evs.push({ k: 'light', o: L.id });
-    credit.text = '三人で、大灯籠に火を入れた';
+    credit.text = '셋이서 큰 등롱에 불을 붙였다';
     st.flags.lit = true;
   }
 
@@ -931,9 +931,9 @@
       else if (heroes(st).every(h => h.ko)) { evs.push({ k: 'lose' }); st.lost = true; }
     }
     const after0 = st.mode === 'explore' && before ? partyReach(st) : null;
-    if (credit && credit.text && after0 && /が段の下へ落ちて、足場になった$/.test(credit.text)) {
+    if (credit && credit.text && after0 && / 단 아래로 떨어져 발판이 되었다$/.test(credit.text)) {
       let fresh0 = 0; for (const k of after0) if (!before.has(k)) fresh0++;
-      if (!fresh0) credit.text = credit.text.replace(/が段の下へ落ちて、足場になった$/, 'は段の下へ落ちた。ここでは足場にならない（Z で戻せる）');
+      if (!fresh0) credit.text = credit.text.replace(/ 단 아래로 떨어져 발판이 되었다$/, ' 단 아래로 떨어졌다. 여기서는 발판이 되지 않는다(Z로 되돌릴 수 있다)');
     }
     if (credit && credit.text) {
       evs.push({ k: 'caption', who: credit.who.slice(), text: credit.text, combo: credit.combo, kills: credit.kills });
