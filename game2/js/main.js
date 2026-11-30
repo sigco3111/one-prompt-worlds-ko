@@ -82,8 +82,8 @@
   let everPoured = false, toasts = [], parts = [], buttons = [], mouse = { x: 0, y: 0 }, shake = 0;
   const thumbs = [];
   const TOOLINFO = {
-    sand: { name: 'すな', col: '#e8cd92' }, water: { name: 'みず', col: '#5fb4ea' },
-    seed: { name: 'たね', col: '#c9a26b' }, ember: { name: 'ひだね', col: '#ff7a3c' },
+    sand: { name: '모래', col: '#e8cd92' }, water: { name: '물', col: '#5fb4ea' },
+    seed: { name: '씨앗', col: '#c9a26b' }, ember: { name: '불씨', col: '#ff7a3c' },
   };
   const TOOLORDER = ['sand', 'water', 'seed', 'ember'];
   const stageTools = () => TOOLORDER.filter(k => k in sim.stage.tools);
@@ -292,7 +292,7 @@
       ctx.restore();
       rr(vx, vy, vw, vh, 12); ctx.strokeStyle = 'rgba(220,240,255,0.7)'; ctx.lineWidth = 2; ctx.stroke();
       text(TOOLINFO[k].name, x + 74, y + 30, 20, f > 0 ? '#f2f4ff' : '#7b84ad');
-      text(b0 === Infinity ? 'たっぷり' : (b <= 0 ? 'からっぽ' : `のこり ${Math.ceil(f * 100)}%`), x + 74, y + 56, 13, b <= 0 ? '#ff9a8a' : '#aab6e8');
+      text(b0 === Infinity ? '가득' : (b <= 0 ? '텅 빔' : `남음 ${Math.ceil(f * 100)}%`), x + 74, y + 56, 13, b <= 0 ? '#ff9a8a' : '#aab6e8');
       text(String(i + 1), x + w - 16, y + 16, 12, 'rgba(200,215,255,0.6)', 'center');
       buttons.push({ x, y, w, h, fn: () => { tool = k; Sound.select(i); } });
     });
@@ -301,7 +301,7 @@
     // 右：目標とボタン
     const px = 1082;
     if (!sim.stage.free) {
-      text('めざめを待つもの', px, 40, 14, '#9fb0e6');
+      text('눈뜸을 기다리는 것', px, 40, 14, '#9fb0e6');
       let ix = px + 14;
       for (const b of sim.buds) {
         ctx.fillStyle = b.done ? '#ffa8cc' : 'rgba(120,150,130,0.6)'; ctx.beginPath();
@@ -315,17 +315,17 @@
         if (l.lit) glow(ix, 72, 28, '255,180,90', 0.45);
         ix += 40;
       }
-    } else text('目標のないびん', px, 40, 14, '#9fb0e6');
-    button(px, 500, 176, 40, 'ヒント  (H)', () => { hintOpen = !hintOpen; Sound.click(); });
-    button(px, 548, 176, 40, 'やりなおす  (R)', () => { startStage(stageIdx); Sound.click(); }, { pulse: outT > 300 });
-    button(px, 596, 176, 40, '発見ノート  (N)', () => { journalOpen = true; Sound.click(); });
-    button(px, 644, 176, 40, '← 棚へもどる', () => { Sound.click(); leaveStage(); });
-    if (outT > 300) wrap('粒がなくなったら、やりなおして別の手を。', px, 440, 176, 13, '#ffcf9a', 19);
+    } else text('목표가 없는 병', px, 40, 14, '#9fb0e6');
+    button(px, 500, 176, 40, '힌트  (H)', () => { hintOpen = !hintOpen; Sound.click(); });
+    button(px, 548, 176, 40, '다시 하기  (R)', () => { startStage(stageIdx); Sound.click(); }, { pulse: outT > 300 });
+    button(px, 596, 176, 40, '발견 노트  (N)', () => { journalOpen = true; Sound.click(); });
+    button(px, 644, 176, 40, '← 선반으로 돌아가기', () => { Sound.click(); leaveStage(); });
+    if (outT > 300) wrap('알갱이가 떨어지면 다시 시작해서 다른 방법으로.', px, 440, 176, 13, '#ffcf9a', 19);
 
     // 最初の案内
     if (stageIdx === 0 && !save.done[0] && !everPoured) {
       rr(JX + JW / 2 - 230, JY + 60, 460, 54, 16); ctx.fillStyle = 'rgba(10,14,36,0.7)'; ctx.fill();
-      text('びんの上で押しっぱなし → 粒をそそぐ', JX + JW / 2, JY + 88, 19, '#f2f4ff', 'center');
+      text('병 위에서 누르고 있기 → 알갱이를 붓는다', JX + JW / 2, JY + 88, 19, '#f2f4ff', 'center');
     }
     if (hintOpen) {
       rr(JX + 110, JY + 24, JW - 220, 96, 18); ctx.fillStyle = 'rgba(10,14,36,0.88)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,220,140,0.6)'; ctx.lineWidth = 1.5; ctx.stroke();
@@ -335,13 +335,13 @@
     if (winT >= 0 && !sim.stage.free) {
       if (winT === 1 || (winT < 400 && winT % 14 === 0 && parts.length < 160)) for (let i = 0; i < (winT === 1 ? 14 : 2); i++) parts.push({ x: JX + 40 + Math.random() * (JW - 80), y: JY + JH - 30 - Math.random() * 200, vx: 0, vy: -0.3, life: 600 + Math.random() * 600, max: 1, col: '220,255,150', size: 1.6 + Math.random(), fly: true });
       const a1 = Math.min(1, winT / 30) * (winT > 170 ? Math.max(0, 1 - (winT - 170) / 40) : 1);
-      if (a1 > 0) { ctx.globalAlpha = a1; text('まんかい', JX + JW / 2, JY + 290 - Math.min(20, winT * 0.4), 64, '#fff2c8', 'center', 700); ctx.globalAlpha = 1; }
+      if (a1 > 0) { ctx.globalAlpha = a1; text('만개', JX + JW / 2, JY + 290 - Math.min(20, winT * 0.4), 64, '#fff2c8', 'center', 700); ctx.globalAlpha = 1; }
       if (winT > 190) {
         const last = stageIdx === 8, w = last ? 270 : 500, x0 = JX + JW / 2 - w / 2;
         rr(x0, JY + 16, w, 104, 20); ctx.fillStyle = 'rgba(10,14,36,0.86)'; ctx.fill();
-        if (!last) button(x0 + 14, JY + 28, 232, 56, 'つぎのびんへ →', nextFromPanel, { primary: true, size: 19 });
-        button(x0 + w - 246, JY + 28, 232, 56, last ? '棚へもどる' : 'もうすこし眺める', () => { if (last) nextFromPanel(); else { Sound.click(); winT = -1; } }, last ? { primary: true, size: 19 } : {});
-        text('Enter でも進めます', x0 + w / 2, JY + 102, 13, 'rgba(210,222,255,0.7)', 'center');
+        if (!last) button(x0 + 14, JY + 28, 232, 56, '다음 병으로 →', nextFromPanel, { primary: true, size: 19 });
+        button(x0 + w - 246, JY + 28, 232, 56, last ? '선반으로 돌아가기' : '조금 더 보기', () => { if (last) nextFromPanel(); else { Sound.click(); winT = -1; } }, last ? { primary: true, size: 19 } : {});
+        text('Enter로도 넘어갈 수 있습니다', x0 + w / 2, JY + 102, 13, 'rgba(210,222,255,0.7)', 'center');
       }
     }
     drawToasts();
@@ -351,17 +351,17 @@
       const t = toasts[i]; t.t++; if (t.t > 300) { toasts.splice(i, 1); continue; }
       const al = Math.min(1, t.t / 18) * Math.min(1, (300 - t.t) / 30), x = 1082 + (1 - Math.min(1, t.t / 18)) * 30, y = 112 + i * 76;
       ctx.globalAlpha = al; rr(x, y, 176, 66, 16); ctx.fillStyle = 'rgba(30,34,72,0.95)'; ctx.fill(); ctx.strokeStyle = '#ffe2a0'; ctx.lineWidth = 1.5; ctx.stroke();
-      text('✦ 発見', x + 14, y + 17, 12, '#ffd98a'); text(t.title, x + 14, y + 38, 17, '#fff0cf'); text(t.sub, x + 162, y + 17, 11, '#b9c6f2', 'right'); ctx.globalAlpha = 1;
+      text('✦ 발견', x + 14, y + 17, 12, '#ffd98a'); text(t.title, x + 14, y + 38, 17, '#fff0cf'); text(t.sub, x + 162, y + 17, 11, '#b9c6f2', 'right'); ctx.globalAlpha = 1;
     }
   }
 
   // ---------- 棚の画面 ----------
   function drawShelf() {
     drawBG(1120, 100, 44);
-    text('ひとつぶ庭園', 64, 78, 54, '#f4f1ff', 'left', 700);
-    text('四つの粒をそそいで、びんの中に夜の庭をひらく', 68, 126, 16, '#aab6e8');
+    text('한 알 정원', 64, 78, 54, '#f4f1ff', 'left', 700);
+    text('네 가지 알갱이를 부어, 병 속에 밤의 정원을 연다', 68, 126, 16, '#aab6e8');
     const nd = [0, 1, 2, 3, 4, 5, 6, 7, 8].filter(i => save.done[i]).length, nj = DISCOVERIES.filter(d => save.disc[d.id]).length;
-    text(`咲いたびん ${nd} / 9　　発見 ${nj} / ${DISCOVERIES.length}`, 68, 156, 14, '#8fa0d8');
+    text(`꽃핀 병 ${nd} / 9　　발견 ${nj} / ${DISCOVERIES.length}`, 68, 156, 14, '#8fa0d8');
     const next = [0, 1, 2, 3, 4, 5, 6, 7, 8].find(i => !save.done[i]);
     for (let row = 0; row < 2; row++) wood(50, 372 + row * 222, VW - 100, 18);
     for (let i = 0; i < 10; i++) {
@@ -377,26 +377,26 @@
       ctx.restore();
       jarPath(x - 2, y - 8, w + 4, h + 10, 14); ctx.strokeStyle = un ? 'rgba(190,225,255,0.6)' : 'rgba(150,170,220,0.25)'; ctx.lineWidth = 3.5; ctx.stroke();
       if (i === next && un) { jarPath(x - 2, y - 8, w + 4, h + 10, 14); ctx.strokeStyle = `rgba(255,226,160,${0.45 + 0.4 * Math.sin(frame * 0.08)})`; ctx.lineWidth = 2.5; ctx.stroke(); }
-      if (!un) { ctx.fillStyle = '#7a563d'; rr(x + 30, y - 16, w - 60, 14, 5); ctx.fill(); text('？', cxp, y + h / 2, 30, 'rgba(180,195,240,0.5)', 'center'); }
-      text(un ? (i === 9 ? '∞  ' : `${i + 1}  `) + STAGES[i].name : '・・・', cxp, by + 38, 15, un ? (hov ? '#fff2c8' : '#dfe6ff') : '#66709c', 'center');
+      if (!un) { ctx.fillStyle = '#7a563d'; rr(x + 30, y - 16, w - 60, 14, 5); ctx.fill(); text('?', cxp, y + h / 2, 30, 'rgba(180,195,240,0.5)', 'center'); }
+      text(un ? (i === 9 ? '∞  ' : `${i + 1}  `) + STAGES[i].name : '···', cxp, by + 38, 15, un ? (hov ? '#fff2c8' : '#dfe6ff') : '#66709c', 'center');
       if (save.done[i]) text('✿', x + w - 4, y - 2, 18, '#ffb4d4', 'center');
       if (un) buttons.push({ x: x - 10, y: by - h - 30, w: w + 20, h: h + 74, fn: () => { Sound.click(); startStage(i); } });
     }
-    button(880, 652, 150, 40, '発見ノート', () => { journalOpen = true; Sound.click(); });
-    button(1040, 652, 110, 40, save.muted ? '音 OFF' : '音 ON', () => { save.muted = !save.muted; Sound.setMuted(save.muted); persist(); Sound.click(); });
-    button(1160, 652, 70, 40, '消去', () => { if (confirm('すべての記録を消して最初からにしますか？')) { localStorage.removeItem(KEY); location.reload(); } }, { size: 13 });
-    text('クリック／タップでびんを選ぶ　・　M 音の切替', 64, 672, 13, '#6f7cae');
+    button(880, 652, 150, 40, '발견 노트', () => { journalOpen = true; Sound.click(); });
+    button(1040, 652, 110, 40, save.muted ? '소리 OFF' : '소리 ON', () => { save.muted = !save.muted; Sound.setMuted(save.muted); persist(); Sound.click(); });
+    button(1160, 652, 70, 40, '삭제', () => { if (confirm('모든 기록을 지우고 처음부터 시작하시겠습니까?')) { localStorage.removeItem(KEY); location.reload(); } }, { size: 13 });
+    text('클릭/탭으로 병을 고른다　·　M 소리 전환', 64, 672, 13, '#6f7cae');
     if (endingOpen) {
       ctx.fillStyle = 'rgba(6,8,22,0.6)'; ctx.fillRect(0, 0, VW, VH);
       if (frame % 10 === 0 && parts.length < 120) parts.push({ x: 200 + Math.random() * 880, y: 200 + Math.random() * 400, vx: 0, vy: 0, life: 500, max: 1, col: '220,255,150', size: 2, fly: true });
       drawParts();
       rr(340, 210, 600, 300, 28); ctx.fillStyle = 'rgba(18,22,54,0.95)'; ctx.fill(); ctx.strokeStyle = '#ffe2a0'; ctx.lineWidth = 2; ctx.stroke();
-      text('九つのびんに、花と灯がともりました', 640, 268, 26, '#fff2c8', 'center', 700);
-      text('砂、水、種、火種。たった四つの粒が', 640, 318, 16, '#cdd6ff', 'center');
-      text('この小さな夜の庭を、ぜんぶつくりました。', 640, 344, 16, '#cdd6ff', 'center');
-      text(`発見ノート ${nj} / ${DISCOVERIES.length}` + (nj < DISCOVERIES.length ? '　— まだ知らない反応があります' : '　— すべて見つけました'), 640, 392, 15, '#ffcfa0', 'center');
-      text('棚に「じゆうのびん」がふえました。', 640, 420, 15, '#aab6e8', 'center');
-      button(560, 448, 160, 44, 'とじる', () => { endingOpen = false; parts = []; Sound.click(); }, { primary: true, size: 18 });
+      text('아홉 개의 병에 꽃과 불이 밝혀졌습니다', 640, 268, 26, '#fff2c8', 'center', 700);
+      text('모래, 물, 씨앗, 불씨. 단 네 가지 알갱이가', 640, 318, 16, '#cdd6ff', 'center');
+      text('이 작은 밤의 정원을 전부 만들었습니다.', 640, 344, 16, '#cdd6ff', 'center');
+      text(`발견 노트 ${nj} / ${DISCOVERIES.length}` + (nj < DISCOVERIES.length ? '　— 아직 모르는 반응이 있습니다' : '　— 모두 찾았습니다'), 640, 392, 15, '#ffcfa0', 'center');
+      text('선반에 「자유의 병」이 늘었습니다.', 640, 420, 15, '#aab6e8', 'center');
+      button(560, 448, 160, 44, '닫기', () => { endingOpen = false; parts = []; Sound.click(); }, { primary: true, size: 18 });
     }
   }
   function drawJournal() {
@@ -404,14 +404,14 @@
     const x0 = 170, y0 = 60, w = 940, h = 600;
     rr(x0, y0, w, h, 26); ctx.fillStyle = 'rgba(22,26,60,0.97)'; ctx.fill(); ctx.strokeStyle = 'rgba(190,210,255,0.4)'; ctx.lineWidth = 1.5; ctx.stroke();
     const nj = DISCOVERIES.filter(d => save.disc[d.id]).length;
-    text('発見ノート', x0 + 36, y0 + 44, 28, '#f4f1ff', 'left', 700); text(`${nj} / ${DISCOVERIES.length}`, x0 + 200, y0 + 48, 16, '#9fb0e6');
+    text('발견 노트', x0 + 36, y0 + 44, 28, '#f4f1ff', 'left', 700); text(`${nj} / ${DISCOVERIES.length}`, x0 + 200, y0 + 48, 16, '#9fb0e6');
     DISCOVERIES.forEach((d, i) => {
       const col = i % 2, row = (i / 2) | 0, x = x0 + 30 + col * 445, y = y0 + 84 + row * 70, f = save.disc[d.id];
       rr(x, y, 435, 62, 14); ctx.fillStyle = f ? 'rgba(130,160,240,0.16)' : 'rgba(120,130,180,0.07)'; ctx.fill();
       if (f) { text(d.name, x + 18, y + 21, 18, '#ffe9b8'); text(d.formula, x + 418, y + 21, 13, '#9fd0ff', 'right'); text(d.desc, x + 18, y + 45, 13, '#c6cff5'); }
-      else { text('？？？', x + 18, y + 21, 18, '#6a75a6'); text(d.q, x + 18, y + 45, 13, '#5d6796'); }
+      else { text('???', x + 18, y + 21, 18, '#6a75a6'); text(d.q, x + 18, y + 45, 13, '#5d6796'); }
     });
-    button(x0 + w - 150, y0 + 24, 120, 40, 'とじる', () => { journalOpen = false; Sound.click(); });
+    button(x0 + w - 150, y0 + 24, 120, 40, '닫기', () => { journalOpen = false; Sound.click(); });
   }
 
   // ---------- ループ ----------
