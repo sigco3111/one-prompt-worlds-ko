@@ -24,7 +24,7 @@
     };
     var hs = [];
     for (var y = 0; y < h; y++) {
-      if (rows[y].length !== w) throw new Error('行の長さが不揃い: ' + def.name + ' y=' + y);
+      if (rows[y].length !== w) throw new Error('줄 길이가 들쭉날쭉함: ' + def.name + ' y=' + y);
       for (var x = 0; x < w; x++) {
         var c = rows[y][x], i = y * w + x, k;
         if (c === '#') L.tile[i] = T_WALL;
@@ -40,12 +40,12 @@
           L.tile[i] = 3;
           L.decor = L.decor || []; L.decor.push({ x: x, y: y, type: L.decor.length % 3 === 1 ? 'b' : 'r', mark: L.decor.length % 3 });
         }
-        else if (c !== '.') throw new Error('不明な記号 ' + c);
+        else if (c !== '.') throw new Error('알 수 없는 기호 ' + c);
       }
     }
     hs.sort(function (a, b) { return a.mark - b.mark; });
     L.haniwa = hs;
-    if (!L.start || !L.exit) throw new Error('開始か出口がない: ' + def.name);
+    if (!L.start || !L.exit) throw new Error('시작이나 출구가 없음: ' + def.name);
     return L;
   }
 

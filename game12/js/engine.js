@@ -135,7 +135,7 @@
   // ------------------------------------------------------------ 決める
   E.decide = function (G, d) {
     const need = G.need;
-    if (!need) throw new Error('need なし');
+    if (!need) throw new Error('need 없음');
     const P = G.P[need.p];
     G.need = null;
     switch (need.k) {
