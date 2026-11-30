@@ -20,6 +20,7 @@
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
 - 썸네일 23종을 한국어 플레이 화면으로 재캡처
+- 일본 고유 표기(関東·水·凧·凧揚祭·初売·大安·寿)는 한국어·한국 한자형으로 옮김. 한국 한자와 같은 장식 캘리그래피 글자(福·春·夢·祭·千·初·涼·酒·虎·龍·鷹·連·本部)는 원래 디자인을 살려 유지
 - 게임 규칙·수치·난이도는 원작 그대로
 
 ## WORLDS 작품 목록
@@ -56,3 +57,19 @@
 | [GUILDWARD](https://sigco3111.github.io/one-prompt-worlds-ko/beyond2/index.html) | 길드 RPG·쿼터뷰 공략 | 마우스 | Claude Opus 5.5 |
 
 WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거듭해 완성품을 지향하는 코너입니다.
+
+## 스크린샷
+
+클릭하면 해당 게임의 플레이 페이지로 이동합니다.
+
+| | | |
+| --- | --- | --- |
+| [![퐁, 하고 숲에 불이 켜진다](assets/thumbs/pon-forest-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game/index.html)<br>01. 퐁, 하고 숲에 불이 켜진다 | [![한 알 정원](assets/thumbs/hitotsubu-teien-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game2/index.html)<br>02. 한 알 정원 | [![EMBERDEEP — 등불지기의 갱도](assets/thumbs/emberdeep-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game3/index.html)<br>03. EMBERDEEP — 등불지기의 갱도 |
+| [![LUMEN REEL — 도는 등대와 세 바닷길](assets/thumbs/lumen-reel-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game4/index.html)<br>04. LUMEN REEL — 도는 등대와 세 바닷길 | [![REEL DELVE — 도는 미궁과 세 사람의 여행](assets/thumbs/reel-delve-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game5/index.html)<br>05. REEL DELVE — 도는 미궁과 세 사람의 여행 | [![등 뒤의 하니와](assets/thumbs/ushiro-haniwa-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game6/index.html)<br>06. 등 뒤의 하니와 |
+| [![자르고 되돌리기 — 가위와 봄의 작은 화분](assets/thumbs/kirimodoshi-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game7/index.html)<br>07. 자르고 되돌리기 — 가위와 봄의 작은 화분 | [![양이 한 마리 — 양치기 개 코로의 하루](assets/thumbs/hitsuji-ga-ippiki-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game8/index.html)<br>08. 양이 한 마리 — 양치기 개 코로의 하루 | [![거기서, 하늘로 — 우물 속 개구리와 다섯 개의 층](assets/thumbs/sokokara-sora-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game9/index.html)<br>09. 거기서, 하늘로 — 우물 속 개구리와 다섯 개의 층 |
+| [![빙글, 밤 마츠리 — 유이와 요괴의 참배길](assets/thumbs/gururi-yomatsuri-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game10/index.html)<br>10. 빙글, 밤 마츠리 — 유이와 요괴의 참배길 | [![휘리릭, 연날리기 좋은 날 — 꼬마 회오리와 설날 마을](assets/thumbs/hyururi-takobiyori-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game11/index.html)<br>11. 휘리릭, 연날리기 좋은 날 — 꼬마 회오리와 설날 마을 | [![데굴데굴, 열려라 열도 — 세 철도와 일본 개통 주사위판](assets/thumbs/korokoro-hirake-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game12/index.html)<br>12. 데굴데굴, 열려라 열도 — 세 철도와 일본 개통 주사위판 |
+| [![데굴, 나라 뺏기 — 주사위 눈의 전국 두루마리](assets/thumbs/karari-kunitori-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game13/index.html)<br>13. 데굴, 나라 뺏기 — 주사위 눈의 전국 두루마리 | [![천하 주사위 채배 — 전국 주사위 나라 뺏기](assets/thumbs/tenka-saihai-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game14/index.html)<br>14. 천하 주사위 채배 — 전국 주사위 나라 뺏기 | [![주사위 질주 — 전국·주사위 행군기](assets/thumbs/saigake-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game15/index.html)<br>15. 주사위 질주 — 전국·주사위 행군기 |
+| [![빙글, 저주 풀기 — 마법진 릴과 잿빛 왕국](assets/thumbs/kururi-noroihodoki-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game16/index.html)<br>16. 빙글, 저주 풀기 — 마법진 릴과 잿빛 왕국 | [![줄줄이, 성채 무너뜨리기 — 영창판과 흑철 가도](assets/thumbs/zurari-toridekuzushi-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game17/index.html)<br>17. 줄줄이, 성채 무너뜨리기 — 영창판과 흑철 가도 | [![와르르, 미궁 열기 — 영창륜과 지도의 공백](assets/thumbs/garari-meikyuhiraki-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game18/index.html)<br>18. 와르르, 미궁 열기 — 영창륜과 지도의 공백 |
+| [![하나, 둘, 별 보는 노대로 — 셋이서 가는 큰굴 원정](assets/thumbs/seeno-hoshiminorodai-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game19/index.html)<br>19. 하나, 둘, 별 보는 노대로 — 셋이서 가는 큰굴 원정 | [![STAIRWARD — 고개 요새와 다섯 밤](assets/thumbs/stairward-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game20/index.html)<br>20. STAIRWARD — 고개 요새와 다섯 밤 | [![누구와 갈까? — 바람개비 길드 의뢰첩](assets/thumbs/dareto-iku-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/game21/index.html)<br>21. 누구와 갈까? — 바람개비 길드 의뢰첩 |
+| [![주사위 질주 천하 — 전국 주사위판 전국판](assets/thumbs/beyond1-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/beyond1/index.html)<br>BEYOND 1. 주사위 질주 천하 — 전국 주사위판 전국판 | [![GUILDWARD](assets/thumbs/beyond2-640.webp)](https://sigco3111.github.io/one-prompt-worlds-ko/beyond2/index.html)<br>BEYOND 2. GUILDWARD |   |
+
