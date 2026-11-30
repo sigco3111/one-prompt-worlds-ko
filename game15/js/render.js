@@ -11,8 +11,8 @@
     paper: '#ece2c6', paperDark: '#d9ccab', ink: '#2e2418', inkSoft: 'rgba(60,45,28,0.75)',
     road: 'rgba(92,70,40,0.78)', gold: '#f3c344', red: '#d63a2a',
   };
-  const FONT_M = '"Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif';
-  const FONT_G = '"Yu Gothic UI","Yu Gothic","Hiragino Sans","Meiryo",sans-serif';
+  const FONT_M = '"Noto Serif KR","Batang","Nanum Myeongjo","Yu Mincho","YuMincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif';
+  const FONT_G = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","NanumGothic","Yu Gothic UI","Yu Gothic","Hiragino Sans","Meiryo",sans-serif';
 
   let cv, ctx, M, layers = {}, dpr = 1, view = { s: 1, ox: 0, oy: 0 };
   const tintCache = {};      // prov → { col, cv }
@@ -424,7 +424,7 @@
         x.fillStyle = '#f6efdc'; x.font = '700 10px ' + FONT_G; x.textAlign = 'center'; x.textBaseline = 'middle';
         x.fillText(String(g), q[0] - 15, q[1] + 7.5);
       }
-      if (p === E.KYO) label(x, '京', q[0] + (held ? -24 : 15), q[1] - (held ? 18 : 7), '700 11px ' + FONT_M, '#a8201a', 'rgba(244,236,214,0.9)');
+      if (p === E.KYO) label(x, '교토', q[0] + (held ? -24 : 15), q[1] - (held ? 18 : 7), '700 11px ' + FONT_M, '#a8201a', 'rgba(244,236,214,0.9)');
       if (U.danger && U.danger[p]) {
         const a = 0.6 + 0.4 * Math.sin(t * 7);
         const dx = held ? -20 : 15, dy = held ? 6 : 7;
@@ -453,7 +453,7 @@
         const hv = U.armyHint[a.id];
         const k = hv.startsWith('kishu');
         const dv = hv.indexOf(':') > 0 ? hv.split(':')[1] : '';
-        const txt = (k ? '奇' : '攻') + dv;
+        const txt = (k ? '기' : '공') + dv;
         const bx = p[0] - 18, by = p[1] - 21 - Math.abs(Math.sin(t * 4)) * 3;
         const w = dv ? 24 : 18;
         x.fillStyle = k ? '#ffcf3a' : '#e8452c';
@@ -515,7 +515,7 @@
         x.fillStyle = '#3a2a1a'; x.fillRect(p[0] + 9, p[1] - 26, 1.6, 18);
         x.fillStyle = '#c8281c'; x.fillRect(p[0] + 10.6, p[1] - 26, 12, 11);
         x.fillStyle = '#fff6e0'; x.font = '700 9px ' + FONT_M; x.textAlign = 'center'; x.textBaseline = 'middle';
-        x.fillText('陣', p[0] + 16.6, p[1] - 20);
+        x.fillText('진', p[0] + 16.6, p[1] - 20);
       }
     }
     if (U.path && U.path.length > 1) {
@@ -549,7 +549,7 @@
     // 交差した槍
     x.strokeStyle = kc ? '#ffcf3a' : '#e8452c'; x.lineWidth = 2;
     x.beginPath(); x.moveTo(-23, -23); x.lineTo(-14, -14); x.moveTo(23, -23); x.lineTo(14, -14); x.stroke();
-    const txt = tg.kishu && tg.p > 0 ? '奇襲 ' + Math.round(tg.p * 100) + '%' : Math.round(tg.p * 100) + '%';
+    const txt = tg.kishu && tg.p > 0 ? '기습 ' + Math.round(tg.p * 100) + '%' : Math.round(tg.p * 100) + '%';
     x.font = '700 12px ' + FONT_G;
     const w = x.measureText(txt).width + 10;
     x.fillStyle = kc ? '#7a1a10' : 'rgba(28,20,12,0.88)';

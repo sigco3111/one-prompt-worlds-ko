@@ -8,8 +8,8 @@
   --paper2: #d9caa3;
   --ink: #241a10;
   --red: #c8281c;
-  --mincho: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS PMincho", serif;
-  --gothic: "Yu Gothic UI", "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif;
+  --mincho: "Noto Serif KR", "Batang", "Nanum Myeongjo", "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS PMincho", serif;
+  --gothic: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", "Yu Gothic UI", "Yu Gothic", "Hiragino Sans", "Meiryo", sans-serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #2c5068; color: var(--paper); font-family: var(--gothic); user-select: none; }

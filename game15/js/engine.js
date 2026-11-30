@@ -176,13 +176,13 @@
   // ───────── 合戦の見積もり ─────────
   function attackParts(s, army, t, left) {
     const c = army.c, kishu = left === 0;
-    const parts = [['兵', army.t]];
-    if (kishu) parts.push(['奇襲', 0]); else parts.push(['勢い', Math.min(left, R.momentumCap)]);
+    const parts = [['병', army.t]];
+    if (kishu) parts.push(['기습', 0]); else parts.push(['기세', Math.min(left, R.momentumCap)]);
     let sup = 0;
     for (const m of adj[t]) { const a = armyAt(s, m); if (a && a.c === c && a.id !== army.id) sup++; }
-    if (sup) parts.push(['加勢', sup * supVal(c)]);
-    if (trait(c) === 'charge') parts.push(['軍神', 1]);
-    if (kishu && trait(c) === 'ambush') parts.push(['背後', 2]);
+    if (sup) parts.push(['가세', sup * supVal(c)]);
+    if (trait(c) === 'charge') parts.push(['군신', 1]);
+    if (kishu && trait(c) === 'ambush') parts.push(['배후', 2]);
     return { parts, kishu, total: parts.reduce((x, p) => x + p[1], 0) };
   }
   function defenseParts(s, t, attClan) {
@@ -190,15 +190,15 @@
     const da = armyAt(s, t);
     const dc = da ? da.c : (nd.kind === 'c' ? s.owner[nd.p] : null);
     const parts = [];
-    if (da) parts.push(['兵', da.t]);
+    if (da) parts.push(['병', da.t]);
     if (nd.kind === 'c') {
-      if (!da || R.garWithArmy) parts.push(['守備', s.gar[nd.p]]);
-      parts.push(['城', castleDef(s, nd.p, dc)]);
-    } else if (nd.t === 'P') parts.push(['峠', R.passDefense]);
+      if (!da || R.garWithArmy) parts.push(['수비', s.gar[nd.p]]);
+      parts.push(['성', castleDef(s, nd.p, dc)]);
+    } else if (nd.t === 'P') parts.push(['고개', R.passDefense]);
     if (dc) {
       let sup = 0;
       for (const m of adj[t]) { const a = armyAt(s, m); if (a && a.c === dc && (!da || a.id !== da.id)) sup++; }
-      if (sup) parts.push(['加勢', sup * supVal(dc)]);
+      if (sup) parts.push(['가세', sup * supVal(dc)]);
     }
     return { parts, clan: dc, army: da, total: parts.reduce((x, p) => x + p[1], 0) };
   }
@@ -446,17 +446,17 @@
   }
 
   // ───────── 表示用 ─────────
-  const KANJI = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  const KANJI = ['0','1','2','3','4','5','6','7','8','9','10'];
   function kanjiNum(n) {
     if (n <= 10) return KANJI[n];
-    if (n < 20) return '十' + KANJI[n - 10];
-    return KANJI[Math.floor(n / 10)] + '十' + (n % 10 ? KANJI[n % 10] : '');
+    if (n < 20) return String(n);
+    return String(n);
   }
-  const SEASONS = ['春', '夏', '秋', '冬'];
+  const SEASONS = ['봄', '여름', '가을', '겨울'];
   function dateLabel(turn) {
     const y = 1560 + Math.floor(turn / 4);
     const ey = y - 1557;
-    return { era: '永禄' + (ey === 1 ? '元' : kanjiNum(ey)) + '年', season: SEASONS[turn % 4], year: y };
+    return { era: '에이로쿠 ' + kanjiNum(ey) + '년', season: SEASONS[turn % 4], year: y };
   }
 
   const E = {

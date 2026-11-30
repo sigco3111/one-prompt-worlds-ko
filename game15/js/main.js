@@ -128,11 +128,11 @@
   }
 
   function sideInfo(c, prov) {
-    if (c) return { mon: CL[c].mon, col: CL[c].col, nm: CL[c].n + '軍' };
-    return { mon: '国', col: '#7a705e', nm: (prov >= 0 ? PN(prov) + 'の' : '') + '国衆' };
+    if (c) return { mon: CL[c].mon, col: CL[c].col, nm: CL[c].n + '군' };
+    return { mon: '호', col: '#7a705e', nm: (prov >= 0 ? PN(prov) + ' ' : '') + '호족' };
   }
   function partsTxt(parts) {
-    return parts.filter(p => p[0] !== '奇襲').map((p, i) => (i ? '＋' : '') + p[0] + p[1]).join(' ');
+    return parts.filter(p => p[0] !== '기습').map((p, i) => (i ? '＋' : '') + p[0] + p[1]).join(' ');
   }
   async function animBattle(e) {
     const p = POS[e.node];
@@ -146,13 +146,13 @@
       return;
     }
     const at = sideInfo(e.att.c, -1), df = sideInfo(e.def.c, e.prov);
-    const place = e.castle ? PN(e.prov) + '・' + D.PROV[e.prov].c : (E.nodes[e.node].name || PN(E.nodes[e.node].a) + 'と' + PN(E.nodes[e.node].b) + 'の境');
+    const place = e.castle ? PN(e.prov) + '・' + D.PROV[e.prov].c : (E.nodes[e.node].name || PN(E.nodes[e.node].a) + '·' + PN(E.nodes[e.node].b) + ' 국경');
     const B = $('battle');
-    B.innerHTML = '<div class="ttl">' + (e.castle ? '城攻め' : '合戦') + '　' + place + '</div>' +
+    B.innerHTML = '<div class="ttl">' + (e.castle ? '성 공격' : '합전') + '　' + place + '</div>' +
       '<div class="cols">' +
-      '<div class="side"><span class="mon md" style="background:' + at.col + '">' + at.mon + '</span><div class="nm">' + at.nm + '</div><div class="parts">' + partsTxt(e.A) + (e.kishu ? '<div class="kishu">奇襲！</div>' : '') + '</div><div class="tot" id="bt-a">' + e.SA + '</div></div>' +
-      '<div class="vs">対</div>' +
-      '<div class="side"><span class="mon md" style="background:' + df.col + '">' + df.mon + '</span><div class="nm">' + df.nm + '</div><div class="parts">' + partsTxt(e.D) + '</div><div class="tot" id="bt-d">' + e.SDb + (e.kishu ? '' : '＋？') + '</div><div class="ddie" id="bt-die"></div></div>' +
+      '<div class="side"><span class="mon md" style="background:' + at.col + '">' + at.mon + '</span><div class="nm">' + at.nm + '</div><div class="parts">' + partsTxt(e.A) + (e.kishu ? '<div class="kishu">기습!</div>' : '') + '</div><div class="tot" id="bt-a">' + e.SA + '</div></div>' +
+      '<div class="vs">대</div>' +
+      '<div class="side"><span class="mon md" style="background:' + df.col + '">' + df.mon + '</span><div class="nm">' + df.nm + '</div><div class="parts">' + partsTxt(e.D) + '</div><div class="tot" id="bt-d">' + e.SDb + (e.kishu ? '' : '＋?') + '</div><div class="ddie" id="bt-die"></div></div>' +
       '</div><div class="res" id="bt-res"></div><div class="loss" id="bt-loss"></div>';
     B.classList.remove('hidden');
     A.S.drum(1);
@@ -160,8 +160,8 @@
     await wait(500);
     if (e.kishu) {
       A.S.ambush();
-      if (e.att.c === S.player) fxStamp(p[0], p[1] - 10, '奇襲', '#b8860b', 1.5);
-      $('bt-die').innerHTML = '<div class="kishu" style="align-self:center">奇襲：守りの賽は振れない</div>';
+      if (e.att.c === S.player) fxStamp(p[0], p[1] - 10, '기습', '#b8860b', 1.5);
+      $('bt-die').innerHTML = '<div class="kishu" style="align-self:center">기습: 수비 주사위는 굴릴 수 없다</div>';
       await wait(650);
     } else {
       const d = makeDie(-1);
@@ -179,19 +179,19 @@
     const meWon = (e.att.c === S.player) === win;
     const res = $('bt-res');
     res.className = 'res ' + (meWon ? 'win' : 'lose');
-    res.textContent = win ? (e.att.c === S.player ? '勝利！' : '敗れた…') : (e.att.c === S.player ? '退けられた…' : '守りきった！');
+    res.textContent = win ? (e.att.c === S.player ? '승리!' : '패배…') : (e.att.c === S.player ? '격퇴당했다…' : '막아냈다!');
     A.S.clash();
     if (meWon) A.S.win(); else A.S.lose();
-    const ln = (c, n) => (c ? CL[c].n : '国衆') + ' −' + n;
+    const ln = (c, n) => (c ? CL[c].n : '호족') + ' −' + n;
     const lossTxt = [ln(e.att.c, e.lossA)];
     if (e.def.id || !e.castle) lossTxt.push(ln(e.def.c, e.lossD));
-    else if (!win && e.lossD) lossTxt.push('守備兵 −' + e.lossD);
-    $('bt-loss').textContent = '損害：' + lossTxt.join('　');
+    else if (!win && e.lossD) lossTxt.push('수비병 −' + e.lossD);
+    $('bt-loss').textContent = '손실: ' + lossTxt.join('　');
     applyBattleNumbers(e);
     await wait(1000);
     B.classList.add('hidden');
-    if (e.att.c === S.player) addLog((win ? '勝利：' : '敗退：') + place + (e.kishu ? '（奇襲）' : ''), win ? 'me' : 'bad', S.player);
-    else addLog((win ? '敗北：' : '防戦：') + place + ' ← ' + (e.att.c ? CL[e.att.c].n : ''), win ? 'bad' : 'me', e.att.c);
+    if (e.att.c === S.player) addLog((win ? '승리: ' : '패퇴: ') + place + (e.kishu ? ' (기습)' : ''), win ? 'me' : 'bad', S.player);
+    else addLog((win ? '패배: ' : '방어전: ') + place + ' ← ' + (e.att.c ? CL[e.att.c].n : ''), win ? 'bad' : 'me', e.att.c);
   }
   function applyBattleNumbers(e) {
     const a = vArmy(e.att.id);
@@ -206,11 +206,11 @@
     const a = vArmy(e.army); if (!a) return;
     const p = POS[a.n];
     fxPuff(p[0], p[1], 'rgba(70,60,50,1)', 12, 24);
-    if (isMe(e.clan) || involvesMe(e)) fxText(p[0], p[1] - 20, e.trapped ? '包囲され壊滅' : '壊滅', '#7a1a10', 16);
+    if (isMe(e.clan) || involvesMe(e)) fxText(p[0], p[1] - 20, e.trapped ? '포위되어 괴멸' : '괴멸', '#7a1a10', 16);
     await tween(isMe(e.clan) ? 400 : 160, k => { U.armyScale[a.id] = 1 - k; });
     V.armies = V.armies.filter(x => x.id !== e.army);
     delete U.armyScale[e.army];
-    if (isMe(e.clan)) addLog('軍勢が壊滅した', 'bad', e.clan);
+    if (isMe(e.clan)) addLog('군세가 괴멸했다', 'bad', e.clan);
   }
   async function animCapture(e) {
     const p = e.prov, q = POS[p];
@@ -222,18 +222,18 @@
       A.S.fall(); setTimeout(() => A.S.big(), 120);
       shake(7, 0.35);
       fxPuff(q[0], q[1], 'rgba(90,80,70,1)', 16, 30);
-      fxStamp(q[0], q[1], '落城', '#b8281c');
-      fxText(q[0], q[1] - 46, PN(p) + ' を得た', '#7a1a10', 18, 1.6);
-      addLog(PN(p) + 'を手に入れた', 'me', e.to);
+      fxStamp(q[0], q[1], '낙성', '#b8281c');
+      fxText(q[0], q[1] - 46, PN(p) + ' 점령', '#7a1a10', 18, 1.6);
+      addLog(PN(p) + ' 점령', 'me', e.to);
     } else if (lost) {
       A.S.fall(); A.S.lose();
       shake(5, 0.3);
       fxPuff(q[0], q[1], 'rgba(90,80,70,1)', 14, 26);
-      fxStamp(q[0], q[1], '落城', '#3a2a18');
-      addLog(PN(p) + 'を' + CL[e.to].n + 'に奪われた', 'bad', e.to);
+      fxStamp(q[0], q[1], '낙성', '#3a2a18');
+      addLog(PN(p) + ' 함락 (' + CL[e.to].n + ')', 'bad', e.to);
     } else {
       fxPuff(q[0], q[1], 'rgba(90,80,70,1)', 6, 16);
-      addLog(CL[e.to].n + 'が' + PN(p) + 'を' + (e.from ? CL[e.from].n + 'から' : '') + '奪う', '', e.to);
+      addLog(CL[e.to].n + ', ' + (e.from ? CL[e.from].n + '의 ' : '') + PN(p) + ' 탈취', '', e.to);
     }
     hud();
     await wait(mine || lost ? 900 : 230);
@@ -241,8 +241,8 @@
   async function animElim(e) {
     V.armies = V.armies.filter(a => a.c !== e.clan);
     if (V.clans[e.clan]) V.clans[e.clan].alive = false;
-    addLog(CL[e.clan].n + '家 滅亡' + (e.by ? '（' + CL[e.by].n + 'により）' : ''), e.clan === S.player ? 'bad' : '', e.clan);
-    await banner(CL[e.clan].n + '家 滅亡', e.by ? CL[e.by].who + 'に敗れる' : '', 1300, CL[e.clan].col);
+    addLog(CL[e.clan].n + ' 멸망' + (e.by ? ' (' + CL[e.by].n + '에 의해)' : ''), e.clan === S.player ? 'bad' : '', e.clan);
+    await banner(CL[e.clan].n + ' 멸망', e.by ? CL[e.by].who + '에게 패배' : '', 1300, CL[e.clan].col);
     hud();
   }
   async function animHeal(e) {
@@ -268,7 +268,7 @@
         const q = POS[e.army.n];
         fxPuff(q[0], q[1], 'rgba(255,240,200,1)', 10, 20);
         fxRing(q[0], q[1], CL[e.army.c].col, 10, 34, 0.6);
-        if (isMe(e.army.c)) { A.S.horn(); fxText(q[0], q[1] - 30, '出陣', '#7a1a10', 16); await wait(600); }
+        if (isMe(e.army.c)) { A.S.horn(); fxText(q[0], q[1] - 30, '출진', '#7a1a10', 16); await wait(600); }
         else await wait(90);
         break;
       }
@@ -283,16 +283,16 @@
       case 'heal': await animHeal(e); break;
       case 'dice': if (isMe((vArmy(e.army) || {}).c)) { U.moved[e.army] = true; U.armyDie[e.army] = e.used.map(i => S.dice[i] ? S.dice[i].v : 0).reduce((a, b) => a + b, 0); } break;
       case 'coalition':
-        addLog(CL[e.clan].n + '包囲網が結ばれた', e.clan === S.player ? 'bad' : '', e.clan);
-        await banner(CL[e.clan].n + '包囲網', e.clan === S.player ? '諸大名がこぞってあなたを狙う' : '諸大名が' + CL[e.clan].n + 'を狙いはじめた', 1500);
+        addLog(CL[e.clan].n + ' 포위망 결성', e.clan === S.player ? 'bad' : '', e.clan);
+        await banner(CL[e.clan].n + ' 포위망', e.clan === S.player ? '여러 다이묘가 일제히 당신을 노린다' : '여러 다이묘가 ' + CL[e.clan].n + ' 공략을 시작했다', 1500);
         break;
-      case 'coalition-end': addLog(CL[e.clan].n + '包囲網がほどけた', '', e.clan); break;
+      case 'coalition-end': addLog(CL[e.clan].n + ' 포위망 해체', '', e.clan); break;
       case 'season': {
         V.turn = e.turn;
         const d = E.dateLabel(e.turn);
         A.S.horn();
         hud();
-        await banner(d.era + '　' + d.season, d.season === '冬' ? '冬：峠を越えるのに3歩かかる' : d.season === '秋' ? '秋：収穫で休んだ軍勢の兵が多く戻る' : '', 1100);
+        await banner(d.era + ' ' + d.season, d.season === '겨울' ? '겨울: 고개를 넘는 데 3걸음이 든다' : d.season === '가을' ? '가을: 수확으로 쉰 군세의 병력이 많이 회복된다' : '', 1100);
         break;
       }
       case 'sync': {
@@ -345,14 +345,14 @@
     trayDice = [];
     if (!S || !S.dice.length) {
       const n = S ? E.diceCount(S, S.player) : 3;
-      box.innerHTML = '<span class="empty">賽 ' + n + ' 個</span>';
+      box.innerHTML = '<span class="empty">주사위 ' + n + '개</span>';
       return;
     }
     S.dice.forEach((dv, i) => {
       const d = makeDie(i);
       d.el.addEventListener('click', ev => { ev.stopPropagation(); onDieClick(i, ev.shiftKey); });
       d.el.addEventListener('contextmenu', ev => { ev.preventDefault(); clearSel(); });
-      const num = document.createElement('div'); num.className = 'num'; num.innerHTML = '<small>キー</small>' + (i + 1); d.el.appendChild(num);
+      const num = document.createElement('div'); num.className = 'num'; num.innerHTML = '<small>키</small>' + (i + 1); d.el.appendChild(num);
       box.appendChild(d.el);
       if (spin) { setDie(d, 1 + Math.floor(Math.random() * 6), false); }
       else setDie(d, dv.v, false);
@@ -369,7 +369,7 @@
       d.el.classList.toggle('sel', sel.dice.includes(i));
       const old = d.el.querySelector('.rr'); if (old) old.remove();
       if (E.canReroll(S) && !dv.u && !busy && S.cur === S.player) {
-        const b = document.createElement('button'); b.className = 'rr'; b.textContent = '↻'; b.title = '天下布武：この賽を振り直す（毎季1度）';
+        const b = document.createElement('button'); b.className = 'rr'; b.textContent = '↻'; b.title = '천하포무: 이 주사위를 다시 굴린다(계절당 1회)';
         b.addEventListener('click', ev => { ev.stopPropagation(); doReroll(i); });
         d.el.appendChild(b);
       }
@@ -386,7 +386,7 @@
     const chip = $('cpuchip');
     chip.classList.remove('hidden');
     $('cpu-mon').textContent = CL[c].mon; $('cpu-mon').style.background = CL[c].col;
-    $('cpu-name').textContent = CL[c].n + '家の手番';
+    $('cpu-name').textContent = CL[c].n + ' 차례';
     $('cpu-dice').innerHTML = '';
     $('b-fast').classList.toggle('on', speed.fast);
   }
@@ -397,15 +397,15 @@
     const me = CL[S.player];
     const d = E.dateLabel(V.turn);
     $('era').textContent = d.era; $('season').textContent = d.season;
-    $('left').textContent = '残り ' + (S.maxTurn - V.turn) + ' 季';
+    $('left').textContent = '남은 ' + (S.maxTurn - V.turn) + '계절';
     $('me-mon').textContent = me.mon; $('me-mon').style.background = me.col;
-    $('me-name').textContent = me.n + '家';
+    $('me-name').textContent = me.n;
     $('me-who').textContent = me.who;
-    $('me-trait').textContent = '【' + me.tn + '】' + me.td;
+    $('me-trait').textContent = '[' + me.tn + '] ' + me.td;
     const n = V.owner.filter(o => o === S.player).length;
-    $('st-prov').textContent = n; $('st-goal').textContent = '/' + S.winProv + '国';
+    $('st-prov').textContent = n; $('st-goal').textContent = '/' + S.winProv + '개국';
     const kyo = V.owner[E.KYO] === S.player;
-    $('st-kyo').textContent = kyo ? '京：掌握' : '京：未';
+    $('st-kyo').textContent = kyo ? '교토: 장악' : '교토: 미점령';
     $('st-prov-box').classList.toggle('kyo', kyo);
     const myArmies = V.armies.filter(a => a.c === S.player).length;
     $('st-army').textContent = myArmies; $('st-slot').textContent = '/' + E.slots(V, S.player);
@@ -415,13 +415,13 @@
     const cn = {}; D.CLANS.forEach(c => { cn[c.id] = 0; }); let neu = 0;
     V.owner.forEach(o => { if (o) cn[o]++; else neu++; });
     const order = D.CLANS.map(c => c.id).sort((a, b) => cn[b] - cn[a]);
-    $('powerbar').innerHTML = order.filter(c => cn[c]).map(c => '<div title="' + CL[c].n + ' ' + cn[c] + '" style="flex-grow:' + cn[c] + ';background:' + CL[c].col + (c === S.player ? ';box-shadow:inset 0 0 0 2px #ffe9a8' : '') + '"></div>').join('') + '<div style="flex-grow:' + neu + ';background:#cfc3a3" title="中立 ' + neu + '"></div>';
+    $('powerbar').innerHTML = order.filter(c => cn[c]).map(c => '<div title="' + CL[c].n + ' ' + cn[c] + '" style="flex-grow:' + cn[c] + ';background:' + CL[c].col + (c === S.player ? ';box-shadow:inset 0 0 0 2px #ffe9a8' : '') + '"></div>').join('') + '<div style="flex-grow:' + neu + ';background:#cfc3a3" title="중립 ' + neu + '"></div>';
     $('powerlist').innerHTML = order.map(c => {
       const dead = V.clans[c] && !V.clans[c].alive;
-      return '<div class="row' + (dead ? ' dead' : '') + (c === S.player ? ' me' : '') + '"><span class="sw" style="background:' + CL[c].col + '"></span>' + CL[c].n + (V.owner[E.KYO] === c ? '<small style="color:#ff8b78">京</small>' : '') + '<span class="n">' + cn[c] + '</span></div>';
+      return '<div class="row' + (dead ? ' dead' : '') + (c === S.player ? ' me' : '') + '"><span class="sw" style="background:' + CL[c].col + '"></span>' + CL[c].n + (V.owner[E.KYO] === c ? '<small style="color:#ff8b78">교토</small>' : '') + '<span class="n">' + cn[c] + '</span></div>';
     }).join('');
-    $('power-n').textContent = '中立 ' + neu;
-    $('coal').textContent = V.coal ? '⚑ ' + CL[V.coal].n + '包囲網' + (V.coal === S.player ? '（あなたが狙われている）' : '') : '';
+    $('power-n').textContent = '중립 ' + neu;
+    $('coal').textContent = V.coal ? '⚑ ' + CL[V.coal].n + ' 포위망' + (V.coal === S.player ? ' (당신이 노려지고 있다)' : '') : '';
   }
 
   // ───────── 進行 ─────────
@@ -451,7 +451,7 @@
     showPlayUI(true);
     setPrompt(''); $('dice').innerHTML = '';
     hud(); setButtons();
-    addLog(CL[clan].who + '、出陣', 'me', clan);
+    addLog(CL[clan].who + ', 출진', 'me', clan);
     (async () => {
       busy = true;
       if (tutOn && !introShown) {
@@ -462,7 +462,7 @@
       }
       const d = E.dateLabel(S.turn);
       A.S.horn();
-      await banner(d.era + '　' + d.season, CL[clan].who + '　天下へ', 1300);
+      await banner(d.era + ' ' + d.season, CL[clan].who + '  천하를 향해', 1300);
       busy = false;
       startPlayerTurn();
     })();
@@ -479,7 +479,7 @@
       showPlayUI(true);
       try { logs = JSON.parse(localStorage.getItem(SAVE_KEY + '_log')) || []; } catch (e) { logs = []; }
       renderLog();
-      addLog('つづきから再開', 'me', S.player);
+      addLog('이어서 재개', 'me', S.player);
       hud();
       resumePlayerTurn();
       return true;
@@ -496,13 +496,13 @@
     const g = { slot: E.slots(S, S.player), dice: E.diceCount(S, S.player) };
     if (lastGrow && (g.slot > lastGrow.slot || g.dice > lastGrow.dice)) {
       const msg = [];
-      if (g.dice > lastGrow.dice) msg.push('賽が <em>' + g.dice + '個</em> に増えた');
-      if (g.slot > lastGrow.slot) msg.push('軍勢を <em>' + g.slot + 'つ</em> まで持てる');
-      toast('国が増え、' + msg.join('・') + '！');
-      addLog(msg.join('・').replace(/<\/?em>/g, ''), 'me', S.player);
+      if (g.dice > lastGrow.dice) msg.push('주사위가 <em>' + g.dice + '개</em>로 늘었다');
+      if (g.slot > lastGrow.slot) msg.push('군세를 <em>' + g.slot + '개</em>까지 가질 수 있다');
+      toast('나라가 늘어 ' + msg.join(', ') + '!');
+      addLog(msg.join(', ').replace(/<\/?em>/g, ''), 'me', S.player);
       A.S.capture();
     } else if (lastGrow && (g.slot < lastGrow.slot || g.dice < lastGrow.dice)) {
-      toast('国が減り、' + (g.dice < lastGrow.dice ? '賽が' + g.dice + '個に' : '軍勢の枠が' + g.slot + 'つに') + '減った');
+      toast('나라가 줄어 ' + (g.dice < lastGrow.dice ? '주사위가 ' + g.dice + '개로' : '군세 칸이 ' + g.slot + '개로') + ' 줄었다');
     }
     lastGrow = g;
     save();
@@ -532,10 +532,10 @@
     const opts = E.spawnOptions(S, S.player);
     U.castleHL = {};
     opts.forEach(p => { U.castleHL[p] = 'rgba(255,215,100,0.55)'; });
-    setPrompt('国が増え、<em>新しい軍勢</em>が出陣できる。<br>出陣させる<em>光る城</em>を選べ。');
+    setPrompt('나라가 늘어 <em>새 군세</em>가 출진할 수 있다.<br>출진시킬 <em>빛나는 성</em>을 골라라.');
     buildTray(false);
     setButtons();
-    setHint('新しい軍勢を置く城をクリック（前線の城がおすすめ）');
+    setHint('새 군세를 둘 성을 클릭(최전선의 성을 추천)');
   }
   async function doSpawn(n) {
     busy = true;
@@ -549,10 +549,10 @@
   }
   function enterRoll() {
     const n = E.diceCount(S, S.player);
-    setPrompt('<em>賽を振れ</em>（Space）　賽は ' + n + ' 個。<br>出目を軍勢に配って進軍する。');
+    setPrompt('<em>주사위를 굴려라</em>(Space)　주사위는 ' + n + '개.<br>눈을 군세에 나눠 주고 진군한다.');
     buildTray(false);
     setButtons();
-    if (V.turn === 0) setHint('まずは右下の<em>「賽を振る」</em>（Space）');
+    if (V.turn === 0) setHint('먼저 오른쪽 아래의 <em>\'주사위 굴리기\'</em>(Space)');
     else setHint(null);
   }
   async function doRoll() {
@@ -574,7 +574,7 @@
     sel.dice = sel.dice.filter(x => x !== i);
     const d = trayDice[i];
     setDie(d, S.dice[i].v, true);
-    addLog('天下布武：' + ev[0].old + ' を振り直して ' + ev[0].v, 'me', S.player);
+    addLog('천하포무: ' + ev[0].old + ' 다시 굴려 ' + ev[0].v, 'me', S.player);
     await wait(900);
     busy = false;
     undoStack = [];
@@ -586,9 +586,9 @@
     computeDanger();
     const fd = freeDice(), ua = unmovedArmies();
     if (!fd.length || !ua.length) {
-      setPrompt(!fd.length ? '賽を使い切った。<em>手番を終える</em>（Enter）' : '動かせる軍勢がない。<em>手番を終える</em>（Enter）');
+      setPrompt(!fd.length ? '주사위를 다 썼다. <em>차례 끝내기</em>(Enter)' : '움직일 수 있는 군세가 없다. <em>차례 끝내기</em>(Enter)');
     } else if (!sel.dice.length && !sel.army) {
-      setPrompt('<em>賽</em>を選び、<em>軍勢</em>を選んで、光るマスへ。<br><span class="k">動かさなかった軍勢は休んで兵が戻る。</span>');
+      setPrompt('<em>주사위</em>를 고르고 <em>군세</em>를 골라 빛나는 칸으로.<br><span class="k">움직이지 않은 군세는 쉬면서 병력이 회복된다.</span>');
     }
     U.canAct = {};
     if (fd.length) ua.forEach(a => { U.canAct[a.id] = true; });
@@ -596,11 +596,11 @@
     buildTray(false);
     setButtons();
     if (V.turn === 0 && tutOn) {
-      if (!U.moved || !Object.keys(U.moved).length) setHint('賽をクリック → 自分の軍勢をクリック → <em>光るマス</em>へ');
-      else setHint('残りの賽も使おう。使わない軍勢は休んで兵が戻る。最後に<em>手番を終える</em>');
-    } else if (V.turn === 1 && tutOn) setHint('<em>城攻めは城の隣から</em>。赤い点線の丸は、次の季に城を攻められる陣取りの場所');
-    else if (V.turn === 2 && tutOn) setHint('<em>ぴったりの出目</em>で敵に着くと奇襲（守りの賽なし）。余った歩数は勢いになる');
-    else if (V.turn === 3 && tutOn) setHint('敵の軍勢にマウスを乗せると、次に届く範囲が見える');
+      if (!U.moved || !Object.keys(U.moved).length) setHint('주사위 클릭 → 내 군세 클릭 → <em>빛나는 칸</em>으로');
+      else setHint('남은 주사위도 쓰자. 쓰지 않는 군세는 쉬면서 병력이 회복된다. 마지막에 <em>차례 끝내기</em>');
+    } else if (V.turn === 1 && tutOn) setHint('<em>성 공격은 성 옆에서</em>. 붉은 점선 원은 다음 계절에 성을 공격할 수 있는 진 칠 자리');
+    else if (V.turn === 2 && tutOn) setHint('<em>딱 맞는 눈</em>으로 적에게 닿으면 기습(수비 주사위 없음). 남은 걸음 수는 기세가 된다');
+    else if (V.turn === 3 && tutOn) setHint('적 군세에 마우스를 올리면 다음에 닿는 범위가 보인다');
     else setHint(null);
     if (V.turn >= 4 && tutOn) { tutOn = false; try { localStorage.setItem(TUT_KEY, 'done'); } catch (e) { /* 無視 */ } setHint(null); }
   }
@@ -644,7 +644,7 @@
   function onArmyClick(id) {
     const a = E.armyById(S, id);
     if (!a || a.c !== S.player) return false;
-    if (a.mv) { A.S.deny(); setPrompt('この軍勢は今季もう動いた。'); return true; }
+    if (a.mv) { A.S.deny(); setPrompt('이 군세는 이번 계절에 이미 움직였다.'); return true; }
     if (sel.army === id) { sel.army = null; computeSel(); return true; }
     sel.army = id;
     if (!sel.dice.length) {
@@ -680,8 +680,8 @@
           }
           if (best) { U.armyHint[a.id] = best; if (best === 'kishu') nk++; else na++; }
         }
-        setPrompt('出目 <em>' + b0 + '</em>：動かす<em>軍勢</em>をクリック。' + (sel.dice.length === 2 ? '（強行軍）' : '') +
-          (nk ? '<br><span class="k">「奇」印の軍勢はこの目でぴったり奇襲できる。</span>' : na ? '<br><span class="k">「攻」印の軍勢はこの目で有利に攻められる。</span>' : ''));
+        setPrompt('눈 <em>' + b0 + '</em>: 움직일 <em>군세</em>를 클릭.' + (sel.dice.length === 2 ? ' (강행군)' : '') +
+          (nk ? '<br><span class="k">\'기\' 표시 군세는 이 눈으로 딱 맞게 기습할 수 있다.</span>' : na ? '<br><span class="k">\'공\' 표시 군세는 이 눈으로 유리하게 공격할 수 있다.</span>' : ''));
       } else {
         enterMovePromptOnly();
         overviewHints();
@@ -690,17 +690,17 @@
       return;
     }
     const a = E.armyById(S, sel.army);
-    if (!sel.dice.length) { setPrompt('使う<em>賽</em>をクリック。'); setButtons(); return; }
+    if (!sel.dice.length) { setPrompt('쓸 <em>주사위</em>를 클릭.'); setButtons(); return; }
     const b = budget();
     const r = E.reach(S, a, b);
     curReach = r;
     U.reach = r.moves;
     U.targets = r.attacks.map(at => { const pv = E.preview(S, a, at.t, at.left); return { n: at.t, p: pv.p, kishu: pv.kishu, left: at.left, from: at.from }; });
     U.stage = r.moves.filter(n => stagingSpot(n, a.c));
-    let msg = '出目 <em>' + b + '</em>' + (sel.dice.length === 2 ? '（強行軍）' : '') + '：光るマスへ進軍。';
-    if (U.targets.length) msg += '<br><span class="k">×印をクリックで合戦（％は勝つ見込み）。</span>';
-    else if (U.stage.length) msg += '<br><span class="k">赤い点線＝城の隣。次の季に城を攻められる。</span>';
-    else if (!r.moves.length) msg += '<br><span class="k">この目では動ける場所がない。</span>';
+    let msg = '눈 <em>' + b + '</em>' + (sel.dice.length === 2 ? ' (강행군)' : '') + ': 빛나는 칸으로 진군.';
+    if (U.targets.length) msg += '<br><span class="k">× 표시를 클릭하면 합전(%는 승산).</span>';
+    else if (U.stage.length) msg += '<br><span class="k">붉은 점선＝성 옆. 다음 계절에 성을 공격할 수 있다.</span>';
+    else if (!r.moves.length) msg += '<br><span class="k">이 눈으로는 움직일 수 있는 곳이 없다.</span>';
     setPrompt(msg);
     setButtons();
   }
@@ -724,8 +724,8 @@
   }
   function enterMovePromptOnly() {
     const fd = freeDice(), ua = unmovedArmies();
-    if (!fd.length || !ua.length) setPrompt(!fd.length ? '賽を使い切った。<em>手番を終える</em>（Enter）' : '動かせる軍勢がない。<em>手番を終える</em>（Enter）');
-    else setPrompt('<em>賽</em>を選び、<em>軍勢</em>を選んで、光るマスへ。<br><span class="k">動かさなかった軍勢は休んで兵が戻る。</span>');
+    if (!fd.length || !ua.length) setPrompt(!fd.length ? '주사위를 다 썼다. <em>차례 끝내기</em>(Enter)' : '움직일 수 있는 군세가 없다. <em>차례 끝내기</em>(Enter)');
+    else setPrompt('<em>주사위</em>를 고르고 <em>군세</em>를 골라 빛나는 칸으로.<br><span class="k">움직이지 않은 군세는 쉬면서 병력이 회복된다.</span>');
   }
   function stagingSpot(n, c) {
     const nd = E.nodes[n];
@@ -778,13 +778,13 @@
     if (freeDice().length && unmovedArmies().length && now() - endArmed > 2.5) {
       endArmed = now();
       A.S.click();
-      $('b-end').textContent = 'もう一度で終える';
-      setPrompt('賽がまだ <em>' + freeDice().length + '個</em> 残っている。<br>このまま終えるなら、もう一度「手番を終える」（動かない軍勢は休んで兵が戻る）。');
-      setTimeout(() => { $('b-end').textContent = '手番を終える'; }, 2500);
+      $('b-end').textContent = '한 번 더 누르면 종료';
+      setPrompt('주사위가 아직 <em>' + freeDice().length + '개</em> 남았다.<br>이대로 끝내려면 \'차례 끝내기\'를 한 번 더(움직이지 않은 군세는 쉬면서 병력이 회복된다).');
+      setTimeout(() => { $('b-end').textContent = '차례 끝내기'; }, 2500);
       return;
     }
     endArmed = 0;
-    $('b-end').textContent = '手番を終える';
+    $('b-end').textContent = '차례 끝내기';
     clearSel();
     busy = true; setButtons(); setHint(null);
     U.canAct = {};
@@ -802,8 +802,8 @@
     $('tip').classList.add('hidden'); U.enemyReach = null; U.path = null;
     speed.mul = speed.fast ? 3 : 1.3;
     setButtons();
-    $('dice').innerHTML = '<span class="empty">諸大名が動いている…</span>';
-    setPrompt('<em>CPUの手番</em>　画面上の「早送り」（F）「飛ばす」（S）で速くできる。');
+    $('dice').innerHTML = '<span class="empty">여러 다이묘가 움직이고 있다…</span>';
+    setPrompt('<em>CPU 차례</em>　화면 위 \'빨리감기\'(F) \'건너뛰기\'(S)로 빠르게 할 수 있다.');
     while (!S.over && S.cur !== S.player) {
       const c = S.cur;
       const ev = E.beginClanTurn(S).concat(AI.playTurn(S));
@@ -844,14 +844,14 @@
     const head = $('res-head'), sub = $('res-sub');
     const n = S.owner.filter(x => x === S.player).length;
     let big, txt, cls;
-    if (o.kind === 'win') { big = '天下布武'; cls = 'win'; txt = me.who + '、京を押さえ' + n + 'か国を従える。戦国の世はあなたの采配で一つにまとまった。'; A.S.big(); }
-    else if (o.kind === 'top') { big = '天下第一の大名'; cls = 'win'; txt = '永禄の世が終わる。' + n + 'か国を治める' + me.n + '家が、諸大名の中で最も大きい。'; A.S.win(); }
-    else if (o.reason === 'tenka') { big = '天下は' + CL[o.clan].n + 'へ'; cls = 'lose'; txt = CL[o.clan].who + 'が京を押さえ、' + S.winProv + 'か国を従えた。'; A.S.lose(); }
-    else if (o.reason === 'fall') { big = me.n + '家 滅亡'; cls = 'lose'; txt = 'すべての城を失った。' + (o.by ? CL[o.by].who + 'の軍勢が最後の城に迫った。' : ''); A.S.lose(); }
-    else { big = '群雄のひとり'; cls = 'lose'; txt = '永禄の世が終わる。' + me.n + '家は' + n + 'か国、' + o.place + '番目の勢力として残った。'; A.S.win(); }
+    if (o.kind === 'win') { big = '천하포무'; cls = 'win'; txt = me.who + ', 교토를 장악하고 ' + n + '개국을 거느린다. 전국의 세상은 당신의 지휘로 하나가 되었다.'; A.S.big(); }
+    else if (o.kind === 'top') { big = '천하제일의 다이묘'; cls = 'win'; txt = '에이로쿠의 세상이 끝난다. ' + n + '개국을 다스리는 ' + me.n + '이(가) 여러 다이묘 중 가장 크다.'; A.S.win(); }
+    else if (o.reason === 'tenka') { big = '천하는 ' + CL[o.clan].n + '에게'; cls = 'lose'; txt = CL[o.clan].who + '이(가) 교토를 장악하고 ' + S.winProv + '개국을 거느렸다.'; A.S.lose(); }
+    else if (o.reason === 'fall') { big = me.n + ' 멸망'; cls = 'lose'; txt = '모든 성을 잃었다. ' + (o.by ? CL[o.by].who + '의 군세가 마지막 성에 다가왔다.' : ''); A.S.lose(); }
+    else { big = '군웅의 한 사람'; cls = 'lose'; txt = '에이로쿠의 세상이 끝난다. ' + me.n + '은(는) ' + n + '개국, ' + o.place + '번째 세력으로 남았다.'; A.S.win(); }
     head.textContent = big; head.className = 'big ' + cls; sub.textContent = txt;
     const st = S.clans[S.player];
-    $('res-stats').innerHTML = [['治めた国', n], ['最大版図', st.peak || n], ['落とした城', st.cap], ['合戦 勝/敗', st.won + '/' + st.lost], ['奇襲', st.kishu], ['決着', (d => d.era + d.season)(E.dateLabel(Math.min(o.turn, S.maxTurn - 1)))]].map(x => '<div><b>' + x[1] + '</b>' + x[0] + '</div>').join('');
+    $('res-stats').innerHTML = [['다스린 나라', n], ['최대 영역', st.peak || n], ['함락한 성', st.cap], ['합전 승/패', st.won + '/' + st.lost], ['기습', st.kishu], ['결판', (d => d.era + d.season)(E.dateLabel(Math.min(o.turn, S.maxTurn - 1)))]].map(x => '<div><b>' + x[1] + '</b>' + x[0] + '</div>').join('');
     drawChart();
     show('result', true);
     mode = 'result';
@@ -931,11 +931,11 @@
     if (h.kind === 'army') {
       const a = V.armies.find(x => x.id === h.id); if (!a) return '';
       const c = CL[a.c];
-      let s = '<b>' + c.n + '家の軍勢</b>　兵 ' + a.t;
-      if (a.c === S.player) s += (U.moved[a.id] ? '<br>今季は動いた' : '<br>動かさなければ休んで兵 +' + E.healAmount(S, E.armyById(S, a.id) || a)) ;
-      else s += '<br><span style="color:#ffb08a">オレンジ＝次の季に届く範囲</span>';
+      let s = '<b>' + c.n + ' 군세</b>　병 ' + a.t;
+      if (a.c === S.player) s += (U.moved[a.id] ? '<br>이번 계절은 움직였다' : '<br>움직이지 않으면 쉬면서 병 +' + E.healAmount(S, E.armyById(S, a.id) || a)) ;
+      else s += '<br><span style="color:#ffb08a">주황＝다음 계절에 닿는 범위</span>';
       const nd = E.nodes[a.n];
-      if (nd.kind === 'c') s += '<br>' + PN(nd.p) + '・' + D.PROV[nd.p].c + 'に籠もる';
+      if (nd.kind === 'c') s += '<br>' + PN(nd.p) + '・' + D.PROV[nd.p].c + ' 농성';
       return s;
     }
     let p = null, n = null;
@@ -943,16 +943,16 @@
     if (h.kind === 'prov') p = h.p;
     if (p != null) {
       const o = V.owner[p], pr = D.PROV[p];
-      let s = '<b>' + pr.n + '</b>　' + pr.c + (p === E.KYO ? '（京）' : '') + '<br>' + (o ? CL[o].n + '家' : '中立（国衆）') + '　石高 ' + '★'.repeat(pr.k);
+      let s = '<b>' + pr.n + '</b>　' + pr.c + (p === E.KYO ? ' (교토)' : '') + '<br>' + (o ? CL[o].n : '중립(호족)') + '　석고 ' + '★'.repeat(pr.k);
       const ar = V.armies.find(a => a.n === p);
-      s += '<br>' + (ar ? '籠もる軍勢 兵' + ar.t : '守備兵 ' + V.gar[p] + ' / ' + E.garMax(V, p, o)) + '　城の守り +' + E.castleDef(V, p, o) + (E.CAPITAL[p] ? '（本拠）' : '');
-      if (o === S.player && U.danger && U.danger[p]) s += '<br><span style="color:#ff8b78">隣に敵が陣取っている！次の季に攻められる。</span><br><span style="color:#ffd96a">守り方：城に軍勢を入れる／城の隣に味方を置いて加勢／陣取った敵を先に攻める</span>';
+      s += '<br>' + (ar ? '농성 군세 병' + ar.t : '수비병 ' + V.gar[p] + ' / ' + E.garMax(V, p, o)) + '　성의 수비 +' + E.castleDef(V, p, o) + (E.CAPITAL[p] ? ' (본거지)' : '');
+      if (o === S.player && U.danger && U.danger[p]) s += '<br><span style="color:#ff8b78">옆에 적이 진을 치고 있다! 다음 계절에 공격당한다.</span><br><span style="color:#ffd96a">방어법: 성에 군세를 넣는다 / 성 옆에 아군을 두어 가세 / 진 친 적을 먼저 공격</span>';
       return s;
     }
     if (n != null) {
       const nd = E.nodes[n];
-      const nm = nd.name || PN(nd.a) + '・' + PN(nd.b) + 'の国境';
-      const typ = nd.t === 'P' ? '峠：入るのに2歩（冬は3歩）。守り手+1' : nd.t === 'S' ? '海路：渡るのに2歩（冬は3歩）' : '街道：1歩';
+      const nm = nd.name || PN(nd.a) + '·' + PN(nd.b) + ' 국경';
+      const typ = nd.t === 'P' ? '고개: 들어가는 데 2걸음(겨울은 3걸음). 수비측 +1' : nd.t === 'S' ? '해로: 건너는 데 2걸음(겨울은 3걸음)' : '가도: 1걸음';
       return '<b>' + nm + '</b><br>' + typ;
     }
     return '';
@@ -961,14 +961,14 @@
     const pv = E.preview(S, a, tg.n, tg.left);
     const f = $('forecast');
     const nd = E.nodes[tg.n];
-    const where = nd.kind === 'c' ? PN(nd.p) + '・' + D.PROV[nd.p].c : (nd.name || '国境');
+    const where = nd.kind === 'c' ? PN(nd.p) + '・' + D.PROV[nd.p].c : (nd.name || '국경');
     const dc = pv.D.clan;
-    f.innerHTML = '<div class="hd">' + (nd.kind === 'c' ? '城攻め：' : '合戦：') + where + '</div>' +
-      '<div class="row"><span class="side">味方</span><span>' + pv.A.parts.filter(p => p[0] !== '奇襲').map(p => p[0] + p[1]).join(' ＋ ') + '</span><span class="tot">' + pv.A.total + '</span></div>' +
-      '<div class="row"><span class="side">' + (dc ? CL[dc].n : '国衆') + '</span><span>' + pv.D.parts.map(p => p[0] + p[1]).join(' ＋ ') + (pv.kishu ? '' : ' ＋ 賽') + '</span><span class="tot">' + pv.D.total + (pv.kishu ? '' : '＋?') + '</span></div>' +
-      '<div class="p" style="color:' + (pv.p >= 0.67 ? '#ffd96a' : pv.p >= 0.34 ? '#ffc08a' : '#ff8b78') + '">勝つ見込み ' + Math.round(pv.p * 100) + '%</div>' +
-      '<div class="note">' + (pv.kishu ? (pv.p > 0 ? '奇襲！ぴったり到着で守りの賽なし' : '奇襲でも力が足りない') : '余り ' + tg.left + ' 歩が勢いに' + (tg.left === 0 ? '' : '（ぴったりなら奇襲）')) + '</div>' +
-      (pv.p < 0.67 && !pv.A.parts.some(p => p[0] === '加勢') ? '<div class="note" style="color:#ffc08a">攻め先の隣に味方を置くと加勢＋' + E.supVal(a.c) + '</div>' : '');
+    f.innerHTML = '<div class="hd">' + (nd.kind === 'c' ? '성 공격: ' : '합전: ') + where + '</div>' +
+      '<div class="row"><span class="side">아군</span><span>' + pv.A.parts.filter(p => p[0] !== '기습').map(p => p[0] + p[1]).join(' ＋ ') + '</span><span class="tot">' + pv.A.total + '</span></div>' +
+      '<div class="row"><span class="side">' + (dc ? CL[dc].n : '호족') + '</span><span>' + pv.D.parts.map(p => p[0] + p[1]).join(' ＋ ') + (pv.kishu ? '' : ' ＋ 주사위') + '</span><span class="tot">' + pv.D.total + (pv.kishu ? '' : '＋?') + '</span></div>' +
+      '<div class="p" style="color:' + (pv.p >= 0.67 ? '#ffd96a' : pv.p >= 0.34 ? '#ffc08a' : '#ff8b78') + '">승산 ' + Math.round(pv.p * 100) + '%</div>' +
+      '<div class="note">' + (pv.kishu ? (pv.p > 0 ? '기습! 딱 맞게 도착하면 수비 주사위 없음' : '기습이어도 힘이 부족하다') : '남은 ' + tg.left + '걸음이 기세로' + (tg.left === 0 ? '' : ' (딱 맞으면 기습)')) + '</div>' +
+      (pv.p < 0.67 && !pv.A.parts.some(p => p[0] === '가세') ? '<div class="note" style="color:#ffc08a">공격 대상 옆에 아군을 두면 가세 ＋' + E.supVal(a.c) + '</div>' : '');
     f.classList.remove('hidden');
     const w = f.offsetWidth, hh = f.offsetHeight;
     f.style.left = Math.max(8, Math.min(innerWidth - w - 8, mx + 22)) + 'px';
@@ -1033,8 +1033,8 @@
       const enemyCastle = nd.kind === 'c' && S.owner[nd.p] !== S.player;
       const sa = E.armyById(S, sel.army);
       setPrompt(enemyCastle && sa && !E.adj[n].includes(sa.n)
-        ? 'そこは攻められない。<em>城攻めは、手番のはじめに城の隣にいる軍勢だけ</em>。まず隣（赤い「陣」）に進もう。'
-        : 'その目では届かない。<em>光るマス</em>か<em>×印</em>を選ぶ。別の賽も試せる。');
+        ? '거기는 공격할 수 없다. <em>성 공격은 차례 시작 때 성 옆에 있는 군세만</em> 가능하다. 먼저 옆(붉은 \'진\')으로 나아가자.'
+        : '그 눈으로는 닿지 않는다. <em>빛나는 칸</em>이나 <em>× 표시</em>를 고른다. 다른 주사위도 써 볼 수 있다.');
       return;
     }
     // 何もないところ：選択を解く
@@ -1069,7 +1069,7 @@
     sel.combine = !sel.combine; A.S.click();
     if (!sel.combine && sel.dice.length > 1) sel.dice = sel.dice.slice(0, 1);
     setButtons(); refreshTray(); computeSel();
-    setPrompt(sel.combine ? '<em>強行軍</em>：賽を2つ選ぶと、目を足して1つの軍勢を遠くまで動かせる。' : $('prompt').innerHTML);
+    setPrompt(sel.combine ? '<em>강행군</em>: 주사위를 2개 고르면 눈을 더해 군세 1개를 멀리 움직일 수 있다.' : $('prompt').innerHTML);
   });
   $('b-fast').addEventListener('click', () => toggleFast());
   $('b-skip').addEventListener('click', () => { if (busy) speed.skip = true; });
@@ -1107,7 +1107,7 @@
   $('b-other').addEventListener('click', () => { show('result', false); openSelect(); });
   $('b-res-map').addEventListener('click', () => {
     show('result', false); mode = 'view'; showPlayUI(true); show('tray', false);
-    $('hint').innerHTML = '地図を見ています。<em>クリックで結果に戻る</em>'; $('hint').classList.remove('hidden');
+    $('hint').innerHTML = '지도를 보고 있습니다. <em>클릭하면 결과로 돌아갑니다</em>'; $('hint').classList.remove('hidden');
     const back = () => { cv.removeEventListener('click', back); $('hint').classList.add('hidden'); showResult(); };
     setTimeout(() => cv.addEventListener('click', back), 50);
   });
@@ -1118,7 +1118,7 @@
     const box = $('clans');
     box.innerHTML = D.CLANS.map(c => {
       const nA = c.armies.length, nP = c.start.length;
-      return '<div class="clan" data-id="' + c.id + '"><span class="mon md" style="background:' + c.col + '">' + c.mon + '</span><div><div class="nm">' + c.n + '家</div><div class="who">' + c.who + '</div><div class="lv">' + '難易度 ' + ['', '易', '中', '難'][c.lvl] + '</div><div class="st">' + nP + 'か国・軍勢' + nA + '・' + c.tn + '</div></div></div>';
+      return '<div class="clan" data-id="' + c.id + '"><span class="mon md" style="background:' + c.col + '">' + c.mon + '</span><div><div class="nm">' + c.n + '</div><div class="who">' + c.who + '</div><div class="lv">' + '난이도 ' + ['', '쉬움', '보통', '어려움'][c.lvl] + '</div><div class="st">' + nP + '개국·군세 ' + nA + '·' + c.tn + '</div></div></div>';
     }).join('');
     box.querySelectorAll('.clan').forEach(el => el.addEventListener('click', () => pick(el.dataset.id)));
     pick(pickClan || lastClan || 'uesugi');
@@ -1127,7 +1127,7 @@
     pickClan = id;
     const c = CL[id];
     $('clans').querySelectorAll('.clan').forEach(el => el.classList.toggle('sel', el.dataset.id === id));
-    $('clan-detail').innerHTML = '<span class="mon" style="background:' + c.col + ';width:60px;height:60px;font-size:32px">' + c.mon + '</span><div class="txt"><b>' + c.n + '家　' + c.who + '</b><br><span style="color:#d9caa3">' + c.start.map(p => D.PROV[E.PI[p]].n).join('・') + '　難易度 ' + ['', '易', '中', '難'][c.lvl] + '</span><br>' + c.blurb + '<br><span class="trait">【' + c.tn + '】' + c.td + '</span></div>';
+    $('clan-detail').innerHTML = '<span class="mon" style="background:' + c.col + ';width:60px;height:60px;font-size:32px">' + c.mon + '</span><div class="txt"><b>' + c.n + '　' + c.who + '</b><br><span style="color:#d9caa3">' + c.start.map(p => D.PROV[E.PI[p]].n).join('·') + '　난이도 ' + ['', '쉬움', '보통', '어려움'][c.lvl] + '</span><br>' + c.blurb + '<br><span class="trait">[' + c.tn + '] ' + c.td + '</span></div>';
     U.castleHL = {};
     c.start.forEach(p => { U.castleHL[E.PI[p]] = 'rgba(255,230,140,0.7)'; });
     A.S.click();
