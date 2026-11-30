@@ -299,7 +299,7 @@
     var a = anim(L.id); a.sqv = -9;
     burst(L.x, L.y - 4, 10, '255,220,160', 120, 0.5, 2.5);
     firstShotDone = true; cam.manual = false;
-    if ($('hint').textContent.indexOf('ひっぱり') >= 0) hintTimer = 0;
+    if ($('hint').textContent.indexOf('끌어당겨') >= 0) hintTimer = 0;
     return res;
   }
   function flightPos() {
@@ -314,8 +314,8 @@
         var warm = m.kind === 'own' || m.kind === 'mother';
         burst(e.x, e.y, 9, warm ? '255,200,120' : '170,210,255', 200, 0.5, 3);
         ring(m.x, m.y, warm ? '255,190,110' : '170,200,255', C.MR[m.size], C.MR[m.size] + 34, 0.4);
-        if (e.combo >= 2) popup(e.x, e.y - 26, 'ぽん×' + e.combo, '#ffd98a', 16 + Math.min(14, e.combo * 2));
-        hint('pon', 'キノコに あたると ぽん、と はじかれる', 5);
+        if (e.combo >= 2) popup(e.x, e.y - 26, '퐁×' + e.combo, '#ffd98a', 16 + Math.min(14, e.combo * 2));
+        hint('pon', '버섯에 닿으면 퐁, 하고 튕겨 나간다', 5);
       }
     } else if (e.type === 'bell') {
       flight.lit[e.idx] = true;
@@ -325,7 +325,7 @@
       if (!quiet) {
         var f = world.fireflies[e.idx]; A.firefly(ffCount() + Object.keys(flight.ffGot).length);
         burst(f.x, f.y, 12, '220,255,140', 140, 0.9, 2.5);
-        hint('ff', 'ほたるが ふえるほど、ねらいの ひかりが 先まで とどく', 6);
+        hint('ff', '반딧불이가 늘어날수록 조준 빛이 더 멀리 닿는다', 6);
       }
       $('ffcount').textContent = ffCount() + Object.keys(flight.ffGot).length;
       var bar = $('ffbar'); bar.classList.add('bump'); setTimeout(function () { bar.classList.remove('bump'); }, 220);
@@ -345,13 +345,13 @@
       activeId = out.sprout.id;
       if (!quiet) {
         A.sprout(e.floated); burst(e.x, e.y, 14, '160,255,200', 150, 0.6, 3); ring(e.x, e.y, '160,255,200', 4, 50, 0.5);
-        if (e.floated) hint('float', '川は 胞子を はこび、苔の岸で 芽ぶかせる', 6);
-        else if (state.stats.planted === 1) hint('sprout', 'あたらしいキノコからも とばせる', 6);
-        else if (state.stats.planted === 4) hint('ctrl', '右クリックで キノコを ぬける ・ ホイールで ズーム ・ Shiftで 細かく ねらう', 8);
+        if (e.floated) hint('float', '강은 포자를 실어 나르고, 이끼 기슭에서 싹을 틔운다', 6);
+        else if (state.stats.planted === 1) hint('sprout', '새로 난 버섯에서도 쏠 수 있다', 6);
+        else if (state.stats.planted === 4) hint('ctrl', '우클릭으로 버섯을 뽑을 수 있다 · 휠로 줌 · Shift로 세밀하게 조준', 8);
       }
     } else if (!quiet) {
-      if (e.type === 'fizzle') { A.fizzle(); burst(e.x, e.y, 10, '190,170,160', 60, 0.8, 3); hint('fizzle', 'かれ地には 根づけない。苔の うえへ', 5); }
-      else if (e.type === 'thorn') { A.thorn(); burst(e.x, e.y, 18, '255,90,140', 240, 0.5, 3); hint('thorn', 'いばらに ふれると 胞子は はじけてしまう', 5); }
+      if (e.type === 'fizzle') { A.fizzle(); burst(e.x, e.y, 10, '190,170,160', 60, 0.8, 3); hint('fizzle', '메마른 땅에는 뿌리내릴 수 없다. 이끼 위로', 5); }
+      else if (e.type === 'thorn') { A.thorn(); burst(e.x, e.y, 18, '255,90,140', 240, 0.5, 3); hint('thorn', '가시덤불에 닿으면 포자가 터져 버린다', 5); }
       else if (e.type === 'sink') { A.sink(); ring(e.x, e.y, '150,200,255', 6, 60, 0.9); }
     }
     out.grown.forEach(function (id, k) {
@@ -359,8 +359,8 @@
       if (!quiet) {
         setTimeout(function () { A.grow(m.size); }, 200 + k * 120);
         ring(m.x, m.y, '255,230,150', C.MR[m.size], C.MR[m.size] + 60, 0.8); burst(m.x, m.y, 16, '255,230,150', 190, 0.8, 3);
-        popup(m.x, m.y - C.MR[m.size] - 18, m.size >= 3 ? 'おおきく そだった！' : 'そだった！', '#fff0b0', 20);
-        hint('grow', 'たたかれたキノコは そだち、もっと つよく はじく', 6);
+        popup(m.x, m.y - C.MR[m.size] - 18, m.size >= 3 ? '크게 자랐다!' : '자랐다!', '#fff0b0', 20);
+        hint('grow', '맞은 버섯은 자라서 더 세게 튕겨 낸다', 6);
       }
     });
     // bells that did not complete their group fade again
@@ -371,7 +371,7 @@
       if (out.opened.indexOf(+gk) < 0) {
         faded = true;
         if (!quiet) { popup(gt.final ? world.arena.x : gt.x - 60, gt.final ? world.arena.y : gt.y, '♪ ' + pr.hit + ' / ' + pr.need, '#cfd8ff', gt.final ? 34 : 26); }
-        if (pr.need > 1) hint('bells', '鈴は ひと飛びの あいだに ぜんぶ 鳴らす', 6);
+        if (pr.need > 1) hint('bells', '방울은 한 번 날아가는 동안 전부 울려야 한다', 6);
       }
     }
     for (var bi in lit) if (!state.bellLit[bi]) litFade[bi] = T;
@@ -386,7 +386,7 @@
     });
     if (!out.won && !quiet && world.arena) {
       var crowd = 0; state.mush.forEach(function (m) { if (m.kind === 'own' && Math.hypot(m.x - world.arena.x, m.y - world.arena.y) < world.arena.R) crowd++; });
-      if (crowd >= 13) hint('crowd', 'こみあってきたら、右クリックで ぬいて 通り道を つくれる', 7);
+      if (crowd >= 13) hint('crowd', '붐비기 시작하면 우클릭으로 뽑아서 길을 만들 수 있다', 7);
     }
     if (out.won) startEnding(quiet);
     updateHud(); save();
@@ -418,12 +418,12 @@
     if (ending) ending.done = true;
     mode = 'result'; $('skip').classList.add('hidden');
     var st = state.stats, n = ffCount();
-    $('r-shots').textContent = st.shots + ' こ';
-    $('r-planted').textContent = state.mush.filter(function (m) { return m.kind === 'own'; }).length + ' 本';
+    $('r-shots').textContent = st.shots + ' 개';
+    $('r-planted').textContent = state.mush.filter(function (m) { return m.kind === 'own'; }).length + ' 개';
     $('r-ff').textContent = n + ' / ' + world.fireflies.length;
-    $('r-combo').textContent = st.bestCombo + ' れんさ';
-    var s = Math.floor(st.time); $('r-time').textContent = Math.floor(s / 60) + ' 分 ' + (s % 60) + ' 秒';
-    $('r-note').textContent = n >= world.fireflies.length ? 'ほたるも みんな、あなたの森に あつまりました。' : 'まだ どこかで、ほたるが ' + (world.fireflies.length - n) + ' ひき 光っています。';
+    $('r-combo').textContent = st.bestCombo + ' 연쇄';
+    var s = Math.floor(st.time); $('r-time').textContent = Math.floor(s / 60) + ' 분 ' + (s % 60) + ' 초';
+    $('r-note').textContent = n >= world.fireflies.length ? '반딧불이도 모두 당신의 숲에 모였습니다.' : '아직 어딘가에서 반딧불이가 ' + (world.fireflies.length - n) + ' 마리 빛나고 있습니다.';
     $('result').classList.remove('hidden');
   }
 
@@ -887,7 +887,7 @@
       refreshPreview(); cv.style.cursor = 'grabbing';
     } else {
       pan = { x: e.clientX, y: e.clientY, moved: 0 };
-      if (m && !canLaunch(m)) hint('wild', 'ねむっている 野生のキノコからは とばせない（当てると はじく）', 5);
+      if (m && !canLaunch(m)) hint('wild', '잠들어 있는 야생 버섯에서는 쏠 수 없다 (맞히면 튕겨 낸다)', 5);
     }
   });
   cv.addEventListener('pointermove', function (e) {
@@ -941,18 +941,18 @@
   window.addEventListener('resize', resize);
 
   /* ================= UI wiring ================= */
-  function setMuteLabel(m) { $('btn-mute').textContent = m ? '× 音' : '♪ 音'; }
+  function setMuteLabel(m) { $('btn-mute').textContent = m ? '× 소리' : '♪ 소리'; }
   function toggleMenu() { $('menu').classList.toggle('hidden'); }
   function enterPlay() {
     mode = 'play'; $('title').classList.add('hidden'); $('result').classList.add('hidden'); $('hud').classList.remove('hidden');
-    if (!firstShotDone) setTimeout(function () { if (!firstShotDone) hint(null, 'キノコを つかんで ひっぱり、はなす', 600); }, 900);
+    if (!firstShotDone) setTimeout(function () { if (!firstShotDone) hint(null, '버섯을 잡아 끌어당겼다가 놓는다', 600); }, 900);
   }
   $('btn-start').onclick = function () { A.init(); newGame(); enterPlay(); };
   $('btn-continue').onclick = function () { A.init(); var d = loadSave(); if (d) applySave(d); enterPlay(); };
   $('btn-menu').onclick = function () { toggleMenu(); };
   $('btn-mute').onclick = function () { A.init(); setMuteLabel(A.toggleMute()); };
   $('btn-resume').onclick = function () { toggleMenu(); };
-  $('btn-restart').onclick = function () { if (confirm('さいしょから やりなおしますか？（いまの森は きえます）')) { newGame(); toggleMenu(); enterPlay(); } };
+  $('btn-restart').onclick = function () { if (confirm('처음부터 다시 하시겠습니까? (지금의 숲은 사라집니다)')) { newGame(); toggleMenu(); enterPlay(); } };
   $('vol').oninput = function () { A.setVolume(this.value / 100); };
   $('btn-free').onclick = function () { ending = null; cam.zoom = 1; cam.manual = false; enterPlay(); };
   $('btn-again').onclick = function () { newGame(); enterPlay(); };
