@@ -52,7 +52,7 @@
   function replaceCoast(from, to, points) {
     const at = q => coast.findIndex(p => p[0] === q[0] && p[1] === q[1]);
     const a = at(from), b = at(to);
-    if (a < 0 || b <= a) throw Error('海岸の接続点を確認してください');
+    if (a < 0 || b <= a) throw Error('해안 접속점을 확인하세요');
     coast.splice(a + 1, b - a - 1, ...points);
   }
   // 丹後半島・若狭湾。湾の奥と岬の先を交互に残す。

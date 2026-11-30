@@ -237,17 +237,17 @@
   // ───────── 合戦の見積もり ─────────
   function attackParts(s, army, t, left) {
     const c = army.c, kishu = left === 0;
-    const parts = [['兵', army.t]];
-    if (kishu) parts.push(['奇襲', 0]); else parts.push(['勢い', Math.min(left, R.momentumCap)]);
+    const parts = [['병력', army.t]];
+    if (kishu) parts.push(['기습', 0]); else parts.push(['기세', Math.min(left, R.momentumCap)]);
     let sup = 0;
     for (const m of adj[t]) { const a = armyAt(s, m); if (a && a.c === c && a.id !== army.id) sup++; }
-    if (sup) parts.push(['加勢', sup * supVal(c)]);
+    if (sup) parts.push(['지원', sup * supVal(c)]);
     const tr = trait(c);
-    if (tr === 'charge') parts.push(['軍神', 1]);
+    if (tr === 'charge') parts.push(['군신', 1]);
     const prep = siegePoints(s, army, t);
-    if (prep) parts.push(['攻城準備', prep]);
-    if (kishu && tr === 'ambush') parts.push(['野伏せ', 2]);
-    if (tr === 'cannon' && nodes[t].kind === 'c') parts.push(['国崩し', 2]);
+    if (prep) parts.push(['공성 준비', prep]);
+    if (kishu && tr === 'ambush') parts.push(['복병', 2]);
+    if (tr === 'cannon' && nodes[t].kind === 'c') parts.push(['구니쿠즈시', 2]);
     return { parts, kishu, total: parts.reduce((x, p) => x + p[1], 0) };
   }
   function defenseParts(s, t) {
@@ -255,15 +255,15 @@
     const da = armyAt(s, t);
     const dc = da ? da.c : (nd.kind === 'c' ? s.owner[nd.p] : null);
     const parts = [];
-    if (da) parts.push(['兵', da.t]);
+    if (da) parts.push(['병력', da.t]);
     if (nd.kind === 'c') {
-      if (!da || R.garWithArmy) parts.push(['守備', s.gar[nd.p]]);
-      parts.push(['城', castleDef(s, nd.p, dc)]);
-    } else if (nd.t === 'P') parts.push(['峠', R.passDefense]);
+      if (!da || R.garWithArmy) parts.push(['수비', s.gar[nd.p]]);
+      parts.push(['성', castleDef(s, nd.p, dc)]);
+    } else if (nd.t === 'P') parts.push(['고개', R.passDefense]);
     if (dc) {
       let sup = 0;
       for (const m of adj[t]) { const a = armyAt(s, m); if (a && a.c === dc && (!da || a.id !== da.id)) sup++; }
-      if (sup) parts.push(['加勢', sup * supVal(dc)]);
+      if (sup) parts.push(['지원', sup * supVal(dc)]);
     }
     return { parts, clan: dc, army: da, total: parts.reduce((x, p) => x + p[1], 0) };
   }
@@ -286,15 +286,15 @@
   // 内政の見積もり（kind: recruit 徴兵 / develop 開墾 / fortify 築城）
   function governPreview(s, a, kind, v) {
     const nd = nodes[a.n];
-    if (nd.kind !== 'c' || s.owner[nd.p] !== a.c) return { ok: false, why: '自分の城にいる軍勢だけが内政できる' };
+    if (nd.kind !== 'c' || s.owner[nd.p] !== a.c) return { ok: false, why: '자기 성에 있는 군세만 내정을 할 수 있다' };
     const p = nd.p;
     const bonus = trait(a.c) === 'gold' ? 2 : 0;
     if (kind === 'recruit') {
       const g = recruitGain(s, a, p);
-      return { ok: g > 0, why: g > 0 ? '' : '兵が満ちている', gain: g, from: a.t, to: a.t + g, p };
+      return { ok: g > 0, why: g > 0 ? '' : '병력이 가득 찼다', gain: g, from: a.t, to: a.t + g, p };
     }
     if (kind === 'develop') {
-      if (s.kok[p] >= devCap(p)) return { ok: false, why: 'これ以上は開けない', p, cap: true, kok: s.kok[p] };
+      if (s.kok[p] >= devCap(p)) return { ok: false, why: '더 이상 개간할 수 없다', p, cap: true, kok: s.kok[p] };
       const add = v + bonus;
       let kp = s.kp[p] + add, k = s.kok[p], up = 0;
       for (;;) { const need = R.devNeed0 + R.devNeedStep * (k - BASEK[p]); if (k >= devCap(p) || kp < need) break; kp -= need; k++; up++; }
@@ -303,7 +303,7 @@
     }
     if (kind === 'fortify') {
       const gm = garMax(s, p, a.c);
-      if (s.fort[p] >= R.fortMax && s.gar[p] >= gm) return { ok: false, why: '普請は済んでいる', p, cap: true, fort: s.fort[p] };
+      if (s.fort[p] >= R.fortMax && s.gar[p] >= gm) return { ok: false, why: '보수 공사는 끝났다', p, cap: true, fort: s.fort[p] };
       const add = v + bonus;
       let fp = s.fp[p] + add, f = s.fort[p], up = 0;
       for (;;) { const need = R.fortNeed0 + R.fortNeedStep * f; if (f >= R.fortMax || fp < need) break; fp -= need; f++; up++; }
@@ -694,20 +694,20 @@
   }
 
   // ───────── 表示用 ─────────
-  const KANJI = ['〇', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  const KANJI = ['〇', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'];
   function kanjiNum(n) {
     if (n <= 10) return KANJI[n];
-    if (n < 20) return '十' + KANJI[n - 10];
-    return KANJI[Math.floor(n / 10)] + '十' + (n % 10 ? KANJI[n % 10] : '');
+    if (n < 20) return '10' + KANJI[n - 10];
+    return KANJI[Math.floor(n / 10)] + '10' + (n % 10 ? KANJI[n % 10] : '');
   }
-  const SEASONS = ['春', '夏', '秋', '冬'];
-  const ERAS = [[1558, '永禄'], [1570, '元亀'], [1573, '天正'], [1592, '文禄'], [1596, '慶長'], [1615, '元和'], [1624, '寛永'], [1644, '正保'], [1648, '慶安'], [1652, '承応'], [1655, '明暦'], [1658, '万治'], [1661, '寛文'], [1673, '延宝'], [1681, '天和'], [1684, '貞享'], [1688, '元禄']];
+  const SEASONS = ['봄', '여름', '가을', '겨울'];
+  const ERAS = [[1558, '에이로쿠'], [1570, '겐키'], [1573, '덴쇼'], [1592, '분로쿠'], [1596, '게이초'], [1615, '겐나'], [1624, '간에이'], [1644, '쇼호'], [1648, '게이안'], [1652, '조오'], [1655, '메이레키'], [1658, '만지'], [1661, '간분'], [1673, '엔포'], [1681, '덴나'], [1684, '조쿄'], [1688, '겐로쿠']];
   function dateLabel(turn) {
     const y = 1560 + Math.floor(turn / 4);
     let e = ERAS[0];
     for (const x of ERAS) if (y >= x[0]) e = x;
     const ey = y - e[0] + 1;
-    const era = y >= 1704 ? y + '年' : e[1] + (ey === 1 ? '元' : kanjiNum(ey)) + '年';
+    const era = y >= 1704 ? y + '년' : e[1] + ' ' + ey + '년';
     return { era, season: SEASONS[turn % 4], year: y };
   }
 

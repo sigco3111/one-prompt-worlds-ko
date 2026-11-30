@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>賽駆け 天下 — 戦国すごろく全国版</title>
+<title>주사위 질주 천하 — 전국 주사위판 전국판</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <canvas id="map"></canvas>
 <div id="ui">
   <div id="hud" class="panel hidden">
-    <div id="date"><span id="era"></span><span id="season"></span><span id="left" title="最初の区切り（永禄十二年の冬）まで。区切りで、石高の順位で決着するか5年延長するかを選ぶ"></span></div>
+    <div id="date"><span id="era"></span><span id="season"></span><span id="left" title="첫 구간(에이로쿠 12년 겨울)까지. 구간이 끝나면 석고 순위로 결판을 낼지 5년 연장할지 고른다"></span></div>
     <div id="me">
       <div id="me-mon" class="mon"></div>
       <div>
@@ -20,36 +20,36 @@
       </div>
     </div>
     <div id="me-stats">
-      <div class="stat"><b id="st-kok">0</b><span>万石</span><small>石高<span id="st-rank"></span></small></div>
-      <div class="stat" id="st-prov-box"><b id="st-prov">0</b><small id="st-kyo">国</small></div>
-      <div class="stat" id="st-army-box"><b id="st-army">0</b><span id="st-slot">/2</span><small id="st-army-l">軍勢</small></div>
-      <div class="stat" id="st-dice-box"><b id="st-dice">3</b><small id="st-dice-l">賽</small></div>
+      <div class="stat"><b id="st-kok">0</b><span>만석</span><small>석고<span id="st-rank"></span></small></div>
+      <div class="stat" id="st-prov-box"><b id="st-prov">0</b><small id="st-kyo">국</small></div>
+      <div class="stat" id="st-army-box"><b id="st-army">0</b><span id="st-slot">/2</span><small id="st-army-l">군세</small></div>
+      <div class="stat" id="st-dice-box"><b id="st-dice">3</b><small id="st-dice-l">주사위</small></div>
     </div>
     <div id="goalbar"><div id="goalfill"></div></div>
     <div id="goaltxt"></div>
   </div>
 
   <div id="armies" class="panel hidden">
-    <h4 id="armies-h">軍勢</h4>
+    <h4 id="armies-h">군세</h4>
     <div id="armies-list"></div>
     <div id="siege-summary"></div>
   </div>
 
   <div id="power" class="panel hidden">
-    <h4><span>勢力図（石高）</span><span id="power-n"></span></h4>
+    <h4><span>세력도(석고)</span><span id="power-n"></span></h4>
     <div id="powerbar"></div>
     <div id="powerlist"></div>
     <div id="coal"></div>
   </div>
   <div id="navi" class="panel hidden"></div>
   <div id="menu-btns" class="hidden">
-    <button id="b-sound" title="効果音のオン・オフ">音</button>
-    <button id="b-bgm" title="BGMのオン・オフ">楽</button>
-    <button id="b-help" title="遊び方">？</button>
-    <button id="b-menu" title="メニュー（記録・決着）">≡</button>
+    <button id="b-sound" title="효과음 켜기/끄기">음</button>
+    <button id="b-bgm" title="BGM 켜기/끄기">악</button>
+    <button id="b-help" title="플레이 방법">?</button>
+    <button id="b-menu" title="메뉴(기록·결판)">≡</button>
   </div>
 
-  <div id="cpuchip" class="hidden"><span id="cpu-mon" class="mon sm"></span><span id="cpu-name"></span><span id="cpu-dice"></span><button id="b-fast" title="CPUの手番を早送り（F）">早送り</button><button id="b-skip" title="CPUの手番を飛ばす（S）">飛ばす</button></div>
+  <div id="cpuchip" class="hidden"><span id="cpu-mon" class="mon sm"></span><span id="cpu-name"></span><span id="cpu-dice"></span><button id="b-fast" title="CPU 차례 빨리 감기(F)">빨리 감기</button><button id="b-skip" title="CPU 차례 건너뛰기(S)">건너뛰기</button></div>
 
   <div id="log" class="panel hidden"></div>
 
@@ -57,12 +57,12 @@
     <div id="prompt"></div>
     <div id="dice"></div>
     <div id="tray-btns">
-      <button id="b-roll" class="big primary">賽を振る</button>
-      <button id="b-nospawn" class="hidden" title="今季は新しい軍勢を出さずに賽を振る">出陣しない</button>
-      <button id="b-combine" title="二つの賽の目を足して一つの軍勢を動かす（Shift＋クリックでも可）">強行軍</button>
-      <button id="b-undo" title="合戦をしていない命令を取り消す（Z）">一手戻す</button>
-      <button id="b-auto" title="残りの賽で、まだ命令していない軍勢をCPUの考えで動かす（A）">おまかせ</button>
-      <button id="b-end" class="big">手番を終える</button>
+      <button id="b-roll" class="big primary">주사위 굴리기</button>
+      <button id="b-nospawn" class="hidden" title="이번 계절은 새 군세를 내보내지 않고 주사위를 굴린다">출진하지 않음</button>
+      <button id="b-combine" title="두 주사위의 눈을 더해 군세 하나를 움직인다(Shift+클릭도 가능)">강행군</button>
+      <button id="b-undo" title="합전하지 않은 명령을 취소한다(Z)">한 수 되돌리기</button>
+      <button id="b-auto" title="남은 주사위로 아직 명령하지 않은 군세를 CPU의 판단대로 움직인다(A)">맡기기</button>
+      <button id="b-end" class="big">차례 끝내기</button>
     </div>
   </div>
 
@@ -77,74 +77,74 @@
 
   <div id="title" class="screen">
     <div>
-      <div class="t1">賽<span>駆</span>け<i class="seal">天下</i></div>
-      <div class="t2">戦国すごろく　全国版</div>
-      <div class="t3">奥羽から九州まで、六十に近い大名家がひしめく永禄三年。<br>賽を振り、出目を軍勢に配る。攻めるか、国を富ませるか──日本地図を自分の色で染めあげよ。</div>
+      <div class="t1">주사위<span>질</span>주<i class="seal">천하</i></div>
+      <div class="t2">전국 주사위판　전국판</div>
+      <div class="t3">오우에서 규슈까지, 예순에 가까운 다이묘 가문이 다투는 에이로쿠 3년.<br>주사위를 굴려 눈을 군세에 나눠 준다. 공격할 것인가, 나라를 부유하게 할 것인가. 일본 지도를 자신의 색으로 물들여라.</div>
       <div class="btns">
-        <button id="b-new" class="big primary">はじめから</button>
-        <button id="b-cont" class="big">つづきから</button>
-        <button id="b-load">記録から</button>
-        <button id="b-atlas">地図を見る</button>
-        <button id="b-howto">遊び方</button>
+        <button id="b-new" class="big primary">처음부터</button>
+        <button id="b-cont" class="big">이어하기</button>
+        <button id="b-load">기록에서</button>
+        <button id="b-atlas">지도 보기</button>
+        <button id="b-howto">플레이 방법</button>
       </div>
-      <div class="foot">BEYOND ONE PROMPT 01　マウスで遊べます／音が鳴ります（遊ぶ画面の左上「音」「楽」で切り替え）</div>
+      <div class="foot">BEYOND ONE PROMPT 01　마우스로 플레이할 수 있습니다/소리가 납니다(플레이 화면 왼쪽 위 "음" "악"으로 전환)</div>
     </div>
   </div>
 
   <div id="select" class="screen hidden">
     <div class="card">
-      <h2>大名を選ぶ　<small>永禄三年（1560）春　光る国が領地。はじめては難易度「易」の家がおすすめ</small></h2>
+      <h2>다이묘 선택　<small>에이로쿠 3년(1560) 봄　빛나는 나라가 영지. 처음에는 난이도 "쉬움"인 가문을 추천</small></h2>
       <div id="clans"></div>
-      <div class="selnote">選べるのは主要な15家。ほかの44家はCPUが動かす。</div>
+      <div class="selnote">고를 수 있는 건 주요 15개 가문. 나머지 44개 가문은 CPU가 움직인다.</div>
     </div>
     <div class="card detail-card">
       <div id="clan-detail"></div>
       <div class="row-btns">
-        <button id="b-back">もどる</button>
-        <button id="b-go" class="big primary">出陣</button>
+        <button id="b-back">돌아가기</button>
+        <button id="b-go" class="big primary">출진</button>
       </div>
     </div>
   </div>
 
   <div id="help" class="screen hidden">
     <div class="card">
-      <h2>遊び方</h2>
+      <h2>플레이 방법</h2>
       <div class="rules">
-        <div class="rule"><div class="ic">備</div><div><h3>攻城準備</h3><p>敵城に接する国境で、兵8以上の軍勢に賽1個を配り、城名を選ぶ。その季は留まり、出目1〜3で＋2、4〜6で＋3。最大＋6を次の攻城に使う。待機すれば維持。迎撃で兵が減ると準備も2点減る。移動・退却・目標や城主の変更で元の準備を失う。</p></div></div>
-        <div class="rule"><div class="ic">賽</div><div><h3>賽を軍勢に配って命じる</h3><p>毎季、賽を振る。<em>1つの賽で1つの軍勢</em>に命令する。賽を選び、軍勢を選び、<em>光るマスへ進軍</em>。2つの賽を<em>強行軍</em>で合わせれば遠くまで行ける。</p></div></div>
-        <div class="rule"><div class="ic">内</div><div><h3>城にいる軍勢は内政もできる</h3><p>自分の城にいる軍勢に賽を配ると、進軍の代わりに内政。<em>徴兵</em>＝兵が戻る（どの目でも同じ・秋は多い）。<em>開墾</em>＝出目ぶん進み、たまると<em>石高＋10万石</em>。<em>築城</em>＝出目ぶん普請が進み、成ると<em>守備兵の上限+1</em>。内政した軍勢はその季は動かない。</p></div></div>
-        <div class="rule"><div class="ic">石</div><div><h3>石高が国力</h3><p>石高は史実を参考にしたゲーム内の概算。領地の石高の合計で<em>賽の数と軍勢の枠</em>が決まる。京を持つと賽+1。石高の多い国ほど徴兵で兵が集まり、守備兵も多い。城を奪うと戦火で石高と普請が少し下がる。</p></div></div>
-        <div class="rule"><div class="ic">陣</div><div><h3>城攻めは隣から</h3><p>城を攻められるのは、<em>手番のはじめに城の隣にいる軍勢</em>だけ。まず城の隣に陣取り、次の季に攻める。敵の軍勢には遠くからでも襲いかかれる。</p></div></div>
-        <div class="rule"><div class="ic">戦</div><div><h3>合戦</h3><p>攻め手＝兵＋勢い（余った歩数）＋加勢。守り手＝兵（空き城は守備兵）＋城の守り＋加勢＋守りの賽。<em>出目ぴったりで着けば奇襲</em>（守りの賽なし）。<em>隣にいる味方1つにつき加勢＋2</em>。</p></div></div>
-        <div class="rule"><div class="ic">道</div><div><h3>街道・峠・海路・冬</h3><p>城と国境のマスを1歩ずつ進む。<em>峠（▲）と海路は2歩</em>。冬は峠と海路が3歩、雪国の街道も2歩。敵の軍勢の<em>隣に入ると足が止まる</em>。</p></div></div>
-        <div class="rule"><div class="ic">従</div><div><h3>臣従</h3><p>大きな大名の軍勢が城の隣に迫ると、小さな大名が戦わずに<em>臣従</em>することがある。あなたへの申し出は受けるか断るかを選べる。大きくなりすぎると<em>包囲網</em>で狙われる。</p></div></div>
-        <div class="rule"><div class="ic">委</div><div><h3>委任とおまかせ</h3><p>左の軍勢一覧の<em>「委」</em>を押した軍勢は、手番の終わりに残った賽でCPUの考えにしたがって動く。<em>「おまかせ」</em>は残りの賽で、まだ命令していない軍勢をまとめて動かす。</p></div></div>
-        <div class="rule"><div class="ic">天</div><div><h3>区切り・延長・天下統一</h3><p>永禄十二年の冬で<em>最初の区切り</em>。石高の順位で決着するか、<em>5年延長</em>して続けるか選べる（何度でも）。<em>全85か国</em>を治めれば天下統一。すべての城を失うと滅亡。メニューからいつでも決着できる。</p></div></div>
-        <div class="rule"><div class="ic">見</div><div><h3>地図を見る</h3><p>ホイールで拡大・縮小、ドラッグで移動。右の<em>小さな全国図</em>や地方のボタンで移動できる。敵の軍勢にマウスを乗せると次に届く範囲、城に乗せると石高や守りが見える。</p></div></div>
+        <div class="rule"><div class="ic">준</div><div><h3>공성 준비</h3><p>적 성에 접한 국경에서 병력 8 이상의 군세에 주사위 1개를 나눠 주고 성 이름을 고른다. 그 계절은 머물며, 눈 1~3이면 +2, 4~6이면 +3. 최대 +6을 다음 공성에 쓴다. 대기하면 유지된다. 요격으로 병력이 줄면 준비도 2점 줄어든다. 이동·퇴각·목표나 성주의 변경으로 기존 준비를 잃는다.</p></div></div>
+        <div class="rule"><div class="ic">주</div><div><h3>주사위를 군세에 나눠 명령한다</h3><p>매 계절 주사위를 굴린다. <em>주사위 1개로 군세 1개</em>에 명령한다. 주사위를 고르고 군세를 고르고 <em>빛나는 칸으로 진군</em>. 주사위 2개를 <em>강행군</em>으로 합치면 멀리까지 갈 수 있다.</p></div></div>
+        <div class="rule"><div class="ic">내</div><div><h3>성에 있는 군세는 내정도 할 수 있다</h3><p>자기 성에 있는 군세에 주사위를 나눠 주면 진군 대신 내정. <em>징병</em>＝병력이 돌아온다(어떤 눈이든 같고 가을은 많다). <em>개간</em>＝눈만큼 진행되고, 쌓이면 <em>석고 +10만석</em>. <em>축성</em>＝눈만큼 보수가 진행되고, 완료되면 <em>수비병 상한+1</em>. 내정한 군세는 그 계절 움직이지 않는다.</p></div></div>
+        <div class="rule"><div class="ic">석</div><div><h3>석고가 곧 국력</h3><p>석고는 사료를 참고한 게임 내 추정치. 영지 석고의 합계로 <em>주사위 수와 군세 한도</em>가 정해진다. 교토를 가지면 주사위 +1. 석고가 많은 나라일수록 징병으로 병력이 모이고 수비병도 많다. 성을 빼앗으면 전화로 석고와 보수가 조금 내려간다.</p></div></div>
+        <div class="rule"><div class="ic">진</div><div><h3>성 공격은 옆에서</h3><p>성을 공격할 수 있는 건 <em>차례 시작 때 성 옆에 있는 군세</em>뿐. 먼저 성 옆에 진을 치고 다음 계절에 공격한다. 적의 군세는 멀리서도 덮칠 수 있다.</p></div></div>
+        <div class="rule"><div class="ic">전</div><div><h3>합전</h3><p>공격측＝병력＋기세(남은 걸음 수)＋지원. 수비측＝병력(빈 성은 수비병)＋성의 수비＋지원＋수비 주사위. <em>눈이 딱 맞게 도착하면 기습</em>(수비 주사위 없음). <em>옆에 있는 아군 하나당 지원 +2</em>.</p></div></div>
+        <div class="rule"><div class="ic">길</div><div><h3>가도·고개·바닷길·겨울</h3><p>성과 국경 칸을 한 걸음씩 나아간다. <em>고개(▲)와 바닷길은 2걸음</em>. 겨울은 고개와 바닷길이 3걸음, 설국의 가도도 2걸음. 적 군세의 <em>옆에 들어가면 발이 멈춘다</em>.</p></div></div>
+        <div class="rule"><div class="ic">종</div><div><h3>신종</h3><p>큰 다이묘의 군세가 성 옆에 다가오면 작은 다이묘가 싸우지 않고 <em>신종</em>하기도 한다. 당신에게 오는 제안은 받을지 거절할지 고를 수 있다. 너무 커지면 <em>포위망</em>의 표적이 된다.</p></div></div>
+        <div class="rule"><div class="ic">위</div><div><h3>위임과 맡기기</h3><p>왼쪽 군세 목록의 <em>"위"</em>를 누른 군세는 차례가 끝날 때 남은 주사위로 CPU의 판단에 따라 움직인다. <em>"맡기기"</em>는 남은 주사위로 아직 명령하지 않은 군세를 한꺼번에 움직인다.</p></div></div>
+        <div class="rule"><div class="ic">천</div><div><h3>구간·연장·천하통일</h3><p>에이로쿠 12년 겨울이 <em>첫 구간</em>. 석고 순위로 결판을 낼지, <em>5년 연장</em>해 계속할지 고를 수 있다(몇 번이든). <em>전국 85개국</em>을 다스리면 천하통일. 모든 성을 잃으면 멸망. 메뉴에서 언제든 결판낼 수 있다.</p></div></div>
+        <div class="rule"><div class="ic">보</div><div><h3>지도 보기</h3><p>휠로 확대·축소, 드래그로 이동. 오른쪽의 <em>작은 전국도</em>나 지방 버튼으로 이동할 수 있다. 적 군세에 마우스를 올리면 다음에 닿는 범위, 성에 올리면 석고와 수비가 보인다.</p></div></div>
       </div>
-      <div class="keys">操作：クリックで選択・移動　右クリック／Esc＝取り消し　Space＝賽を振る　1〜9＝賽を選ぶ　Shift＋クリック＝賽を合わせる　Q/W/E＝徴兵/開墾/築城　Z＝一手戻す　A＝おまかせ　Enter＝手番を終える　F＝早送り　S＝CPUの手番を飛ばす　0＝全国　H＝自領</div>
-      <div class="row-btns"><button id="b-help-close" class="big">閉じる</button></div>
+      <div class="keys">조작: 클릭으로 선택·이동　오른쪽 클릭/Esc＝취소　Space＝주사위 굴리기　1~9＝주사위 고르기　Shift+클릭＝주사위 합치기　Q/W/E＝징병/개간/축성　Z＝한 수 되돌리기　A＝맡기기　Enter＝차례 끝내기　F＝빨리 감기　S＝CPU 차례 건너뛰기　0＝전국　H＝자기 영지</div>
+      <div class="row-btns"><button id="b-help-close" class="big">닫기</button></div>
     </div>
   </div>
 
   <div id="intro" class="screen hidden">
     <div class="card">
-      <h2>天下への道　<small>はじめに、これだけ</small></h2>
+      <h2>천하로 가는 길　<small>먼저 이것만</small></h2>
       <div class="rules one">
-        <div class="rule"><div class="ic">賽</div><div><h3>出目を軍勢に配る</h3><p>賽をクリック → 自分の軍勢をクリック → <em>光る水色のマス</em>へ進軍。1つの賽で1つの軍勢が動く。</p></div></div>
-        <div class="rule"><div class="ic">内</div><div><h3>攻めるか、国を富ませるか</h3><p>自分の城にいる軍勢には<em>内政</em>（徴兵・開墾・築城）も命じられる。<em>石高</em>が増えると賽と軍勢が増える。</p></div></div>
-        <div class="rule"><div class="ic">陣</div><div><h3>城攻めは城の隣から</h3><p>敵の城の隣（赤い<em>「陣」</em>の旗）に進み、次の季に攻める。隣に味方がいれば加勢、<em>出目ぴったり</em>なら奇襲。</p></div></div>
-        <div class="rule"><div class="ic">天</div><div><h3>まずは10年</h3><p>永禄十二年の冬に、石高の順位で決着するか<em>延長</em>するかを選ぶ。全国を治めれば天下統一。</p></div></div>
+        <div class="rule"><div class="ic">주</div><div><h3>눈을 군세에 나눠 준다</h3><p>주사위 클릭 → 자기 군세 클릭 → <em>빛나는 하늘색 칸</em>으로 진군. 주사위 1개로 군세 1개가 움직인다.</p></div></div>
+        <div class="rule"><div class="ic">내</div><div><h3>공격할 것인가, 나라를 부유하게 할 것인가</h3><p>자기 성에 있는 군세에는 <em>내정</em>(징병·개간·축성)도 명령할 수 있다. <em>석고</em>가 늘면 주사위와 군세가 늘어난다.</p></div></div>
+        <div class="rule"><div class="ic">진</div><div><h3>성 공격은 성 옆에서</h3><p>적 성의 옆(붉은 <em>"진"</em> 깃발)으로 진군해 다음 계절에 공격한다. 옆에 아군이 있으면 지원, <em>눈이 딱 맞으면</em> 기습.</p></div></div>
+        <div class="rule"><div class="ic">천</div><div><h3>먼저 10년</h3><p>에이로쿠 12년 겨울에 석고 순위로 결판낼지 <em>연장</em>할지 고른다. 전국을 다스리면 천하통일.</p></div></div>
       </div>
-      <div class="row-btns" style="text-align:right;margin-top:14px"><button id="b-intro-help">くわしい遊び方</button>　<button id="b-intro-go" class="big primary">はじめる</button></div>
+      <div class="row-btns" style="text-align:right;margin-top:14px"><button id="b-intro-help">자세한 플레이 방법</button>　<button id="b-intro-go" class="big primary">시작하기</button></div>
     </div>
   </div>
 
   <div id="offer" class="screen hidden">
     <div class="card">
-      <h2>臣従の申し出</h2>
+      <h2>신종 제안</h2>
       <div id="offer-body"></div>
-      <div class="row-btns"><button id="b-offer-no">断る</button>　<button id="b-offer-yes" class="big primary">受ける</button></div>
+      <div class="row-btns"><button id="b-offer-no">거절</button>　<button id="b-offer-yes" class="big primary">받아들임</button></div>
     </div>
   </div>
 
@@ -153,15 +153,15 @@
       <h2 id="decide-head"></h2>
       <div id="decide-sub"></div>
       <div id="decide-rank"></div>
-      <div class="row-btns"><button id="b-conclude" class="big">ここで決着</button>　<button id="b-extend" class="big primary">5年延長して続ける</button></div>
+      <div class="row-btns"><button id="b-conclude" class="big">여기서 결판</button>　<button id="b-extend" class="big primary">5년 연장해서 계속하기</button></div>
     </div>
   </div>
 
   <div id="slots" class="screen hidden">
     <div class="card">
-      <h2 id="slots-h">記録</h2>
+      <h2 id="slots-h">기록</h2>
       <div id="slot-list"></div>
-      <div class="row-btns"><button id="b-slots-close">閉じる</button></div>
+      <div class="row-btns"><button id="b-slots-close">닫기</button></div>
     </div>
   </div>
 
@@ -172,26 +172,26 @@
       <canvas id="res-chart" width="1280" height="360"></canvas>
       <div id="res-stats" class="stats"></div>
       <div class="row-btns">
-        <button id="b-again" class="big primary">同じ大名で再挑戦</button>
-        <button id="b-other" class="big">別の大名で遊ぶ</button>
-        <button id="b-res-map">地図を見る</button>
+        <button id="b-again" class="big primary">같은 다이묘로 재도전</button>
+        <button id="b-other" class="big">다른 다이묘로 플레이</button>
+        <button id="b-res-map">지도 보기</button>
       </div>
     </div>
   </div>
 
   <div id="menu" class="screen hidden">
     <div class="card">
-      <h2>メニュー</h2>
-      <button id="b-m-resume" class="big primary">つづける</button>
-      <button id="b-m-save">記録する</button>
-      <button id="b-m-end">ここで決着</button>
-      <button id="b-m-help">遊び方</button>
-      <button id="b-m-restart">同じ大名で最初から</button>
-      <button id="b-m-title">タイトルへ（自動保存済み）</button>
+      <h2>메뉴</h2>
+      <button id="b-m-resume" class="big primary">계속하기</button>
+      <button id="b-m-save">기록하기</button>
+      <button id="b-m-end">여기서 결판</button>
+      <button id="b-m-help">플레이 방법</button>
+      <button id="b-m-restart">같은 다이묘로 처음부터</button>
+      <button id="b-m-title">타이틀로(자동 저장 완료)</button>
     </div>
   </div>
 
-  <div id="loading" class="screen"><div>地図を描いています…</div></div>
+  <div id="loading" class="screen"><div>지도를 그리고 있습니다…</div></div>
 </div>
 <script src="js/data.js"></script>
 <script src="js/engine.js"></script>
