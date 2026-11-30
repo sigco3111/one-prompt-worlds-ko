@@ -830,17 +830,17 @@
       const info = out.routes[r];
       if (info.block) {
         const X = info.block.ally;
-        if (X !== 'ruu' && has('ruu') && covers('ruu', r, info.block.d - 2.0, info.block.d)) link('ruu', X, 'burn', '受けて、焼く');
+        if (X !== 'ruu' && has('ruu') && covers('ruu', r, info.block.d - 2.0, info.block.d)) link('ruu', X, 'burn', '받아내고, 태운다');
         if (X !== 'dugan' && has('dugan')) {
           const D2 = has('dugan');
-          if (Math.hypot(D2.x - info.block.x, D2.y - info.block.y) <= D2.st.reach + 0.3 && Math.abs(D2.z - info.block.z) < 1.6) link('dugan', X, 'spear', '盾と槍');
+          if (Math.hypot(D2.x - info.block.x, D2.y - info.block.y) <= D2.st.reach + 0.3 && Math.abs(D2.z - info.block.z) < 1.6) link('dugan', X, 'spear', '방패와 창');
         }
         if (X !== 'mel' && has('mel')) {
           const M = has('mel'), b = has(X);
-          if (Math.hypot(M.x - b.x, M.y - b.y) <= M.st.range) link('mel', X, 'heal', '支える手');
+          if (Math.hypot(M.x - b.x, M.y - b.y) <= M.st.range) link('mel', X, 'heal', '받쳐 주는 손');
         }
       }
-      if (info.gateD && has('ruu') && covers('ruu', r, info.gateD - 2.0, info.gateD)) link('ruu', 'gate', 'gate', '門前の火');
+      if (info.gateD && has('ruu') && covers('ruu', r, info.gateD - 2.0, info.gateD)) link('ruu', 'gate', 'gate', '문 앞의 불');
     }
     if (has('kai') && has('ruu') && wave.groups.some((g) => g.e === 'archer')) {
       const R0 = has('ruu');
@@ -854,7 +854,7 @@
           if (dist <= D.ENEMIES.archer.ranged && dist >= D.ENEMIES.archer.ranged - 1.2 && covers('kai', r, d - 0.3, d + 0.3)) ok = true;
         }
       }
-      if (ok) link('kai', 'ruu', 'cover', '先に射抜く');
+      if (ok) link('kai', 'ruu', 'cover', '먼저 꿰뚫기');
     }
     return out;
   };

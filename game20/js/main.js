@@ -7,7 +7,7 @@
   const W = 1280, H = 720, SC = 2;
   const wcv = document.createElement('canvas'); wcv.width = R.LW; wcv.height = R.LH;
   const wg = wcv.getContext('2d');
-  const FONT = '"Yu Gothic UI","Yu Gothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo",sans-serif';
+  const FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","NanumGothic","Yu Gothic UI","Yu Gothic","Hiragino Kaku Gothic ProN","Hiragino Sans","Meiryo",sans-serif';
   const SAVE_KEY = 'k20_kizahashi_v1';
   const RCOL = { S: '#ff8a5c', G: '#ffd04a', C: '#c88cff', F: '#7fd8ff' };
 
@@ -43,8 +43,8 @@
   // ---------------- 便利 ----------------
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   function waveAt(n, w) { return D.NIGHTS[n] && D.NIGHTS[n].waves[w]; }
-  function waveLabel(n, w) { return D.NIGHTS[n].title.split('　')[0] + '・' + ['一', '二', '三'][w] + '陣'; }
-  function allyName(id) { return id === 'gate' ? '門' : (D.ALLIES[id] ? D.ALLIES[id].name : id); }
+  function waveLabel(n, w) { return D.NIGHTS[n].title.split('　')[0] + '・' + ['1', '2', '3'][w] + ' 웨이브'; }
+  function allyName(id) { return id === 'gate' ? '문' : (D.ALLIES[id] ? D.ALLIES[id].name : id); }
   function toScreen(wx, wy, wz) { const p = R.iso(wx, wy, wz); return { x: p.x * SC, y: p.y * SC }; }
 
   function font(sz, bold) { return (bold ? 'bold ' : '') + sz + 'px ' + FONT; }
@@ -68,7 +68,9 @@
       for (const ch of para) {
         if (ctx.measureText(cur + ch).width > maxW && cur) {
           // 句読点は行頭に置かない
-          if ('、。」）！？'.indexOf(ch) >= 0) { cur += ch; continue; }
+          if ('.,!?)"'.indexOf(ch) >= 0) { cur += ch; continue; }
+          const sp = cur.lastIndexOf(' ');
+          if (ch !== ' ' && sp > 0) { lines.push(cur.slice(0, sp)); cur = cur.slice(sp + 1) + ch; continue; }
           lines.push(cur); cur = ch;
         } else cur += ch;
       }
@@ -188,7 +190,7 @@
     G.sel = null; G.result = null;
     G.firstCombo = {}; G.comboCount = {}; G.lastBanner = 0;
     A.play('horn'); A.music('fight');
-    addTicker(waveLabel(G.waveIdx[0], G.waveIdx[1]) + '「' + wave.title + '」　迎え撃て！', '#ffe0a0');
+    addTicker(waveLabel(G.waveIdx[0], G.waveIdx[1]) + '"' + wave.title + '"　맞서라!', '#ffe0a0');
   }
 
   function endBattle() {
@@ -273,10 +275,10 @@
   function showMorning(n) {
     const mvp = nightMvp(n);
     const a = D.ALLIES[mvp.id];
-    const kidPose = { ilza: '「ここは通さない！」と、鍋のふたを盾にして', ruu: '「燃えちゃえー！」と、枝を杖にしてふりまわしながら', kai: '小枝の弓で「見えてる」と、片目をつぶって', dugan: '物干しの竿を槍にして「どっせい！」と', mel: 'ぬいぐるみに包帯を巻きながら「倒れさせないから」と' }[mvp.id];
+    const kidPose = { ilza: '"여기는 못 지나가!" 하며 냄비 뚜껑을 방패 삼아', ruu: '"다 타 버려라~!" 하며 나뭇가지를 지팡이 삼아 휘두르면서', kai: '나뭇가지 활로 "보인다" 하며 한쪽 눈을 감고', dugan: '빨랫대를 창 삼아 "으랏차!" 하며', mel: '봉제 인형에 붕대를 감으며 "쓰러지게 두지 않아" 하며' }[mvp.id];
     const lines = D.STORY.mornings.find((m) => m.after === n + 1).lines.map((l) => l
-      .replace('{mvpLine}', 'ゆうべの' + slotName(mvp.slot) + 'は、' + a.name + 'が守った。村の子ノノが、その場所を見上げている。')
-      .replace('{kidLine}', '村の子ノノが、' + slotName(mvp.slot) + 'で、' + kidPose + '遊んでいる。ゆうべの' + a.name + 'のまねだ。'));
+      .replace('{mvpLine}', '어젯밤의 ' + slotName(mvp.slot) + ': ' + a.name + ' 담당이었다. 마을 아이 노노가 그 자리를 올려다보고 있다.')
+      .replace('{kidLine}', '마을 아이 노노가 ' + slotName(mvp.slot) + '에서 ' + kidPose + ' 놀고 있다. 어젯밤의 ' + a.name + ' 흉내다.'));
     G.morning = { n, mvp };
     showStory(lines, 'dawn', () => showGift(n), { morning: true });
   }
@@ -328,7 +330,7 @@
     G.chron = chronicle();
     const h = G.chron.hero || { slot: 's_land', id: 'ilza', n: 0 };
     const lines = D.STORY.ending.concat([
-      'ノノは最後にふりかえって、' + slotName(h.slot) + 'を指さした。「あそこは、' + allyName(h.id) + 'が守ってくれたんだよ」',
+      '노노는 마지막에 뒤돌아보며 ' + slotName(h.slot) + ' 쪽을 가리켰다. "저기는 ' + allyName(h.id) + '(이)가 지켜 줬어!"',
     ]);
     G.melt = 5;
     showStory(lines, 'dawn', () => { G.scene = 'ending'; G.endT = 0; A.music('dawn'); }, { morning: true, ending: true });
@@ -357,12 +359,12 @@
         const a = e.a, en = e.e;
         fx({ kind: 'clash', x: (a.x + en.x) / 2, y: (a.y + en.y) / 2, z: Math.max(a.z, en.z) + 0.9, life: 0.35, col: D.ALLIES[a.id].color });
         A.play('block');
-        if (e.first) { addText(a.x, a.y, a.z + 2.6, '受け止め！', { col: D.ALLIES[a.id].color, size: 17 }); bubble(a, a.base.lines.first || a.base.lines.hold); }
-        if (en.def.big) { addText(a.x, a.y, a.z + 3.0, '大鬼を止めた！', { col: '#ffe080', size: 20, life: 1.6 }); addTicker(a.base.name + 'が大鬼を受け止めた', '#ffe080'); G.shake = 0.6; }
+        if (e.first) { addText(a.x, a.y, a.z + 2.6, '받아내기!', { col: D.ALLIES[a.id].color, size: 17 }); bubble(a, a.base.lines.first || a.base.lines.hold); }
+        if (en.def.big) { addText(a.x, a.y, a.z + 3.0, '큰 도깨비를 막았다!', { col: '#ffe080', size: 20, life: 1.6 }); addTicker(a.base.name + ' 큰 도깨비를 받아냈다', '#ffe080'); G.shake = 0.6; }
         break;
       }
       case 'slip': {
-        addText(e.e.x, e.e.y, e.e.z + 2.2, 'すり抜けた', { col: '#ff8a7a', size: 14 });
+        addText(e.e.x, e.e.y, e.e.z + 2.2, '빠져나갔다', { col: '#ff8a7a', size: 14 });
         break;
       }
       case 'alert': {
@@ -406,7 +408,7 @@
       case 'aim': {
         if (!G.said['aim' + e.a.id] || G.time - G.said['aim' + e.a.id] > 6) {
           G.said['aim' + e.a.id] = G.time;
-          addText(e.e.x, e.e.y, e.e.z + 2.2, allyName(e.a.id) + 'をねらう', { col: '#ff9a8a', size: 14, life: 1.2 });
+          addText(e.e.x, e.e.y, e.e.z + 2.2, allyName(e.a.id) + ' 노린다', { col: '#ff9a8a', size: 14, life: 1.2 });
         }
         break;
       }
@@ -416,13 +418,13 @@
         fx({ kind: 'healfx', b: e.b, life: 0.6 });
         break;
       }
-      case 'barrier': A.play('barrier'); fx({ kind: 'shieldfx', b: e.b, life: 0.9 }); addText(e.b.x, e.b.y, e.b.z + 2.6, '守りの光', { col: '#ffe890', size: 15 }); break;
+      case 'barrier': A.play('barrier'); fx({ kind: 'shieldfx', b: e.b, life: 0.9 }); addText(e.b.x, e.b.y, e.b.z + 2.6, '수호의 빛', { col: '#ffe890', size: 15 }); break;
       case 'assist': {
         const k = e.a.id + '>' + e.b.id;
         if (G.assistGate[k] && G.time - G.assistGate[k] < 2.2) break;
         G.assistGate[k] = G.time;
         fx({ kind: 'arc', a: e.a, b: e.b, life: 0.9, col: D.ALLIES[e.a.id].color });
-        addText(e.b.x, e.b.y, e.b.z + 3.0, '援護', { col: D.ALLIES[e.a.id].color, size: 14, life: 0.9, rise: 10 });
+        addText(e.b.x, e.b.y, e.b.z + 3.0, '엄호', { col: D.ALLIES[e.a.id].color, size: 14, life: 0.9, rise: 10 });
         A.play('assist');
         break;
       }
@@ -437,9 +439,9 @@
         const big = ['burn_ilza', 'burn_dugan', 'gate_burn', 'big_burn', 'ogre_hold', 'barrier', 'cover_ruu'].indexOf(e.id) >= 0;
         // 見出しは、その陣で初めての連携と大きな連携だけ（何度も出ると邪魔になる）
         if (first || cnt === 1 || (big && G.time - (G.lastBanner || 0) > 4)) {
-          G.banner = { s: C.name, sub: (first ? '新しい連携！　' : '') + pair + toName, t: 0, life: 2.0, first, x: e.x, y: e.y, z: e.z };
+          G.banner = { s: C.name, sub: (first ? '새 연계!　' : '') + pair + toName, t: 0, life: 2.0, first, x: e.x, y: e.y, z: e.z };
           G.lastBanner = G.time;
-          addTicker('連携「' + C.name + '」' + pair + toName, '#ffe070');
+          addTicker('연계 "' + C.name + '"' + pair + toName, '#ffe070');
           A.play(first ? 'newcombo' : 'combo');
         } else {
           addText(e.x, e.y, e.z + 3.2, C.name, { col: '#ffe070', size: 14, life: 1.0, rise: 10 });
@@ -451,35 +453,35 @@
       case 'gatehit': A.play('gatehit'); break;
       case 'gatebreak': {
         A.play('gatebreak'); G.shake = 0.8;
-        addText(D.GATE.x + 0.6, D.GATE.y, 4.6, '門が破られた！', { col: '#ffb040', size: 22, life: 2.0, big: true });
-        addTicker('門が破られた！', '#ffb040');
+        addText(D.GATE.x + 0.6, D.GATE.y, 4.6, '문이 부서졌다!', { col: '#ffb040', size: 22, life: 2.0, big: true });
+        addTicker('문이 부서졌다!', '#ffb040');
         for (let i = 0; i < 14; i++) fx({ kind: 'spark', x: 12.0, y: 5.5 + (Math.random() - 0.5), z: 3.5 + Math.random(), vx: 1 + Math.random() * 1.5, vy: (Math.random() - 0.5) * 2, vz: 1 + Math.random() * 2, life: 0.7, col: '#8a6040' });
         break;
       }
       case 'leak': {
         A.play('leak'); G.doorFlash = 1; G.shake = Math.max(G.shake, 0.4);
         const lt = G.texts.find((t) => t.leak && t.t < 1.0);
-        if (lt) { lt.leak += e.e.def.leak; lt.s = '灯が' + lt.leak + 'つ消えた'; lt.t = 0; }
-        else { addText(D.DOOR.x, D.DOOR.y, 7.5, '灯が消えた', { col: '#ff7060', size: 18, life: 1.6 }); G.texts[G.texts.length - 1].leak = e.e.def.leak; }
-        addTicker(D.ROUTES[e.e.r].name + 'から' + e.e.def.name + 'が本丸に！', '#ff8070');
+        if (lt) { lt.leak += e.e.def.leak; lt.s = '등불이 ' + lt.leak + '개 꺼졌다'; lt.t = 0; }
+        else { addText(D.DOOR.x, D.DOOR.y, 7.5, '등불이 꺼졌다', { col: '#ff7060', size: 18, life: 1.6 }); G.texts[G.texts.length - 1].leak = e.e.def.leak; }
+        addTicker(D.ROUTES[e.e.r].name + ' 쪽에서 ' + e.e.def.name + ' 본성 도달!', '#ff8070');
         break;
       }
       case 'down': {
         A.play('down'); G.shake = Math.max(G.shake, 0.5);
-        addTicker(e.a.base.name + 'が倒れた' + (e.by ? '（' + D.ENEMIES[e.by].name + '）' : ''), '#ff8070');
+        addTicker(e.a.base.name + ' 쓰러졌다' + (e.by ? '(' + D.ENEMIES[e.by].name + ')' : ''), '#ff8070');
         G.said[e.a.id] = 0;
         bubble(e.a, e.a.base.lines.down, 2.6);
         break;
       }
-      case 'interrupt': addText(e.a.x, e.a.y, e.a.z + 2.4, '詠唱できない！', { col: '#ff9a8a', size: 14 }); break;
+      case 'interrupt': addText(e.a.x, e.a.y, e.a.z + 2.4, '영창 불가!', { col: '#ff9a8a', size: 14 }); break;
       case 'torch': {
         A.play('leak'); G.doorFlash = 1; G.shake = Math.max(G.shake, 0.3);
         fx({ kind: 'torch', x: e.e.x, y: e.e.y, z: e.e.z, life: 0.7 });
-        addText(e.e.x, e.e.y, e.e.z + 2.6, '松明！', { col: '#ff9a40', size: 17, life: 1.2 });
-        addTicker('城壁の内側の' + e.e.def.name + 'が、本丸へ松明を投げこんだ', '#ff9a60');
+        addText(e.e.x, e.e.y, e.e.z + 2.6, '횃불!', { col: '#ff9a40', size: 17, life: 1.2 });
+        addTicker('성벽 안쪽의 ' + e.e.def.name + ' 본성에 횃불 투척', '#ff9a60');
         break;
       }
-      case 'flee': addTicker('残った' + e.n + '体は、退いていった', '#c8c0d8'); break;
+      case 'flee': addTicker('남은 ' + e.n + '체는 물러갔다', '#c8c0d8'); break;
       case 'end': break;
     }
   }
@@ -930,7 +932,7 @@
       if (f.kind !== 'alert' || !f.a || f.a.down) continue;
       const p = toScreen(f.a.x, f.a.y, f.a.z);
       const k = f.t / f.life;
-      text('！', p.x + 14, p.y - 52 - Math.sin(k * Math.PI) * 6, { align: 'center', size: 22, bold: true, color: '#ffe070' });
+      text('!', p.x + 14, p.y - 52 - Math.sin(k * Math.PI) * 6, { align: 'center', size: 22, bold: true, color: '#ffe070' });
     }
     // 吹き出し
     for (const b of G.bubbles) {
@@ -988,15 +990,15 @@
     ctx.fillStyle = 'rgba(255,224,160,0.55)';
     ctx.fillRect(W / 2 - 230, 262, 170, 1); ctx.fillRect(W / 2 + 60, 262, 170, 1);
     ctx.fillRect(W / 2 - 4, 258, 8, 8);
-    text('峠の砦と五つの夜', W / 2, 300, { size: 28, bold: true, color: '#f4e8c8', align: 'center' });
-    text('仲間に持ち場をまかせて、村の灯を守りぬく', W / 2, 336, { size: 19, color: '#e8dcc0', align: 'center' });
+    text('고개 요새와 다섯 밤', W / 2, 300, { size: 28, bold: true, color: '#f4e8c8', align: 'center' });
+    text('동료에게 자리를 맡기고 마을의 등불을 지켜내라', W / 2, 336, { size: 19, color: '#e8dcc0', align: 'center' });
     const has = !!loadSave() && loadSave().started;
     let y = 380;
-    if (has) { button('continue', W / 2 - 130, y, 260, 52, 'つづきから', () => { A.unlock(); continueGame(); }, { primary: true, size: 22 }); y += 66; }
-    button('new', W / 2 - 130, y, 260, 52, has ? 'はじめから' : 'はじめる', () => { A.unlock(); if (has) { G.overlay = 'confirmNew'; } else newGame(); }, { primary: !has, size: 22 });
+    if (has) { button('continue', W / 2 - 130, y, 260, 52, '이어하기', () => { A.unlock(); continueGame(); }, { primary: true, size: 22 }); y += 66; }
+    button('new', W / 2 - 130, y, 260, 52, has ? '처음부터' : '시작', () => { A.unlock(); if (has) { G.overlay = 'confirmNew'; } else newGame(); }, { primary: !has, size: 22 });
     y += 66;
-    button('help', W / 2 - 130, y, 260, 44, 'あそびかた', () => { G.overlay = 'help'; });
-    text('ONE PROMPT WORLDS 第20作　/　マウスで遊べます（音が出ます）', W / 2, H - 22, { size: 14, color: '#b8b0c8', align: 'center' });
+    button('help', W / 2 - 130, y, 260, 44, '게임 방법', () => { G.overlay = 'help'; });
+    text('ONE PROMPT WORLDS 제20작　/　마우스로 즐길 수 있습니다(소리가 납니다)', W / 2, H - 22, { size: 14, color: '#b8b0c8', align: 'center' });
   }
 
   function drawStory() {
@@ -1016,24 +1018,24 @@
       lines.forEach((l, i) => text(l, W / 2 - 420, H - 60 - h + 18 + i * 34, { size: 22, color: '#f4eee0' }));
     }
     const blink = Math.floor(G.time * 2) % 2;
-    text(blink ? '▼ クリック / Space' : '　 クリック / Space', W / 2 + 330, H - 34, { size: 14, color: '#b8b0c8' });
-    button('skipstory', W - 130, 16, 112, 36, 'とばす', () => { const d = s.done; G.story = null; if (d) d(); }, { size: 15 });
+    text(blink ? '▼ 클릭 / Space' : '　 클릭 / Space', W / 2 + 330, H - 34, { size: 14, color: '#b8b0c8' });
+    button('skipstory', W - 130, 16, 112, 36, '건너뛰기', () => { const d = s.done; G.story = null; if (d) d(); }, { size: 15 });
   }
 
   function drawTopLeft() {
     const wave = G.wave;
     const [n, w] = G.waveIdx;
     panel(12, 10, 560, 74);
-    text(waveLabel(n, w) + '「' + wave.title + '」', 28, 40, { size: 23, bold: true, color: '#ffe0a0' });
+    text(waveLabel(n, w) + '"' + wave.title + '"', 28, 40, { size: 23, bold: true, color: '#ffe0a0' });
     const N = D.NIGHTS[n];
-    text(N.title.split('　')[1] + '　陣 ' + (w + 1) + '/' + N.waves.length + '　　挑戦 ' + ((save.tries[wave.id] || 0) + (G.scene === 'plan' ? 1 : 0)) + '回目', 28, 68, { size: 15, color: '#c8c0d8' });
+    text(N.title.split('　')[1] + '　웨이브 ' + (w + 1) + '/' + N.waves.length + '　　도전 ' + ((save.tries[wave.id] || 0) + (G.scene === 'plan' ? 1 : 0)) + '회차', 28, 68, { size: 15, color: '#c8c0d8' });
   }
 
   function drawTopRight() {
     const x = W - 252;
-    button('sound', x, 14, 72, 34, A.on ? '音 ON' : '音 OFF', () => { A.unlock(); A.setOn(!A.on); save.opt.on = A.on; storeSave(); }, { size: 14 });
-    button('book', x + 78, 14, 84, 34, '連携帳', () => { G.overlay = 'book'; }, { size: 14 });
-    button('menu', x + 168, 14, 72, 34, 'メニュー', () => { G.overlay = 'menu'; if (G.scene === 'battle') G.paused = true; }, { size: 14 });
+    button('sound', x, 14, 72, 34, A.on ? '소리 ON' : '소리 OFF', () => { A.unlock(); A.setOn(!A.on); save.opt.on = A.on; storeSave(); }, { size: 14 });
+    button('book', x + 78, 14, 84, 34, '연계 도감', () => { G.overlay = 'book'; }, { size: 14 });
+    button('menu', x + 168, 14, 72, 34, '메뉴', () => { G.overlay = 'menu'; if (G.scene === 'battle') G.paused = true; }, { size: 14 });
   }
 
   function drawPlan() {
@@ -1049,10 +1051,10 @@
     drawCards('plan');
     const all = G.wave.allies.every((a) => G.pl[a]);
     const any = G.wave.allies.some((a) => G.pl[a]);
-    button('start', W - 212, 652, 198, 60, '迎え撃つ！', () => { startBattle(); }, { primary: true, size: 24, enabled: any });
-    if (!all && any) text('置いていない仲間は、本丸で待つ', W - 113, 646, { size: 13, align: 'center', color: '#e8c8a0' });
+    button('start', W - 212, 652, 198, 60, '맞서라!', () => { startBattle(); }, { primary: true, size: 24, enabled: any });
+    if (!all && any) text('놓지 않은 동료는 본성에서 대기', W - 113, 646, { size: 13, align: 'center', color: '#e8c8a0' });
     if (save.last[G.wave.id]) {
-      button('last', 584, 14, 132, 34, G.showLast ? '前回の印 ON' : '前回の印 OFF', () => { G.showLast = !G.showLast; }, { size: 14, active: G.showLast });
+      button('last', 584, 14, 132, 34, G.showLast ? '이전 표시 ON' : '이전 표시 OFF', () => { G.showLast = !G.showLast; }, { size: 14, active: G.showLast });
     }
   }
 
@@ -1065,7 +1067,7 @@
     for (const r in cnt) {
       const q = LEAK_AT[r];
       const p = toScreen(q[0], q[1], r === 'F' ? 8 : S.zAt(q[0], q[1]) + 2.2);
-      const s2 = '前回 ここを' + cnt[r] + '体素通り';
+      const s2 = '이전: 여기를 ' + cnt[r] + '체 통과';
       ctx.font = font(13, true);
       const w = ctx.measureText(s2).width + 14;
       panel(p.x - w / 2, p.y - 12, w, 24, { fill: 'rgba(80,16,12,0.9)', stroke: '#ff6a5a', r: 6, lw: 1.5 });
@@ -1101,18 +1103,18 @@
     const last = save.last[wave.id];
     const extra = [];
     if (last) {
-      extra.push((last.win ? '前回：守りきった（灯 ' + last.lamps + '/' + last.lampsMax + '）' : '前回：灯が消えた'));
+      extra.push((last.win ? '이전: 지켜냄(등불 ' + last.lamps + '/' + last.lampsMax + ')' : '이전: 등불이 꺼졌다'));
       const parts = [];
-      for (const r in last.leaks) if (last.leaks[r]) parts.push(D.ROUTES[r].name + 'から' + last.leaks[r] + '体');
-      if (parts.length) extra.push('通した：' + parts.join('、'));
-      if (last.torches) extra.push('松明を投げこまれた：' + last.torches + 'つ');
-      for (const d of last.downLog) extra.push(allyName(d.ally) + 'が倒れた（' + Math.round(d.t) + '秒、' + (d.by ? D.ENEMIES[d.by].name : '?') + '）');
+      for (const r in last.leaks) if (last.leaks[r]) parts.push(D.ROUTES[r].name + ' 쪽에서 ' + last.leaks[r] + '체');
+      if (parts.length) extra.push('통과시킨 곳: ' + parts.join('、'));
+      if (last.torches) extra.push('횃불 투척당함: ' + last.torches + '개');
+      for (const d of last.downLog) extra.push(allyName(d.ally) + ' 쓰러짐(' + Math.round(d.t) + '초, ' + (d.by ? D.ENEMIES[d.by].name : '?') + ')');
     }
     const h = 16 + lines.length * 22 + (extra.length ? 10 + extra.length * 21 : 0);
     panel(12, y, 560, h, { fill: 'rgba(14,12,28,0.72)' });
     lines.forEach((l, i) => text(l, 28, y + 26 + i * 22, { size: 16, color: '#e8e0f0' }));
     let yy = y + 26 + lines.length * 22 + 8;
-    for (const e of extra) { text(e, 28, yy, { size: 15, color: e.indexOf('守りきった') >= 0 ? '#a8e8a0' : '#ffa890' }); yy += 21; }
+    for (const e of extra) { text(e, 28, yy, { size: 15, color: e.indexOf('지켜냄') >= 0 ? '#a8e8a0' : '#ffa890' }); yy += 21; }
   }
 
   function enemyIcon(type, x, y, scale) {
@@ -1131,7 +1133,7 @@
     for (const r of rows) h += 30 + Math.ceil(byR[r].length / 2) * 44;
     h += G.newEnemy.length ? 8 + G.newEnemy.length * 44 : 0;
     panel(x, y, w, h, { fill: 'rgba(14,12,28,0.82)' });
-    text('予兆　―　敵の来る道', x + 16, y + 30, { size: 18, bold: true, color: '#ffe0a0' });
+    text('징조 ― 적이 오는 길', x + 16, y + 30, { size: 18, bold: true, color: '#ffe0a0' });
     let yy = y + 50;
     for (const r of ['S', 'G', 'C', 'F']) {
       if (!byR[r]) continue;
@@ -1140,15 +1142,15 @@
       text(D.ROUTES[r].name, x + 36, yy + 14, { size: 16, bold: true, color: RCOL[r] });
       // 作戦の読み
       let note, col;
-      if (D.ROUTES[r].fly) { const cv2 = Object.keys(info.cover); note = cv2.length ? cv2.map(allyName).join('・') + 'が届く' : '届く者なし'; col = cv2.length ? '#a8e8a0' : '#ff8a7a'; }
-      else if (info.block) { note = allyName(info.block.ally) + 'が止める'; col = '#a8e8a0'; }
-      else if (!info.gateD && Object.keys(info.cover).length) { note = '止める者なし（' + Object.keys(info.cover).map(allyName).join('・') + 'が届く）'; col = '#ffc070'; }
+      if (D.ROUTES[r].fly) { const cv2 = Object.keys(info.cover); note = cv2.length ? cv2.map(allyName).join('・') + ' 닿는다' : '닿는 자 없음'; col = cv2.length ? '#a8e8a0' : '#ff8a7a'; }
+      else if (info.block) { note = allyName(info.block.ally) + ' 막는다'; col = '#a8e8a0'; }
+      else if (!info.gateD && Object.keys(info.cover).length) { note = '막는 자 없음(' + Object.keys(info.cover).map(allyName).join('・') + ' 닿는다)'; col = '#ffc070'; }
       else if (info.gateD) {
         const gc = Object.keys(info.cover).filter((id) => info.cover[id].some((sg) => sg[1] >= info.gateD - 2 && sg[0] <= info.gateD));
-        if (gc.length) { note = '門が足止め・' + gc.map(allyName).join('と') + 'が届く'; col = '#e8d080'; }
-        else { note = '門が足止め（だれも届かない）'; col = '#ff9a6a'; }
+        if (gc.length) { note = '문이 발을 묶음·' + gc.map(allyName).join('·') + ' 닿는다'; col = '#e8d080'; }
+        else { note = '문이 발을 묶음(아무도 닿지 않음)'; col = '#ff9a6a'; }
       }
-      else { note = '止める者なし'; col = '#ff8a7a'; }
+      else { note = '막는 자 없음'; col = '#ff8a7a'; }
       text(note, x + w - 14, yy + 14, { size: 14, bold: true, color: col, align: 'right' });
       yy += 24;
       byR[r].sort((a, b) => a.t - b.t);
@@ -1156,7 +1158,7 @@
         const cx = x + 18 + (i % 2) * 150, cy = yy + Math.floor(i / 2) * 44;
         enemyIcon(g.e, cx + 16, cy + 36, 2);
         text('×' + g.n, cx + 38, cy + 24, { size: 17, bold: true });
-        text(g.t <= 3 ? 'すぐ' : g.t + '秒後', cx + 38, cy + 40, { size: 12, color: '#b8b0c8' });
+        text(g.t <= 3 ? '곧' : g.t + '초 뒤', cx + 38, cy + 40, { size: 12, color: '#b8b0c8' });
       });
       yy += Math.ceil(byR[r].length / 2) * 44 + 6;
     }
@@ -1165,7 +1167,7 @@
       yy += 8;
       for (const e of G.newEnemy) {
         enemyIcon(e, x + 34, yy + 38, 2);
-        text('はじめて：' + D.ENEMIES[e].name, x + 62, yy + 18, { size: 14, bold: true, color: '#ffe0a0' });
+        text('처음 등장: ' + D.ENEMIES[e].name, x + 62, yy + 18, { size: 14, bold: true, color: '#ffe0a0' });
         const ls = wrap(D.ENEMIES[e].note, w - 80, 12);
         ls.slice(0, 2).forEach((l, i) => text(l, x + 62, yy + 34 + i * 14, { size: 12, color: '#d8d0e0' }));
         yy += 44;
@@ -1179,25 +1181,25 @@
     const x = 12, y = 470, w = 380;
     if (!sid && !focus) {
       panel(x, y + 96, w, 66, { fill: 'rgba(14,12,28,0.7)' });
-      text('① 下の札で仲間を選ぶ　② 旗を押して置く', x + 16, y + 124, { size: 15, color: '#e8e0f0' });
-      text('置いた仲間をもう一度押すと持ち上がる。右クリックで外す', x + 16, y + 148, { size: 13, color: '#b8b0c8' });
+      text('① 아래 패로 동료를 고른다　② 깃발을 눌러 놓는다', x + 16, y + 124, { size: 15, color: '#e8e0f0' });
+      text('놓은 동료를 다시 누르면 들어 올려진다. 오른쪽 클릭으로 뺀다', x + 16, y + 148, { size: 13, color: '#b8b0c8' });
       return;
     }
     if (!sid) {
       const a = D.ALLIES[focus];
       panel(x, y + 66, w, 96, { fill: 'rgba(14,12,28,0.8)' });
-      text(a.name + '（' + a.role + '）を置く場所を選ぶ', x + 16, y + 92, { size: 16, bold: true, color: a.color });
-      wrap('得意：' + a.good, w - 30, 13).slice(0, 2).forEach((l, i) => text(l, x + 16, y + 114 + i * 17, { size: 13, color: '#d8f0d0' }));
-      text('苦手：' + a.weak, x + 16, y + 150, { size: 13, color: '#f0c8c0' });
+      text(a.name + '(' + a.role + ')를 놓을 곳을 고른다', x + 16, y + 92, { size: 16, bold: true, color: a.color });
+      wrap('특기: ' + a.good, w - 30, 13).slice(0, 2).forEach((l, i) => text(l, x + 16, y + 114 + i * 17, { size: 13, color: '#d8f0d0' }));
+      text('약점: ' + a.weak, x + 16, y + 150, { size: 13, color: '#f0c8c0' });
       return;
     }
     const sl = S.slots[sid];
     const who = (focus && G.pl[focus] !== sid) ? focus : allyAtSlot(sid);
     panel(x, y, w, 162, { fill: 'rgba(14,12,28,0.84)' });
     text(sl.name, x + 16, y + 28, { size: 19, bold: true, color: '#ffe0a0' });
-    text(sl.safe ? '高所：敵に近寄られない' : '地上：ここで敵を受け止める', x + w - 14, y + 27, { size: 13, align: 'right', color: sl.safe ? '#8ab8ff' : '#f0e0b0' });
+    text(sl.safe ? '고지: 적이 다가올 수 없다' : '지상: 여기서 적을 받아낸다', x + w - 14, y + 27, { size: 13, align: 'right', color: sl.safe ? '#8ab8ff' : '#f0e0b0' });
     text(sl.note, x + 16, y + 52, { size: 14, color: '#d8d0e0' });
-    if (S.inside(sl.wx, sl.wy) && !sl.safe) text('内側：ここで止めても9秒で松明', x + w - 14, y + 52, { size: 12, align: 'right', color: '#ff9a70' });
+    if (S.inside(sl.wx, sl.wy) && !sl.safe) text('안쪽: 여기서 막아도 9초 뒤 횃불', x + w - 14, y + 52, { size: 12, align: 'right', color: '#ff9a70' });
     if (who) {
       const pl2 = Object.assign({}, G.pl);
       // その場所に置いたらどうなるか
@@ -1218,29 +1220,29 @@
           // 敵が止まって列になる所に届くか（届く道の「どこ」なのか）
           let where = '';
           if (info.fly) where = '';
-          else if (info.block && info.block.ally !== who) where = near(info.block.d - 2, info.block.d) ? '（列に届く）' : '（列には届かない）';
+          else if (info.block && info.block.ally !== who) where = near(info.block.d - 2, info.block.d) ? '(줄에 닿는다)' : '(줄에는 닿지 않는다)';
           else if (info.block && info.block.ally === who) where = '';
-          else if (info.gateD) where = near(info.gateD - 2, info.gateD) ? '（門前に届く）' : '（門前に届かない）';
-          else where = '（通る敵に）';
+          else if (info.gateD) where = near(info.gateD - 2, info.gateD) ? '(문 앞에 닿는다)' : '(문 앞에 닿지 않는다)';
+          else where = '(지나가는 적에게)';
           reach.push(D.ROUTES[r].short + where);
         }
       }
-      text(a.name + 'なら：', x + 16, y + 80, { size: 15, bold: true, color: a.color });
+      text(a.name + ' 배치 시: ', x + 16, y + 80, { size: 15, bold: true, color: a.color });
       const nearR = (an.near && an.near[who]) || [];
       const behind = nearR.filter((r) => an.routes[r].block && an.routes[r].block.ally !== who).map((r) => allyName(an.routes[r].block.ally));
-      const l1 = stops.length ? '止める：' + stops.join('・') : (sl.safe ? '止める：なし（高所）' : (behind.length ? '止める：なし（手前で' + behind[0] + 'が止める）' : '止める：なし（来る道から遠い）'));
+      const l1 = stops.length ? '막기: ' + stops.join('・') : (sl.safe ? '막기: 없음(고지)' : (behind.length ? '막기: 없음(앞에서 ' + behind[0] + ' 이(가) 막음)' : '막기: 없음(오는 길에서 멂)'));
       text(l1, x + 30, y + 102, { size: 14, color: stops.length ? '#a8e8a0' : '#c8c0d0' });
-      if (a.kind !== 'guard' && a.kind !== 'healer') text('届く：' + (reach.length ? reach.join('・') : 'なし'), x + 30, y + 122, { size: 14, color: reach.length ? '#a8e8a0' : '#ff9a8a' });
-      if (a.kind === 'healer') text('癒やす：近くの仲間（' + a.range + '升）', x + 30, y + 122, { size: 14, color: '#ffe890' });
-      if (a.kind === 'guard') text('受け止める数：' + S.allyStats(who, save.up).cap + '体', x + 30, y + 122, { size: 14, color: '#c8c0d0' });
-      if (!sl.safe && a.kind !== 'guard') text('受け：' + S.allyStats(who, save.up).cap + '体', x + w - 14, y + 80, { size: 13, align: 'right', color: '#c8c0d0' });
+      if (a.kind !== 'guard' && a.kind !== 'healer') text('닿음: ' + (reach.length ? reach.join('・') : '없음'), x + 30, y + 122, { size: 14, color: reach.length ? '#a8e8a0' : '#ff9a8a' });
+      if (a.kind === 'healer') text('치유: 가까운 동료(' + a.range + '칸)', x + 30, y + 122, { size: 14, color: '#ffe890' });
+      if (a.kind === 'guard') text('받아내는 수: ' + S.allyStats(who, save.up).cap + '체', x + 30, y + 122, { size: 14, color: '#c8c0d0' });
+      if (!sl.safe && a.kind !== 'guard') text('받아냄: ' + S.allyStats(who, save.up).cap + '체', x + w - 14, y + 80, { size: 13, align: 'right', color: '#c8c0d0' });
       const lk = an.links.filter((l) => l.a === who || l.b === who);
       const lkNames = [];
       for (const l of lk) if (lkNames.indexOf(l.label) < 0) lkNames.push(l.label);
-      if (lk.length) text('連携：' + lkNames.join('・'), x + 30, y + 144, { size: 14, bold: true, color: '#ffe070' });
-      else if (sl.safe && a.kind === 'guard') text('高所では、だれも受け止められない', x + 30, y + 144, { size: 13, color: '#ff9a8a' });
+      if (lk.length) text('연계: ' + lkNames.join('・'), x + 30, y + 144, { size: 14, bold: true, color: '#ffe070' });
+      else if (sl.safe && a.kind === 'guard') text('고지에서는 아무도 받아낼 수 없다', x + 30, y + 144, { size: 13, color: '#ff9a8a' });
     } else {
-      text('仲間を選んでから押すと、ここに置ける', x + 16, y + 90, { size: 14, color: '#b8b0c8' });
+      text('동료를 고른 뒤 누르면 여기에 놓을 수 있다', x + 16, y + 90, { size: 14, color: '#b8b0c8' });
     }
   }
 
@@ -1261,24 +1263,24 @@
       text((i + 1) + '　' + a.name, x + 60, y + 24, { size: 17, bold: true, color: a.color });
       if (mode === 'plan') {
         const sid = G.pl[id];
-        text(sid ? slotName(sid) : '（まだ置いていない）', x + 60, y + 46, { size: 14, color: sid ? '#f4eee0' : '#a8a0b8' });
+        text(sid ? slotName(sid) : '(아직 놓지 않음)', x + 60, y + 46, { size: 14, color: sid ? '#f4eee0' : '#a8a0b8' });
       } else if (sa) {
         const r = sa.hp / sa.maxhp;
         ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(x + 60, y + 32, 110, 7);
         ctx.fillStyle = r > 0.5 ? '#7adc6a' : (r > 0.25 ? '#e8c040' : '#ff5a4a'); ctx.fillRect(x + 60, y + 32, Math.round(110 * r), 7);
         let s = '';
-        if (sa.down) s = '倒れた';
-        else if (sa.cast) s = '詠唱中';
-        else if (sa.eng.length) s = '受け止め中 ×' + sa.eng.length;
-        else if (sa.aim) s = 'かたまるのを待つ';
-        else if (sa.atkT > 0 || (sa.lastAct && G.st.t - sa.lastAct < 1.2)) s = { archer: '射ている', guard: '打ちあう', spear: '突いている', mage: '焼いた', healer: '癒やしている' }[sa.def.kind] || '戦っている';
-        else if (sa.alerted) s = '構えている';
+        if (sa.down) s = '쓰러짐';
+        else if (sa.cast) s = '영창 중';
+        else if (sa.eng.length) s = '받아내는 중 ×' + sa.eng.length;
+        else if (sa.aim) s = '뭉치기를 기다린다';
+        else if (sa.atkT > 0 || (sa.lastAct && G.st.t - sa.lastAct < 1.2)) s = { archer: '쏘는 중', guard: '맞붙는 중', spear: '찌르는 중', mage: '태웠다', healer: '치유하는 중' }[sa.def.kind] || '싸우는 중';
+        else if (sa.alerted) s = '자세를 잡고 있다';
         const kills = G.st.stats.allies[id] ? G.st.stats.allies[id].kills : 0;
-        if (!sa.down && kills) text('倒した ' + kills, x + cw - 10, y + 24, { size: 12, align: 'right', color: '#e8d8b0' });
-        else s = '持ち場で待つ';
+        if (!sa.down && kills) text('처치 ' + kills, x + cw - 10, y + 24, { size: 12, align: 'right', color: '#e8d8b0' });
+        else s = '자리에서 대기';
         text(s, x + 60, y + 54, { size: 13, color: sa.down ? '#ff8a7a' : '#d8d0e0' });
       } else {
-        text('本丸で待つ', x + 60, y + 46, { size: 14, color: '#a8a0b8' });
+        text('본성에서 대기', x + 60, y + 46, { size: 14, color: '#a8a0b8' });
       }
       if (mode === 'plan') G.buttons.push({ key: 'card_' + id, x, y, w: cw, h: ch, label: a.name, onClick: () => { selectAlly(id); }, hov, card: id });
     });
@@ -1292,7 +1294,7 @@
     const st = G.st;
     // 残り
     panel(12, 92, 250, 40, { fill: 'rgba(14,12,28,0.7)' });
-    text('残りの敵 ' + S.left(st) + ' / ' + st.stats.total + '　　灯 ' + st.lamps + '/' + st.lampsMax, 26, 118, { size: 16, bold: true, color: st.lamps < st.lampsMax ? '#ffb0a0' : '#f4eee0' });
+    text('남은 적 ' + S.left(st) + ' / ' + st.stats.total + '　　등불 ' + st.lamps + '/' + st.lampsMax, 26, 118, { size: 16, bold: true, color: st.lamps < st.lampsMax ? '#ffb0a0' : '#f4eee0' });
     // 出来事
     let y = 150;
     for (const t of G.ticker) {
@@ -1307,10 +1309,10 @@
     // 速さ
     const bx = W - 300;
     [1, 2, 3].forEach((sp, i) => button('speed' + sp, bx + i * 62, 662, 56, 44, '×' + sp, () => { G.speed = sp; G.paused = false; save.opt.speed = sp; storeSave(); }, { active: G.speed === sp && !G.paused, size: 18 }));
-    button('pause', bx + 190, 662, 96, 44, G.paused ? '再開' : '一時停止', () => { G.paused = !G.paused; }, { size: 16, active: G.paused });
+    button('pause', bx + 190, 662, 96, 44, G.paused ? '재개' : '일시정지', () => { G.paused = !G.paused; }, { size: 16, active: G.paused });
     if (G.paused && !G.overlay) {
-      text('一時停止中（Space で再開）', W / 2, 120, { size: 22, bold: true, align: 'center', color: '#ffe0a0' });
-      button('retry_mid', W / 2 - 120, 140, 240, 44, '持ち場を変えてやり直す', () => { retryWave(); }, { size: 16 });
+      text('일시정지 중(Space로 재개)', W / 2, 120, { size: 22, bold: true, align: 'center', color: '#ffe0a0' });
+      button('retry_mid', W / 2 - 120, 140, 240, 44, '자리를 바꿔 다시 하기', () => { retryWave(); }, { size: 16 });
     }
   }
 
@@ -1325,7 +1327,7 @@
     const hl = highlights(sum);
     const h = 194 + hl.length * 28 + (r.newCombos.length ? 40 : 0) + 84;
     panel(x, y, w, h, { fill: 'rgba(14,12,28,0.93)', stroke: r.win ? '#ffd860' : '#ff8a7a', lw: 2 });
-    const head = !r.win ? '灯が、すべて消えた……' : (sum.lamps === sum.lampsMax ? '「' + G.wave.title + '」を守りきった！' : (sum.lamps >= 3 ? '「' + G.wave.title + '」をしのいだ' : 'ぎりぎり、しのいだ……'));
+    const head = !r.win ? '등불이 모두 꺼졌다……' : (sum.lamps === sum.lampsMax ? '"' + G.wave.title + '" 방어 성공!' : (sum.lamps >= 3 ? '"' + G.wave.title + '" 버텨냈다' : '간신히 버텨냈다……'));
     text(head, W / 2, y + 48, { size: 30, bold: true, align: 'center', color: r.win ? '#ffe070' : '#ff9a8a' });
     // 灯
     for (let i = 0; i < sum.lampsMax; i++) {
@@ -1334,28 +1336,28 @@
       ctx.fillStyle = on ? '#ffd070' : '#3a3036'; ctx.fillRect(lx - 6, y + 66, 12, 16);
       if (on) { ctx.fillStyle = 'rgba(255,200,100,0.3)'; ctx.beginPath(); ctx.arc(lx, y + 74, 13, 0, Math.PI * 2); ctx.fill(); }
     }
-    text(r.win ? (sum.lamps === sum.lampsMax ? 'ひとつの灯も消させなかった' : '灯 ' + sum.lamps + '/' + sum.lampsMax + ' を守った（灯と傷は、次の陣までに元にもどる）') : '本丸に入られた', W / 2, y + 106, { size: 16, align: 'center', color: '#d8d0e0' });
+    text(r.win ? (sum.lamps === sum.lampsMax ? '등불 하나도 꺼뜨리지 않았다' : '등불 ' + sum.lamps + '/' + sum.lampsMax + ' 지켜냈다(등불과 상처는 다음 웨이브까지 원래대로 돌아온다)') : '본성에 들어왔다', W / 2, y + 106, { size: 16, align: 'center', color: '#d8d0e0' });
     let yy = y + 140;
-    text(r.win ? 'この陣の見せ場' : 'どこを通されたか', x + 30, yy, { size: 17, bold: true, color: '#ffe0a0' });
+    text(r.win ? '이 웨이브의 하이라이트' : '어디를 뚫렸나', x + 30, yy, { size: 17, bold: true, color: '#ffe0a0' });
     yy += 28;
     for (const l of hl) { text('・' + l.s, x + 36, yy, { size: 16, color: l.col || '#f4eee0' }); yy += 28; }
     if (r.newCombos.length) {
-      text('新しい連携：' + r.newCombos.map((id) => '「' + D.COMBOS.find((c) => c.id === id).name + '」').join(''), x + 30, yy + 8, { size: 16, bold: true, color: '#ffe070' });
+      text('새 연계: ' + r.newCombos.map((id) => '"' + D.COMBOS.find((c) => c.id === id).name + '"').join(''), x + 30, yy + 8, { size: 16, bold: true, color: '#ffe070' });
       yy += 40;
     }
     // だれが何体倒したか
     const ks = Object.keys(sum.allies).map((id) => allyName(id) + ' ' + sum.allies[id].kills).join('　');
-    text('倒した数：' + ks, x + 30, yy + 2, { size: 14, color: '#c8c0d8' });
+    text('처치 수: ' + ks, x + 30, yy + 2, { size: 14, color: '#c8c0d8' });
     yy += 24;
     const hint = nextHint(sum);
-    if (hint) { text('次に試すなら：' + hint, x + 30, yy + 6, { size: 15, color: '#c8e0ff' }); }
+    if (hint) { text('다음에 시험해 볼 것: ' + hint, x + 30, yy + 6, { size: 15, color: '#c8e0ff' }); }
     const by = y + h - 66;
     if (r.win) {
-      button('next', W / 2 + 10, by, 300, 50, G.replayMode ? '記録へもどる' : '次へ', () => { nextAfterWin(); }, { primary: true, size: 22 });
-      button('again', W / 2 - 310, by, 300, 50, '持ち場を変えてもう一度', () => { retryWave(); }, { size: 17 });
+      button('next', W / 2 + 10, by, 300, 50, G.replayMode ? '기록으로 돌아가기' : '다음', () => { nextAfterWin(); }, { primary: true, size: 22 });
+      button('again', W / 2 - 310, by, 300, 50, '자리를 바꿔 다시', () => { retryWave(); }, { size: 17 });
     } else {
-      button('retry', W / 2 + 10, by, 300, 50, '持ち場を見直す', () => { retryWave(); }, { primary: true, size: 22 });
-      button('replay', W / 2 - 310, by, 300, 50, 'そのままもう一度', () => { startBattle(); }, { size: 17 });
+      button('retry', W / 2 + 10, by, 300, 50, '자리 다시 보기', () => { retryWave(); }, { primary: true, size: 22 });
+      button('replay', W / 2 - 310, by, 300, 50, '그대로 다시', () => { startBattle(); }, { size: 17 });
     }
   }
 
@@ -1368,48 +1370,48 @@
         const ls = sum.leakLog.filter((l) => l.r === r);
         const slipped = ls.filter((l) => l.slip);
         let why;
-        if (slipped.length) why = allyName(slipped[0].slip.ally) + 'の横をすり抜けた（受け止めきれない）';
-        else if (r === 'F') why = '空から';
-        else if (r === 'G' && ls.some((l) => l.gate)) why = '門が破られたあと、だれにも止められず';
-        else why = 'だれにも止められず';
-        if (sum.leaks[r]) out.push({ s: D.ROUTES[r].name + 'から' + sum.leaks[r] + '体が本丸へ　' + why, col: '#ffa890' });
+        if (slipped.length) why = allyName(slipped[0].slip.ally) + ' 옆을 빠져나갔다(다 받아내지 못함)';
+        else if (r === 'F') why = '하늘에서';
+        else if (r === 'G' && ls.some((l) => l.gate)) why = '문이 부서진 뒤 아무도 막지 못해서';
+        else why = '아무도 막지 못해서';
+        if (sum.leaks[r]) out.push({ s: D.ROUTES[r].name + ' 쪽에서 ' + sum.leaks[r] + '체가 본성에　' + why, col: '#ffa890' });
       }
-      if (sum.torches) out.push({ s: '城壁の内側に入った敵に、松明を' + sum.torches + 'つ投げこまれた', col: '#ffb080' });
-      for (const d of sum.downLog) out.push({ s: allyName(d.ally) + 'が' + Math.round(d.t) + '秒で倒れた（' + (d.by ? D.ENEMIES[d.by].name : '?') + '）', col: '#ffa890' });
+      if (sum.torches) out.push({ s: '성벽 안쪽에 들어온 적에게 횃불을 ' + sum.torches + '개 던져 넣어졌다', col: '#ffb080' });
+      for (const d of sum.downLog) out.push({ s: allyName(d.ally) + ' ' + Math.round(d.t) + '초 만에 쓰러짐(' + (d.by ? D.ENEMIES[d.by].name : '?') + ')', col: '#ffa890' });
     }
-    for (const id in sum.allies) if (sum.allies[id].holdT >= 3) out.push({ s: allyName(id) + 'が' + slotName(sum.allies[id].slot) + 'で、大鬼を' + Math.round(sum.allies[id].holdT) + '秒受け止めた', col: '#ffe080' });
+    for (const id in sum.allies) if (sum.allies[id].holdT >= 3) out.push({ s: allyName(id) + ' ' + slotName(sum.allies[id].slot) + '에서 큰 도깨비를 ' + Math.round(sum.allies[id].holdT) + '초 받아냈다', col: '#ffe080' });
     if (sum.best && sum.best.n >= 2) {
-      const who = sum.best.holder ? allyName(sum.best.holder) + 'が止めた列を、' : (sum.best.gate ? '門の前の列を、' : '');
-      out.push({ s: who + 'ルゥの火球が' + sum.best.n + '体をまとめて焼いた', col: '#ffd080' });
+      const who = sum.best.holder ? allyName(sum.best.holder) + '이(가) 막은 줄을 ' : (sum.best.gate ? '문 앞의 줄을 ' : '');
+      out.push({ s: who + '루의 불덩이가 ' + sum.best.n + '체를 한꺼번에 태웠다', col: '#ffd080' });
     }
     let held = null;
     for (const id in sum.allies) if (sum.allies[id].held && (!held || sum.allies[id].held > sum.allies[held].held)) held = id;
-    if (held) out.push({ s: allyName(held) + 'が' + slotName(sum.allies[held].slot) + 'で' + sum.allies[held].held + '体を受け止めた', col: D.ALLIES[held].color });
+    if (held) out.push({ s: allyName(held) + ' ' + slotName(sum.allies[held].slot) + '에서 ' + sum.allies[held].held + '체를 받아냈다', col: D.ALLIES[held].color });
     let as = null;
     for (const id in sum.allies) if (sum.allies[id].assists && (!as || sum.allies[id].assists > sum.allies[as].assists)) as = id;
-    if (as && as !== held) out.push({ s: allyName(as) + 'の援護 ' + sum.allies[as].assists + '回', col: D.ALLIES[as].color });
-    if (sum.allies.mel && sum.allies.mel.heal) out.push({ s: 'メルが癒やした傷 ' + sum.allies.mel.heal, col: D.ALLIES.mel.color });
+    if (as && as !== held) out.push({ s: allyName(as) + ' 엄호 ' + sum.allies[as].assists + '회', col: D.ALLIES[as].color });
+    if (sum.allies.mel && sum.allies.mel.heal) out.push({ s: '멜이 치유한 상처 ' + sum.allies.mel.heal, col: D.ALLIES.mel.color });
     return out.slice(0, 6);
   }
   function nextHint(sum) {
     for (const d of sum.downLog) {
-      if (d.by === 'archer') return allyName(d.ally) + 'は弓小鬼にねらわれた。先に射抜ける者を近くに置くか、届かない場所へ。';
-      if (d.ally === 'ruu' || d.ally === 'kai' || d.ally === 'mel') return allyName(d.ally) + 'は近寄られると弱い。前にだれかを立たせよう。';
-      return allyName(d.ally) + 'が倒れた。ひとりで受ける数を減らすか、支える仲間を近くに。';
+      if (d.by === 'archer') return allyName(d.ally) + ': 활 도깨비에게 노려졌다. 먼저 꿰뚫을 수 있는 자를 가까이 두거나 닿지 않는 곳에 두자.';
+      if (d.ally === 'ruu' || d.ally === 'kai' || d.ally === 'mel') return allyName(d.ally) + ': 가까이 다가오면 약하다. 앞에 누군가를 세우자.';
+      return allyName(d.ally) + ' 쓰러졌다. 혼자 받아내는 수를 줄이거나 받쳐 줄 동료를 가까이 두자.';
     }
     if (sum.torches && sum.torches >= Object.values(sum.leaks).reduce((a, b) => a + b, 0)) {
       let wr = null;
       for (const r in sum.torchBy || {}) if (!wr || sum.torchBy[r] > sum.torchBy[wr]) wr = r;
-      return '城壁の内側に入られると松明を投げこまれる。' + (wr ? D.ROUTES[wr].name + 'の敵を、' : '敵を、') + '城壁の外で止めるか、減らしておこう。';
+      return '성벽 안쪽에 들어오면 횃불을 던져 넣는다. ' + (wr ? D.ROUTES[wr].name + ' 쪽의 적을 ' : '적을 ') + '성벽 밖에서 막거나 줄여 두자.';
     }
     for (const r in sum.leaks) {
       if (!sum.leaks[r]) continue;
-      if (r === 'F') return '夜鴉は空を通る。本丸に近い高い所に、カイかルゥを。';
+      if (r === 'F') return '밤까마귀는 하늘을 지난다. 본성에 가까운 높은 곳에 카이나 루를.';
       const ls = sum.leakLog.filter((l) => l.r === r);
-      if (ls.some((l) => l.slip)) return D.ROUTES[r].name + 'で受け止めきれなかった。止める人を増やすか、前で数を減らそう。';
-      return D.ROUTES[r].name + 'に、止める人がいなかった。一人だけ、そちらへ回してみては？';
+      if (ls.some((l) => l.slip)) return D.ROUTES[r].name + '에서 다 받아내지 못했다. 막는 사람을 늘리거나 앞에서 수를 줄이자.';
+      return D.ROUTES[r].name + '에는 막는 사람이 없었다. 한 명만 그쪽으로 돌려 보면 어떨까?';
     }
-    if (sum.best && sum.best.n < 3 && sum.allies.ruu) return 'ルゥの火は、敵が詰まる所で強い。止める人のすぐ後ろが見える場所へ。';
+    if (sum.best && sum.best.n < 3 && sum.allies.ruu) return '루의 불은 적이 뭉친 곳에서 강하다. 막는 사람 바로 뒤가 보이는 곳으로.';
     return null;
   }
 
@@ -1417,7 +1419,7 @@
     drawWorldLayer();
     const gd = G.giftDef;
     panel(W / 2 - 420, 120, 840, 360, { fill: 'rgba(14,12,28,0.9)', stroke: '#ffd860' });
-    text('夜明けの贈りもの　―　ひとつ選ぶ', W / 2, 168, { size: 26, bold: true, align: 'center', color: '#ffe0a0' });
+    text('새벽의 선물 ― 하나 고른다', W / 2, 168, { size: 26, bold: true, align: 'center', color: '#ffe0a0' });
     gd.options.forEach((o, i) => {
       const x = W / 2 - 400 + i * 410, y = 200, w = 390, h = 230;
       const hov = G.mouse.x >= x && G.mouse.x < x + w && G.mouse.y >= y && G.mouse.y < y + h;
@@ -1426,7 +1428,7 @@
       else sprite('woman', x + 60, y + 150, 4);
       text(o.title, x + 120, y + 60, { size: 21, bold: true, color: '#ffe0a0' });
       wrap(o.text, w - 140, 16).forEach((l, j) => text(l, x + 120, y + 96 + j * 24, { size: 16, color: '#f4eee0' }));
-      text('これにする', x + w / 2, y + h - 22, { size: 16, bold: true, align: 'center', color: hov ? '#ffe070' : '#b8b0c8' });
+      text('이것으로 한다', x + w / 2, y + h - 22, { size: 16, bold: true, align: 'center', color: hov ? '#ffe070' : '#b8b0c8' });
       G.buttons.push({ key: 'gift' + i, x, y, w, h, label: o.title, onClick: () => chooseGift(o), hov });
     });
   }
@@ -1436,8 +1438,8 @@
     G.endT = (G.endT || 0);
     const c = G.chron;
     panel(W / 2 - 520, 40, 1040, 600, { fill: 'rgba(14,12,28,0.9)', stroke: '#ffd860', lw: 2 });
-    text('きざはし砦　五つの夜の記録', W / 2, 88, { size: 30, bold: true, align: 'center', color: '#ffe0a0' });
-    if (c.hero) text(slotName(c.hero.slot) + 'を、' + allyName(c.hero.id) + 'が守ってくれた。（受け止めた敵 ' + c.hero.n + '体）', W / 2, 124, { size: 19, bold: true, align: 'center', color: D.ALLIES[c.hero.id] ? D.ALLIES[c.hero.id].color : '#fff' });
+    text('계단 요새　다섯 밤의 기록', W / 2, 88, { size: 30, bold: true, align: 'center', color: '#ffe0a0' });
+    if (c.hero) text(slotName(c.hero.slot) + ': ' + allyName(c.hero.id) + '이(가) 지켜 줬다.(받아낸 적 ' + c.hero.n + '체)', W / 2, 124, { size: 19, bold: true, align: 'center', color: D.ALLIES[c.hero.id] ? D.ALLIES[c.hero.id].color : '#fff' });
     const ids = D.ALLY_ORDER;
     ids.forEach((id, i) => {
       const p = c.per[id];
@@ -1447,23 +1449,23 @@
       text(D.ALLIES[id].name, x + 95, y + 140, { size: 19, bold: true, align: 'center', color: D.ALLIES[id].color });
       text(D.ALLIES[id].role, x + 95, y + 162, { size: 13, align: 'center', color: '#c8c0d8' });
       if (p) {
-        text('主な持ち場', x + 95, y + 190, { size: 12, align: 'center', color: '#a8a0b8' });
+        text('주요 자리', x + 95, y + 190, { size: 12, align: 'center', color: '#a8a0b8' });
         text(slotName(p.main), x + 95, y + 210, { size: 16, bold: true, align: 'center' });
-        text('受け止め ' + p.held + '　倒した ' + p.kills, x + 95, y + 238, { size: 13, align: 'center' });
-        text('援護 ' + p.assists + (p.heal ? '　癒やし ' + p.heal : ''), x + 95, y + 258, { size: 13, align: 'center' });
-        text('倒れた ' + p.downs + '回', x + 95, y + 278, { size: 12, align: 'center', color: '#a8a0b8' });
+        text('받아냄 ' + p.held + '　처치 ' + p.kills, x + 95, y + 238, { size: 13, align: 'center' });
+        text('엄호 ' + p.assists + (p.heal ? '　치유 ' + p.heal : ''), x + 95, y + 258, { size: 13, align: 'center' });
+        text('쓰러짐 ' + p.downs + '회', x + 95, y + 278, { size: 12, align: 'center', color: '#a8a0b8' });
       }
     });
     let yy = 482;
     const got = D.COMBOS.filter((cb) => save.combos[cb.id]);
-    text('決めた連携　' + got.length + ' / ' + D.COMBOS.length, W / 2 - 480, yy, { size: 17, bold: true, color: '#ffe070' });
+    text('정한 연계　' + got.length + ' / ' + D.COMBOS.length, W / 2 - 480, yy, { size: 17, bold: true, color: '#ffe070' });
     yy += 26;
-    const names = got.map((cb) => '「' + cb.name + '」×' + save.combos[cb.id]);
+    const names = got.map((cb) => '"' + cb.name + '」×' + save.combos[cb.id]);
     wrap(names.join('　'), 960, 15).slice(0, 3).forEach((l) => { text(l, W / 2 - 480, yy, { size: 15 }); yy += 22; });
-    if (c.bestBurn) text('いちばん大きな火球：' + c.bestBurn.n + '体（' + waveName(c.bestBurn.wave) + '）', W / 2 - 480, 596, { size: 15, color: '#ffd080' });
-    if (c.ogre) text('大鬼を受け止めた時間：' + c.ogre.t + '秒（' + slotName(c.ogre.slot) + '）', W / 2 + 40, 596, { size: 15, color: '#9ac0ff' });
-    button('toTitle', W / 2 - 310, 656, 300, 50, 'タイトルへ', () => { G.scene = 'title'; A.music('plan'); }, { size: 18 });
-    button('replayAll', W / 2 + 10, 656, 300, 50, '好きな陣をもう一度', () => { G.overlay = 'select'; }, { size: 18, primary: true });
+    if (c.bestBurn) text('가장 큰 불덩이: ' + c.bestBurn.n + '체(' + waveName(c.bestBurn.wave) + ')', W / 2 - 480, 596, { size: 15, color: '#ffd080' });
+    if (c.ogre) text('큰 도깨비를 받아낸 시간: ' + c.ogre.t + '초(' + slotName(c.ogre.slot) + ')', W / 2 + 40, 596, { size: 15, color: '#9ac0ff' });
+    button('toTitle', W / 2 - 310, 656, 300, 50, '타이틀로', () => { G.scene = 'title'; A.music('plan'); }, { size: 18 });
+    button('replayAll', W / 2 + 10, 656, 300, 50, '좋아하는 웨이브 다시', () => { G.overlay = 'select'; }, { size: 18, primary: true });
   }
   // ドット絵の一覧（URL に ?sheet）
   function drawSheet() {
@@ -1490,26 +1492,26 @@
     ctx.fillStyle = 'rgba(6,4,14,0.6)'; ctx.fillRect(0, 0, W, H);
     if (o === 'menu') {
       panel(W / 2 - 200, 140, 400, 420, { fill: 'rgba(14,12,28,0.96)' });
-      text('メニュー', W / 2, 186, { size: 26, bold: true, align: 'center', color: '#ffe0a0' });
+      text('메뉴', W / 2, 186, { size: 26, bold: true, align: 'center', color: '#ffe0a0' });
       let y = 214;
-      button('m_close', W / 2 - 160, y, 320, 46, 'もどる', () => { G.overlay = null; }, { primary: true }); y += 58;
-      if (G.scene === 'battle' || G.scene === 'result') { button('m_retry', W / 2 - 160, y, 320, 46, 'この陣を持ち場からやり直す', () => { G.overlay = null; retryWave(); }); y += 58; }
-      button('m_help', W / 2 - 160, y, 320, 46, 'あそびかた', () => { G.overlay = 'help'; }); y += 58;
-      button('m_vol', W / 2 - 160, y, 320, 46, '音量：' + Math.round(A.vol * 10) + '（押すと変わる）', () => { const v = A.vol >= 0.95 ? 0.2 : Math.round((A.vol + 0.2) * 10) / 10; A.setVol(v); save.opt.vol = v; storeSave(); A.play('click'); }); y += 58;
-      button('m_title', W / 2 - 160, y, 320, 46, 'タイトルへ（進み具合は保存済み）', () => { G.overlay = null; G.scene = 'title'; G.st = null; G.replayMode = false; A.music('plan'); }); y += 58;
+      button('m_close', W / 2 - 160, y, 320, 46, '돌아가기', () => { G.overlay = null; }, { primary: true }); y += 58;
+      if (G.scene === 'battle' || G.scene === 'result') { button('m_retry', W / 2 - 160, y, 320, 46, '이 웨이브를 자리 배치부터 다시', () => { G.overlay = null; retryWave(); }); y += 58; }
+      button('m_help', W / 2 - 160, y, 320, 46, '게임 방법', () => { G.overlay = 'help'; }); y += 58;
+      button('m_vol', W / 2 - 160, y, 320, 46, '음량: ' + Math.round(A.vol * 10) + '(누르면 바뀐다)', () => { const v = A.vol >= 0.95 ? 0.2 : Math.round((A.vol + 0.2) * 10) / 10; A.setVol(v); save.opt.vol = v; storeSave(); A.play('click'); }); y += 58;
+      button('m_title', W / 2 - 160, y, 320, 46, '타이틀로(진행 상황은 저장됨)', () => { G.overlay = null; G.scene = 'title'; G.st = null; G.replayMode = false; A.music('plan'); }); y += 58;
     } else if (o === 'help') {
       panel(W / 2 - 470, 60, 940, 600, { fill: 'rgba(14,12,28,0.97)' });
-      text('あそびかた', W / 2, 104, { size: 26, bold: true, align: 'center', color: '#ffe0a0' });
+      text('게임 방법', W / 2, 104, { size: 26, bold: true, align: 'center', color: '#ffe0a0' });
       const L = [
-        ['目的', '五つの夜、本丸の「灯」を守る。敵が本丸の扉にたどり着くと灯がひとつ消え、すべて消えるとその陣はやり直し。'],
-        ['作戦', '右上の「予兆」で、どの道から何が来るかを見る。下の札で仲間を選び、砦の旗（持ち場）を押して置く。'],
-        ['読み', '道の上の盾の印＝その道で最初に敵を止める仲間。足跡の下の色の点＝その仲間の攻撃が届く所。点線＝連携できそうな二人。'],
-        ['迎撃', '「迎え撃つ」を押すと、仲間は自分で戦う。見守るだけでよい。×1〜×3 で速さ、Space で一時停止。'],
-        ['受け止め', '地上の仲間は、来た敵をその場で止める（イルザ3体、ドゥーガン2体、ほかは1体）。止めきれない敵はすり抜ける。高所（青い旗）には敵が近寄れない。'],
-        ['高さ', '高い所からは弓と火が遠くまで届く。石段は一列でしかのぼれないので、先頭を止めると後ろが詰まる。'],
-        ['内側', '城壁の内側（中庭・本丸の石畳。作戦画面でうすく赤い所）に入った敵は、9秒たつと本丸へ松明を投げこみ、灯がひとつ消える。外の石段・門・崖道で止めるほど安全。'],
-        ['やり直し', '負けても、その陣の作戦からすぐにやり直せる。前回どこを通されたか（赤い×）、だれが倒れたかが残る。'],
-        ['操作', 'マウス：選ぶ・置く（ドラッグでも）、右クリック：外す。キー：1〜5 仲間を選ぶ、Enter 迎え撃つ、Space 一時停止、Esc メニュー、M 音。'],
+        ['목적', '다섯 밤 동안 본성의 "등불"을 지킨다. 적이 본성 문에 다다르면 등불이 하나 꺼지고, 전부 꺼지면 그 웨이브는 처음부터 다시.'],
+        ['작전', '오른쪽 위 "징조"로 어느 길에서 무엇이 오는지 본다. 아래 패로 동료를 고르고 요새의 깃발(자리)을 눌러 놓는다.'],
+        ['읽기', '길 위의 방패 표시＝그 길에서 처음 적을 막는 동료. 발자국 아래 색 점＝그 동료의 공격이 닿는 곳. 점선＝연계할 수 있을 듯한 두 사람.'],
+        ['맞서기', '"맞서라"를 누르면 동료가 스스로 싸운다. 지켜보기만 하면 된다. ×1~×3으로 속도, Space로 일시정지.'],
+        ['받아내기', '지상의 동료는 온 적을 그 자리에서 막는다(일자 3체, 두간 2체, 나머지는 1체). 다 막지 못한 적은 빠져나간다. 고지(파란 깃발)에는 적이 다가올 수 없다.'],
+        ['높이', '높은 곳에서는 활과 불이 멀리까지 닿는다. 돌계단은 한 줄로만 오를 수 있어서 선두를 막으면 뒤가 막힌다.'],
+        ['안쪽', '성벽 안쪽(안뜰·본성의 돌바닥. 작전 화면에서 옅게 붉은 곳)에 들어온 적은 9초가 지나면 본성에 횃불을 던져 넣어 등불이 하나 꺼진다. 바깥 돌계단·문·벼랑길에서 막을수록 안전.'],
+        ['다시 하기', '져도 그 웨이브의 작전에서 바로 다시 할 수 있다. 이전에 어디를 뚫렸는지(붉은 ×), 누가 쓰러졌는지가 남는다.'],
+        ['조작', '마우스: 선택·배치(드래그도 가능), 오른쪽 클릭: 빼기. 키: 1~5 동료 선택, Enter 맞서기, Space 일시정지, Esc 메뉴, M 소리.'],
       ];
       let y = 140;
       for (const l of L) {
@@ -1518,40 +1520,40 @@
         ls.forEach((s, i) => text(s, W / 2 - 330, y + 4 + i * 22, { size: 16 }));
         y += Math.max(1, ls.length) * 22 + 16;
       }
-      button('h_close', W / 2 - 100, 600, 200, 44, 'とじる', () => { G.overlay = G.scene === 'title' ? null : (G.prevOverlay || null); G.prevOverlay = null; }, { primary: true });
+      button('h_close', W / 2 - 100, 600, 200, 44, '닫기', () => { G.overlay = G.scene === 'title' ? null : (G.prevOverlay || null); G.prevOverlay = null; }, { primary: true });
     } else if (o === 'book') {
       panel(W / 2 - 470, 60, 940, 600, { fill: 'rgba(14,12,28,0.97)' });
-      text('連携帳　―　二人の働きが重なったとき', W / 2, 104, { size: 24, bold: true, align: 'center', color: '#ffe0a0' });
+      text('연계 도감 ― 두 사람의 활약이 겹쳤을 때', W / 2, 104, { size: 24, bold: true, align: 'center', color: '#ffe0a0' });
       let y = 140;
       D.COMBOS.forEach((cb, i) => {
         const got = save.combos[cb.id];
         const x = W / 2 - 440 + (i % 2) * 450, yy = y + Math.floor(i / 2) * 72;
         panel(x, yy, 430, 64, { fill: got ? 'rgba(50,40,24,0.9)' : 'rgba(30,26,40,0.8)', stroke: got ? '#ffd860' : 'rgba(255,230,180,0.2)' });
-        text(got ? cb.name : '？？？', x + 14, yy + 26, { size: 18, bold: true, color: got ? '#ffe070' : '#8a8494' });
+        text(got ? cb.name : '???', x + 14, yy + 26, { size: 18, bold: true, color: got ? '#ffe070' : '#8a8494' });
         if (got) text('×' + got, x + 416, yy + 26, { size: 15, align: 'right', color: '#ffe0a0' });
-        const who = cb.who.map((w) => w === '*' ? 'だれか' : allyName(w)).join('×');
-        text(who + '　' + (got ? cb.text : cb.text.replace(/[^、（）]+(?=[、（]|$)/g, (m, off) => off === 0 ? m : '…')), x + 14, yy + 50, { size: 13, color: got ? '#e8e0d0' : '#8a8494' });
+        const who = cb.who.map((w) => w === '*' ? '누군가' : allyName(w)).join('×');
+        text(who + '　' + (got ? cb.text : cb.text.replace(/[^,()]+(?=[,(]|$)/g, (m, off) => off === 0 ? m : '…')), x + 14, yy + 50, { size: 13, color: got ? '#e8e0d0' : '#8a8494' });
       });
-      button('b_close', W / 2 - 100, 610, 200, 40, 'とじる', () => { G.overlay = null; }, { primary: true });
+      button('b_close', W / 2 - 100, 610, 200, 40, '닫기', () => { G.overlay = null; }, { primary: true });
     } else if (o === 'confirmNew') {
       panel(W / 2 - 260, 250, 520, 200, { fill: 'rgba(14,12,28,0.97)' });
-      text('はじめから遊びますか？', W / 2, 300, { size: 22, bold: true, align: 'center' });
-      text('いまの進み具合と連携帳は消えます', W / 2, 334, { size: 15, align: 'center', color: '#ffb0a0' });
-      button('c_yes', W / 2 - 230, 370, 220, 48, 'はじめから', () => { G.overlay = null; newGame(); }, { primary: true });
-      button('c_no', W / 2 + 10, 370, 220, 48, 'やめる', () => { G.overlay = null; });
+      text('처음부터 하시겠습니까?', W / 2, 300, { size: 22, bold: true, align: 'center' });
+      text('지금의 진행 상황과 연계 도감이 사라집니다', W / 2, 334, { size: 15, align: 'center', color: '#ffb0a0' });
+      button('c_yes', W / 2 - 230, 370, 220, 48, '처음부터', () => { G.overlay = null; newGame(); }, { primary: true });
+      button('c_no', W / 2 + 10, 370, 220, 48, '취소', () => { G.overlay = null; });
     } else if (o === 'select') {
       panel(W / 2 - 330, 90, 660, 540, { fill: 'rgba(14,12,28,0.97)' });
-      text('もう一度遊ぶ陣を選ぶ', W / 2, 134, { size: 22, bold: true, align: 'center', color: '#ffe0a0' });
+      text('다시 할 웨이브를 고른다', W / 2, 134, { size: 22, bold: true, align: 'center', color: '#ffe0a0' });
       let y = 160;
       D.NIGHTS.forEach((N, n) => {
         text(N.title, W / 2 - 300, y + 26, { size: 16, bold: true, color: '#e8d8b0' });
         N.waves.forEach((wv, w) => {
           const s = save.waveStats[wv.id];
-          button('sel_' + wv.id, W / 2 - 60 + w * 190, y, 180, 40, wv.title + (s ? '　灯' + s.lamps : ''), () => { G.overlay = null; G.replayMode = true; gotoPlan(n, w, true); }, { size: 14 });
+          button('sel_' + wv.id, W / 2 - 60 + w * 190, y, 180, 40, wv.title + (s ? '　등불' + s.lamps : ''), () => { G.overlay = null; G.replayMode = true; gotoPlan(n, w, true); }, { size: 14 });
         });
         y += 52;
       });
-      button('s_close', W / 2 - 100, 570, 200, 42, 'とじる', () => { G.overlay = null; }, { primary: true });
+      button('s_close', W / 2 - 100, 570, 200, 42, '닫기', () => { G.overlay = null; }, { primary: true });
     }
   }
 
