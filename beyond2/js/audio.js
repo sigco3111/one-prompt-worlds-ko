@@ -1,4 +1,4 @@
-// GUILDWARD — 効果音と BGM（Web Audio で合成。外部素材なし）。第19作の音をもとに、発破・ギルドの音と曲を足した
+// GUILDWARD — 効果音と BGM(Web Audio で合成。外部素材なし)。第19作の音をもとに、発破·ギルドの音と曲を足した
 (function (root) {
   'use strict';
   const A = { on: true, vol: 0.7, ctx: null, master: null, sfxBus: null, bgmBus: null, cur: null, timer: null };
@@ -122,13 +122,13 @@
       case 'clang': tone('square', 1320, 1240, t, 0.001, 0.18, 0.08); tone('triangle', 1980, 1900, t, 0.001, 0.25, 0.06, A.sfxBus, true); break;
       case 'flip': tone('sawtooth', 220, 70, t, 0.005, 0.4, 0.14); noise(t, 0.5, 0.4, 'lowpass', 1200, 100, 1, true); [72, 76, 79].forEach((n, k) => tone('square', NOTE(n), NOTE(n), t + 0.25 + k * 0.06, 0.003, 0.18, 0.06)); break;
       case 'coin': tone('square', 1568, 2093, t, 0.002, 0.06, 0.05); tone('square', 2093, 2093, t + 0.05, 0.002, 0.1, 0.04); break;
-      // v0.3：引き鉤・レバー・つらら（第二章）
+      // v0.3:引き鉤·レバー·つらら(第二章)
       case 'hook': noise(t, 0.16, 0.18, 'bandpass', 1800, 3200, 3); tone('triangle', 700, 1300, t, 0.005, 0.1, 0.05); noise(t + 0.2, 0.12, 0.2, 'bandpass', 2600, 1200, 4); tone('square', 520, 380, t + 0.2, 0.002, 0.05, 0.05); break;
       case 'lever': tone('square', 160, 110, t, 0.003, 0.09, 0.09); noise(t, 0.06, 0.2, 'highpass', 1600, 3000, 2); tone('square', 240, 200, t + 0.16, 0.002, 0.05, 0.06); break;
       case 'icefall': [96, 91, 88, 84].forEach((n, k) => tone('sine', NOTE(n), NOTE(n - 2), t + k * 0.035, 0.002, 0.25, 0.05, A.sfxBus, true)); noise(t, 0.22, 0.24, 'highpass', 3000, 7000, 1); break;
       case 'waft': noise(t, 0.35, 0.16, 'bandpass', 600, 1800, 1.2); tone('sine', 300, 520, t, 0.05, 0.3, 0.04); break;
       case 'whoosh': noise(t, 0.45, 0.14, 'bandpass', 1400, 500, 1.5); break;
-      // v0.4：雪玉（大きいほど低い音で転がる）・ふくらむ・砕けて雪の山
+      // v0.4:雪玉(大きいほど低い音で転がる)·ふくらむ·砕けて雪の山
       case 'snowroll': { const z = o.sz || 1; noise(t, Math.min(1.4, o.d || 0.6), 0.22 + z * 0.04, 'lowpass', 520 - z * 110, 140 - z * 25, 1, true); noise(t, Math.min(1.2, o.d || 0.6), 0.06, 'bandpass', 2200, 1400, 2); break; }
       case 'snowhit': { const z = o.sz || 1; noise(t, 0.22 + z * 0.05, 0.3, 'lowpass', 900 - z * 150, 160, 1, true); tone('sine', 180 - z * 30, 60, t, 0.004, 0.18 + z * 0.04, 0.18); noise(t, 0.08, 0.16, 'highpass', 2600, 4800, 1); break; }
       case 'snowpuff': noise(t, 0.14, 0.16, 'bandpass', 1600, 700, 1.5); tone('sine', 220, 160, t, 0.005, 0.1, 0.05); break;

@@ -1,4 +1,4 @@
-// GUILDWARD — クォータービューの描画（低解像度 640x360 に描いて2倍に拡大）。第19作の描画をもとに、屋外・ギルドの家具・新しい仕掛けを足した
+// GUILDWARD — クォータービューの描画(低解像度 640x360 に描いて2倍に拡大)。第19作の描画をもとに、屋外·ギルドの家具·新しい仕掛けを足した
 (function (root) {
   'use strict';
   const S = root.S21;
@@ -60,7 +60,7 @@
   const TOP = {
     r: hex('#1e3a5c'), f: hex('#5e6684'), g: hex('#4f7a46'), d: hex('#7a6248'), p: hex('#8a6440'), m: hex('#a8a4b8'),
     x: hex('#3c3a4c'), i: hex('#a6dcf2'), c: hex('#8a6440'), w: hex('#24384c'), k: hex('#46465a'), s: hex('#9a8862'),
-    n: hex('#d6e0ee'),   // 深い雪（v0.3）
+    n: hex('#d6e0ee'),   // 深い雪(v0.3)
   };
   const FACE = {
     r: hex('#26324a'), f: hex('#454a62'), g: hex('#454a62'), d: hex('#5c4836'), p: hex('#5c4836'), m: hex('#7c788e'),
@@ -74,7 +74,7 @@
   }
   function clampC(v) { return v < 0 ? 0 : v > 255 ? 255 : v | 0; }
 
-  // ---------- 柱の焼きこみ（キャッシュ） ----------
+  // ---------- 柱の焼きこみ(キャッシュ) ----------
   const cache = new Map();
   let BASE = -2;
   function terrainTop(st, i) {
@@ -142,7 +142,7 @@
           if (hash(px, row, x, y) > 0.94) { rr = 250; gg = 255; bb = 255; }
         }
         if (t === 'x' && hash(px, row, x, y) > 0.7) { rr -= 10; gg -= 10; bb -= 8; }
-        // 深い雪：やわらかい凹凸と、きらめき
+        // 深い雪:やわらかい凹凸と、きらめき
         if (t === 'n') {
           if (hash(px >> 2, row >> 1, x, y + 11) > 0.72) { rr -= 16; gg -= 12; bb -= 4; }
           if (hash(px, row, x + 5, y) > 0.965) { rr = 255; gg = 255; bb = 255; }
@@ -173,7 +173,7 @@
           rr += par; gg += par; bb += par;
           const nz = (hash(x * 3 + p, y, r, side === 'L' ? 1 : 2) - 0.5) * 9;
           rr += nz; gg += nz; bb += nz;
-          // 段の境目（目地）
+          // 段の境目(目地)
           if (r % 8 === 7) { rr -= 22; gg -= 22; bb -= 20; }
           // 石積みの縦目地
           const bx = (p + (band & 1) * 4) % 8;
@@ -202,7 +202,7 @@
 
   // ---------- 小さな図形 ----------
   function diamond(ctx, cx, cy, A, color) {
-    // 半幅 A、半高 A/2 の菱形（cy は中心）
+    // 半幅 A、半高 A/2 の菱形(cy は中心)
     ctx.fillStyle = color;
     const hh = A / 2;
     for (let i = 0; i < A; i++) {
@@ -247,7 +247,7 @@
     g.addColorStop(1, bg.bot || '#07060f');
     ctx.fillStyle = g; ctx.fillRect(0, 0, LW, LH);
     const px = -R.cam.x * 0.06, py = -R.cam.y * 0.04;
-    // 遠い光の粒（星のような水晶）
+    // 遠い光の粒(星のような水晶)
     for (let k = 0; k < 70; k++) {
       const x = ((hash(k, 1, 2, 3) * 900 + px) % 700 + 700) % 700 - 30;
       const y = (hash(k, 5, 6, 7) * 220 + py) | 0;
@@ -264,10 +264,10 @@
       const h = 40 + Math.sin((x - px * 2) * 0.013) * 18 + Math.sin((x - px * 2) * 0.041) * 9 + hash(x >> 3, 1, 1, 1) * 6;
       ctx.fillRect(x, LH - h - 40 + py * 0.5, 2, h + 60);
     }
-    // 目的地（遠くの露台と灯籠）
+    // 目的地(遠くの露台と灯籠)
     if (bg.goal) {
       const gx = (bg.goal[0] + px * 1.4) | 0, gy = (bg.goal[1] + py) | 0;
-      // 遠くの岩の台と、その上の露台（小さく、かすかに）
+      // 遠くの岩の台と、その上の露台(小さく、かすかに)
       ctx.fillStyle = '#15132a';
       for (let k = -26; k <= 26; k++) {
         const w = Math.abs(k);
@@ -296,7 +296,7 @@
     ctx.fillStyle = fog; ctx.fillRect(0, 0, LW, LH);
   }
 
-  // 屋外：夕暮れ〜夜の空、遠い山なみ、町の灯
+  // 屋外:夕暮れ〜夜の空、遠い山なみ、町の灯
   function drawSky(ctx, bg, t) {
     const g = ctx.createLinearGradient(0, 0, 0, LH);
     if (bg.sunset) { g.addColorStop(0, '#2a2a5a'); g.addColorStop(0.45, '#7a4a6a'); g.addColorStop(0.75, '#e08a5a'); g.addColorStop(1, '#3a2030'); }
@@ -318,7 +318,7 @@
       ctx.fillStyle = bg.sunset ? 'rgba(255,190,150,0.16)' : 'rgba(170,190,230,0.10)';
       for (let j = 0; j < 4; j++) ellipse(ctx, cx + j * 14, cy + (j % 2) * 3, 18, 5);
     }
-    // 遠い山なみ（二重）。雪の地方は、峰に雪
+    // 遠い山なみ(二重)。雪の地方は、峰に雪
     ctx.fillStyle = bg.sunset ? '#4a2c44' : bg.snow ? '#4a5878' : '#1e2a46';
     for (let x = 0; x < LW; x += 2) { const h = 70 + Math.sin((x - px * 1.5) * 0.011) * 24 + Math.sin((x - px * 1.5) * 0.037) * 10; ctx.fillRect(x, LH - h - 70 + py * 0.5, 2, h + 90); }
     ctx.fillStyle = bg.ridge || '#16203a';
@@ -334,7 +334,7 @@
     ctx.fillStyle = fog; ctx.fillRect(0, 0, LW, LH);
     if (bg.snow) drawFlakes(ctx, t, 50, 0.45);
   }
-  // 降る雪（背景と、手前にうすく。v0.3）
+  // 降る雪(背景と、手前にうすく。v0.3)
   function drawFlakes(ctx, t, n, a) {
     for (let k = 0; k < n; k++) {
       const sp = 10 + hash(k, 2, 9, 4) * 18;
@@ -349,15 +349,15 @@
   // ---------- 物の絵 ----------
   const OBJ_RECT = { crate: [-12, -16, 24, 20], block: [-14, -16, 28, 20], iceblock: [-14, -16, 28, 20], boulder: [-9, -16, 18, 18], snowball: [-10, -20, 20, 22], pillar: [-11, -30, 22, 34],
     anchor: [-12, -26, 10, 26], target: [-7, -21, 16, 22], lantern: [-9, -30, 18, 32], crack: [-14, -24, 28, 28], crystal: [-7, -26, 14, 28],
-    icicle: [-10, -31, 20, 18], lever: [-9, -22, 18, 24], chime: [-9, -28, 18, 30] };   // 氷の柱・風の石は指せる物にしない（絵の後ろの升を指せるように。名前は升を指せば出る。v0.5）
-  // ギルドの家具（指せる物）
+    icicle: [-10, -31, 20, 18], lever: [-9, -22, 18, 24], chime: [-9, -28, 18, 30] };   // 氷の柱·風の石は指せる物にしない(絵の後ろの升を指せるように。名前は升を指せば出る。v0.5)
+  // ギルドの家具(指せる物)
   const DECO_RECT = { board: [-15, -40, 30, 40], shelf: [-15, -40, 30, 40], hearth: [-15, -36, 30, 38], anvil: [-10, -14, 20, 16], counter: [-15, -14, 30, 18], desk: [-15, -14, 30, 18] };
   function drawObj(ctx, st, o, t, disp, noRect) {
     const pos = disp || o;
     let z = pos.z;
     const [sx, sy] = proj(st, pos.x, pos.y, z);
     const rr = OBJ_RECT[o.k];
-    // もう働きかけられない装置（引いたレバー・鳴った風鳴り石・ともった霜の水晶）は、絵の当たりを持たない（v0.6・U-7 の 7.6。升を指せば名前は出る）
+    // もう働きかけられない装置(引いたレバー·鳴った風鳴り石·ともった霜の水晶)は、絵の当たりを持たない(v0.6·U-7 の 7.6。升を指せば名前は出る)
     if (rr && !noRect && !o.hidden && !(o.k === 'chest' && o.open) && !(o.k === 'target' && o.hit) && !(o.k === 'lever' && o.done) && !(o.k === 'chime' && o.rung) && !(o.k === 'crystal' && o.lit)) R.objRects.push({ id: o.id, x: sx + rr[0], y: sy + rr[1], w: rr[2], h: rr[3] });
     const dr = o.k === 'deco' && R.hubPick && DECO_RECT[o.sub];
     if (dr && !noRect) R.objRects.push({ id: o.id, x: sx + dr[0], y: sy + dr[1], w: dr[2], h: dr[3] });
@@ -403,7 +403,7 @@
         break;
       }
       case 'snowball': {
-        // 雪玉（v0.4）：大きさ1〜3で絵がふくらむ。転がっている間は disp.sz（演出）
+        // 雪玉(v0.4):大きさ1〜3で絵がふくらむ。転がっている間は disp.sz(演出)
         const szn = (disp && disp.sz) || o.sz || 1;
         const rad = [0, 5, 7, 9.5][szn] || 5;
         const cy = sy - rad - 1;
@@ -418,7 +418,7 @@
         break;
       }
       case 'setbomb': {
-        // 置いた発破（v0.4）：導火線の火花が明滅する
+        // 置いた発破(v0.4):導火線の火花が明滅する
         const cy = sy - 5;
         ctx.fillStyle = 'rgba(30,20,30,0.4)'; ellipse(ctx, sx, sy - 1, 6, 2);
         ctx.fillStyle = '#2c2634'; circle(ctx, sx, cy, 4.5);
@@ -555,7 +555,7 @@
       case 'rubble': {
         const ht = (o.rh || 1) * 8;
         if (o.snow) {
-          // 雪の山（大きさ3の雪玉が砕けた。v0.4）
+          // 雪の山(大きさ3の雪玉が砕けた。v0.4)
           box(ctx, sx, sy, 13, ht, '#eef3fa', '#c4d0e2', '#a4b2c8');
           ctx.fillStyle = '#ffffff'; ctx.fillRect(sx - 6, sy - ht - 2, 5, 2); ctx.fillRect(sx + 1, sy - ht - 1, 6, 2); ctx.fillRect(sx - 2, sy - ht + 1, 3, 2);
           break;
@@ -577,7 +577,7 @@
         break;
       }
       case 'wagon': {
-        // 荷馬車（帰り道の目じるし）
+        // 荷馬車(帰り道の目じるし)
         ctx.fillStyle = '#3a2a1a'; ellipse(ctx, sx - 7, sy + 1, 4, 4); ellipse(ctx, sx + 8, sy - 2, 4, 4);
         box(ctx, sx, sy - 4, 12, 7, '#a07a4a', '#7a5a34', '#5a4024');
         ctx.fillStyle = '#e8dcc0'; ctx.beginPath(); ctx.moveTo(sx - 12, sy - 11); ctx.quadraticCurveTo(sx, sy - 26, sx + 12, sy - 11); ctx.lineTo(sx + 12, sy - 8); ctx.quadraticCurveTo(sx, sy - 22, sx - 12, sy - 8); ctx.fill();
@@ -588,7 +588,7 @@
       }
       case 'deco': drawDeco(ctx, st, o, sx, sy, t, sel); break;
       case 'icicle': {
-        // 升の真上（ICICLE_Z 段）に張りだした氷の棚と、ぶら下がるつらら（v0.3）
+        // 升の真上(ICICLE_Z 段)に張りだした氷の棚と、ぶら下がるつらら(v0.3)
         const [hx, hy] = proj(st, pos.x, pos.y, z + (S.ICICLE_Z || 3));
         ctx.fillStyle = '#5a6a86'; ctx.fillRect(hx - 9, hy - 4, 18, 3);
         ctx.fillStyle = '#c8eaff'; ctx.fillRect(hx - 9, hy - 5, 18, 1);
@@ -599,13 +599,13 @@
           ctx.fillStyle = '#eafaff'; ctx.fillRect(hx + dx - 1, hy - 1, 1, (ln * 0.6) | 0);
         }
         ctx.fillStyle = `rgba(255,255,255,${0.3 + gl * 0.6})`; ctx.fillRect(hx - 2, hy + 3, 1, 1);
-        // 落ちる升の目じるし（うすい影）
+        // 落ちる升の目じるし(うすい影)
         ctx.fillStyle = 'rgba(160,220,255,0.18)'; ellipse(ctx, sx, sy, 8, 3);
         if (sel) { ctx.strokeStyle = sel; ctx.lineWidth = 1; ctx.strokeRect(hx - 10.5, hy - 6.5, 21, 18); }
         break;
       }
       case 'lever': {
-        // レバー（引き鉤で引く。v0.3）
+        // レバー(引き鉤で引く。v0.3)
         box(ctx, sx, sy, 8, 5, '#6a6478', '#4e4a5c', '#3a3646');
         const on = o.done || (disp && disp.leverOn);
         ctx.strokeStyle = '#3a2a1a'; ctx.lineWidth = 2;
@@ -616,7 +616,7 @@
         break;
       }
       case 'chime': {
-        // 風鳴り石：石の柱にかかった、石の管の風鈴（ナギがあおぐと鳴る。v0.3）
+        // 風鳴り石:石の柱にかかった、石の管の風鈴(ナギがあおぐと鳴る。v0.3)
         box(ctx, sx, sy, 9, 5, '#7a7688', '#5a566a', '#423e50');
         ctx.fillStyle = '#6a667a'; ctx.fillRect(sx - 2, sy - 24, 4, 19);
         ctx.fillStyle = '#8a869a'; ctx.fillRect(sx - 9, sy - 26, 18, 3);
@@ -631,7 +631,7 @@
         break;
       }
       case 'den': {
-        // ねぐらの印（v0.5。05 4.8 の3）：雪の上に踏みしだかれた跡と、骨と毛。立てる・ふさがない
+        // ねぐらの印(v0.5。05 4.8 の3):雪の上に踏みしだかれた跡と、骨と毛。立てる·ふさがない
         const gl = 0.25 + 0.1 * Math.sin(t * 1.6 + o.x * 1.3);
         ctx.fillStyle = 'rgba(60,64,90,' + (0.35 + gl) + ')'; ellipse(ctx, sx, sy, 10, 4);
         ctx.fillStyle = 'rgba(30,32,48,0.55)'; ellipse(ctx, sx - 1, sy, 6, 2.4);
@@ -640,7 +640,7 @@
         break;
       }
       case 'icepillar': {
-        // 氷の柱（v0.5。05 3.5）：青白い氷の角柱。大猪がぶつかると砕ける
+        // 氷の柱(v0.5。05 3.5):青白い氷の角柱。大猪がぶつかると砕ける
         ctx.globalAlpha = 0.93;
         box(ctx, sx, sy, 11, 24, '#d8f4ff', '#8fd0f0', '#5aa4d4');
         ctx.globalAlpha = 1;
@@ -653,7 +653,7 @@
       }
       case 'statue': {
         if (o.sub === 'windstone') {
-          // 風の石（m14）：雪にうもれた、渦の彫られた丸い石。いまは眠っている
+          // 風の石(m14):雪にうもれた、渦の彫られた丸い石。いまは眠っている
           box(ctx, sx, sy, 11, 4, '#6a6a7c', '#4e4e60', '#3a3a4a');
           ctx.fillStyle = '#7c8296'; ellipse(ctx, sx, sy - 12, 8, 9);
           ctx.fillStyle = '#9aa2b8'; ellipse(ctx, sx - 2, sy - 14, 5, 6);
@@ -693,7 +693,7 @@
         break;
       }
       case 'windmill': {
-        // 里の風車（風鳴り石が鳴るたびに、羽根が回りだす。v0.3）
+        // 里の風車(風鳴り石が鳴るたびに、羽根が回りだす。v0.3)
         ctx.fillStyle = '#6a5038'; ctx.beginPath(); ctx.moveTo(sx - 9, sy); ctx.lineTo(sx + 9, sy); ctx.lineTo(sx + 5, sy - 26); ctx.lineTo(sx - 5, sy - 26); ctx.closePath(); ctx.fill();
         ctx.fillStyle = '#8a6a48'; ctx.fillRect(sx - 4, sy - 25, 4, 24);
         ctx.fillStyle = '#e8f0f8'; ctx.beginPath(); ctx.moveTo(sx - 7, sy - 26); ctx.lineTo(sx + 7, sy - 26); ctx.lineTo(sx, sy - 32); ctx.closePath(); ctx.fill();
@@ -713,7 +713,7 @@
         break;
       }
       case 'snowtree': {
-        // 雪をかぶった針葉樹（v0.3）
+        // 雪をかぶった針葉樹(v0.3)
         ctx.fillStyle = '#4a3422'; ctx.fillRect(sx - 2, sy - 10, 4, 10);
         for (let k = 0; k < 3; k++) {
           const w = 12 - k * 3, yy = sy - 10 - k * 8;
@@ -756,7 +756,7 @@
         break;
       }
       case 'board': {
-        // 依頼板（新しい依頼があると光る）
+        // 依頼板(新しい依頼があると光る)
         const glow = R.boardGlow ? (0.5 + 0.5 * Math.sin(t * 5)) : 0;
         ctx.fillStyle = '#4a3220'; ctx.fillRect(sx - 14, sy - 40, 28, 26);
         ctx.fillStyle = '#b88a5a'; ctx.fillRect(sx - 13, sy - 39, 26, 24);
@@ -769,12 +769,12 @@
         break;
       }
       case 'shelf': {
-        // 飾り棚（持ち帰った物が並ぶ）
+        // 飾り棚(持ち帰った物が並ぶ)
         ctx.fillStyle = '#3e2a1a'; ctx.fillRect(sx - 14, sy - 40, 28, 40);
         ctx.fillStyle = '#6a4a2e'; ctx.fillRect(sx - 13, sy - 39, 26, 38);
         ctx.fillStyle = '#3e2a1a'; for (let k = 0; k < 3; k++) ctx.fillRect(sx - 13, sy - 27 + k * 12, 26, 2);
         const tr = R.trophies || [];
-        const cols = tr.length > 9 ? 4 : tr.length > 6 ? 3 : 2;   // 7つめからは、一段に三つ。10こめからは四つずつ四段（v0.4）
+        const cols = tr.length > 9 ? 4 : tr.length > 6 ? 3 : 2;   // 7つめからは、一段に三つ。10こめからは四つずつ四段(v0.4)
         const rowH = tr.length > 9 ? 9 : 12;
         tr.forEach((id, k) => {
           const tx = cols === 4 ? sx - 10 + (k % 4) * 7 : cols === 3 ? sx - 9 + (k % 3) * 9 : sx - 8 + (k % 2) * 14, ty = sy - (cols === 4 ? 32 : 30) + ((k / cols) | 0) * rowH;
@@ -817,7 +817,7 @@
         break;
       }
       case 'banner': {
-        // ランクの旗（星の数）
+        // ランクの旗(星の数)
         const star = R.rankStar || 1;
         ctx.fillStyle = '#6a4a2e'; ctx.fillRect(sx - 12, sy - 44, 24, 2);
         const wv = Math.sin(t * 2) * 1;
@@ -841,14 +841,14 @@
       }
     }
   }
-  // 遺跡の門の灯（装置を動かすとともる）
+  // 遺跡の門の灯(装置を動かすとともる)
   function drawLamps(ctx, st, o, cx, cy, t) {
     const n = o.lamps.length;
     for (let k = 0; k < n; k++) {
       const x = cx - (n - 1) * 5 + k * 10, y = cy;
       const lit = st.flags && st.flags[o.lamps[k]];
       ctx.fillStyle = '#3a3448'; ctx.fillRect(x - 3, y - 3, 7, 7);
-      // だれの手でともしたかで、灯の色が変わる（v0.4。m11 の9章）
+      // だれの手でともしたかで、灯の色が変わる(v0.4。m11 の9章)
       const by = lit && st.runeBy && st.runeBy[o.lamps[k]];
       const hc = by && S.HERO[by] ? S.HERO[by].color : null;
       ctx.fillStyle = lit ? (hc || (Math.sin(t * 4 + k) > -0.6 ? '#bff4ff' : '#8ae0ff')) : '#1e1a28';
@@ -873,7 +873,7 @@
       case 'teacup': ctx.fillStyle = '#e8e0d0'; ctx.fillRect(x - 3, y - 1, 6, 5); ctx.fillStyle = '#5a8a6a'; ctx.fillRect(x - 3, y - 1, 6, 1); ctx.fillStyle = '#c8b8a0'; ctx.fillRect(x - 2, y + 3, 4, 1); ctx.fillStyle = 'rgba(240,240,255,0.6)'; ctx.fillRect(x - 1, y - 4, 1, 2); break;
       case 'windmill': { ctx.fillStyle = '#6a5038'; ctx.fillRect(x - 1, y - 1, 3, 6); const a = (R.time || 0) * 2.4; ctx.fillStyle = '#f4ecd8'; for (let k = 0; k < 4; k++) { const b = a + k * 1.5708; ctx.fillRect((x + Math.cos(b) * 3) | 0, (y - 2 + Math.sin(b) * 3) | 0, 2, 2); } ctx.fillStyle = '#c84a3a'; ctx.fillRect(x, y - 2, 1, 1); break; }
       case 'vane_g': ctx.fillStyle = '#5a4a3a'; ctx.fillRect(x, y - 1, 1, 5); ctx.fillStyle = '#e8c860'; ctx.fillRect(x - 3, y - 3, 6, 2); ctx.fillRect(x + 1, y - 4, 2, 1); ctx.fillStyle = '#fff4c0'; ctx.fillRect(x - 2, y - 3, 1, 1); break;
-      // 第二章（v0.5）：灰色の狼の首巻き・大猪の牙・氷瀑の氷の花
+      // 第二章(v0.5):灰色の狼の首巻き·大猪の牙·氷瀑の氷の花
       case 'wolfscarf': ctx.fillStyle = '#7a7a86'; ctx.fillRect(x - 4, y - 2, 8, 3); ctx.fillStyle = '#9a9aa8'; ctx.fillRect(x - 3, y - 2, 2, 1); ctx.fillRect(x + 1, y - 2, 2, 1); ctx.fillStyle = '#5a5a66'; ctx.fillRect(x + 2, y + 1, 2, 3); break;
       case 'boartusk': ctx.fillStyle = '#f4efe0'; ctx.beginPath(); ctx.moveTo(x - 4, y + 3); ctx.quadraticCurveTo(x - 3, y - 4, x + 3, y - 4); ctx.lineTo(x + 3, y - 2); ctx.quadraticCurveTo(x - 1, y - 2, x - 2, y + 3); ctx.closePath(); ctx.fill(); ctx.fillStyle = '#c8c0a8'; ctx.fillRect(x - 4, y + 2, 2, 2); break;
       case 'iceflower': ctx.fillStyle = '#5a7a6a'; ctx.fillRect(x, y, 1, 4); ctx.fillStyle = '#bfefff'; for (let k = 0; k < 5; k++) { const b = k * 1.2566; ctx.fillRect((x + Math.cos(b) * 2.5) | 0, (y - 2 + Math.sin(b) * 2.5) | 0, 2, 2); } ctx.fillStyle = '#ffffff'; ctx.fillRect(x, y - 2, 1, 1); break;
@@ -885,7 +885,7 @@
   function circle(ctx, x, y, r) { ctx.beginPath(); ctx.arc(x, y, r, 0, 6.3); ctx.fill(); }
   function ellipse(ctx, x, y, rx, ry) { ctx.beginPath(); ctx.ellipse(x, y, rx, ry, 0, 0, 6.3); ctx.fill(); }
 
-  // 跳ね橋の板（升ごと）
+  // 跳ね橋の板(升ごと)
   function drawBridgeCell(ctx, st, o, x, y, prog) {
     if (R.bridgeProg && R.bridgeProg[o.id] !== undefined) prog = R.bridgeProg[o.id];
     const [sx, sy] = proj(st, x, y, o.z + (1 - prog) * 4);
@@ -898,7 +898,7 @@
     }
   }
 
-  // 上がっている跳ね橋（ちょうつがいの升に、板が立っている）
+  // 上がっている跳ね橋(ちょうつがいの升に、板が立っている)
   function drawRaisedBridge(ctx, st, o, x, y) {
     const [sx, sy] = proj(st, x, y, o.z);
     const h = o.cells.length * 8 + 4;
@@ -907,7 +907,7 @@
     ctx.fillStyle = '#6a4a2c';
     for (let k = -6; k <= 6; k += 4) ctx.fillRect(sx + k, sy - h, 1, h - 1);
     ctx.fillStyle = '#b8b0a0'; ctx.fillRect(sx - 10, sy - h - 3, 1, h + 4); ctx.fillRect(sx + 9, sy - h - 3, 1, h + 4);
-    // 指せるように（「跳ね橋」と名前を出す）
+    // 指せるように(「跳ね橋」と名前を出す)
     if (R.objRects) R.objRects.push({ id: o.id, x: sx - 11, y: sy - h - 4, w: 22, h: h + 6 });
   }
 
@@ -938,7 +938,7 @@
     for (let k = 0; k < 6; k++) { const a = t * 5 + k * 1.3; ctx.fillRect(mx + Math.cos(a) * (w + 2) | 0, bot - 2 + Math.sin(a * 1.7) * 2 | 0, 2, 1); }
   }
 
-  // ---------- 主人公・敵 ----------
+  // ---------- 主人公·敵 ----------
   function drawUnit(ctx, st, u, d, t) {
     // d: {x,y,z, pose, flash, sd}
     const [sx, sy] = proj(st, d.x, d.y, d.z);
@@ -946,7 +946,7 @@
     const sd = d.sd !== undefined ? d.sd : sdir(u.face);
     let pose = d.pose || 'idle';
     if (u.ko && u.team === 'h') pose = 'idle';
-    // 雪喰い大猪：風鳴り石で霜がはがれたあとは、茶色の毛皮（v0.5）
+    // 雪喰い大猪:風鳴り石で霜がはがれたあとは、茶色の毛皮(v0.5)
     const kind = u.k === 'boar' && u.furOff ? 'boarbare' : u.k;
     const fr = SP.frame(kind, sd, pose, false);
     if (!fr) return;
@@ -974,7 +974,7 @@
     }
     if (d.alpha !== undefined) ctx.globalAlpha = d.alpha;
     if (u.flipped > 0 && u.k === 'boar') {
-      // 目を回している（v0.5）：ふらつく姿と、頭のまわりを回る星。毛皮がゆるんで、霜が落ちる
+      // 目を回している(v0.5):ふらつく姿と、頭のまわりを回る星。毛皮がゆるんで、霜が落ちる
       const sway = Math.round(Math.sin(t * 7) * 1.5);
       ctx.drawImage(fr.c, x0 + sway, y0 + 1, fw, fh);
       ctx.fillStyle = 'rgba(255,240,180,0.25)'; ctx.fillRect(x0 + sway, y0 + 3, fw, fh - 8);
@@ -999,7 +999,7 @@
       return;
     }
     ctx.drawImage(fr.c, x0, y0, fw, fh);
-    const big = sc > 1;   // 大きな敵（大亀・大猪）は、指せる範囲を体の中ほどにしぼる（となりの升を指しやすく。v0.5）
+    const big = sc > 1;   // 大きな敵(大亀·大猪)は、指せる範囲を体の中ほどにしぼる(となりの升を指しやすく。v0.5)
     if (d.flash) { const w = SP.frame(u.k, sd, pose, true); ctx.globalAlpha = d.flash; ctx.drawImage(w.c, x0, y0, fw, fh); ctx.globalAlpha = 1; }
     if (d.alpha !== undefined) ctx.globalAlpha = 1;
     if (u.frozen > 0) {
@@ -1013,7 +1013,7 @@
   }
   R.unitRects = [];
 
-  // 透かし（壁の向こうにいるとき）
+  // 透かし(壁の向こうにいるとき)
   function drawGhost(ctx, st, u, d, color) {
     const SP = root.SPR21;
     const [sx, sy] = proj(st, d.x, d.y, d.z);
@@ -1055,7 +1055,7 @@
       const s = Math.ceil(u - 1e-6) + Math.ceil(v - 1e-6);
       addB(s, { kind: 'o', o, d, z: d.z, w: Math.ceil(u - 1e-6) });
     }
-    // 置いた発破（v0.4）：物と同じように升に描く（指す対象にはしない）
+    // 置いた発破(v0.4):物と同じように升に描く(指す対象にはしない)
     if (st.setBomb) { const b = st.setBomb; const [u, v] = rotXY(st, b.x, b.y); const s = Math.ceil(u - 1e-6) + Math.ceil(v - 1e-6); const sb = { k: 'setbomb', id: '_setbomb', x: b.x, y: b.y, z: b.z }; addB(s, { kind: 'o', o: sb, d: sb, z: b.z - 0.1, w: Math.ceil(u - 1e-6) }); }
     for (const un of st.units) {
       if ((un.gone || (un.ko && un.team === 'e')) && !(view.disp && view.disp[un.id])) continue;
@@ -1067,7 +1067,7 @@
     // 手前でふさぐ柱をうすくする目印
     const foc = view.focus ? proj(st, view.focus[0], view.focus[1], view.focus[2]) : null;
     const focS = view.focus ? (() => { const [u, v] = rotXY(st, view.focus[0], view.focus[1]); return Math.round(u) + Math.round(v); })() : 0;
-    // 大岩（仕掛け）の手前で高い升がふさいでいたら、その升もうすくする（v0.2。依頼5の飛び石の大岩が、右の丘のかげに隠れていた）
+    // 大岩(仕掛け)の手前で高い升がふさいでいたら、その升もうすくする(v0.2。依頼5の飛び石の大岩が、右の丘のかげに隠れていた)
     const xray = [];
     if (!R.hubPick) for (const o of st.objs) {
       if (o.gone || o.k !== 'boulder') continue;
@@ -1075,7 +1075,7 @@
       const [px, py] = proj(st, o.x, o.y, o.z || 0);
       xray.push({ s: Math.round(u) + Math.round(v), x: px, y: py, z: o.z || 0 });
     }
-    // 仲間をふさぐ物だけを写しとる（あとで、隠れた部分だけを透かす）
+    // 仲間をふさぐ物だけを写しとる(あとで、隠れた部分だけを透かす)
     const masks = [];
     const faded = new Set();
     R.faded = faded;
@@ -1110,7 +1110,7 @@
           if (masks.length && !fade) occ(sx - 16, sy - 8, 32, col.cv.height, (c) => c.drawImage(col.cv, sx - 16, sy - 8));
           // 水面
           if (st.t[i] === 'w' || st.t[i] === 'r') drawWater(ctx, st, x, y, t, st.t[i] === 'r');
-          // 色の印（届く範囲など）
+          // 色の印(届く範囲など)
           const tc = view.tint && view.tint[i];
           if (tc) { ctx.globalAlpha = (fade ? 0.35 : 1) * (tc.a || 0.35); diamond(ctx, sx, sy + (st.t[i] === 'w' ? 2 : 0), 16, tc.c || tc); ctx.globalAlpha = fade ? 0.35 : 1; }
           if (fade) ctx.globalAlpha = 1;
@@ -1121,7 +1121,7 @@
         if (bo) { drawBridgeCell(ctx, st, bo, x, y, 1); if (masks.length) { const [bx, by] = proj(st, x, y, bo.z); occ(bx - 16, by - 12, 32, 24, (c) => drawBridgeCell(c, st, bo, x, y, 1)); } }
         if (view.cellHook) view.cellHook(ctx, x, y, i);
       }
-      // 滝（その列のあと）
+      // 滝(その列のあと)
       for (const o of st.objs) if (o.k === 'fall' && !o.gone) {
         const [u1, v1] = rotXY(st, o.bx, o.by);
         if (u1 + v1 === s) drawFall(ctx, st, o, t);
@@ -1182,7 +1182,7 @@
     diamond(ctx, sx, sy, 16, fast ? '#2a6aa0' : '#2c5f8e');
     ctx.globalAlpha = 1;
     if (fast) {
-      // 速い流れ：白い筋が流れていく
+      // 速い流れ:白い筋が流れていく
       ctx.fillStyle = 'rgba(220,240,255,0.7)';
       for (let k = 0; k < 4; k++) {
         const ph = ((t * 1.6 + k * 0.25 + (x + y) * 0.13) % 1);
@@ -1202,7 +1202,7 @@
 
   // ---------- 画面の座標 → 升 ----------
   R.pick = function (st, mx, my) {
-    // 立てない壁（物のないもの）は、奥に升があればそちらを選ぶ
+    // 立てない壁(物のないもの)は、奥に升があればそちらを選ぶ
     let wallHit = null;
     const [Wr, Hr] = dims(st);
     const maxS = Wr + Hr - 2;
@@ -1217,8 +1217,8 @@
         if (tt === null && !sf.bridge) continue;
         if (R.faded && R.faded.has(i)) continue;
         top = sf.void ? tt : ((st.t[i] === 'w' || st.t[i] === 'r') ? st.h[i] : Math.max(sf.z, tt === null ? -99 : tt));
-        // 氷の柱・風の石は、後ろの升を隠さない（働きかける物ではないので、絵の上を指したら奥の升を選ぶ。v0.5）
-        // v0.6（U-7 の 7.6）：もう働きかけられない装置（引いたレバー・鳴った風鳴り石・ともった霜の水晶）も、後ろの升を隠さない（UI-006）
+        // 氷の柱·風の石は、後ろの升を隠さない(働きかける物ではないので、絵の上を指したら奥の升を選ぶ。v0.5)
+        // v0.6(U-7 の 7.6):もう働きかけられない装置(引いたレバー·鳴った風鳴り石·ともった霜の水晶)も、後ろの升を隠さない(UI-006)
         const used = sf.block && ((sf.block.k === 'lever' && sf.block.done) || (sf.block.k === 'chime' && sf.block.rung) || (sf.block.k === 'crystal' && sf.block.lit));
         const thin = sf.block && (sf.block.k === 'icepillar' || (sf.block.k === 'statue' && sf.block.sub === 'windstone') || used);
         if (sf.block && !thin) top = Math.max(top, sf.blockTop);

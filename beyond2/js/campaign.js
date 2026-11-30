@@ -1,4 +1,4 @@
-// GUILDWARD — ギルドでの進み具合（ランク・報酬・仲間・鍛冶屋・腕だめしの印・お守り・保存の移行）。描画に依存しない
+// GUILDWARD — ギルドでの進み具合(ランク·報酬·仲間·鍛冶屋·腕だめしの印·お守り·保存の移行)。描画に依存しない
 (function (root) {
   'use strict';
   const D = root.D21;
@@ -13,16 +13,16 @@
       moments: [], lastParty: ['gard', 'sena'], talked: {}, partyLog: {},
     });
   }
-  // v0.2 で足した記録（印・お守り・持たせ方・持ち帰った宝箱・初回の二人・腕だめし帳の受けとり・称号）
+  // v0.2 で足した記録(印·お守り·持たせ方·持ち帰った宝箱·初回の二人·腕だめし帳の受けとり·称号)
   function fillProfile(p) {
-    const def = { stamps: {}, charms: [], equip: {}, chests: {}, firstParty: {}, ledger: {}, titles: [], partyLog: {}, talked: {}, moments: [], seenReq: {}, tips: {} };   // tips：はじめての案内を出したか（v0.6）
+    const def = { stamps: {}, charms: [], equip: {}, chests: {}, firstParty: {}, ledger: {}, titles: [], partyLog: {}, talked: {}, moments: [], seenReq: {}, tips: {} };   // tips:はじめての案内を出したか(v0.6)
     for (const k in def) if (p[k] === undefined || p[k] === null) p[k] = def[k];
     p.v = SAVE_V;
     p.rank = rankInfo(p).star;
     return p;
   }
 
-  // 地図の宝箱の番号（sim.js の create と同じふり方）。依頼の目的の品（角笛・石板）は報酬ではないので数えない
+  // 地図の宝箱の番号(sim.js の create と同じふり方)。依頼の目的の品(角笛·石板)は報酬ではないので数えない
   function chestIdsOf(def) {
     let seq = 1; const out = [];
     for (const o of def.objs || []) {
@@ -32,8 +32,8 @@
     return out;
   }
 
-  // ---------- 保存の移行（v0.1 → v0.2。09 5章） ----------
-  // 依頼の途中の保存（play）は、地図の状態の形が変わるので捨てる（ギルドからの再開になる）
+  // ---------- 保存の移行(v0.1 → v0.2。09 5章) ----------
+  // 依頼の途中の保存(play)は、地図の状態の形が変わるので捨てる(ギルドからの再開になる)
   function migrate(sv) {
     if (!sv || !sv.prof) return null;
     if (sv.v === SAVE_V) { fillProfile(sv.prof); return revCheck(sv); }
@@ -48,8 +48,8 @@
     }
     return { v: SAVE_V, prof: p, play: null, firstFight: sv.firstFight, migratedPlay: !!sv.play, migratedFrom: 1 };
   }
-  // 地図の版（v0.6・U-13）：依頼の途中の保存の版（なければ 1）が、いまの地図の版と違えば、依頼の途中の状態だけを捨てて、ギルドから再開にする。
-  // ギルドの記録（銀貨・功績・道具・仲間・お守り・印・攻略の記録など）は、そのまま。「あきらめてギルドへ」と同じ
+  // 地図の版(v0.6·U-13):依頼の途中の保存の版(なければ 1)が、いまの地図の版と違えば、依頼の途中の状態だけを捨てて、ギルドから再開にする。
+  // ギルドの記録(銀貨·功績·道具·仲間·お守り·印·攻略の記録など)は、そのまま。「あきらめてギルドへ」と同じ
   function mapRev(reqId) { const r = D.req(reqId); const def = r && D.map(r.map); return (def && def.rev) || 1; }
   function revCheck(sv) {
     if (!sv.play || !sv.play.req) return sv;
@@ -77,9 +77,9 @@
 
   // ---------- 編成 ----------
   const pairKey = (party) => party.slice().sort().join('+');
-  // 同行が決まっているのは、初回だけ（03 6.1）
+  // 同行が決まっているのは、初回だけ(03 6.1)
   function fixedParty(p, r) { return !!r.fixed && !p.done[r.id]; }
-  // この依頼で選べる仲間（m3 の受けなおしではトビを選べない）
+  // この依頼で選べる仲間(m3 の受けなおしではトビを選べない)
   function pickable(p, r) { return p.roster.filter(id => !(r.noPick || []).includes(id)); }
   // いまの仲間で組める二人の組み合わせ全部
   function pairs(p, r) {
@@ -92,9 +92,9 @@
   function carry(p, party, reqId) {
     const charms = {};
     const r = reqId ? D.req(reqId) : null;
-    const guest = r && r.guest && !party.includes(r.guest) ? [r.guest] : [];   // 同行のゲスト（m8 のナギ）にも、持たせたお守り
+    const guest = r && r.guest && !party.includes(r.guest) ? [r.guest] : [];   // 同行のゲスト(m8 のナギ)にも、持たせたお守り
     for (const id of ['riko'].concat(party, guest)) { const c = p.equip && p.equip[id]; if (c && (p.charms || []).includes(c)) charms[id] = c; }
-    // met：同行のゲストに、もう出会っている（仲間になっている）。初めては、地図の上で出会ってから加わる（v0.3.2）
+    // met:同行のゲストに、もう出会っている(仲間になっている)。初めては、地図の上で出会ってから加わる(v0.3.2)
     const met = !!(r && r.guest && (p.roster || []).includes(r.guest));
     return { party: ['riko'].concat(party), up: Object.assign({}, p.up), hpb: rankIndex(p.merit), charms, taken: reqId && p.chests ? (p.chests[reqId] || []).slice() : [], met };
   }
@@ -105,7 +105,7 @@
     const first = !p.done[reqId];
     return { first, pair: pairKey(st.party.slice(1)), firstPair: (p.firstParty || {})[reqId] || null };
   }
-  // 地図の上で、いま満たしている（まだ持っていない）印。'end' のものは、依頼を達成してから
+  // 地図の上で、いま満たしている(まだ持っていない)印。'end' のものは、依頼を達成してから
   function stampLive(p, reqId, st) {
     const list = D.STAMPS[reqId] || [];
     const info = stampInfo(p, reqId, st);
@@ -117,11 +117,11 @@
     }
     return out;
   }
-  // 「別の二人」が、いまの仲間では組めないか（m3 は v0.2 の仲間では、初回と同じ二人しか組めない）
+  // 「別の二人」が、いまの仲間では組めないか(m3 は v0.2 の仲間では、初回と同じ二人しか組めない)
   function pairImpossible(p, r) {
     const fp = (p.firstParty || {})[r.id];
     if (!p.done[r.id] || !fp) return false;
-    // 出発できる組だけを数える（同行の条件に合わない組は、組めない。v0.3.3）
+    // 出発できる組だけを数える(同行の条件に合わない組は、組めない。v0.3.3)
     return !pairs(p, r).some(c => pairKey(c) !== fp && partyCheck(p, r, c).ok);
   }
 
@@ -146,7 +146,7 @@
   function nextLedger(p) { return ledger(p).find(x => !x.got && !x.ready) || null; }
 
   // ---------- お守り ----------
-  // hero に cid を持たせる（同じ物は二つとないので、ほかの人が持っていれば移す）。cid が null なら外す
+  // hero に cid を持たせる(同じ物は二つとないので、ほかの人が持っていれば移す)。cid が null なら外す
   function equipCharm(p, hero, cid) {
     if (!cid) { delete p.equip[hero]; return; }
     if (!p.charms.includes(cid)) return;
@@ -161,10 +161,10 @@
     const first = !p.done[reqId];
     const out = { req: r, first, coins: 0, merit: 0, found: st.coins || 0, items: [], charms: [], trophy: null, rankUp: null, joined: [], newReqs: [], shopNew: [], sackBonus: 0, chapter: false, stamps: [], ledgerNew: [], stampTotal: 0, party: st.party.slice(1) };
     const before = board(p).filter(x => x.state === 'open').map(x => x.r.id);
-    const trio0 = D.trioDone ? D.trioDone(p) : 0;   // 峠の三つの依頼の済んだ数（v0.4。二つめで次の依頼の予告）
+    const trio0 = D.trioDone ? D.trioDone(p) : 0;   // 峠の三つの依頼の済んだ数(v0.4。二つめで次の依頼の予告)
     const shopBefore = D.SHOP.filter(s => s.when(p)).map(s => s.id);
     const rank0 = rankIndex(p.merit);
-    // 腕だめしの印（帰ったときに判定する。初回の二人は、ここで決まる前の値で比べる）
+    // 腕だめしの印(帰ったときに判定する。初回の二人は、ここで決まる前の値で比べる)
     const info = stampInfo(p, reqId, st);
     const n0 = stampCount(p);
     for (const s of D.STAMPS[reqId] || []) {
@@ -180,18 +180,18 @@
     p.coins += out.coins + out.found + out.sackBonus;
     p.merit += out.merit;
     if (first && r.reward.item) { p.items.push(r.reward.item); p.up[r.reward.item] = true; out.items.push(r.reward.item); }
-    // 報酬のお守り（v0.5。m12 のロウの「狼の牙の首かざり」）：初回だけ
+    // 報酬のお守り(v0.5。m12 のロウの「狼の牙の首かざり」):初回だけ
     if (first && r.reward.charm && !p.charms.includes(r.reward.charm)) { p.charms.push(r.reward.charm); out.charms.push(r.reward.charm); }
     for (const it of st.items || []) {
-      // 地図の宝箱のお守り（毛皮の襟巻。v0.4）は、お守りとして持ち帰る
+      // 地図の宝箱のお守り(毛皮の襟巻。v0.4)は、お守りとして持ち帰る
       const cm = D.ITEM_CHARM && D.ITEM_CHARM[it];
       if (cm) { if (!p.charms.includes(cm)) { p.charms.push(cm); out.charms = (out.charms || []).concat([cm]); } continue; }
       if (!p.items.includes(it)) { p.items.push(it); out.items.push(it); }
     }
-    // 地図の宝箱で手に入れた道具（引き鉤など。v0.3）は、ギルドへ持ち帰る
+    // 地図の宝箱で手に入れた道具(引き鉤など。v0.3)は、ギルドへ持ち帰る
     for (const k in st.up || {}) if (st.up[k] && !p.up[k]) p.up[k] = true;
     if (first && r.trophy && !p.trophies.includes(r.trophy)) { p.trophies.push(r.trophy); out.trophy = r.trophy; }
-    // 持ち帰った宝箱は、受けなおしでは空（一つにつき一度きり）
+    // 持ち帰った宝箱は、受けなおしでは空(一つにつき一度きり)
     const goalChests = chestIdsOf(D.map(r.map));
     p.chests[reqId] = p.chests[reqId] || [];
     for (const cid of st.found || []) if (goalChests.includes(cid) && !p.chests[reqId].includes(cid)) p.chests[reqId].push(cid);
@@ -200,7 +200,7 @@
     rec.party = st.party.slice(1);
     rec.turns = st.stats.turns + st.stats.fights;
     p.done[reqId] = rec;
-    // 編成ごとの達成記録（別の仲間でも攻略してみたい、の手がかり）
+    // 編成ごとの達成記録(別の仲間でも攻略してみたい、の手がかり)
     const key = pairKey(st.party.slice(1));
     if (first) p.firstParty[reqId] = key;
     p.partyLog[reqId] = p.partyLog[reqId] || [];
@@ -216,20 +216,20 @@
     if (p.moments.length > 16) p.moments.length = 16;
     // 仲間の加入
     if (reqId === 'm3' && !p.roster.includes('tobi')) { p.roster.push('tobi'); out.joined.push('tobi'); }
-    if (reqId === 'm8' && !p.roster.includes('nagi')) { p.roster.push('nagi'); out.joined.push('nagi'); }   // 風守りナギ（v0.3）
+    if (reqId === 'm8' && !p.roster.includes('nagi')) { p.roster.push('nagi'); out.joined.push('nagi'); }   // 風守りナギ(v0.3)
     const rank1 = rankIndex(p.merit);
     p.rank = D.RANKS[rank1].star;
     if (rank1 > rank0) out.rankUp = { from: D.RANKS[rank0], to: D.RANKS[rank1] };
     out.newReqs = board(p).filter(x => x.state === 'open' && !before.includes(x.r.id)).map(x => x.r.id);
     out.shopNew = D.SHOP.filter(s => s.when(p) && !shopBefore.includes(s.id)).map(s => s.id);
     out.teaser = !!D.trioDone && trio0 < 2 && D.trioDone(p) >= 2;
-    // 章のしめくくり（final: true は第一章の m6、final: 2 は第二章の m14。v0.5）
+    // 章のしめくくり(final: true は第一章の m6、final: 2 は第二章の m14。v0.5)
     if (first && r.final === 2) { p.chapter2Done = true; out.chapter = 2; }
     else if (first && r.final) { p.chapterDone = true; out.chapter = 1; }
     return out;
   }
 
-  // ---------- 鍛冶屋（道具とお守り） ----------
+  // ---------- 鍛冶屋(道具とお守り) ----------
   function owns(p, s) { return s.kind === 'charm' ? (p.charms || []).includes(s.id) : !!p.up[s.id]; }
   function shop(p) {
     return D.SHOP.filter(s => s.when(p)).map(s => ({
@@ -240,62 +240,62 @@
   }
   function buy(p, id) {
     const s = D.SHOP.find(q => q.id === id);
-    if (!s || !s.when(p)) return { ok: false, why: 'まだ店にない' };
-    if (owns(p, s)) return { ok: false, why: 'もう持っている' };
-    if (s.needs && !p.up[s.needs]) { const pre = D.SHOP.find(q => q.id === s.needs); return { ok: false, why: '先に' + (pre ? pre.name : s.needs) + 'を' }; }
-    if (p.coins < s.cost) return { ok: false, why: '銀貨が足りない（あと ' + (s.cost - p.coins) + '）' };
+    if (!s || !s.when(p)) return { ok: false, why: '아직 가게에 없다' };
+    if (owns(p, s)) return { ok: false, why: '이미 가지고 있다' };
+    if (s.needs && !p.up[s.needs]) { const pre = D.SHOP.find(q => q.id === s.needs); return { ok: false, why: '먼저' + (pre ? pre.name : s.needs) + '을(를) ' }; }
+    if (p.coins < s.cost) return { ok: false, why: '은화가 부족하다(앞으로 ' + (s.cost - p.coins) + ')' };
     p.coins -= s.cost;
     if (s.kind === 'charm') p.charms.push(id); else p.up[id] = true;
     return { ok: true, item: s };
   }
 
-  // 同行のゲストに、まだ出会っていない（初めての m8）。出会う前は、その人の札も力の話も出さない（v0.3.2）
+  // 同行のゲストに、まだ出会っていない(初めての m8)。出会う前は、その人の札も力の話も出さない(v0.3.2)
   function guestUnmet(p, r) { return !!(r && r.guest && !(p.roster || []).includes(r.guest)); }
   function needText(p, r) { return guestUnmet(p, r) && r.needFirst ? r.needFirst : r.need; }
 
-  // 依頼板の「おすすめ」：同行できる仲間の力で、どの装置・手だてが使えるか
+  // 依頼板の「おすすめ」:同行できる仲間の力で、どの装置·手だてが使えるか
   function verbsOf(party, up) {
     const v = new Set(['shoot', 'rope']);
-    if (up && up.hook) v.add('pull');                      // 引き鉤（v0.3）
+    if (up && up.hook) v.add('pull');                      // 引き鉤(v0.3)
     for (const id of party) for (const x of root.S21.verbsOf({ up: up || {} }, id)) v.add(x);
     return v;
   }
 
-  // ---------- 同行の条件（v0.3.3。04 6.2・6.4） ----------
-  // 依頼の型：A 自由編成／B 力の条件／C 物語・同行。条件（r.cond）：
+  // ---------- 同行の条件(v0.3.3。04 6.2·6.4) ----------
+  // 依頼の型:A 自由編成／B 力の条件／C 物語·同行。条件(r.cond):
   //   { k: 'ability', any: ['push', 'blast', 'waft'], text }   … その力を持つ仲間が一人いればよい
-  //   { k: 'devices', need: N, list: [{ name, by: [力…] }], text } … その組が動かせる、異なる装置が N 以上（持ち数を足しあわせない）
-  // 力は、リコの手（射る・鉤縄・引く＝引き鉤を持っていれば）と、同行する仲間（出会ったあとのゲストもふくむ）の手。
-  // 店の品・お守りは数えない（条件にしない）
-  const VERB_NAME = { push: '押す', freeze: '凍らせる', blast: '発破', shoot: '射る', rope: '鉤縄', pull: '引く', waft: 'あおぐ' };
+  //   { k: 'devices', need: N, list: [{ name, by: [力…] }], text } … その組が動かせる、異なる装置が N 以上(持ち数を足しあわせない)
+  // 力は、リコの手(射る·鉤縄·引く＝引き鉤を持っていれば)と、同行する仲間(出会ったあとのゲストもふくむ)の手。
+  // 店の品·お守りは数えない(条件にしない)
+  const VERB_NAME = { push: '밀기', freeze: '얼리기', blast: '발파', shoot: '쏘기', rope: '갈고리 밧줄', pull: '당기기', waft: '부채질' };
   function partyCheck(p, r, pair) {
     const out = { ok: true, why: '', have: null, need: null };
     if (!r) return out;
-    if (!pair || pair.length !== 2) return Object.assign(out, { ok: false, why: '同行する二人を選ぶ' });
+    if (!pair || pair.length !== 2) return Object.assign(out, { ok: false, why: '동행할 두 사람을 고른다' });
     const bad = pair.find(id => (r.noPick || []).includes(id) || !(p.roster || []).includes(id));
-    if (bad) return Object.assign(out, { ok: false, why: 'この依頼では選べない仲間がいる' });
+    if (bad) return Object.assign(out, { ok: false, why: '이 의뢰에서는 고를 수 없는 동료가 있다' });
     const c = r.cond;
     if (!c) return out;
     const goers = pair.concat(r.guest && !pair.includes(r.guest) && !guestUnmet(p, r) ? [r.guest] : []);
     const v = verbsOf(goers, { hook: !!(p.up && p.up.hook) });   // 引き鉤は物語で必ず手に入る。ほかの道具は見ない
     if (c.k === 'ability') {
       const ok = c.any.some(x => v.has(x));
-      if (!ok) Object.assign(out, { ok: false, why: 'この依頼には、' + (c.who || c.any.map(x => VERB_NAME[x]).join('・') + 'の力を持つ仲間') + 'が一人要る' });
+      if (!ok) Object.assign(out, { ok: false, why: '이 의뢰에는 ' + (c.who || c.any.map(x => VERB_NAME[x]).join('·') + '의 힘을 가진 동료') + '(이)가 한 명 필요하다' });
       return out;
     }
     if (c.k === 'devices') {
       const can = c.list.filter(d => d.by.some(x => v.has(x)));
       out.have = can.length; out.need = c.need;
       if (can.length < c.need) {
-        // リコの手だけで動かす装置（的・レバー）は、かっこの中が空になるので「リコの弓・引き鉤」と書く（v0.4）
-        const miss = c.list.filter(d => !can.includes(d)).map(d => { const v = d.by.filter(x => x !== 'shoot' && x !== 'rope' && x !== 'pull').map(x => VERB_NAME[x]).join('・'); return d.name + '（' + (v || (d.by.includes('pull') ? 'リコの引き鉤' : 'リコの弓')) + '）'; });
-        Object.assign(out, { ok: false, why: 'この二人で動かせる装置は ' + can.length + ' つ（' + c.need + ' つ要る）。動かせない装置：' + miss.join('・') });
+        // リコの手だけで動かす装置(的·レバー)は、かっこの中が空になるので「リコの弓·引き鉤」と書く(v0.4)
+        const miss = c.list.filter(d => !can.includes(d)).map(d => { const v = d.by.filter(x => x !== 'shoot' && x !== 'rope' && x !== 'pull').map(x => VERB_NAME[x]).join('·'); return d.name + '(' + (v || (d.by.includes('pull') ? '리코의 당김 갈고리' : '리코의 활')) + ')'; });
+        Object.assign(out, { ok: false, why: '이 두 사람이 움직일 수 있는 장치는 ' + can.length + ' 개(' + c.need + ' 개 필요). 움직일 수 없는 장치:' + miss.join('·') });
       }
       return out;
     }
     return out;
   }
-  // その仲間が、自分の力で条件にかかわれるか（「だれと行く？」の札の印）
+  // その仲間が、自分の力で条件にかかわれるか(「だれと行く？」の札の印)
   function condHelps(r, id) {
     const c = r && r.cond; if (!c) return false;
     const mine = root.S21.verbsOf({ up: {} }, id);
@@ -303,7 +303,7 @@
     if (c.k === 'devices') return c.list.some(d => d.by.some(x => mine.includes(x)));
     return false;
   }
-  // いまの仲間で組める組のうち、条件に合わず出発できないもの（依頼板の条件の一行は、これがあるときだけ出す）
+  // いまの仲間で組める組のうち、条件に合わず出発できないもの(依頼板の条件の一行は、これがあるときだけ出す)
   function blockedPairs(p, r) { return pairs(p, r).filter(c => !partyCheck(p, r, c).ok); }
 
   root.C21 = {
