@@ -567,7 +567,7 @@
           c.fillStyle = '#2f4b7a'; c.fillRect(nx, y1 - wallH + 40, nw, 110);
           c.fillStyle = 'rgba(255,255,255,0.85)'; for (let i = 1; i < 4; i++) c.fillRect(nx + nw * i / 4 - 2, y1 - wallH + 70, 4, 80);
           c.fillStyle = '#6f4a2c'; c.fillRect(x0 + w * 0.2, y1 - wallH - 70, w * 0.6, 70);
-          if (z * 60 > 6) H.txt.call(null, c, (v === 6 ? 'だるま屋' : v === 5 ? '酒・みそ' : 'よろず屋'), x0 + w / 2, y1 - wallH - 35, 50, '#f6e7c2');
+          if (z * 60 > 6) H.txt.call(null, c, (v === 6 ? '달마집' : v === 5 ? '술·된장' : '잡화점'), x0 + w / 2, y1 - wallH - 35, 50, '#f6e7c2');
         } else {
           c.fillStyle = '#d9c9a4'; c.fillRect(x0 + w * 0.15, y1 - wallH + 60, w * 0.25, 120); c.fillRect(x0 + w * 0.6, y1 - wallH + 60, w * 0.25, 120);
           c.strokeStyle = 'rgba(110,80,50,0.6)'; c.lineWidth = lw(2);
@@ -1095,7 +1095,7 @@
         const pop = u < 0.12 ? TJ.easeOutBack(u / 0.12) : 1;
         const size = tx.size * this.k * pop;
         c.globalAlpha = u > 0.7 ? (1 - u) / 0.3 : 1;
-        c.font = '900 ' + Math.round(size) + 'px "Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif';
+        c.font = '900 ' + Math.round(size) + 'px "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Hiragino Maru Gothic ProN",sans-serif';
         c.textAlign = 'center'; c.textBaseline = 'middle';
         c.lineWidth = Math.max(3, size * 0.22); c.strokeStyle = tx.stroke || 'rgba(40,30,25,0.85)'; c.lineJoin = 'round';
         c.strokeText(tx.text, sx, sy); c.fillStyle = tx.col; c.fillText(tx.text, sx, sy);

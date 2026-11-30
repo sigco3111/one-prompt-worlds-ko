@@ -39,6 +39,6 @@
   TJ.fmtTime = function (sec) {
     sec = Math.max(0, Math.floor(sec));
     const m = Math.floor(sec / 60), s = sec % 60;
-    return m + '分' + (s < 10 ? '0' : '') + s + '秒';
+    return m + '분' + (s < 10 ? '0' : '') + s + '초';
   };
 })(typeof window !== 'undefined' ? window : globalThis);

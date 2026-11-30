@@ -39,7 +39,7 @@
   function shine(c, x, y, rx, ry, a) { ell(c, x, y, rx, ry, a || 0, 'rgba(255,255,255,0.55)', false); }
   function txt(c, s, x, y, size, col, font) {
     c.save(); c.translate(x, y); c.scale(0.01, 0.01);
-    c.font = (font || '700 ') + Math.round(size * 100) + 'px "Yu Mincho","Hiragino Mincho ProN","MS Mincho",serif';
+    c.font = (font || '700 ') + Math.round(size * 100) + 'px "Noto Serif KR","Batang","Yu Mincho","Hiragino Mincho ProN","MS Mincho",serif';
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = col || OUT;
     c.fillText(s, 0, 0); c.restore();
   }
@@ -213,7 +213,7 @@
     rr(c, -0.3, -0.48, 0.6, 0.96, 0.02, '#fbf6ea');
     txt(c, ['春', '夢', '凧'][v], 0, -0.08, 0.5, '#1f1a18');
     rr(c, 0.08, 0.28, 0.12, 0.12, 0.01, '#d63a3a', false);
-    txt(c, 'こはる', -0.14, 0.33, 0.08, '#1f1a18', '400 ');
+    txt(c, '코하루', -0.14, 0.33, 0.08, '#1f1a18', '400 ');
   };
   D.hagoita = (c, v) => {
     c.beginPath(); c.moveTo(-0.22, 0.12); c.lineTo(-0.24, -0.38); c.quadraticCurveTo(0, -0.52, 0.24, -0.38); c.lineTo(0.22, 0.12); c.closePath(); fs(c, '#e9c890');
@@ -462,7 +462,7 @@
   D.kanban = (c, v) => {
     poly(c, [-0.3, 0.45, -0.2, -0.45, 0.2, -0.45, 0.3, 0.45], false, '#6f4a2c', 0.05);
     rr(c, -0.24, -0.42, 0.48, 0.66, 0.02, v ? '#fbf6ea' : '#2f4b3a');
-    vtxt(c, v ? 'だんご' : 'おしるこ', 0, -0.3, 0.13, v ? '#2a2422' : '#fbf6ea');
+    vtxt(c, v ? '경단' : '단팥죽', 0, -0.3, 0.13, v ? '#2a2422' : '#fbf6ea');
   };
   D.sakadaru = (c) => {
     rr(c, -0.36, -0.36, 0.72, 0.8, 0.12, '#e8dcc0');
@@ -476,7 +476,7 @@
     rr(c, -0.42, -0.2, 0.74, 0.62, 0.02, '#c99a62');
     poly(c, [0.32, -0.2, 0.44, -0.34, 0.44, 0.28, 0.32, 0.42], '#a0703f');
     for (let i = 1; i < 3; i++) ln(c, -0.42, -0.2 + i * 0.2, 0.32, -0.2 + i * 0.2, 'rgba(80,50,20,0.5)', 0.025);
-    txt(c, 'りんご', -0.05, 0.1, 0.12, '#d63a3a', '700 ');
+    txt(c, '사과', -0.05, 0.1, 0.12, '#d63a3a', '700 ');
   };
   D.ringo = (c) => {
     c.beginPath(); c.moveTo(0, -0.28); c.bezierCurveTo(0.5, -0.5, 0.55, 0.3, 0, 0.42); c.bezierCurveTo(-0.55, 0.3, -0.5, -0.5, 0, -0.28); fs(c, '#d8333a');
@@ -539,7 +539,7 @@
     rr(c, -0.48, -0.36, 0.96, 0.14, 0.03, '#5d8f9e');
     rr(c, -0.48, -0.04, 0.96, 0.14, 0.03, '#5d8f9e');
     for (const x of [-0.4, 0.4]) { ln(c, x, -0.36, x, 0.42, '#555', 0.05); }
-    txt(c, 'バスてい', 0, -0.29, 0.09, '#fbf6ea', '700 ');
+    txt(c, '버스정류장', 0, -0.29, 0.09, '#fbf6ea', '700 ');
   };
   D.posuto = (c) => {
     rr(c, -0.24, -0.3, 0.48, 0.72, 0.06, '#d8323a');
@@ -688,7 +688,7 @@
   D.torakku = (c, v) => {
     const col = v ? '#3d7cc4' : '#5aa36b';
     rr(c, -0.48, -0.32, 0.64, 0.5, 0.02, '#e9e4d6');
-    txt(c, 'たこ', -0.16, -0.08, 0.16, col);
+    txt(c, '연', -0.16, -0.08, 0.16, col);
     c.beginPath(); c.moveTo(0.18, 0.18); c.lineTo(0.18, -0.22); c.lineTo(0.36, -0.22); c.lineTo(0.48, 0.0); c.lineTo(0.48, 0.18); c.closePath(); fs(c, col);
     poly(c, [0.24, -0.17, 0.34, -0.17, 0.42, -0.02, 0.24, -0.02], '#9bd0ec', OUT, 0.02);
     for (const x of [-0.34, -0.12, 0.34]) { circ(c, x, 0.24, 0.1, '#2a2422'); circ(c, x, 0.24, 0.035, '#bbb', false); }
@@ -783,7 +783,7 @@
     for (const x of [-0.42, 0.42]) ln(c, x, -0.2, x, 0.44, '#8e6638', 0.04);
     rr(c, -0.46, 0.1, 0.92, 0.32, 0.02, '#c99a62');
     rr(c, -0.4, 0.14, 0.8, 0.07, 0.01, '#fbf6ea', OUT, 0.02);
-    txt(c, 'やたい', 0, 0.3, 0.09, '#fbf6ea', '700 ');
+    txt(c, '포장마차', 0, 0.3, 0.09, '#fbf6ea', '700 ');
     circ(c, -0.25, 0.04, 0.07, '#fbf8f0'); circ(c, -0.08, 0.04, 0.07, '#f2d27a'); circ(c, 0.1, 0.0, 0.07, '#f9c4da'); circ(c, 0.26, 0.04, 0.06, '#e42b3a');
     c.beginPath(); c.moveTo(-0.5, -0.12); c.lineTo(-0.38, -0.42); c.lineTo(0.38, -0.42); c.lineTo(0.5, -0.12); c.closePath(); fs(c, '#fbf6ea');
     for (let i = 0; i < 5; i++) poly(c, [-0.46 + i * 0.2, -0.12, -0.36 + i * 0.18, -0.42, -0.27 + i * 0.18, -0.42, -0.36 + i * 0.2, -0.12], '#d63a3a', false);
@@ -927,7 +927,7 @@
     circ(c, 0, -0.1, 0.3, '#d63a3a', false);
     txt(c, '寿', 0, -0.1, 0.42, '#fbf6ea');
     for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-0.34, 0.28 + i * 0.06); c.quadraticCurveTo(-0.17, 0.22 + i * 0.06, 0, 0.28 + i * 0.06); c.quadraticCurveTo(0.17, 0.34 + i * 0.06, 0.34, 0.28 + i * 0.06); c.strokeStyle = '#3d7cc4'; c.lineWidth = 0.03; c.stroke(); }
-    txt(c, 'たこあげ村', 0, 0.42, 0.06, '#2a2422', '700 ');
+    txt(c, '연날리기 마을', 0, 0.42, 0.06, '#2a2422', '700 ');
   };
 
   Art.D = D;
