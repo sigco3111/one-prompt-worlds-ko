@@ -2,15 +2,15 @@
 (function (root) {
   'use strict';
   const V = {};
-  V.FONT = '"Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif';
-  V.SERIF = '"Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif';
+  V.FONT = '"Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", "NanumGothic", "Hiragino Maru Gothic ProN", "Yu Gothic UI", "Meiryo", "Noto Sans JP", sans-serif';
+  V.SERIF = '"Noto Serif KR", "Batang", "Nanum Myeongjo", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", "Noto Serif JP", serif';
 
   V.EL = {
-    light: { c: '#ffd45e', g: '#fff3b8', d: '#a8741a', name: '光' },
-    ice: { c: '#78d6ff', g: '#dcf7ff', d: '#2b6f9e', name: '氷' },
-    bolt: { c: '#b48aff', g: '#ecdfff', d: '#5b3aa8', name: '雷' },
-    star: { c: '#ffffff', g: '#ffffff', d: '#9a8fb8', name: '星' },
-    gem: { c: '#ff7fd4', g: '#ffe0f4', d: '#a1347d', name: '晶' },
+    light: { c: '#ffd45e', g: '#fff3b8', d: '#a8741a', name: '빛' },
+    ice: { c: '#78d6ff', g: '#dcf7ff', d: '#2b6f9e', name: '얼음' },
+    bolt: { c: '#b48aff', g: '#ecdfff', d: '#5b3aa8', name: '번개' },
+    star: { c: '#ffffff', g: '#ffffff', d: '#9a8fb8', name: '별' },
+    gem: { c: '#ff7fd4', g: '#ffe0f4', d: '#a1347d', name: '마정' },
   };
 
   // ---------- 基本 ----------
@@ -42,12 +42,13 @@
     const lines = [];
     for (const para of String(s).split('\n')) {
       let cur = '';
-      for (const ch of para) {
-        if (ctx.measureText(cur + ch).width > maxW && cur) {
-          // 句読点は行頭に来ないように
-          if ('、。」）！？…ー'.indexOf(ch) >= 0) { cur += ch; continue; }
-          lines.push(cur); cur = ch;
-        } else cur += ch;
+      for (const w of para.split(' ')) {
+        const t = cur ? cur + ' ' + w : w;
+        if (cur && ctx.measureText(t).width > maxW) { lines.push(cur); cur = w; } else cur = t;
+        while (ctx.measureText(cur).width > maxW && cur.length > 1) {
+          let i = cur.length - 1; while (i > 1 && ctx.measureText(cur.slice(0, i)).width > maxW) i--;
+          lines.push(cur.slice(0, i)); cur = cur.slice(i);
+        }
       }
       lines.push(cur);
     }
@@ -195,7 +196,7 @@
       V.glyph(ctx, cell.t, x + w / 2, y + h / 2 - (cell.lv > 1 ? gs * 0.1 : 0), gs, o.alpha, o.lit);
       V.pips(ctx, cell.lv, x + w / 2, y + h - Math.max(8, h * 0.12), Math.max(2.2, gs * 0.07), e.g);
       if (o.fresh) {
-        V.text(ctx, '新', x + w - 16, y + 16, { size: 13, align: 'center', color: '#fff6b0', stroke: '#6a3d00', sw: 3 });
+        V.text(ctx, '신', x + w - 16, y + 16, { size: 13, align: 'center', color: '#fff6b0', stroke: '#6a3d00', sw: 3 });
       }
     }
     ctx.restore();

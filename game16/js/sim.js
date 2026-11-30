@@ -23,12 +23,12 @@
   // ---------- 紋（リールのコマ） ----------
   // el：つながる属性。star はどの属性ともつながる。gem はつながらず、となりの力を増やす。
   RR.RUNE = {
-    blank: { name: '石の床', short: '石', desc: '何も起きない。工房で紋を置ける。' },
-    light: { name: '光の紋', short: '光', el: 'light', desc: 'つながった紋の上に立つ魔物の呪いを、力の2倍ほどく。いちばん強い。' },
-    ice: { name: '氷の紋', short: '氷', el: 'ice', desc: 'つながった紋の上に立つ魔物を凍らせ、次の一歩を止める。ほどく力は等倍。' },
-    bolt: { name: '雷の紋', short: '雷', el: 'bolt', desc: 'つながった紋の上に立つ魔物を打ち、その魔物にくっついて並ぶ魔物へも、同じ力で次々に跳ぶ。' },
-    star: { name: '星の紋', short: '星', el: '*', desc: 'どの紋ともつながる。星だけのつながりは光として働く。' },
-    gem: { name: '魔晶', short: '晶', desc: 'となりにあるつながりの力を2倍にする（Lv2で3倍、Lv3で4倍）。魔晶どうしは重なってかかる。' },
+    blank: { name: '돌바닥', short: '돌', desc: '아무 일도 일어나지 않는다. 공방에서 문양을 놓을 수 있다.' },
+    light: { name: '빛의 문양', short: '광', el: 'light', desc: '연결된 문양 위에 선 마물의 저주를 힘의 2배만큼 푼다. 가장 강하다.' },
+    ice: { name: '얼음의 문양', short: '빙', el: 'ice', desc: '연결된 문양 위에 선 마물을 얼려 다음 한 걸음을 멈춘다. 푸는 힘은 등배.' },
+    bolt: { name: '번개의 문양', short: '뇌', el: 'bolt', desc: '연결된 문양 위에 선 마물을 치고, 그 마물에 붙어 늘어선 마물에게도 같은 힘으로 차례차례 튄다.' },
+    star: { name: '별의 문양', short: '성', el: '*', desc: '어떤 문양과도 연결된다. 별만의 연결은 빛으로 작용한다.' },
+    gem: { name: '마정', short: '정', desc: '이웃한 연결의 힘을 2배로 한다(Lv2는 3배, Lv3는 4배). 마정끼리는 중첩된다.' },
   };
   RR.ELEMENTS = ['light', 'ice', 'bolt'];
   RR.ROWS = 3;
@@ -48,13 +48,13 @@
 
   // ---------- 魔物（呪われた人々） ----------
   RR.MON = {
-    imp: { name: '小鬼', speed: 1, coin: 1, who: 'villager', desc: '呪われた村人。一歩ずつ結界へ近づく。' },
-    wisp: { name: '霧の子', speed: 1, coin: 1, who: 'child', desc: '呪われた子ども。呪いは弱いが、かたまって来る。' },
-    wolf: { name: '影狼', speed: 2, coin: 2, who: 'dog', desc: '呪われた犬。一度に二歩進む。凍らせると止まる。' },
-    golem: { name: '岩鬼', speed: 1, coin: 2, who: 'miner', desc: '呪われた鉱夫。盾の数より弱い一撃は弾いてしまう。' },
-    knight: { name: '影の騎士', speed: 1, slow: true, coin: 2, who: 'soldier', desc: '呪われた兵士。二手に一歩しか進まないが、呪いが強い。' },
-    boss: { name: '主', speed: 1, slow: true, coin: 8, boss: true, desc: 'この地の呪いの主。二手に一歩進む。ほどけば、残りの呪いもいっしょにほどける。結界に着かれたら負け。' },
-    dummy: { name: 'わら人形', speed: 0, coin: 0, who: 'scarecrow', desc: '試し詠唱の的。動かない。' },
+    imp: { name: '꼬마 도깨비', speed: 1, coin: 1, who: 'villager', desc: '저주받은 마을 사람. 한 걸음씩 결계로 다가온다.' },
+    wisp: { name: '안개 아이', speed: 1, coin: 1, who: 'child', desc: '저주받은 아이. 저주는 약하지만 떼로 온다.' },
+    wolf: { name: '그림자 늑대', speed: 2, coin: 2, who: 'dog', desc: '저주받은 개. 한 번에 두 걸음 나아간다. 얼리면 멈춘다.' },
+    golem: { name: '바위 도깨비', speed: 1, coin: 2, who: 'miner', desc: '저주받은 광부. 방패 수보다 약한 일격은 튕겨낸다.' },
+    knight: { name: '그림자 기사', speed: 1, slow: true, coin: 2, who: 'soldier', desc: '저주받은 병사. 두 턴에 한 걸음만 나아가지만 저주가 강하다.' },
+    boss: { name: '주인', speed: 1, slow: true, coin: 8, boss: true, desc: '이 땅의 저주의 주인. 두 턴에 한 걸음 나아간다. 풀면 남은 저주도 함께 풀린다. 결계에 닿으면 패배.' },
+    dummy: { name: '짚인형', speed: 0, coin: 0, who: 'scarecrow', desc: '시험 영창의 표적. 움직이지 않는다.' },
   };
 
   // ---------- 新しいゲーム ----------

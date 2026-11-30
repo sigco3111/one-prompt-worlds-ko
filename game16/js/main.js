@@ -102,7 +102,7 @@
     for (const m of b.mons) setDisp(m, true);
     BS.total = b.mons.length;
     App.scene = 'battle';
-    BS.msg = '試し詠唱：わら人形を相手に、何度でも回してためせる。工房で組み替えたら、「同じ回転」で前と比べられる。';
+    BS.msg = '시험 영창: 짚인형을 상대로 몇 번이든 돌려 시험할 수 있다. 공방에서 다시 짠 뒤에는 ‘같은 회전’으로 이전과 비교할 수 있다.';
     App.practiceBack = 'workshop';
   }
 
@@ -115,10 +115,10 @@
 
   // ---------- チュートリアル ----------
   const TUT1 = {
-    0: { spin: [3, 6, 1], before: '呪われた村人が、結界へ歩いてくる。まずは［回す］（スペース）で、床の魔法陣を回そう。', after: '小鬼の足元に「光の紋」が止まった。光の紋の上に立つ魔物は、詠唱で呪いがほどける。［詠唱］を押そう。', noShift: true },
-    1: { spin: [1, 2, 1], before: '次の小鬼が来た。回そう。', after: '足元に紋がない……。3番目のリールの ▲ を押すと、床が一つ上へずれて、下の光の紋が足元に来る。ずらすと魔力（右上の玉）を1使う。', arrow: { c: 2, d: 1 } },
-    2: { spin: [1, 3, 0], before: 'この小鬼は呪いが4。光の紋ひとつでは2しかほどけない。回そう。', after: '同じ紋が上下左右でとなり合うと「つながり」になり、力を合わせる。光は、つながった紋の数の2倍ほどく。2つなら4。' },
-    3: { before: 'ここからは自由に。いい並びが出たら、回す前に［固定］を押すと、そのリールは回らずに残る（魔力1）。' },
+    0: { spin: [3, 6, 1], before: '저주받은 마을 사람이 결계로 걸어온다. 먼저 [돌리기](스페이스)로 바닥의 마법진을 돌리자.', after: '꼬마 도깨비의 발밑에 ‘빛의 문양’이 멈췄다. 빛의 문양 위에 선 마물은 영창으로 저주가 풀린다. [영창]을 누르자.', noShift: true },
+    1: { spin: [1, 2, 1], before: '다음 꼬마 도깨비가 왔다. 돌리자.', after: '발밑에 문양이 없다……. 3번째 릴의 ▲를 누르면 바닥이 한 칸 위로 밀려 아래의 빛의 문양이 발밑에 온다. 밀면 마력(오른쪽 위 구슬)을 1 쓴다.', arrow: { c: 2, d: 1 } },
+    2: { spin: [1, 3, 0], before: '이 꼬마 도깨비는 저주가 4. 빛의 문양 하나로는 2밖에 풀리지 않는다. 돌리자.', after: '같은 문양이 상하좌우로 이웃하면 ‘연결’이 되어 힘을 합친다. 빛은 연결된 문양 수의 2배를 푼다. 2개면 4.' },
+    3: { before: '여기서부터는 자유롭게. 좋은 배열이 나오면 돌리기 전에 [고정]을 누르면 그 릴은 돌지 않고 남는다(마력 1).' },
   };
 
   function onTurnStart() {
@@ -127,19 +127,19 @@
     BS.hint = null;
     if (b.finale) {
       const f = b.finale;
-      setMsg(f.idx === 0 ? '王国じゅうに残った呪いが、最後の力で押し寄せてきた！ 床いっぱいの人々を、3回の大詠唱で救おう。魔力は満ちて、いつもより3多い。'
-        : '大詠唱 ' + (f.idx + 1) + ' / ' + f.casts + '：次の人々が押し寄せた。呪いは前より強い。育てたリールの力を見せよう。');
+      setMsg(f.idx === 0 ? '왕국 전체에 남은 저주가 마지막 힘으로 밀려왔다! 바닥 가득한 사람들을 세 번의 대영창으로 구하자. 마력은 가득 차 평소보다 3 많다.'
+        : '대영창 ' + (f.idx + 1) + ' / ' + f.casts + ': 다음 사람들이 밀려왔다. 저주는 전보다 강하다. 키운 릴의 힘을 보여 주자.');
       return;
     }
     if (BS.tut && BS.tut.kind === 1) {
       const st = TUT1[b.turn];
       if (st && st.before) setMsg(st.before);
-      else if (b.turn === 4) setMsg('魔物は一手ごとに一歩進む。左の結界までたどり着かれると、結界がひとつ欠ける。赤い「！」の魔物は、次の一歩で結界にぶつかる。');
-      else if (b.turn === 5) setMsg('魔物の左下の小さな丸は、その足元の紋。上下にはみ出した札は、▲▼でずらすと入ってくる紋。');
-      else if (b.turn === 6) setMsg('ずらしは、戻せば魔力も戻る。いろいろ試して、緑の見こみを見てから詠唱しよう。迷ったら［ヒント］。');
+      else if (b.turn === 4) setMsg('마물은 한 턴마다 한 걸음 나아간다. 왼쪽 결계까지 닿으면 결계가 하나 깨진다. 붉은 ‘!’ 마물은 다음 한 걸음에 결계에 부딪힌다.');
+      else if (b.turn === 5) setMsg('마물 왼쪽 아래의 작은 원은 그 발밑의 문양. 위아래로 삐져나온 패는 ▲▼로 밀면 들어오는 문양.');
+      else if (b.turn === 6) setMsg('민 것은 되돌리면 마력도 돌아온다. 이것저것 시험해 보고 초록 예상을 확인한 뒤 영창하자. 헷갈리면 [힌트].');
       else setMsg('');
     } else if (BS.tut && BS.tut.kind === 2 && b.turn === 0) {
-      setMsg('夕暮れの村。工房で置いた紋には「新」の印がついている。まずは回そう。');
+      setMsg('해 질 녘의 마을. 공방에서 놓은 문양에는 ‘신’ 표시가 붙어 있다. 먼저 돌리자.');
     } else if (b.turn === 0) {
       setMsg(D.STAGES[S().stage].sub);
     } else setMsg('');
@@ -151,8 +151,8 @@
       const st = TUT1[b.turn];
       if (st && st.after) setMsg(st.after);
     } else if (BS.tut && BS.tut.kind === 2 && b.turn === 0) {
-      if (BS.teach) setMsg('工房で置いた「新」の紋が見えている。光る ▲▼ で一つずらして、ほかの光とつなげてみよう。つながりが小鬼の足元までとどけば、まとめて力がかかる。');
-      else setMsg('▲▼でずらして、紋のつながりを魔物の足元へ。');
+      if (BS.teach) setMsg('공방에서 놓은 ‘신’ 문양이 보인다. 빛나는 ▲▼로 한 칸 밀어 다른 빛과 이어 보자. 연결이 꼬마 도깨비 발밑까지 닿으면 한꺼번에 힘이 걸린다.');
+      else setMsg('▲▼로 밀어서 문양의 연결을 마물의 발밑으로.');
     }
   }
   function setMsg(t) { BS.msg = t || ''; }
@@ -244,11 +244,11 @@
   function doShift(c, d) {
     const s = S(), b = s.b;
     if (!b || b.phase !== 'aim' || busy()) return false;
-    if (!RR.shift(s, c, d)) { A.play('deny'); toast('魔力が足りない'); return false; }
+    if (!RR.shift(s, c, d)) { A.play('deny'); toast('마력이 부족하다'); return false; }
     A.play('shift', { d: d });
     if (BS.hint && BS.hint.every((o, k) => o === (b.offs[k] || 0))) BS.hint = null;
     refreshPreview(true);
-    if (BS.tut && BS.tut.kind === 1 && b.turn === 1) setMsg('光の紋が足元に来た。予測（緑の数字）で「ほどける」と出たら、［詠唱］！');
+    if (BS.tut && BS.tut.kind === 1 && b.turn === 1) setMsg('빛의 문양이 발밑에 왔다. 예상(초록 숫자)에 ‘풀린다’가 뜨면 [영창]!');
     return true;
   }
   function doReset() {
@@ -262,9 +262,9 @@
   function doHold(c) {
     const s = S(), b = s.b;
     if (!b || b.phase !== 'spin' || busy()) return;
-    if (BS.tut && BS.tut.kind === 1 && b.turn < 3) { toast('固定は、もう少しあとで'); return; }
+    if (BS.tut && BS.tut.kind === 1 && b.turn < 3) { toast('고정은 조금 뒤에'); return; }
     if (RR.toggleHold(s, c)) A.play('click');
-    else { A.play('deny'); toast(b.holds.filter(Boolean).length + 1 >= b.R ? 'すべてのリールは固定できない' : '魔力が足りない'); }
+    else { A.play('deny'); toast(b.holds.filter(Boolean).length + 1 >= b.R ? '모든 릴은 고정할 수 없다' : '마력이 부족하다'); }
   }
   function doHint() {
     const s = S(), b = s.b;
@@ -273,7 +273,7 @@
     if (!best) return;
     const same = best.offs.every((o, c) => o === (b.offs[c] || 0));
     BS.hint = same ? null : best.offs;
-    toast('ヒント：' + (same ? 'いまの並びのまま詠唱するのがよさそう（' : '光る ▲▼ のぶんだけずらすと、') + describeResult(b, best.res) + (same ? '）' : ''), 4);
+    toast('힌트: ' + (same ? '지금 배열 그대로 영창하는 것이 좋겠다(' : '빛나는 ▲▼만큼 밀면 ') + describeResult(b, best.res) + (same ? '）' : ''), 4);
   }
   // 見こみを短い文にする（主をほどくと残りもほどける分も数える）
   function describeResult(b, res) {
@@ -281,13 +281,13 @@
     const n = res.bossDown ? inField.length : res.purified.length;
     const dmg = Object.values(res.total).reduce((a, v) => a + v, 0);
     const parts = [];
-    if (n) parts.push(n + '人ほどける');
+    if (n) parts.push(n + '명 풀림');
     const boss = inField.find(m => m.boss);
-    if (boss && res.total[boss.id] && !res.bossDown) parts.push(boss.name + 'に ' + res.total[boss.id]);
-    if (res.frozen.length) parts.push(res.frozen.length + '体凍る');
-    if (!parts.length) parts.push(dmg ? '呪いを ' + dmg + ' ほどく' : '何も起きない');
-    else if (dmg) parts.push('合計 ' + dmg);
-    return parts.join('・');
+    if (boss && res.total[boss.id] && !res.bossDown) parts.push(boss.name + ' ' + res.total[boss.id]);
+    if (res.frozen.length) parts.push(res.frozen.length + '체 얼음');
+    if (!parts.length) parts.push(dmg ? '저주 ' + dmg + ' 해제' : '아무 일도 없음');
+    else if (dmg) parts.push('합계 ' + dmg);
+    return parts.join(', ');
   }
 
   // ---------- 詠唱と、魔物の歩み ----------
@@ -323,25 +323,25 @@
     freedNow.forEach((f, i) => ev.push({ t: t + i * 0.07, fn: () => fxFree(f, i, freedNow.length) }));
     t += freedNow.length * 0.07 + (freedNow.length ? 0.3 : 0);
     if (res.bossDown) {
-      ev.push({ t: t, fn: () => { A.play('boss'); BS.flash = 1; BS.bigText = { text: '呪いの主がほどけた！', t: 0 }; BS.shake = 12; } });
+      ev.push({ t: t, fn: () => { A.play('boss'); BS.flash = 1; BS.bigText = { text: '저주의 주인이 풀렸다!', t: 0 }; BS.shake = 12; } });
       t += 0.6;
       const rest = res.freed.filter(f => res.after.indexOf(f.id) >= 0);
       rest.forEach((f, i) => ev.push({ t: t + i * 0.05, fn: () => fxFree(f, freedNow.length + i, res.freed.length) }));
       t += rest.length * 0.05 + 0.5;
     }
     const nFreed = res.freed.length;
-    if (res.finaleCast) ev.push({ t: t - 0.2, fn: () => { A.play('big'); BS.bigText = { text: '大詠唱 ' + res.finaleCast + '：' + nFreed + '人の呪いがほどけた！', t: 0 }; if (nFreed >= 10) BS.shake = 14; } });
-    else if (nFreed >= 4) ev.push({ t: t - 0.2, fn: () => { A.play('big'); BS.bigText = BS.bigText || { text: nFreed + '人の呪いが、いっぺんにほどけた！', t: 0 }; } });
-    if (res.finaleStart) { ev.push({ t: t + 0.1, fn: () => { BS.bigText = { text: '最後の大詠唱！', t: 0 }; A.play('unlock'); } }); t += 1.2; }
+    if (res.finaleCast) ev.push({ t: t - 0.2, fn: () => { A.play('big'); BS.bigText = { text: '대영창 ' + res.finaleCast + ': ' + nFreed + '명의 저주가 풀렸다!', t: 0 }; if (nFreed >= 10) BS.shake = 14; } });
+    else if (nFreed >= 4) ev.push({ t: t - 0.2, fn: () => { A.play('big'); BS.bigText = BS.bigText || { text: nFreed + '명의 저주가 한꺼번에 풀렸다!', t: 0 }; } });
+    if (res.finaleStart) { ev.push({ t: t + 0.1, fn: () => { BS.bigText = { text: '마지막 대영창!', t: 0 }; A.play('unlock'); } }); t += 1.2; }
     // 新しい紋が効いたか
     const freshHit = res.clusters.some(cl => cl.struck.length && cl.cells.some(([x, y]) => res.grid[x][y].fresh));
     if (freshHit && BS.freshShown < 2) {
       BS.freshShown++;
-      ev.push({ t: 0.5, fn: () => toast('工房で置いた紋（新）が効いた！', 2.4) });
+      ev.push({ t: 0.5, fn: () => toast('공방에서 놓은 문양(신)이 통했다!', 2.4) });
     }
     if (!BS.practice && !b.finale && !res.totalDmg && BS.missTip !== true && BS.couldHave) {
       BS.missTip = true;
-      ev.push({ t: 0.4, fn: () => toast('ずらせば、紋を魔物の足元へ動かせた。迷ったら［ヒント］（H）', 3.2) });
+      ev.push({ t: 0.4, fn: () => toast('밀면 문양을 마물의 발밑으로 옮길 수 있었다. 헷갈리면 [힌트](H)', 3.2) });
     }
     BS.anim = { t: 0, ev: ev, end: t + 0.2, done: () => afterCast(res, offs) };
     if (BS.practice) BS.practice.lastRes = res;
@@ -369,7 +369,7 @@
       for (const h of hs) {
         const d = BS.mdisp[g.id];
         if (!d) continue;
-        if (h.blocked) { BS.pops.push({ text: '弾いた', x: d.x, y: d.y - 40, t: 0, col: '#c8c0d8', size: 18 }); A.play('block'); continue; }
+        if (h.blocked) { BS.pops.push({ text: '튕김', x: d.x, y: d.y - 40, t: 0, col: '#c8c0d8', size: 18 }); A.play('block'); continue; }
         g.shown = Math.max(0, g.shown - h.dmg);
         g.hurt = 0.25;
         BS.pops.push({ text: '−' + h.dmg, x: d.x + (Math.random() - 0.5) * 20, y: d.y - 40 - (g.boss ? F.CH * (g.h - 1) * 0.5 : 0), t: 0, col: V.EL[cl.el].g, size: 22 + Math.min(18, h.dmg * 0.6) });
@@ -432,7 +432,7 @@
       BS.exiting.push({ id: ex.id, k: ex.k, who: ex.who, boss: ex.boss, x: d ? d.x : F.X, y: d ? d.y : cyOf(ex.r + 1), t: 0, w: ex.boss ? 2 : 1, h: ex.h || 1, r: ex.r });
     }
     const ev = [];
-    if (adv.exits.length) ev.push({ t: 0.32, fn: () => { A.play('ward'); BS.wardHit = 1; BS.shake = 8; toast(adv.bossOut ? '呪いの主が結界を破った……' : '呪われた人が結界にぶつかり、森へ逃げてしまった', 2.2); } });
+    if (adv.exits.length) ev.push({ t: 0.32, fn: () => { A.play('ward'); BS.wardHit = 1; BS.shake = 8; toast(adv.bossOut ? '저주의 주인이 결계를 깼다……' : '저주받은 사람이 결계에 부딪혀 숲으로 도망쳤다', 2.2); } });
     BS.anim = { t: 0, ev: ev, end: adv.exits.length ? 0.75 : 0.42, done: () => { BS.anim = null; BS.exiting = []; if (b.over) endBattle(); else onTurnStart(); } };
   }
 
@@ -572,7 +572,7 @@
     const ag = ctx.createLinearGradient(ax, 0, ax + F.CW, 0);
     ag.addColorStop(0, 'rgba(40,10,60,0.55)'); ag.addColorStop(1, 'rgba(40,10,60,0)');
     ctx.fillStyle = ag; ctx.fillRect(ax, F.Y, F.CW, 3 * F.CH);
-    if (!BS.practice && !b.finale) V.text(ctx, '接近', ax + F.CW / 2, F.Y - 14, { size: 14, align: 'center', color: '#d8b8ff', stroke: 'rgba(0,0,0,0.7)' });
+    if (!BS.practice && !b.finale) V.text(ctx, '접근', ax + F.CW / 2, F.Y - 14, { size: 14, align: 'center', color: '#d8b8ff', stroke: 'rgba(0,0,0,0.7)' });
     ctx.restore();
     // リール（床）
     const pv = BS.preview;
@@ -678,7 +678,7 @@
       V.rr(ctx, x + 3, F.Y + 2, F.CW - 6, 3 * F.CH - 4, 10);
       ctx.strokeStyle = '#ffd45e'; ctx.lineWidth = 4; ctx.setLineDash([10, 8]); ctx.stroke();
       ctx.restore();
-      V.text(ctx, '固定', x + F.CW / 2, F.Y + 3 * F.CH - 18, { size: 16, align: 'center', color: '#ffe8a0', stroke: 'rgba(0,0,0,0.8)' });
+      V.text(ctx, '고정', x + F.CW / 2, F.Y + 3 * F.CH - 18, { size: 16, align: 'center', color: '#ffe8a0', stroke: 'rgba(0,0,0,0.8)' });
     }
     // ずらし量
 
@@ -825,10 +825,10 @@
     const showPred = pv && !BS.anim && !outside;
     const freezeP = showPred && pv.frozen.indexOf(m.id) >= 0 && !willFree;
     if (showPred) {
-      if (willFree) { extra = 'ほどける'; exCol = '#1f6a3a'; }
-      else if (blocked) { extra = '弾く'; exCol = '#b8b0c8'; }
+      if (willFree) { extra = '풀림'; exCol = '#1f6a3a'; }
+      else if (blocked) { extra = '튕김'; exCol = '#b8b0c8'; }
       else if (pred > 0) { extra = '−' + pred; exCol = '#9ff0c0'; }
-      if (freezeP) extra += (extra ? ' ' : '') + '凍';
+      if (freezeP) extra += (extra ? ' ' : '') + '얼';
     }
     ctx.font = 'bold 17px ' + V.FONT;
     const lw = ctx.measureText(label).width;
@@ -860,9 +860,9 @@
     if (m.speed >= 2) V.text(ctx, '»', bx - 12, by + 12, { size: 20, align: 'center', color: '#ff9a8a', stroke: 'rgba(0,0,0,0.7)' });
     if (m.slow && m.k !== 'dummy' && !m.finale) {
       const waits = (m.tick || 0) % 2 === 0; // 次の歩みで止まるか
-      V.text(ctx, waits ? '休' : '歩', bx - 12, by + 13, { size: 13, align: 'center', color: waits ? '#a8e0ff' : '#ffb0a0', stroke: 'rgba(0,0,0,0.7)' });
+      V.text(ctx, waits ? '휴' : '보', bx - 12, by + 13, { size: 13, align: 'center', color: waits ? '#a8e0ff' : '#ffb0a0', stroke: 'rgba(0,0,0,0.7)' });
     }
-    if (m.frozen) V.text(ctx, '凍', bx + bw + (m.armor ? 34 : 6), by + 13, { size: 14, color: '#bff0ff', stroke: 'rgba(0,0,0,0.7)' });
+    if (m.frozen) V.text(ctx, '얼', bx + bw + (m.armor ? 34 : 6), by + 13, { size: 14, color: '#bff0ff', stroke: 'rgba(0,0,0,0.7)' });
     // 次の歩みで結界にぶつかる魔物には、赤い「！」
     if (!outside && !m.finale && m.k !== 'dummy' && !m.frozen && !(willFree && showPred) && !(freezeP)) {
       const movesNext = !m.slow || (m.tick || 0) % 2 === 1;
@@ -873,7 +873,7 @@
         ctx.beginPath(); ctx.arc(ex, ey, 12, 0, Math.PI * 2); ctx.fillStyle = '#e0404a'; ctx.fill();
         ctx.strokeStyle = '#ffd0d0'; ctx.lineWidth = 2; ctx.stroke();
         ctx.restore();
-        V.text(ctx, '！', ex, ey + 1, { size: 15, align: 'center', color: '#fff', shadow: false });
+        V.text(ctx, '!', ex, ey + 1, { size: 15, align: 'center', color: '#fff', shadow: false });
       }
     }
     if (m.boss && m.name) V.text(ctx, m.name, d.x, by + 40, { size: 14, align: 'center', color: '#e8d0ff', stroke: 'rgba(0,0,0,0.8)' });
@@ -930,25 +930,25 @@
     ctx.save();
     ctx.fillStyle = 'rgba(10,6,20,0.78)'; ctx.fillRect(0, 0, W, 50);
     ctx.restore();
-    V.text(ctx, BS.practice ? '試し詠唱' : def.name, 20, 25, { size: 22, color: '#fff0c8', serif: true });
+    V.text(ctx, BS.practice ? '시험 영창' : def.name, 20, 25, { size: 22, color: '#fff0c8', serif: true });
     if (b.finale) {
-      V.text(ctx, '最後の大詠唱 ' + Math.min(b.finale.casts, b.finale.idx + 1) + ' / ' + b.finale.casts, 190, 26, { size: 17, color: '#ffe28a' });
-      V.text(ctx, '大詠唱で救った人 ' + b.finale.rescued, 420, 26, { size: 17, color: '#fff3b8' });
-      V.text(ctx, '一度の最多 ' + b.finale.best, 640, 26, { size: 15, color: '#d8c8f0', weight: 'normal' });
+      V.text(ctx, '마지막 대영창 ' + Math.min(b.finale.casts, b.finale.idx + 1) + ' / ' + b.finale.casts, 190, 26, { size: 17, color: '#ffe28a' });
+      V.text(ctx, '대영창으로 구한 사람 ' + b.finale.rescued, 420, 26, { size: 17, color: '#fff3b8' });
+      V.text(ctx, '한 번 최다 ' + b.finale.best, 640, 26, { size: 15, color: '#d8c8f0', weight: 'normal' });
     } else if (!BS.practice) {
-      V.text(ctx, '手番 ' + (b.turn + 1), 190, 26, { size: 15, color: '#cfc4e8', weight: 'normal' });
+      V.text(ctx, '턴 ' + (b.turn + 1), 190, 26, { size: 15, color: '#cfc4e8', weight: 'normal' });
       // 結界
-      V.text(ctx, '結界', 290, 26, { size: 15, color: '#cfe8ff' });
+      V.text(ctx, '결계', 290, 26, { size: 15, color: '#cfe8ff' });
       for (let i = 0; i < b.heartsMax; i++) drawShard(340 + i * 26, 25, i < b.hearts);
-      V.text(ctx, '救った人 ' + b.rescued + ' / ' + BS.total, 360 + b.heartsMax * 26, 26, { size: 16, color: '#fff3b8' });
+      V.text(ctx, '구한 사람 ' + b.rescued + ' / ' + BS.total, 360 + b.heartsMax * 26, 26, { size: 16, color: '#fff3b8' });
       const left = b.sched.length + b.mons.length;
-      V.text(ctx, 'のこり ' + left, 540 + b.heartsMax * 26, 26, { size: 14, color: '#d8c8f0', weight: 'normal' });
+      V.text(ctx, '남음 ' + left, 540 + b.heartsMax * 26, 26, { size: 14, color: '#d8c8f0', weight: 'normal' });
     }
     topButtons();
     // 右の札
     const px = 1030, pw = 238;
     V.panel(ctx, px, 58, pw, 140);
-    V.text(ctx, '魔力', px + 14, 78, { size: 15, color: '#cfe8ff' });
+    V.text(ctx, '마력', px + 14, 78, { size: 15, color: '#cfe8ff' });
     const used = b.phase === 'aim' ? RR.mpUsed(b) : b.holds.filter(Boolean).length;
     for (let i = 0; i < b.mpMax; i++) {
       const ox = px + 22 + (i % 6) * 36, oy = 108 + Math.floor(i / 6) * 34;
@@ -960,24 +960,24 @@
       else { ctx.strokeStyle = 'rgba(160,190,220,0.35)'; ctx.lineWidth = 2; ctx.stroke(); }
       ctx.restore();
     }
-    V.text(ctx, '一手ごとに +' + b.mpRegen + '（最大' + b.mpMax + '）', px + 14, 176, { size: 13, color: '#a8a0c0', weight: 'normal' });
+    V.text(ctx, '턴마다 +' + b.mpRegen + '(최대 ' + b.mpMax + ')', px + 14, 176, { size: 13, color: '#a8a0c0', weight: 'normal' });
     // 見こみ
     V.panel(ctx, px, 206, pw, 170);
     const pv = BS.preview;
     if (b.phase === 'aim' && pv && !BS.anim) {
-      V.text(ctx, '詠唱の見こみ', px + 14, 226, { size: 15, color: '#fff0c8' });
+      V.text(ctx, '영창 예상', px + 14, 226, { size: 15, color: '#fff0c8' });
       const nFree = pv.bossDown ? b.mons.filter(m => m.c < b.R).length : pv.purified.length;
-      V.text(ctx, nFree ? nFree + '人の呪いがほどける' : 'ほどける人はいない', px + 14, 256, { size: 18, color: nFree ? '#9ff0c0' : '#c8c0d8' });
+      V.text(ctx, nFree ? nFree + '명의 저주가 풀린다' : '풀리는 사람 없음', px + 14, 256, { size: 18, color: nFree ? '#9ff0c0' : '#c8c0d8' });
       const tot = Object.values(pv.total).reduce((a, v) => a + v, 0);
-      V.text(ctx, '呪いを ' + tot + ' ほどく', px + 14, 284, { size: 15, color: '#e6dcff', weight: 'normal' });
+      V.text(ctx, '저주 ' + tot + ' 해제', px + 14, 284, { size: 15, color: '#e6dcff', weight: 'normal' });
       const fr = pv.frozen.length;
-      if (fr) V.text(ctx, fr + '体を凍らせる', px + 14, 308, { size: 15, color: '#bff0ff', weight: 'normal' });
+      if (fr) V.text(ctx, fr + '체를 얼린다', px + 14, 308, { size: 15, color: '#bff0ff', weight: 'normal' });
       const big = pv.clusters.reduce((m, c) => (c.dmg > (m ? m.dmg : -1) ? c : m), null);
-      if (big) V.text(ctx, 'いちばん大きいつながり：' + V.EL[big.el].name + big.cells.length + '個', px + 14, 336, { size: 13, color: '#cfc4e8', weight: 'normal' });
-      if (b.offs.some(Boolean)) V.text(ctx, 'Z：ずらしを戻す', px + 14, 360, { size: 12, color: '#a8a0c0', weight: 'normal' });
+      if (big) V.text(ctx, '가장 큰 연결: ' + V.EL[big.el].name + ' ' + big.cells.length + '개', px + 14, 336, { size: 13, color: '#cfc4e8', weight: 'normal' });
+      if (b.offs.some(Boolean)) V.text(ctx, 'Z: 밀기 되돌리기', px + 14, 360, { size: 12, color: '#a8a0c0', weight: 'normal' });
     } else if (b.phase === 'spin' && !busy()) {
-      V.text(ctx, 'つぎの一手', px + 14, 226, { size: 15, color: '#fff0c8' });
-      V.para(ctx, BS.practice ? '［回す］で試す。「同じ回転」なら、前と同じ止まり方になる。' : '［回す］で床が回る。回す前に［固定］したリールは回らない。', px + 14, 246, pw - 28, { size: 14, weight: 'normal', color: '#e6dcff', lh: 22 });
+      V.text(ctx, '다음 턴', px + 14, 226, { size: 15, color: '#fff0c8' });
+      V.para(ctx, BS.practice ? '[돌리기]로 시험한다. \'같은 회전\'이면 이전과 같게 멈춘다.' : '[돌리기]로 바닥이 돈다. 돌리기 전에 [고정]한 릴은 돌지 않는다.', px + 14, 246, pw - 28, { size: 14, weight: 'normal', color: '#e6dcff', lh: 22 });
     }
     // 説明（マウスを重ねたもの）
     if (!BS.practice) {
@@ -985,10 +985,10 @@
       drawHoverInfo(px, 384, pw);
     }
     // 大きなボタン
-    let label = '回す', sub = 'スペース', en = true, act = doSpin, pulse = false;
-    if (BS.spin) { label = '止める'; sub = 'スペース'; act = stopSpinEarly; }
+    let label = '돌리기', sub = '스페이스', en = true, act = doSpin, pulse = false;
+    if (BS.spin) { label = '멈추기'; sub = '스페이스'; act = stopSpinEarly; }
     else if (BS.anim) { label = '……'; sub = ''; en = false; act = null; }
-    else if (b.phase === 'aim') { label = '詠唱'; sub = 'スペース'; act = doCast; pulse = !!(pv && pv.purified.length); }
+    else if (b.phase === 'aim') { label = '영창'; sub = '스페이스'; act = doCast; pulse = !!(pv && pv.purified.length); }
     else if (b.phase === 'spin') { pulse = true; }
     else { en = false; }
     btn({ id: 'main', x: px, y: 612, w: pw, h: 92, label: label, sub: sub, size: 30, primary: true, enabled: en, pulse: pulse, act: act });
@@ -1005,7 +1005,7 @@
       const off = b.offs[c] || 0;
       btn({ id: 'up' + c, x: x + 18, y: F.Y - F.PEEK - 36, w: F.CW - 36, h: 30, label: off > 0 ? '▲ ' + off : '▲', on: off > 0, onFill: '#2f7a5a', size: 16, enabled: aim && !noShift, pulse: pulseUp, act: () => doShift(c, 1) });
       btn({ id: 'dn' + c, x: x + 18, y: F.Y + 3 * F.CH + F.PEEK + 6, w: F.CW - 36, h: 30, label: off < 0 ? '▼ ' + (-off) : '▼', on: off < 0, onFill: '#2f7a5a', size: 16, enabled: aim && !noShift, pulse: pulseDn, act: () => doShift(c, -1) });
-      if (!BS.practice && !b.finale) btn({ id: 'hold' + c, x: x + 14, y: F.Y + 3 * F.CH + F.PEEK + 42, w: F.CW - 28, h: 26, label: '固定（魔力1）', size: 12, on: b.holds[c], enabled: b.phase === 'spin' && !busy(), act: () => doHold(c) });
+      if (!BS.practice && !b.finale) btn({ id: 'hold' + c, x: x + 14, y: F.Y + 3 * F.CH + F.PEEK + 42, w: F.CW - 28, h: 26, label: '고정(마력 1)', size: 12, on: b.holds[c], enabled: b.phase === 'spin' && !busy(), act: () => doHold(c) });
     }
     // 下の伝言
     const mx = 20, my = 632, mw = 990, mh = 80;
@@ -1015,7 +1015,7 @@
     }
     if (BS.practice) drawPracticeUI(b);
     else if (b.phase === 'aim' && !busy()) {
-      btn({ id: 'hint', x: px, y: 576, w: pw, h: 30, label: 'ヒント（H）', size: 14, act: doHint });
+      btn({ id: 'hint', x: px, y: 576, w: pw, h: 30, label: '힌트(H)', size: 14, act: doHint });
     }
     // 知らせ
     if (App.toast) {
@@ -1054,15 +1054,15 @@
   function drawHoverInfo(px, py, pw) {
     const h = hoverTarget();
     if (!h) {
-      V.text(ctx, '説明', px + 14, py + 20, { size: 14, color: '#a8a0c0' });
-      V.para(ctx, '紋や魔物にマウスを重ねると、ここに説明が出る。', px + 14, py + 40, pw - 28, { size: 14, weight: 'normal', color: '#cfc4e8', lh: 22 });
+      V.text(ctx, '설명', px + 14, py + 20, { size: 14, color: '#a8a0c0' });
+      V.para(ctx, '문양이나 마물에 마우스를 올리면 여기에 설명이 나온다.', px + 14, py + 40, pw - 28, { size: 14, weight: 'normal', color: '#cfc4e8', lh: 22 });
       return;
     }
     if (h.mon) {
       const m = h.mon, base = RR.MON[m.k];
-      V.text(ctx, m.boss ? m.name + '（呪いの主）' : base.name, px + 14, py + 22, { size: 17, color: '#f2dcff' });
+      V.text(ctx, m.boss ? m.name + ' (저주의 주인)' : base.name, px + 14, py + 22, { size: 17, color: '#f2dcff' });
       let y = py + 46;
-      V.text(ctx, '呪い ' + (m.shown !== undefined ? m.shown : m.hp) + ' / ' + m.max + (m.armor ? '　盾 ' + m.armor : ''), px + 14, y, { size: 14, color: '#e6dcff', weight: 'normal' });
+      V.text(ctx, '저주 ' + (m.shown !== undefined ? m.shown : m.hp) + ' / ' + m.max + (m.armor ? '　방패 ' + m.armor : ''), px + 14, y, { size: 14, color: '#e6dcff', weight: 'normal' });
       if (m.c < battle().R && !BS.spin) {
         const feet = [];
         for (let x = 0; x < m.w; x++) for (let yy = 0; yy < m.h; yy++) {
@@ -1071,11 +1071,11 @@
           if (cell.t !== 'blank') feet.push(RR.RUNE[cell.t].short);
         }
         y += 20;
-        V.text(ctx, '足元の紋：' + (feet.length ? feet.join('・') : 'なし'), px + 14, y, { size: 13, color: '#9ff0c0', weight: 'normal' });
+        V.text(ctx, '발밑의 문양: ' + (feet.length ? feet.join(', ') : '없음'), px + 14, y, { size: 13, color: '#9ff0c0', weight: 'normal' });
       }
-      if (m.slow && !m.finale) { y += 20; V.text(ctx, '「休」は次は休む、「歩」は次に進む', px + 14, y, { size: 12, color: '#a8e0ff', weight: 'normal' }); }
+      if (m.slow && !m.finale) { y += 20; V.text(ctx, '\'휴\'는 다음에 쉬고, \'보\'는 다음에 나아간다', px + 14, y, { size: 12, color: '#a8e0ff', weight: 'normal' }); }
       y += 22;
-      V.para(ctx, base.desc + (m.c >= battle().R ? '（いまは接近中。まだ紋がとどかない）' : ''), px + 14, y, pw - 28, { size: 13, weight: 'normal', color: '#cfc4e8', lh: 20 });
+      V.para(ctx, base.desc + (m.c >= battle().R ? '(지금은 접근 중. 아직 문양이 닿지 않는다)' : ''), px + 14, y, pw - 28, { size: 13, weight: 'normal', color: '#cfc4e8', lh: 20 });
     } else if (h.cell) {
       const cell = h.cell, info = RR.RUNE[cell.t];
       V.text(ctx, info.name + (cell.lv > 1 ? ' Lv' + cell.lv : ''), px + 14, py + 22, { size: 17, color: cell.t === 'blank' ? '#cfc4e8' : V.EL[cell.t].g });
@@ -1084,7 +1084,7 @@
       const pv = BS.preview;
       if (pv) {
         const cl = pv.clusters.find(k => k.cells.some(([c, r]) => c === h.c && r === h.r));
-        if (cl) V.para(ctx, 'このつながり：' + cl.cells.length + '個、力' + cl.P + (cl.mult > 1 ? ' ×' + cl.mult : '') + ' → 一体に ' + cl.dmg + ' ほどく', px + 14, y + 6, pw - 28, { size: 13, color: '#9ff0c0', lh: 20 });
+        if (cl) V.para(ctx, '이 연결: ' + cl.cells.length + '개, 힘 ' + cl.P + (cl.mult > 1 ? ' ×' + cl.mult : '') + ' → 한 마리에 ' + cl.dmg + ' 해제', px + 14, y + 6, pw - 28, { size: 13, color: '#9ff0c0', lh: 20 });
       }
     }
   }
@@ -1093,16 +1093,16 @@
     const P = BS.practice;
     const x = 1030, y = 384, w = 238;
     V.panel(ctx, x, y, w, 222, { fill: 'rgb(30,20,50)' });
-    V.text(ctx, '試しの記録', x + 14, y + 20, { size: 15, color: '#fff0c8' });
-    if (!P.results.length) V.para(ctx, '回して詠唱すると、ここに結果が残る。', x + 14, y + 40, w - 28, { size: 13, weight: 'normal', color: '#cfc4e8', lh: 20 });
+    V.text(ctx, '시험 기록', x + 14, y + 20, { size: 15, color: '#fff0c8' });
+    if (!P.results.length) V.para(ctx, '돌려서 영창하면 여기에 결과가 남는다.', x + 14, y + 40, w - 28, { size: 13, weight: 'normal', color: '#cfc4e8', lh: 20 });
     P.results.forEach((r, i) => {
-      V.text(ctx, (i === 0 ? '今回' : i + '回前') + (r.same ? '（同じ回転）' : ''), x + 14, y + 48 + i * 38, { size: 13, color: i === 0 ? '#fff6d0' : '#a8a0c0' });
-      V.text(ctx, r.n + '体ほどけた・合計' + r.dmg + (r.fresh ? '（新の紋が効いた）' : ''), x + 14, y + 66 + i * 38, { size: 13, color: i === 0 ? '#9ff0c0' : '#cfc4e8', weight: 'normal' });
+      V.text(ctx, (i === 0 ? '이번' : i + '회 전') + (r.same ? ' (같은 회전)' : ''), x + 14, y + 48 + i * 38, { size: 13, color: i === 0 ? '#fff6d0' : '#a8a0c0' });
+      V.text(ctx, r.n + '체 풀림, 합계 ' + r.dmg + (r.fresh ? ' (신 문양 적용)' : ''), x + 14, y + 66 + i * 38, { size: 13, color: i === 0 ? '#9ff0c0' : '#cfc4e8', weight: 'normal' });
     });
     if (b.phase === 'spin' && !busy()) {
-      btn({ id: 'same', x: 230, y: 632 - 44, w: 220, h: 36, label: '同じ回転で試す', size: 15, enabled: !!P.spinPos, act: () => { P.sameNext = true; doSpin(); } });
+      btn({ id: 'same', x: 230, y: 632 - 44, w: 220, h: 36, label: '같은 회전으로 시험', size: 15, enabled: !!P.spinPos, act: () => { P.sameNext = true; doSpin(); } });
     }
-    btn({ id: 'back', x: 470, y: 632 - 44, w: 200, h: 36, label: '工房へもどる', size: 15, enabled: !busy(), act: () => { exitPractice(); } });
+    btn({ id: 'back', x: 470, y: 632 - 44, w: 200, h: 36, label: '공방으로 돌아가기', size: 15, enabled: !busy(), act: () => { exitPractice(); } });
   }
   function exitPractice() {
     const s = S();
@@ -1116,7 +1116,7 @@
 
   // ---------- 上の小さなボタン ----------
   function topButtons() {
-    btn({ id: 'help', x: W - 150, y: 8, w: 40, h: 34, label: '？', size: 18, act: () => { App.overlay = { kind: 'help', page: 0 }; } });
+    btn({ id: 'help', x: W - 150, y: 8, w: 40, h: 34, label: '?', size: 18, act: () => { App.overlay = { kind: 'help', page: 0 }; } });
     btn({ id: 'mute', x: W - 102, y: 8, w: 40, h: 34, label: cfg.mute ? '×' : '♪', size: 18, act: toggleMute });
     btn({ id: 'menu', x: W - 54, y: 8, w: 44, h: 34, label: '≡', size: 20, act: () => { App.overlay = { kind: 'menu' }; } });
   }
@@ -1144,14 +1144,14 @@
     V.background(ctx, D.REGIONS[Math.min(5, Math.max(0, (D.STAGES[s.stage - 1] || D.STAGES[0]).region))].bg, 'dawn', t, W, H, 0);
     ctx.fillStyle = 'rgba(12,8,24,0.55)'; ctx.fillRect(0, 0, W, H);
     drawPlaza(s, t);
-    V.text(ctx, '工房', 24, 30, { size: 28, color: '#fff0c8', serif: true });
-    V.text(ctx, '夜明け。救った人々が、広場に集まってくる。', 100, 32, { size: 15, color: '#e6dcff', weight: 'normal' });
-    V.text(ctx, '感謝のしるし ' + s.coins, 640, 32, { size: 20, color: '#ffe28a' });
-    V.text(ctx, '魔力 ' + s.mpMax + '（一手 +' + s.mpRegen + '）', 830, 32, { size: 16, color: '#bfe8ff' });
+    V.text(ctx, '공방', 24, 30, { size: 28, color: '#fff0c8', serif: true });
+    V.text(ctx, '새벽. 구한 사람들이 광장에 모여든다.', 100, 32, { size: 15, color: '#e6dcff', weight: 'normal' });
+    V.text(ctx, '감사 징표 ' + s.coins, 640, 32, { size: 20, color: '#ffe28a' });
+    V.text(ctx, '마력 ' + s.mpMax + ' (턴당 +' + s.mpRegen + ')', 830, 32, { size: 16, color: '#bfe8ff' });
     topButtons();
     // リール
     V.panel(ctx, WK.X - 22, WK.Y - 44, s.reels.length * (WK.CS + WK.GAP) + 22, 8 * WK.CS + 92, { fill: 'rgba(16,10,30,0.88)' });
-    V.text(ctx, '詠唱輪（リール）', WK.X - 6, WK.Y - 30, { size: 15, color: '#fff0c8' });
+    V.text(ctx, '영창륜(릴)', WK.X - 6, WK.Y - 30, { size: 15, color: '#fff0c8' });
     s.reels.forEach((rl, r) => {
       const x0 = WK.X + r * (WK.CS + WK.GAP);
       V.text(ctx, String(r + 1), x0 + WK.CS / 2, WK.Y - 10, { size: 14, align: 'center', color: '#cfc4e8' });
@@ -1180,14 +1180,14 @@
           }
         }
       });
-      V.text(ctx, rl.isNew ? '新しい輪' : '↺', x0 + WK.CS / 2, WK.Y + 8 * WK.CS + 14, { size: rl.isNew ? 11 : 14, align: 'center', color: rl.isNew ? '#9ff0c0' : '#8a80a8', weight: 'normal' });
+      V.text(ctx, rl.isNew ? '새 고리' : '↺', x0 + WK.CS / 2, WK.Y + 8 * WK.CS + 14, { size: rl.isNew ? 11 : 14, align: 'center', color: rl.isNew ? '#9ff0c0' : '#8a80a8', weight: 'normal' });
     });
-    V.text(ctx, '↺ 下の端と上の端はつながっている', WK.X - 6, WK.Y + 8 * WK.CS + 34, { size: 12, color: '#8a80a8', weight: 'normal' });
+    V.text(ctx, '↺ 아래 끝과 위 끝은 이어져 있다', WK.X - 6, WK.Y + 8 * WK.CS + 34, { size: 12, color: '#8a80a8', weight: 'normal' });
     // 持ち物
     const ix = 520, iy = 102;
     V.panel(ctx, ix, iy, 330, 236, { fill: 'rgba(16,10,30,0.88)' });
-    V.text(ctx, '持ち物の紋', ix + 14, iy + 20, { size: 15, color: '#fff0c8' });
-    if (!s.inv.length) V.text(ctx, '（なし）', ix + 14, iy + 52, { size: 14, color: '#8a80a8', weight: 'normal' });
+    V.text(ctx, '가진 문양', ix + 14, iy + 20, { size: 15, color: '#fff0c8' });
+    if (!s.inv.length) V.text(ctx, '(없음)', ix + 14, iy + 52, { size: 14, color: '#8a80a8', weight: 'normal' });
     s.inv.forEach((it, i) => {
       const x = ix + 14 + (i % 5) * 62, y = iy + 38 + Math.floor(i / 5) * 62;
       const held = WS.hand && WS.hand.from === 'inv' && WS.hand.i === i;
@@ -1199,15 +1199,15 @@
     // 市・鍛冶場
     drawShop(s, 866, 102, 392);
     // 下のボタン
-    btn({ id: 'practice', x: 866, y: 560, w: 190, h: 56, label: '試し詠唱', sub: 'わら人形でためす', size: 18, act: () => { WS.hand = null; startPractice(); } });
-    btn({ id: 'go', x: 1068, y: 560, w: 190, h: 56, label: '出発', sub: (D.STAGES[s.stage] || {}).name || '', size: 22, primary: true, pulse: !s.inv.length, act: leaveWorkshop });
+    btn({ id: 'practice', x: 866, y: 560, w: 190, h: 56, label: '시험 영창', sub: '짚인형으로 시험', size: 18, act: () => { WS.hand = null; startPractice(); } });
+    btn({ id: 'go', x: 1068, y: 560, w: 190, h: 56, label: '출발', sub: (D.STAGES[s.stage] || {}).name || '', size: 22, primary: true, pulse: !s.inv.length, act: leaveWorkshop });
     // 手に持っているもの
     if (WS.hand) {
       const it = handItem();
       if (it) { ctx.save(); ctx.globalAlpha = 0.9; V.tile(ctx, it, App.mx - 30, App.my - 30, 60, 60, { lit: true, gscale: 0.58 }); ctx.restore(); }
     }
     // 伝言
-    const msg = WS.msg || (WS.guide ? '助けた村人から「光の紋」をもらった。持ち物の紋を押してから、リールの石の床（空いたマス）を押すと置ける。光の紋のすぐ上か下に置くと、出たときに縦につながる。' : '持ち物の紋を押してリールのマスを押すと置ける。リールの紋を押して持ち上げれば入れ替え。右クリックで外す。');
+    const msg = WS.msg || (WS.guide ? '구한 마을 사람에게 ‘빛의 문양’을 받았다. 가진 문양을 누른 뒤 릴의 돌바닥(빈 칸)을 누르면 놓을 수 있다. 빛의 문양 바로 위나 아래에 놓으면 나왔을 때 세로로 연결된다.' : '가진 문양을 누르고 릴의 칸을 누르면 놓을 수 있다. 릴의 문양을 눌러 들어 올리면 교체. 오른쪽 클릭으로 뺀다.');
     V.panel(ctx, 520, 632, 738, 80, { fill: 'rgba(20,14,36,0.92)' });
     V.para(ctx, msg, 538, 644, 700, { size: 15, weight: 'normal', color: '#fff6e0', lh: 23 });
     if (App.toast) {
@@ -1247,7 +1247,7 @@
       const y = 708 - (i % 3) * 12;
       V.person(ctx, who[i], x, y, 46, t + i, { wave: i % 4 === 0 });
     }
-    V.text(ctx, '広場に戻った人 ' + s.rescued + '人', 14, 640, { size: 14, color: '#fff3c8', stroke: 'rgba(0,0,0,0.7)' });
+    V.text(ctx, '광장에 돌아온 사람 ' + s.rescued + '명', 14, 640, { size: 14, color: '#fff3c8', stroke: 'rgba(0,0,0,0.7)' });
   }
   function handItem() {
     const s = S();
@@ -1257,7 +1257,7 @@
   }
   function clickInv(i) {
     const s = S();
-    if (WS.smith) { if (G.upgradeInv(s, i)) { A.play('forge'); toast('Lv' + s.inv[i].lv + ' に鍛えた'); } else { A.play('deny'); toast(RR.upgradeCost(s.inv[i].lv) === null ? 'これ以上は鍛えられない' : 'しるしが足りない'); } return; }
+    if (WS.smith) { if (G.upgradeInv(s, i)) { A.play('forge'); toast('Lv' + s.inv[i].lv + '로 단련했다'); } else { A.play('deny'); toast(RR.upgradeCost(s.inv[i].lv) === null ? '더는 단련할 수 없다' : '징표가 부족하다'); } return; }
     if (WS.hand && WS.hand.from === 'inv' && WS.hand.i === i) { WS.hand = null; return; }
     WS.hand = { from: 'inv', i: i };
     A.play('click');
@@ -1272,8 +1272,8 @@
     }
     if (WS.smith) {
       if (cell.t === 'blank') return;
-      if (G.upgradeCell(s, r, k)) { A.play('forge'); toast(RR.RUNE[cell.t].name + 'を Lv' + cell.lv + ' に鍛えた'); }
-      else { A.play('deny'); toast(RR.upgradeCost(cell.lv) === null ? 'これ以上は鍛えられない' : 'しるしが足りない'); }
+      if (G.upgradeCell(s, r, k)) { A.play('forge'); toast(RR.RUNE[cell.t].name + ' Lv' + cell.lv + '로 단련했다'); }
+      else { A.play('deny'); toast(RR.upgradeCost(cell.lv) === null ? '더는 단련할 수 없다' : '징표가 부족하다'); }
       return;
     }
     if (!WS.hand) {
@@ -1286,7 +1286,7 @@
       RR.place(s, WS.hand.i, r, k);
       A.play('place');
       WS.hand = null;
-      if (WS.guide) { WS.guide = false; s.unlock.v1g = true; WS.msg = '置けた！ 「新」の印がついた紋は、次の戦いでも印が見える。「試し詠唱」で効き方をためしてから出発しよう。'; }
+      if (WS.guide) { WS.guide = false; s.unlock.v1g = true; WS.msg = '놓았다! ‘신’ 표시가 붙은 문양은 다음 싸움에서도 표시가 보인다. ‘시험 영창’으로 효과를 시험한 뒤 출발하자.'; }
     } else {
       if (WS.hand.r === r && WS.hand.k === k) { WS.hand = null; return; }
       RR.swapCells(s, WS.hand.r, WS.hand.k, r, k);
@@ -1304,8 +1304,8 @@
     for (const b of App.btns) if (b.hot && /^inv\d+$/.test(b.id)) cell = s.inv[+b.id.slice(3)];
     if (WS.hand && !cell) cell = handItem();
     if (!cell) {
-      V.text(ctx, '紋のしくみ', x + 14, y + 20, { size: 15, color: '#fff0c8' });
-      V.para(ctx, '戦いでは、リールの連続した3マスが床に出る。リールの上で縦にとなり合う紋は、いっしょに出て縦につながる。横のつながりは、回したあとに ▲▼ でずらして作る。', x + 14, y + 40, w - 28, { size: 14, weight: 'normal', color: '#cfc4e8', lh: 22 });
+      V.text(ctx, '문양의 원리', x + 14, y + 20, { size: 15, color: '#fff0c8' });
+      V.para(ctx, '싸움에서는 릴의 연속된 3칸이 바닥에 나온다. 릴에서 세로로 이웃한 문양은 함께 나와 세로로 연결된다. 가로 연결은 돌린 뒤 ▲▼로 밀어서 만든다.', x + 14, y + 40, w - 28, { size: 14, weight: 'normal', color: '#cfc4e8', lh: 22 });
       return;
     }
     const info = RR.RUNE[cell.t];
@@ -1313,53 +1313,53 @@
     let yy = y + 46;
     yy += V.para(ctx, info.desc, x + 14, yy, w - 28, { size: 14, weight: 'normal', color: '#e6dcff', lh: 22 });
     if (cell.t !== 'blank') {
-      const pow = cell.t === 'gem' ? '倍率 ×' + (1 + cell.lv) : '力 ' + cell.lv + (cell.t === 'light' ? '（光は2倍ほどく）' : '');
+      const pow = cell.t === 'gem' ? '배율 ×' + (1 + cell.lv) : '힘 ' + cell.lv + (cell.t === 'light' ? ' (빛은 2배 해제)' : '');
       V.text(ctx, pow, x + 14, yy + 14, { size: 14, color: '#9ff0c0' });
-      if (s.smith && cell.lv < 3) V.text(ctx, '鍛えると Lv' + (cell.lv + 1) + '（しるし ' + RR.upgradeCost(cell.lv) + '）', x + 14, yy + 38, { size: 13, color: '#ffe28a', weight: 'normal' });
+      if (s.smith && cell.lv < 3) V.text(ctx, '단련하면 Lv' + (cell.lv + 1) + ' (징표 ' + RR.upgradeCost(cell.lv) + ')', x + 14, yy + 38, { size: 13, color: '#ffe28a', weight: 'normal' });
     }
   }
   function drawShop(s, x, y, w) {
     V.panel(ctx, x, y, w, 446, { fill: 'rgba(16,10,30,0.88)' });
     if (s.gifts) {
-      V.text(ctx, 'お礼：ひとつ選ぶ', x + 14, y + 22, { size: 17, color: '#fff0c8' });
+      V.text(ctx, '보답: 하나 고르기', x + 14, y + 22, { size: 17, color: '#fff0c8' });
       s.gifts.forEach((g, i) => {
-        const b = btn({ id: 'gift' + i, x: x + 14 + i * 122, y: y + 44, w: 112, h: 150, label: '', info: g, pulse: true, act: () => { G.pickGift(s, i); A.play('unlock'); toast(RR.RUNE[g.t].name + (g.lv > 1 ? ' Lv' + g.lv : '') + 'を受け取った'); } });
+        const b = btn({ id: 'gift' + i, x: x + 14 + i * 122, y: y + 44, w: 112, h: 150, label: '', info: g, pulse: true, act: () => { G.pickGift(s, i); A.play('unlock'); toast(RR.RUNE[g.t].name + (g.lv > 1 ? ' Lv' + g.lv : '') + ' 받았다'); } });
         V.tile(ctx, g, b.x + 16, b.y + 12, 80, 80, { lit: b.hot, gscale: 0.6 });
         V.text(ctx, RR.RUNE[g.t].name, b.x + 56, b.y + 112, { size: 15, align: 'center', color: '#fff6e0' });
         if (g.lv > 1) V.text(ctx, 'Lv' + g.lv, b.x + 56, b.y + 134, { size: 13, align: 'center', color: '#9ff0c0' });
       });
-      V.para(ctx, '救った人々が、お礼に紋を分けてくれる。', x + 14, y + 210, w - 28, { size: 14, weight: 'normal', color: '#cfc4e8' });
+      V.para(ctx, '구한 사람들이 보답으로 문양을 나눠 준다.', x + 14, y + 210, w - 28, { size: 14, weight: 'normal', color: '#cfc4e8' });
       return;
     }
     if (!s.shop.length) {
-      V.text(ctx, '村の市', x + 14, y + 22, { size: 17, color: '#8a80a8' });
-      V.para(ctx, '村長を救えば、市がひらく。', x + 14, y + 46, w - 28, { size: 14, weight: 'normal', color: '#8a80a8' });
+      V.text(ctx, '마을 시장', x + 14, y + 22, { size: 17, color: '#8a80a8' });
+      V.para(ctx, '촌장을 구하면 시장이 열린다.', x + 14, y + 46, w - 28, { size: 14, weight: 'normal', color: '#8a80a8' });
       return;
     }
-    V.text(ctx, '市', x + 14, y + 22, { size: 17, color: '#fff0c8' });
-    V.text(ctx, '感謝のしるしで紋を分けてもらう', x + 48, y + 23, { size: 12, color: '#a8a0c0', weight: 'normal' });
+    V.text(ctx, '시장', x + 14, y + 22, { size: 17, color: '#fff0c8' });
+    V.text(ctx, '감사 징표로 문양을 나눠 받는다', x + 48, y + 23, { size: 12, color: '#a8a0c0', weight: 'normal' });
     s.shop.forEach((t, i) => {
       const p = D.PRICE[t];
       const bx = x + 14 + (i % 3) * 122, by = y + 42 + Math.floor(i / 3) * 100;
-      const b = btn({ id: 'buy_' + t, x: bx, y: by, w: 112, h: 92, label: '', info: { t: t, lv: 1 }, enabled: s.coins >= p, act: () => { if (G.buy(s, t)) { A.play('coin'); toast(RR.RUNE[t].name + 'を手に入れた'); } } });
+      const b = btn({ id: 'buy_' + t, x: bx, y: by, w: 112, h: 92, label: '', info: { t: t, lv: 1 }, enabled: s.coins >= p, act: () => { if (G.buy(s, t)) { A.play('coin'); toast(RR.RUNE[t].name + ' 획득'); } } });
       V.tile(ctx, { t: t, lv: 1 }, bx + 28, by + 6, 56, 56, { lit: b.hot, gscale: 0.6 });
       V.text(ctx, RR.RUNE[t].short + '　' + p, bx + 56, by + 76, { size: 15, align: 'center', color: s.coins >= p ? '#ffe28a' : '#7a7090' });
     });
     let yy = y + 42 + Math.ceil(s.shop.length / 3) * 100 + 4;
     const mp = G.mpPrice(s);
-    btn({ id: 'buy_mp', x: x + 14, y: yy, w: 176, h: 50, label: '魔力の器 +1', sub: mp === null ? '売り切れ' : 'しるし ' + mp, size: 15, enabled: mp !== null && s.coins >= mp, act: () => { if (G.buyMp(s)) { A.play('unlock'); toast('魔力の最大が ' + s.mpMax + ' になった'); } } });
+    btn({ id: 'buy_mp', x: x + 14, y: yy, w: 176, h: 50, label: '마력 그릇 +1', sub: mp === null ? '품절' : '징표 ' + mp, size: 15, enabled: mp !== null && s.coins >= mp, act: () => { if (G.buyMp(s)) { A.play('unlock'); toast('마력 최대치가 ' + s.mpMax + '이(가) 되었다'); } } });
     if (s.smith) {
       const rp = G.regenPrice(s);
-      btn({ id: 'buy_regen', x: x + 200, y: yy, w: 176, h: 50, label: '魔力の泉', sub: rp === null ? '済み' : '一手 +1 ・しるし ' + rp, size: 15, enabled: rp !== null && s.coins >= rp, act: () => { if (G.buyRegen(s)) { A.play('unlock'); toast('一手ごとの魔力が +' + s.mpRegen + ' になった'); } } });
+      btn({ id: 'buy_regen', x: x + 200, y: yy, w: 176, h: 50, label: '마력의 샘', sub: rp === null ? '완료' : '턴당 +1 · 징표 ' + rp, size: 15, enabled: rp !== null && s.coins >= rp, act: () => { if (G.buyRegen(s)) { A.play('unlock'); toast('턴마다 마력이 +' + s.mpRegen + '이(가) 되었다'); } } });
       yy += 60;
-      btn({ id: 'smith', x: x + 14, y: yy, w: 362, h: 44, label: WS.smith ? '鍛冶場：鍛える紋を押す（もう一度押すと終わる）' : '鍛冶場で紋を鍛える', size: 14, on: WS.smith, act: () => { WS.smith = !WS.smith; WS.hand = null; } });
+      btn({ id: 'smith', x: x + 14, y: yy, w: 362, h: 44, label: WS.smith ? '대장간: 단련할 문양을 누른다(다시 누르면 종료)' : '대장간에서 문양 단련', size: 14, on: WS.smith, act: () => { WS.smith = !WS.smith; WS.hand = null; } });
     }
   }
   function leaveWorkshop() {
     const s = S();
     WS.hand = null; WS.smith = false;
-    if (s.gifts) { toast('先に、お礼をひとつ選ぼう'); A.play('deny'); return; }
-    if (s.stage === 1 && s.inv.length && WS.guide) { toast('もらった紋を、リールに置いてみよう'); A.play('deny'); return; }
+    if (s.gifts) { toast('먼저 보답을 하나 고르자'); A.play('deny'); return; }
+    if (s.stage === 1 && s.inv.length && WS.guide) { toast('받은 문양을 릴에 놓아 보자'); A.play('deny'); return; }
     App.scene = 'map';
     MS = { t: 0, from: Math.max(0, D.STAGES[s.stage].region - 1), to: D.STAGES[s.stage].region };
     A.music('title');
@@ -1373,13 +1373,13 @@
     const def = D.STAGES[s.stage];
     const cur = def ? def.region : 6;
     drawMapBase(s, cur, 0);
-    V.text(ctx, '救った人々 ' + s.rescued + '人', 110, 110, { size: 18, color: '#5a3a10', shadow: false });
+    V.text(ctx, '구한 사람들 ' + s.rescued + '명', 110, 110, { size: 18, color: '#5a3a10', shadow: false });
     if (def) {
       V.panel(ctx, 260, H - 92, 760, 80, { fill: 'rgba(20,14,36,0.92)' });
-      V.text(ctx, '次の地：' + def.name, 284, H - 66, { size: 20, color: '#fff0c8', serif: true });
+      V.text(ctx, '다음 땅: ' + def.name, 284, H - 66, { size: 20, color: '#fff0c8', serif: true });
       V.text(ctx, def.sub, 284, H - 36, { size: 15, color: '#e6dcff', weight: 'normal' });
-      btn({ id: 'depart', x: W - 250, y: H - 92, w: 200, h: 80, label: 'この地へ', sub: 'リール ' + def.reels + '本', size: 24, primary: true, pulse: true, act: () => startBattle() });
-      btn({ id: 'back_ws', x: 60, y: H - 92, w: 180, h: 80, label: '工房へもどる', size: 16, act: () => enterWorkshop(true) });
+      btn({ id: 'depart', x: W - 250, y: H - 92, w: 200, h: 80, label: '이 땅으로', sub: '릴 ' + def.reels + '개', size: 24, primary: true, pulse: true, act: () => startBattle() });
+      btn({ id: 'back_ws', x: 60, y: H - 92, w: 180, h: 80, label: '공방으로 돌아가기', size: 16, act: () => enterWorkshop(true) });
     }
     topButtons();
   }
@@ -1400,7 +1400,7 @@
     V.mapTerrain(ctx, px, py, pw, ph, t);
     ctx.restore();
     ctx.save(); V.rr(ctx, px, py, pw, ph, 24); ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 4; ctx.stroke(); ctx.restore();
-    V.text(ctx, '王国ハルモア', W / 2, 40, { size: 28, align: 'center', color: '#fff0c8', serif: true });
+    V.text(ctx, '왕국 하루모어', W / 2, 40, { size: 28, align: 'center', color: '#fff0c8', serif: true });
     // 道（解放したところまでは明るく）
     ctx.save();
     ctx.lineWidth = 6; ctx.setLineDash([14, 10]); ctx.lineCap = 'round';
@@ -1438,8 +1438,8 @@
       V.text(ctx, r.name, r.x, r.y + 40, { size: 18, align: 'center', color: freed ? '#5a3a10' : '#3a2a4a', shadow: false, serif: true });
       if (freed) {
         const res = s.results[D.STAGES.filter(d => d.region === i).slice(-1)[0].id];
-        V.text(ctx, '解放' + (res ? '・' + D.STAGES.filter(d => d.region === i).reduce((a, d) => a + ((s.results[d.id] && s.results[d.id].rescued) || 0), 0) + '人' : ''), r.x, r.y + 62, { size: 13, align: 'center', color: '#8a6a2a', shadow: false });
-      } else if (i === cur) V.text(ctx, 'つぎの地', r.x, r.y + 62, { size: 13, align: 'center', color: '#7a3aa0', shadow: false });
+        V.text(ctx, '해방' + (res ? ' · ' + D.STAGES.filter(d => d.region === i).reduce((a, d) => a + ((s.results[d.id] && s.results[d.id].rescued) || 0), 0) + '명' : ''), r.x, r.y + 62, { size: 13, align: 'center', color: '#8a6a2a', shadow: false });
+      } else if (i === cur) V.text(ctx, '다음 땅', r.x, r.y + 62, { size: 13, align: 'center', color: '#7a3aa0', shadow: false });
     });
     if (dawn > 0) { ctx.fillStyle = 'rgba(255,240,200,' + 0.18 * dawn + ')'; ctx.fillRect(0, 0, W, H); }
   }
@@ -1464,18 +1464,18 @@
       }
     }
     ctx.restore();
-    V.text(ctx, 'くるり、呪いほどき', W / 2, 250, { size: 72, align: 'center', color: '#fff3c8', serif: true, stroke: 'rgba(40,10,60,0.9)', sw: 10 });
-    V.text(ctx, '― 魔法陣リールと灰の王国 ―', W / 2, 322, { size: 26, align: 'center', color: '#e6dcff', serif: true, stroke: 'rgba(40,10,60,0.9)', sw: 6 });
+    V.text(ctx, '빙글, 저주 풀기', W / 2, 250, { size: 72, align: 'center', color: '#fff3c8', serif: true, stroke: 'rgba(40,10,60,0.9)', sw: 10 });
+    V.text(ctx, '― 마법진 릴과 잿빛 왕국 ―', W / 2, 322, { size: 26, align: 'center', color: '#e6dcff', serif: true, stroke: 'rgba(40,10,60,0.9)', sw: 6 });
     const has = !!load(SAVE);
-    btn({ id: 'new', x: W / 2 - 150, y: 420, w: 300, h: 60, label: has ? 'はじめから' : 'はじめる', size: 24, primary: true, pulse: !has, act: () => { if (has) App.overlay = { kind: 'confirmNew' }; else newGame(); } });
-    if (has) btn({ id: 'cont', x: W / 2 - 150, y: 494, w: 300, h: 56, label: 'つづきから', size: 22, pulse: true, act: continueGame });
-    btn({ id: 'howto', x: W / 2 - 150, y: has ? 564 : 494, w: 300, h: 48, label: 'あそびかた', size: 18, act: () => { App.overlay = { kind: 'help', page: 0 }; } });
+    btn({ id: 'new', x: W / 2 - 150, y: 420, w: 300, h: 60, label: has ? '처음부터' : '시작하기', size: 24, primary: true, pulse: !has, act: () => { if (has) App.overlay = { kind: 'confirmNew' }; else newGame(); } });
+    if (has) btn({ id: 'cont', x: W / 2 - 150, y: 494, w: 300, h: 56, label: '이어하기', size: 22, pulse: true, act: continueGame });
+    btn({ id: 'howto', x: W / 2 - 150, y: has ? 564 : 494, w: 300, h: 48, label: '게임 방법', size: 18, act: () => { App.overlay = { kind: 'help', page: 0 }; } });
     const rec = load(REC);
     if (rec && rec.done) {
-      V.text(ctx, '記録：王国を救った（' + rec.rescued + '人）・一手で救った最多 ' + rec.best + '人' + (rec.exBest ? '・腕だめし ' + rec.exBest + '人' : ''), W / 2, 650, { size: 15, align: 'center', color: '#ffe8a0' });
-      if (rec.reels) btn({ id: 'exfinale', x: W - 290, y: 600, w: 260, h: 48, label: '大詠唱の腕だめし', sub: '完成したリールで、もう一度', size: 16, act: startExFinale });
+      V.text(ctx, '기록: 왕국을 구했다(' + rec.rescued + '명) · 한 턴 최다 구출 ' + rec.best + '명' + (rec.exBest ? ' · 실력 시험 ' + rec.exBest + '명' : ''), W / 2, 650, { size: 15, align: 'center', color: '#ffe8a0' });
+      if (rec.reels) btn({ id: 'exfinale', x: W - 290, y: 600, w: 260, h: 48, label: '대영창 실력 시험', sub: '완성한 릴로 한 번 더', size: 16, act: startExFinale });
     }
-    V.text(ctx, 'マウスで遊べます（キーボードも使えます）・音が出ます', W / 2, 690, { size: 14, align: 'center', color: '#a8a0c0', weight: 'normal' });
+    V.text(ctx, '마우스로 즐길 수 있습니다(키보드도 사용 가능) · 소리가 납니다', W / 2, 690, { size: 14, align: 'center', color: '#a8a0c0', weight: 'normal' });
     btn({ id: 'mute', x: W - 102, y: 8, w: 40, h: 34, label: cfg.mute ? '×' : '♪', size: 18, act: toggleMute });
   }
   // クリア後：完成したリールで、大詠唱だけをもう一度
@@ -1494,7 +1494,7 @@
     RR.fillFinale(s);
     b.mp = b.mpMax + 3;
     BS = newBS();
-    BS.def = Object.assign({}, D.STAGES[D.STAGES.length - 1], { name: '腕だめし' });
+    BS.def = Object.assign({}, D.STAGES[D.STAGES.length - 1], { name: '실력 시험' });
     BS.ex = true;
     BS.total = 45;
     for (const m of b.mons) setDisp(m, true);
@@ -1532,8 +1532,8 @@
     V.para(ctx, line, 230, 250, 820, { size: 24, serif: true, color: '#fff3e0', lh: 44, weight: 'normal' });
     ctx.restore();
     V.text(ctx, (st.i + 1) + ' / ' + st.lines.length, 1060, 440, { size: 14, align: 'right', color: '#a8a0c0', weight: 'normal' });
-    btn({ id: 'story_next', x: W / 2 - 110, y: 500, w: 220, h: 54, label: st.i < st.lines.length - 1 ? 'つぎへ' : 'はじめる', size: 20, primary: true, layer: 1, act: nextStory });
-    btn({ id: 'story_skip', x: W / 2 + 130, y: 508, w: 120, h: 40, label: 'とばす', size: 15, layer: 1, act: () => { const d = st.done; d(); } });
+    btn({ id: 'story_next', x: W / 2 - 110, y: 500, w: 220, h: 54, label: st.i < st.lines.length - 1 ? '다음' : '시작하기', size: 20, primary: true, layer: 1, act: nextStory });
+    btn({ id: 'story_skip', x: W / 2 + 130, y: 508, w: 120, h: 40, label: '건너뛰기', size: 15, layer: 1, act: () => { const d = st.done; d(); } });
   }
   function nextStory() {
     const st = App.story;
@@ -1553,7 +1553,7 @@
     V.person(ctx, line.who, 270, 590, 170, App.t, { wave: true });
     V.text(ctx, line.name, 370, 450, { size: 20, color: '#ffe28a' });
     V.para(ctx, line.text, 370, 476, 720, { size: 19, weight: 'normal', color: '#fff6e0', lh: 30 });
-    btn({ id: 'talk_next', x: 960, y: 566, w: 140, h: 42, label: tk.i < tk.lines.length - 1 ? 'つぎへ' : 'とじる', size: 17, primary: true, layer: 1, act: nextTalk });
+    btn({ id: 'talk_next', x: 960, y: 566, w: 140, h: 42, label: tk.i < tk.lines.length - 1 ? '다음' : '닫기', size: 17, primary: true, layer: 1, act: nextTalk });
   }
   function nextTalk() {
     const tk = App.talk;
@@ -1570,31 +1570,31 @@
     ctx.save(); ctx.globalAlpha = k;
     if (out.ex) {
       V.panel(ctx, 340, 170, 600, 330, { fill: 'rgba(30,22,50,0.97)', stroke: '#ffe28a' });
-      V.text(ctx, '大詠唱の腕だめし', W / 2, 220, { size: 30, align: 'center', color: '#fff3c8', serif: true });
-      V.text(ctx, '3回の大詠唱で救った人 ' + out.rescued + '人', W / 2, 286, { size: 24, align: 'center', color: '#9ff0c0' });
-      V.text(ctx, '一度の最多 ' + out.best + '人', W / 2, 326, { size: 18, align: 'center', color: '#fff6e0' });
-      V.text(ctx, out.rescued > out.prev ? '記録更新！（これまで ' + out.prev + '人）' : 'これまでの最多 ' + out.prev + '人', W / 2, 362, { size: 17, align: 'center', color: '#ffe28a' });
-      btn({ id: 'ex_again', x: 400, y: 420, w: 220, h: 52, label: 'もう一度', size: 19, primary: true, layer: 1, act: () => { App.result = null; startExFinale(); } });
-      btn({ id: 'ex_title', x: 660, y: 420, w: 220, h: 52, label: 'タイトルへ', size: 18, layer: 1, act: () => { App.result = null; BS = null; App.s = null; App.scene = 'title'; } });
+      V.text(ctx, '대영창 실력 시험', W / 2, 220, { size: 30, align: 'center', color: '#fff3c8', serif: true });
+      V.text(ctx, '세 번의 대영창으로 구한 사람 ' + out.rescued + '명', W / 2, 286, { size: 24, align: 'center', color: '#9ff0c0' });
+      V.text(ctx, '한 번 최다 ' + out.best + '명', W / 2, 326, { size: 18, align: 'center', color: '#fff6e0' });
+      V.text(ctx, out.rescued > out.prev ? '기록 갱신! (이전 ' + out.prev + '명)' : '지금까지 최다 ' + out.prev + '명', W / 2, 362, { size: 17, align: 'center', color: '#ffe28a' });
+      btn({ id: 'ex_again', x: 400, y: 420, w: 220, h: 52, label: '한 번 더', size: 19, primary: true, layer: 1, act: () => { App.result = null; startExFinale(); } });
+      btn({ id: 'ex_title', x: 660, y: 420, w: 220, h: 52, label: '타이틀로', size: 18, layer: 1, act: () => { App.result = null; BS = null; App.s = null; App.scene = 'title'; } });
       ctx.restore();
       return;
     }
     V.panel(ctx, 300, 130, 680, 430, { fill: 'rgba(30,22,50,0.97)', stroke: out.win ? '#ffe28a' : '#a88ac8' });
     if (out.win) {
-      V.text(ctx, out.def.name + 'の呪いがほどけた', W / 2, 186, { size: 34, align: 'center', color: '#fff3c8', serif: true });
-      V.text(ctx, '救った人 ' + out.rescued + '人' + (out.lost ? '（逃げてしまった人 ' + out.lost + '人）' : '（ひとりも逃さなかった！）'), W / 2, 240, { size: 20, align: 'center', color: '#9ff0c0' });
-      if (S().phase !== 'ending') V.text(ctx, '感謝のしるし +' + out.coins, W / 2, 276, { size: 18, align: 'center', color: '#ffe28a' });
+      V.text(ctx, out.def.name + '의 저주가 풀렸다', W / 2, 186, { size: 34, align: 'center', color: '#fff3c8', serif: true });
+      V.text(ctx, '구한 사람 ' + out.rescued + '명' + (out.lost ? ' (도망친 사람 ' + out.lost + '명)' : ' (한 명도 놓치지 않았다!)'), W / 2, 240, { size: 20, align: 'center', color: '#9ff0c0' });
+      if (S().phase !== 'ending') V.text(ctx, '감사 징표 +' + out.coins, W / 2, 276, { size: 18, align: 'center', color: '#ffe28a' });
       // 救った人を並べる
       const who = out.who.slice(0, 24);
       who.forEach((w2, i) => V.person(ctx, w2, 360 + (i % 12) * 48, 360 + Math.floor(i / 12) * 64, 56, App.t + i, { wave: true }));
       if (out.unlock) V.para(ctx, out.unlock.text, 340, 440, 600, { size: 16, color: '#ffe8b0', weight: 'normal', lh: 24 });
-      btn({ id: 'res_ok', x: W / 2 - 120, y: 494, w: 240, h: 52, label: S().phase === 'ending' ? 'つづきへ' : '工房へ', size: 20, primary: true, layer: 1, act: closeResult });
+      btn({ id: 'res_ok', x: W / 2 - 120, y: 494, w: 240, h: 52, label: S().phase === 'ending' ? '계속' : '공방으로', size: 20, primary: true, layer: 1, act: closeResult });
     } else {
-      V.text(ctx, '結界が破れてしまった……', W / 2, 190, { size: 32, align: 'center', color: '#e6d0ff', serif: true });
-      V.para(ctx, '救った人たちが差し入れをくれた（しるし +' + out.coins + '）。\n工房でリールを組み直すか、そのままもう一度挑もう。' + (S().fails[out.def.id] >= 1 ? '\n次の挑戦では、結界がひとつ増える。' : ''), 360, 240, 560, { size: 18, weight: 'normal', color: '#fff6e0', lh: 30 });
-      V.para(ctx, 'ヒント：赤い「！」の魔物は、次の一歩で結界にぶつかる。先にほどくか、氷で止めよう。呪いの主を早くほどけば、残りもまとめてほどける。', 360, 370, 560, { size: 15, weight: 'normal', color: '#cfc4e8', lh: 24 });
-      btn({ id: 'res_retry', x: 360, y: 470, w: 260, h: 56, label: 'もう一度挑む', size: 20, primary: true, layer: 1, act: () => { App.result = null; startBattle(); } });
-      btn({ id: 'res_ws', x: 660, y: 470, w: 260, h: 56, label: '工房で組み直す', size: 18, layer: 1, act: () => { App.result = null; BS = null; enterWorkshop(); } });
+      V.text(ctx, '결계가 깨지고 말았다……', W / 2, 190, { size: 32, align: 'center', color: '#e6d0ff', serif: true });
+      V.para(ctx, '구한 사람들이 선물을 주었다(징표 +' + out.coins + ').\n공방에서 릴을 다시 짜거나 그대로 다시 도전하자.' + (S().fails[out.def.id] >= 1 ? '\n다음 도전에서는 결계가 하나 늘어난다.' : ''), 360, 240, 560, { size: 18, weight: 'normal', color: '#fff6e0', lh: 30 });
+      V.para(ctx, '힌트: 붉은 \'!\' 마물은 다음 한 걸음에 결계에 부딪힌다. 먼저 풀거나 얼음으로 멈추자. 저주의 주인을 빨리 풀면 나머지도 한꺼번에 풀린다.', 360, 370, 560, { size: 15, weight: 'normal', color: '#cfc4e8', lh: 24 });
+      btn({ id: 'res_retry', x: 360, y: 470, w: 260, h: 56, label: '다시 도전', size: 20, primary: true, layer: 1, act: () => { App.result = null; startBattle(); } });
+      btn({ id: 'res_ws', x: 660, y: 470, w: 260, h: 56, label: '공방에서 다시 짜기', size: 18, layer: 1, act: () => { App.result = null; BS = null; enterWorkshop(); } });
     }
     ctx.restore();
   }
@@ -1614,9 +1614,9 @@
   // ---------- 結末 ----------
   let ES = null;
   const END_TALK = [
-    { who: 'witch', name: '灰の魔女だった人', text: '……あたたかい。灰の冠をかぶってから、ずっと寒かったの。だれかがいなくなるのがこわくて、みんなを影にして、塔に閉じこめようとした。' },
-    { who: 'witch', name: '灰の魔女だった人', text: 'あなたの輪が回るたびに、影が人にもどっていくのが見えた。……ごめんなさい。わたしにも、手伝わせて。' },
-    { who: 'princess', name: '王女', text: 'あなたの詠唱輪が、王国じゅうの人をつれもどしてくれました。今夜は、国じゅうでお祭りです。' },
+    { who: 'witch', name: '잿빛 마녀였던 사람', text: '……따뜻해. 잿빛 왕관을 쓴 뒤로 계속 추웠어. 누군가 사라지는 게 무서워서 모두를 그림자로 만들어 탑에 가두려 했어.' },
+    { who: 'witch', name: '잿빛 마녀였던 사람', text: '당신의 고리가 돌 때마다 그림자가 사람으로 돌아가는 게 보였어. ……미안해. 나도 돕게 해 줘.' },
+    { who: 'princess', name: '왕녀', text: '당신의 영창륜이 온 왕국 사람들을 데려와 주었어요. 오늘 밤은 온 나라가 축제예요.' },
   ];
   function startEnding() {
     App.scene = 'ending';
@@ -1629,9 +1629,9 @@
       // 地図に光がもどる
       drawMapBase(s, 6, Math.min(1, ES.t / 2.5));
       ctx.save(); ctx.globalAlpha = clamp((ES.t - 0.8) * 1.5, 0, 1);
-      V.text(ctx, '王国ハルモアに、朝が来た', W / 2, 640, { size: 40, align: 'center', color: '#fff3c8', serif: true, stroke: 'rgba(40,20,10,0.8)', sw: 8 });
+      V.text(ctx, '왕국 하루모어에 아침이 왔다', W / 2, 640, { size: 40, align: 'center', color: '#fff3c8', serif: true, stroke: 'rgba(40,20,10,0.8)', sw: 8 });
       ctx.restore();
-      if (ES.t > 1.5) btn({ id: 'end_next', x: W - 230, y: H - 74, w: 200, h: 54, label: 'つぎへ', size: 20, primary: true, pulse: true, act: () => { ES.step = 1; ES.t = 0; App.talk = { lines: END_TALK, i: 0, done: () => { ES.step = 2; ES.t = 0; A.play('win'); } }; } });
+      if (ES.t > 1.5) btn({ id: 'end_next', x: W - 230, y: H - 74, w: 200, h: 54, label: '다음', size: 20, primary: true, pulse: true, act: () => { ES.step = 1; ES.t = 0; App.talk = { lines: END_TALK, i: 0, done: () => { ES.step = 2; ES.t = 0; A.play('win'); } }; } });
       return;
     }
     // 祭りの広場
@@ -1654,19 +1654,19 @@
     const k = clamp(ES.t * 2, 0, 1);
     ctx.save(); ctx.globalAlpha = k;
     V.panel(ctx, 250, 60, 780, 460, { fill: 'rgba(24,16,40,0.94)', stroke: '#ffe28a' });
-    V.text(ctx, 'おしまい', W / 2, 100, { size: 34, align: 'center', color: '#fff3c8', serif: true });
+    V.text(ctx, '끝', W / 2, 100, { size: 34, align: 'center', color: '#fff3c8', serif: true });
     const tot = D.STAGES.reduce((a, d) => a + ((s.results[d.id] && s.results[d.id].total) || 0), 0);
     const fin = s.results.t && s.results.t.finale ? s.results.t.finale : { rescued: 0, best: 0 };
-    V.text(ctx, '救った人々　' + s.rescued + '人（道中 ' + (s.rescued - fin.rescued) + ' / ' + (tot - fin.rescued) + '・大詠唱 ' + fin.rescued + '）', W / 2, 146, { size: 19, align: 'center', color: '#9ff0c0' });
-    V.text(ctx, '一手で救った人数の最多（地方ごと）', 300, 186, { size: 16, color: '#fff0c8' });
+    V.text(ctx, '구한 사람들　' + s.rescued + '명(여정 ' + (s.rescued - fin.rescued) + ' / ' + (tot - fin.rescued) + ' · 대영창 ' + fin.rescued + ')', W / 2, 146, { size: 19, align: 'center', color: '#9ff0c0' });
+    V.text(ctx, '한 턴에 구한 최다 인원(지역별)', 300, 186, { size: 16, color: '#fff0c8' });
     const rows = [];
     D.STAGES.forEach(d => {
       if (d.id === 'v1') return;
       const r = s.results[d.id];
       const best = r ? r.best : 0;
-      rows.push({ name: d.id === 'v2' ? '麦畑の村' : d.name, best: best });
+      rows.push({ name: d.id === 'v2' ? '보리밭 마을' : d.name, best: best });
     });
-    if (fin.best) rows.push({ name: '最後の大詠唱', best: fin.best, fin: true });
+    if (fin.best) rows.push({ name: '마지막 대영창', best: fin.best, fin: true });
     const v1 = s.results.v1 ? s.results.v1.best : 0;
     if (rows.length && v1 > rows[0].best) rows[0].best = v1;
     const mx = Math.max(15, ...rows.map(r => r.best));
@@ -1678,20 +1678,20 @@
       g.addColorStop(0, '#a8741a'); g.addColorStop(1, r.fin ? '#fff3b8' : '#ffd45e');
       ctx.fillStyle = g;
       V.rr(ctx, 440, y, Math.max(6, bw * clamp(ES.t * 1.2 - i * 0.12, 0, 1)), 24, 8); ctx.fill();
-      V.text(ctx, r.best + '人', 450 + bw + 8, y + 12, { size: 15, color: '#fff6e0' });
+      V.text(ctx, r.best + '명', 450 + bw + 8, y + 12, { size: 15, color: '#fff6e0' });
     });
-    V.text(ctx, 'いちばん大きい一撃：呪いを ' + (s.stats.bestDmg || 0) + ' ほどいた', W / 2, 482, { size: 15, align: 'center', color: '#cfc4e8', weight: 'normal' });
+    V.text(ctx, '가장 큰 일격: 저주 ' + (s.stats.bestDmg || 0) + ' 해제', W / 2, 482, { size: 15, align: 'center', color: '#cfc4e8', weight: 'normal' });
     ctx.restore();
-    btn({ id: 'end_title', x: W / 2 - 130, y: 538, w: 260, h: 52, label: 'タイトルへ', size: 20, primary: true, act: () => { App.scene = 'title'; } });
+    btn({ id: 'end_title', x: W / 2 - 130, y: 538, w: 260, h: 52, label: '타이틀로', size: 20, primary: true, act: () => { App.scene = 'title'; } });
   }
 
   // ---------- あそびかた・メニュー ----------
   const HELP = [
-    { title: 'めざすこと', text: '灰の魔女の呪いで、王国の人々は影の魔物に変えられた。魔物は一手ごとに一歩ずつ、左の結界へ歩いてくる。\n\n床の魔法陣（詠唱輪のリール）を回し、紋の上に立つ魔物の呪いをほどいて、人にもどそう。結界に3回ぶつかられると負け。赤い「！」がついた魔物は、次の一歩で結界にぶつかる。各地の「呪いの主」をほどくと、その地の呪いがまとめてほどける。' },
-    { title: '一手の流れ', text: '① ［回す］（スペース）：床のリールが回って止まる。\n② ▲▼（Q W E R T ／ A S D F G）：リールを一コマずつずらす。魔力を1使う。戻せば魔力も戻る。\n③ ［詠唱］（スペース）：紋の力で呪いをほどく。そのあと魔物が一歩進む。\n\n回す前に［固定］（1〜5キー）を押したリールは、回らずにそのまま残る（魔力1）。\n魔物の左下の小さな丸は足元の紋。「休」「歩」は二手に一歩の魔物が、次に休むか進むか。\nメニューで「自動で回す」にすると、手番のはじめに自動で回る。' },
-    { title: 'つながり', text: '同じ紋が上下左右でとなり合うと「つながり」になり、力が合わさる。力＝つながった紋のレベルの合計。\nつながりの上に立つ魔物は、全員がその力でほどかれる。\n\n光：力の2倍ほどく。\n氷：力と同じだけほどき、凍らせて次の一歩を止める。\n雷：力と同じだけほどき、くっついて並ぶ魔物へ次々に跳ぶ。\n星：どの紋ともつながる。\n魔晶：となりのつながりの力を2倍（Lv2で3倍、Lv3で4倍）。' },
-    { title: '工房', text: '戦いのあと、救った人々からお礼の紋をもらえる。感謝のしるしで、市から紋を分けてもらえる。\n\n持ち物の紋を押してから、リールのマスを押すと置ける。リールの上で縦にとなり合う紋は、戦いでいっしょに出るので、縦につながりやすい。\n「試し詠唱」では、わら人形を相手に何度でもためせる。「同じ回転で試す」で、組み替える前と同じ止まり方を見比べられる。' },
-    { title: '操作', text: 'スペース／Enter：回す・止める・詠唱\nQ W E R T：リール1〜5を上へずらす\nA S D F G：リール1〜5を下へずらす（マウスホイールでも）\n1〜5：固定（回す前）\nZ：ずらしを全部戻す　H：ヒント\nM：音を消す　Esc：メニュー\n\n紋や魔物にマウスを重ねると、右に説明が出る。' },
+    { title: '목표', text: '잿빛 마녀의 저주로 왕국 사람들은 그림자 마물로 변했다. 마물은 한 턴마다 한 걸음씩 왼쪽 결계로 걸어온다.\n\n바닥의 마법진(영창륜의 릴)을 돌려 문양 위에 선 마물의 저주를 풀고 사람으로 되돌리자. 결계에 3번 부딪히면 패배. 붉은 \'!\'가 붙은 마물은 다음 한 걸음에 결계에 부딪힌다. 각 땅의 \'저주의 주인\'을 풀면 그 땅의 저주가 한꺼번에 풀린다.' },
+    { title: '한 턴의 흐름', text: '① [돌리기](스페이스): 바닥의 릴이 돌다가 멈춘다.\n② ▲▼(Q W E R T / A S D F G): 릴을 한 칸씩 민다. 마력을 1 쓴다. 되돌리면 마력도 돌아온다.\n③ [영창](스페이스): 문양의 힘으로 저주를 푼다. 그 뒤 마물이 한 걸음 나아간다.\n\n돌리기 전에 [고정](1~5 키)을 누른 릴은 돌지 않고 그대로 남는다(마력 1).\n마물 왼쪽 아래의 작은 원은 발밑의 문양. \'휴\' \'보\'는 두 턴에 한 걸음인 마물이 다음에 쉬는지 나아가는지.\n메뉴에서 \'자동 돌리기\'를 켜면 턴 시작 때 자동으로 돈다.' },
+    { title: '연결', text: '같은 문양이 상하좌우로 이웃하면 \'연결\'이 되어 힘이 합쳐진다. 힘＝연결된 문양 레벨의 합.\n연결 위에 선 마물은 전원이 그 힘으로 풀린다.\n\n빛: 힘의 2배를 푼다.\n얼음: 힘만큼 풀고, 얼려서 다음 한 걸음을 멈춘다.\n번개: 힘만큼 풀고, 붙어 늘어선 마물에게 차례차례 튄다.\n별: 어떤 문양과도 연결된다.\n마정: 이웃한 연결의 힘을 2배(Lv2는 3배, Lv3는 4배).' },
+    { title: '공방', text: '싸움이 끝나면 구한 사람들에게 보답으로 문양을 받는다. 감사 징표로 시장에서 문양을 나눠 받을 수 있다.\n\n가진 문양을 누른 뒤 릴의 칸을 누르면 놓을 수 있다. 릴에서 세로로 이웃한 문양은 싸움에서 함께 나오므로 세로로 연결되기 쉽다.\n\'시험 영창\'에서는 짚인형을 상대로 몇 번이든 시험할 수 있다. \'같은 회전으로 시험\'으로 다시 짜기 전과 같은 멈춤 방식을 비교할 수 있다.' },
+    { title: '조작', text: '스페이스/Enter: 돌리기·멈추기·영창\nQ W E R T: 릴 1~5를 위로 밀기\nA S D F G: 릴 1~5를 아래로 밀기(마우스 휠로도 가능)\n1~5: 고정(돌리기 전)\nZ: 민 것 전부 되돌리기　H: 힌트\nM: 소리 끄기　Esc: 메뉴\n\n문양이나 마물에 마우스를 올리면 오른쪽에 설명이 나온다.' },
   ];
   function drawOverlay() {
     const o = App.overlay;
@@ -1699,32 +1699,32 @@
     if (o.kind === 'help') {
       const p = HELP[o.page];
       V.panel(ctx, 220, 80, 840, 560, { fill: 'rgba(30,22,50,0.98)', stroke: 'rgba(255,214,120,0.6)' });
-      V.text(ctx, 'あそびかた　' + p.title, 260, 124, { size: 26, color: '#fff0c8', serif: true });
+      V.text(ctx, '게임 방법　' + p.title, 260, 124, { size: 26, color: '#fff0c8', serif: true });
       V.text(ctx, (o.page + 1) + ' / ' + HELP.length, 1020, 124, { size: 14, align: 'right', color: '#a8a0c0', weight: 'normal' });
       V.para(ctx, p.text, 260, 160, 760, { size: 18, weight: 'normal', color: '#fff6e0', lh: 30 });
       if (o.page === 2) {
         ['light', 'ice', 'bolt', 'star', 'gem'].forEach((tt, i) => { V.tile(ctx, { t: tt, lv: 1 }, 600 + i * 84, 480, 72, 72, { lit: true, gscale: 0.6 }); V.text(ctx, RR.RUNE[tt].name, 636 + i * 84, 566, { size: 13, align: 'center', color: '#e6dcff', weight: 'normal' }); });
       }
-      btn({ id: 'h_prev', x: 260, y: 584, w: 120, h: 40, label: '← まえ', size: 16, layer: 1, enabled: o.page > 0, act: () => { o.page--; } });
-      btn({ id: 'h_next', x: 400, y: 584, w: 120, h: 40, label: 'つぎ →', size: 16, layer: 1, enabled: o.page < HELP.length - 1, act: () => { o.page++; } });
-      btn({ id: 'h_close', x: 900, y: 584, w: 140, h: 40, label: 'とじる', size: 16, primary: true, layer: 1, act: () => { App.overlay = null; } });
+      btn({ id: 'h_prev', x: 260, y: 584, w: 120, h: 40, label: '← 이전', size: 16, layer: 1, enabled: o.page > 0, act: () => { o.page--; } });
+      btn({ id: 'h_next', x: 400, y: 584, w: 120, h: 40, label: '다음 →', size: 16, layer: 1, enabled: o.page < HELP.length - 1, act: () => { o.page++; } });
+      btn({ id: 'h_close', x: 900, y: 584, w: 140, h: 40, label: '닫기', size: 16, primary: true, layer: 1, act: () => { App.overlay = null; } });
     } else if (o.kind === 'menu') {
       V.panel(ctx, 440, 150, 400, 420, { fill: 'rgba(30,22,50,0.98)', stroke: 'rgba(255,214,120,0.6)' });
-      V.text(ctx, 'メニュー', W / 2, 190, { size: 26, align: 'center', color: '#fff0c8', serif: true });
-      btn({ id: 'm_resume', x: 480, y: 220, w: 320, h: 46, label: 'つづける', size: 18, primary: true, layer: 1, act: () => { App.overlay = null; } });
-      btn({ id: 'm_help', x: 480, y: 276, w: 320, h: 42, label: 'あそびかた', size: 16, layer: 1, act: () => { App.overlay = { kind: 'help', page: 0 }; } });
-      btn({ id: 'm_mute', x: 480, y: 328, w: 320, h: 42, label: cfg.mute ? '音：なし' : '音：あり', size: 16, layer: 1, act: toggleMute });
+      V.text(ctx, '메뉴', W / 2, 190, { size: 26, align: 'center', color: '#fff0c8', serif: true });
+      btn({ id: 'm_resume', x: 480, y: 220, w: 320, h: 46, label: '계속하기', size: 18, primary: true, layer: 1, act: () => { App.overlay = null; } });
+      btn({ id: 'm_help', x: 480, y: 276, w: 320, h: 42, label: '게임 방법', size: 16, layer: 1, act: () => { App.overlay = { kind: 'help', page: 0 }; } });
+      btn({ id: 'm_mute', x: 480, y: 328, w: 320, h: 42, label: cfg.mute ? '소리: 끔' : '소리: 켬', size: 16, layer: 1, act: toggleMute });
       btn({ id: 'm_voldn', x: 480, y: 380, w: 60, h: 42, label: '−', size: 20, layer: 1, act: () => { cfg.vol = clamp(cfg.vol - 0.1, 0, 1); A.setVol(cfg.vol); saveCfg(); A.play('click'); } });
-      V.text(ctx, '音量 ' + Math.round(cfg.vol * 10), W / 2, 401, { size: 17, align: 'center', color: '#fff6e0' });
+      V.text(ctx, '음량 ' + Math.round(cfg.vol * 10), W / 2, 401, { size: 17, align: 'center', color: '#fff6e0' });
       btn({ id: 'm_volup', x: 740, y: 380, w: 60, h: 42, label: '＋', size: 20, layer: 1, act: () => { cfg.vol = clamp(cfg.vol + 0.1, 0, 1); A.setVol(cfg.vol); saveCfg(); A.play('click'); } });
-      btn({ id: 'm_fast', x: 480, y: 432, w: 156, h: 42, label: cfg.fast ? '演出：はやい' : '演出：ふつう', size: 15, layer: 1, act: () => { cfg.fast = !cfg.fast; saveCfg(); } });
-      btn({ id: 'm_auto', x: 644, y: 432, w: 156, h: 42, label: cfg.autoSpin ? '自動で回す：する' : '自動で回す：しない', size: 13, layer: 1, act: () => { cfg.autoSpin = !cfg.autoSpin; saveCfg(); } });
-      btn({ id: 'm_title', x: 480, y: 500, w: 320, h: 46, label: 'タイトルへ（ここまでを保存）', size: 15, layer: 1, act: () => { App.overlay = null; if (S() && S().b && !BS.practice) { /* 戦いの途中は、戦いのはじめからになる */ } App.scene = 'title'; BS = null; } });
+      btn({ id: 'm_fast', x: 480, y: 432, w: 156, h: 42, label: cfg.fast ? '연출: 빠름' : '연출: 보통', size: 15, layer: 1, act: () => { cfg.fast = !cfg.fast; saveCfg(); } });
+      btn({ id: 'm_auto', x: 644, y: 432, w: 156, h: 42, label: cfg.autoSpin ? '자동 돌리기: 켬' : '자동 돌리기: 끔', size: 13, layer: 1, act: () => { cfg.autoSpin = !cfg.autoSpin; saveCfg(); } });
+      btn({ id: 'm_title', x: 480, y: 500, w: 320, h: 46, label: '타이틀로(여기까지 저장)', size: 15, layer: 1, act: () => { App.overlay = null; if (S() && S().b && !BS.practice) { /* 戦いの途中は、戦いのはじめからになる */ } App.scene = 'title'; BS = null; } });
     } else if (o.kind === 'confirmNew') {
       V.panel(ctx, 400, 240, 480, 220, { fill: 'rgba(30,22,50,0.98)', stroke: 'rgba(255,214,120,0.6)' });
-      V.para(ctx, 'はじめから遊ぶと、いまの続きは消えます。よろしいですか？', 440, 276, 400, { size: 18, weight: 'normal', color: '#fff6e0', lh: 30 });
-      btn({ id: 'c_yes', x: 440, y: 380, w: 180, h: 48, label: 'はじめから', size: 17, primary: true, layer: 1, act: () => { drop(SAVE); newGame(); } });
-      btn({ id: 'c_no', x: 660, y: 380, w: 180, h: 48, label: 'やめる', size: 17, layer: 1, act: () => { App.overlay = null; } });
+      V.para(ctx, '처음부터 하면 지금까지의 진행이 사라집니다. 괜찮습니까?', 440, 276, 400, { size: 18, weight: 'normal', color: '#fff6e0', lh: 30 });
+      btn({ id: 'c_yes', x: 440, y: 380, w: 180, h: 48, label: '처음부터', size: 17, primary: true, layer: 1, act: () => { drop(SAVE); newGame(); } });
+      btn({ id: 'c_no', x: 660, y: 380, w: 180, h: 48, label: '취소', size: 17, layer: 1, act: () => { App.overlay = null; } });
     }
   }
 
