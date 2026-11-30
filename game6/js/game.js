@@ -3,10 +3,10 @@
   'use strict';
   var R = window.HB_RULES, LEVELS = window.HB_LEVELS, AU = window.HB_AUDIO;
   var W = 1280, H = 720;
-  var FONT = '"Yu Gothic UI","Hiragino Sans","Noto Sans JP","Meiryo",sans-serif';
-  var SERIF = '"Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif';
+  var FONT = '"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Yu Gothic UI","Hiragino Sans","Noto Sans JP","Meiryo",sans-serif';
+  var SERIF = '"Noto Serif KR","Batang","AppleMyungjo","Yu Mincho","Hiragino Mincho ProN","Noto Serif JP","MS PMincho",serif';
   var SAVE_KEY = 'ushiro_no_haniwa_v1';
-  var DIRN = ['北', '東', '南', '西'];
+  var DIRN = ['북', '동', '남', '서'];
   var MARKC = ['○', '△', '□'];
   var MOVE_T = 0.17, TURN_T = 0.15;
 
@@ -79,7 +79,7 @@
   function checkDead() {
     var was = G.dead;
     G.dead = !!(G.an && G.mode === 'play' && !G.s.won && G.s.caught < 0 && !G.an.isAlive(G.s));
-    if (G.dead && !was) say('……このままでは、出口へ行けそうにない。Z で一手ずつ戻せる。', 9);
+    if (G.dead && !was) say('……이대로는 출구로 갈 수 없을 것 같다. Z로 한 수씩 되돌릴 수 있다.', 9);
   }
 
   // ---- 1手 -----------------------------------------------------------
@@ -89,7 +89,7 @@
     var ev = R.tick(L, s, a);
     if (ev.length && ev[0].t === 'bump') {
       AU.play('bump'); G.bumpT = G.time; G.bumpDir = a === 'B' ? -1 : 1;
-      if (ev[0].haniwa >= 0 && L.haniwa[ev[0].haniwa].type === 'r' && !G.ending) tellOnce('bumpH', 'ハニワは押してもびくともしない。', 5);
+      if (ev[0].haniwa >= 0 && L.haniwa[ev[0].haniwa].type === 'r' && !G.ending) tellOnce('bumpH', '하니와는 밀어도 꿈쩍도 하지 않는다.', 5);
       return;
     }
     G.undo.push(before);
@@ -130,43 +130,43 @@
           G.flashes.push({ side: side, t0: G.time, near: near });
         } else {
           AU.play('koto', pan, near);
-          tellOnce('push', '青いハニワは、見つめると 見ている向きへ あとずさる。', 9);
+          tellOnce('push', '파란 하니와는 바라보면 보는 방향으로 뒷걸음질 친다.', 9);
         }
       } else if (e.t === 'stuck') {
         if (G.time - G.hd[e.i].stuck > 1.2) AU.play('stuck', 0);
         G.hd[e.i].stuck = G.time;
       } else if (e.t === 'wake') {
         AU.play('wake'); G.hd[e.i].glow = G.time;
-        if (!tellOnce('wake', '……目が あった。ハニワが 目をさました。', 7)) { /* 2回目以降は音だけ */ }
+        if (!tellOnce('wake', '……눈이 마주쳤다. 하니와가 눈을 떴다.', 7)) { /* 2回目以降は音だけ */ }
       } else if (e.t === 'settle') {
         AU.play('settle'); G.hd[e.i].glow = G.time;
-        tellOnce('settle', 'おなじ印の台座にのると、ハニワは眠る。もう動かない。', 8);
+        tellOnce('settle', '같은 표시의 받침대에 올라가면 하니와는 잠든다. 더는 움직이지 않는다.', 8);
       } else if (e.t === 'door') { setTimeout(function () { AU.play('door'); }, 350); }
       else if (e.t === 'exitopen') {
         setTimeout(function () { AU.play('exitopen'); }, 500);
-        if (!G.ending) say('どこかで 重い石の戸がひらく音がした。出口へ。', 7);
+        if (!G.ending) say('어디선가 무거운 돌문이 열리는 소리가 났다. 출구로.', 7);
       }
-      else if (e.t === 'gem') { AU.play('gem'); tellOnce('gem', 'まが玉を ひろった。', 5); }
+      else if (e.t === 'gem') { AU.play('gem'); tellOnce('gem', '곡옥을 주웠다.', 5); }
       else if (e.t === 'caught') {
         G.mode = 'caught'; G.caughtT = G.time; G.shake = G.time; AU.play('caught');
         G.caughtBy = e.i;
       } else if (e.t === 'win') { onWin(); }
     });
     if (G.mode !== 'play') return;
-    if (movedUnseen) tellOnce('goto', 'ゴト。……見ていないほうで、音がした。', 7);
+    if (movedUnseen) tellOnce('goto', '덜컥. ……보고 있지 않은 쪽에서 소리가 났다.', 7);
     // ふたたび目に入ったとき
     for (var i = 0; i < s.h.length; i++) {
       if (L.haniwa[i].type === 'r' && s.h[i].st === R.AWAKE && G.seen[i] && !wasSeen[i] && save.told.goto && G.undo.length > 2) {
-        tellOnce('freeze', 'さっきより近い。見ているあいだは、動かないらしい。', 9);
+        tellOnce('freeze', '아까보다 가깝다. 보고 있는 동안에는 움직이지 않는 모양이다.', 9);
       }
     }
     if (G.mirrorCell && !G.ending) {
-      tellOnce('mirror', '銅の鏡。のぞきこむと、真うしろの通路が映る。鏡ごしでも「見ている」ことになる。', 11);
+      tellOnce('mirror', '구리 거울. 들여다보면 바로 뒤의 통로가 비친다. 거울 너머로도 「보고 있는」 것이 된다.', 11);
     }
     // 台座が目に入ったら
     if (!save.told.ped && G.visNow) {
       for (i = 0; i < G.visNow.length; i++) if (L.ped[G.visNow[i]] >= 0) {
-        tellOnce('ped', '床に 印のついた台座がある。ハニワの腹にも 印がある。', 9); break;
+        tellOnce('ped', '바닥에 표시가 새겨진 받침대가 있다. 하니와의 배에도 표시가 있다.', 9); break;
       }
     }
   }
@@ -245,9 +245,9 @@
   var TITLE_ITEMS = [];
   function titleItems() {
     var it = [];
-    if (save.cleared > 0 && save.cleared < PARSED.length) it.push({ k: 'cont', label: 'つづきから（地下' + (save.cleared + 1) + '階）' });
-    it.push({ k: 'new', label: 'はじめから' });
-    if (save.cleared > 0) it.push({ k: 'select', label: '階をえらぶ・記録' });
+    if (save.cleared > 0 && save.cleared < PARSED.length) it.push({ k: 'cont', label: '이어하기 (지하 ' + (save.cleared + 1) + '층)' });
+    it.push({ k: 'new', label: '처음부터' });
+    if (save.cleared > 0) it.push({ k: 'select', label: '층 선택 · 기록' });
     return it;
   }
   function titleKey(c) {
@@ -273,7 +273,7 @@
     else return;
     AU.play('ui');
   }
-  var PAUSE_ITEMS = ['つづける', 'この階をやりなおす', 'タイトルへもどる'];
+  var PAUSE_ITEMS = ['계속하기', '이 층 다시 하기', '타이틀로 돌아가기'];
   function pauseKey(c) {
     if (c === 'Escape') { G.mode = 'play'; return; }
     if (c === 'ArrowUp' || c === 'KeyW') { G.pauseSel = (G.pauseSel + 2) % 3; AU.play('ui'); }
@@ -528,14 +528,14 @@
     // 左上：階と歩数
     panel(18, 16, 330, 84, 0.6);
     if (G.ending) {
-      text('おやすみの間', 36, 44, 26, '#ead7a8', 'left', SERIF, '700');
-      text('みんな、よく眠っている', 36, 78, 18, '#cdbb96');
+      text('잠자는 방', 36, 44, 26, '#ead7a8', 'left', SERIF, '700');
+      text('모두 곤히 잠들어 있다', 36, 78, 18, '#cdbb96');
     } else {
-      text('地下 ' + (G.floor + 1) + ' 階', 36, 43, 20, '#cdbb96');
+      text('지하 ' + (G.floor + 1) + '층', 36, 43, 20, '#cdbb96');
       text(L.def.name, 122, 43, 26, '#ead7a8', 'left', SERIF, '700');
-      text('歩数 ' + s.steps, 36, 79, 20, '#f4ead0');
+      text('걸음 수 ' + s.steps, 36, 79, 20, '#f4ead0');
       var parNow = s.gem && L.def.parGem ? L.def.parGem : L.def.par;
-      if (parNow) text('めやす ' + parNow, 140, 79, 18, '#a8987a');
+      if (parNow) text('기준 ' + parNow, 140, 79, 18, '#a8987a');
       if (L.gem) {
         ctx.imageSmoothingEnabled = true;
         ctx.globalAlpha = s.gem ? 1 : 0.4;
@@ -545,7 +545,7 @@
       if (G.dead) {
         var da = 0.75 + Math.sin(G.time * 5) * 0.2;
         ctx.fillStyle = 'rgba(120,30,16,' + da.toFixed(2) + ')'; rrect(18, 106, 330, 40, 10); ctx.fill();
-        text('行きづまり　Z：戻す　R：やりなおし', 183, 127, 17, '#ffe2cc', 'center');
+        text('막다른 길　Z: 되돌리기　R: 다시 하기', 183, 127, 17, '#ffe2cc', 'center');
       }
     }
     // 上中央：向き
@@ -581,11 +581,11 @@
         ctx.drawImage(T.sprite(hw.type, hw.mark, unknown ? (red ? 'sleep' : 'a') : poseOf(i)).canvas, x + 21, by0 + 2, 80, 80);
         ctx.globalAlpha = 1;
         var label, col, open = false, showEye = false;
-        if (unknown) { label = 'まだ見ていない'; col = '#8f8068'; }
-        else if (o.st === R.SETTLED) { label = 'おやすみ'; col = '#e8c66a'; }
-        else if (red && o.st === R.ASLEEP) { label = 'ねむっている'; col = '#b9a98a'; }
-        else if (red) { showEye = true; open = G.seen[i]; label = open ? '見ている：止まる' : '見ていない：来る'; col = open ? '#f4ead0' : '#ff8a66'; }
-        else { showEye = true; open = G.seen[i]; label = open ? '見ている：うごく' : '見ていない：じっと'; col = open ? '#bfe0ff' : '#b9a98a'; }
+        if (unknown) { label = '아직 보지 못했다'; col = '#8f8068'; }
+        else if (o.st === R.SETTLED) { label = '잘 자요'; col = '#e8c66a'; }
+        else if (red && o.st === R.ASLEEP) { label = '잠들어 있다'; col = '#b9a98a'; }
+        else if (red) { showEye = true; open = G.seen[i]; label = open ? '보는 중: 멈춤' : '안 보는 중: 다가옴'; col = open ? '#f4ead0' : '#ff8a66'; }
+        else { showEye = true; open = G.seen[i]; label = open ? '보는 중: 움직임' : '안 보는 중: 가만히'; col = open ? '#bfe0ff' : '#b9a98a'; }
         if (showEye) eyeIcon(x + bw / 2, by0 + 92, open, col);
         text(label, x + bw / 2, by0 + 116, 14.5, col, 'center');
       }
@@ -599,12 +599,12 @@
         g = ctx.createLinearGradient(f.side === 'L' ? 0 : W, 0, f.side === 'L' ? 150 : W - 150, 0);
         g.addColorStop(0, 'rgba(255,110,60,' + al.toFixed(2) + ')'); g.addColorStop(1, 'rgba(255,110,60,0)');
         ctx.fillStyle = g; ctx.fillRect(lx, 0, 150, H);
-        outlined('ゴト', f.side === 'L' ? 70 : W - 70, H / 2 - p * 20, 34 + f.near * 16, 'rgba(255,220,190,' + (1 - p).toFixed(2) + ')', 'center', SERIF);
+        outlined('덜컥', f.side === 'L' ? 70 : W - 70, H / 2 - p * 20, 34 + f.near * 16, 'rgba(255,220,190,' + (1 - p).toFixed(2) + ')', 'center', SERIF);
       } else if (f.side === 'B') {
         g = ctx.createLinearGradient(0, H, 0, H - 150);
         g.addColorStop(0, 'rgba(255,110,60,' + al.toFixed(2) + ')'); g.addColorStop(1, 'rgba(255,110,60,0)');
         ctx.fillStyle = g; ctx.fillRect(0, H - 150, W, 150);
-        outlined('ゴト', W / 2, H - 64 - p * 16, 34 + f.near * 16, 'rgba(255,220,190,' + (1 - p).toFixed(2) + ')', 'center', SERIF);
+        outlined('덜컥', W / 2, H - 64 - p * 16, 34 + f.near * 16, 'rgba(255,220,190,' + (1 - p).toFixed(2) + ')', 'center', SERIF);
       }
     });
 
@@ -625,7 +625,7 @@
 
     // 右下：操作
     var keys = [
-      ['A', '左を向く', 'L'], ['W', '前へ', 'F'], ['D', '右を向く', 'R'], ['S', 'うしろへ', 'B'], ['Space', '待つ', 'W'], ['Z', '一手もどす', 'undo']
+      ['A', '왼쪽 보기', 'L'], ['W', '앞으로', 'F'], ['D', '오른쪽 보기', 'R'], ['S', '뒤로', 'B'], ['Space', '기다리기', 'W'], ['Z', '한 수 되돌리기', 'undo']
     ];
     var kx = W - 18 - 384, ky = H - 106;
     panel(kx, ky, 384, 90, 0.5);
@@ -638,21 +638,21 @@
         if (k[2] === 'undo') undo(); else if (G.queue.length < 2) G.queue.push(k[2]);
       });
     });
-    text('R やりなおし　M 地図　H ことば　N 音　Esc メニュー', W - 20, H - 122, 14, 'rgba(205,187,150,0.8)', 'right');
+    text('R 다시 하기　M 지도　H 힌트　N 소리　Esc 메뉴', W - 20, H - 122, 14, 'rgba(205,187,150,0.8)', 'right');
 
     // 階のなまえ（はじめの数秒）
     var bt = G.time - G.banner;
     if (bt < 2.6 && !G.ending && G.mode === 'play') {
       var ba = Math.min(1, bt / 0.4) * Math.min(1, (2.6 - bt) / 0.7);
       ctx.globalAlpha = ba;
-      outlined('地下 ' + (G.floor + 1) + ' 階', W / 2, 196, 28, '#cdbb96', 'center', SERIF);
+      outlined('지하 ' + (G.floor + 1) + '층', W / 2, 196, 28, '#cdbb96', 'center', SERIF);
       outlined(L.def.name, W / 2, 252, 58, '#f4ead0', 'center', SERIF);
       ctx.globalAlpha = 1;
     }
     if (G.bigMap) {
       ctx.fillStyle = 'rgba(8,6,8,0.6)'; ctx.fillRect(0, 0, W, H);
       drawMap(240, 110, 800, 500, true);
-      text('地図（M で閉じる）　明るいマスが いま見えている範囲', W / 2, 660, 20, '#cdbb96', 'center');
+      text('지도 (M으로 닫기)　밝은 칸이 지금 보이는 범위', W / 2, 660, 20, '#cdbb96', 'center');
     }
   }
 
@@ -663,10 +663,10 @@
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(T.sprite(hw.type, hw.mark, 'near').canvas, W / 2 - sc / 2, H / 2 - sc * 0.52 + Math.sin(t * 5) * 6, sc, sc);
     if (t > 0.3) {
-      outlined('つかまった！', W / 2, 96, 68, '#ffd9a8', 'center', SERIF);
+      outlined('붙잡혔다!', W / 2, 96, 68, '#ffd9a8', 'center', SERIF);
       panel(W / 2 - 290, H - 132, 580, 96, 0.82);
-      text('見ていないあいだに、一歩ずつ寄ってくる。', W / 2, H - 102, 21, '#f4ead0', 'center');
-      text('Z：一手もどす　　R：この階をやりなおす', W / 2, H - 64, 22, '#e8c66a', 'center');
+      text('보지 않는 사이에 한 걸음씩 다가온다.', W / 2, H - 102, 21, '#f4ead0', 'center');
+      text('Z: 한 수 되돌리기　　R: 이 층 다시 하기', W / 2, H - 64, 22, '#e8c66a', 'center');
       hit(W / 2 - 290, H - 132, 580, 96, undo);
     }
   }
@@ -678,18 +678,18 @@
     var a = Math.min(1, t / 0.4);
     ctx.globalAlpha = a;
     panel(W / 2 - 300, 150, 600, 400, 0.88, 18);
-    text('地下 ' + (G.floor + 1) + ' 階　' + L.def.name, W / 2, 196, 22, '#cdbb96', 'center');
-    text('みんな、おやすみ。', W / 2, 252, 46, '#f4ead0', 'center', SERIF, '700');
+    text('지하 ' + (G.floor + 1) + '층　' + L.def.name, W / 2, 196, 22, '#cdbb96', 'center');
+    text('모두, 잘 자요.', W / 2, 252, 46, '#f4ead0', 'center', SERIF, '700');
     drawStars(W / 2 - 55, 322, info.stars, 50);
-    text('歩数 ' + info.steps + (info.par ? '　／　めやす ' + info.par + (info.gem && info.hasGem ? '（まが玉あり）' : '') : '') + (info.newBest ? '　自己最少' : ''), W / 2, 388, 22, '#f4ead0', 'center');
+    text('걸음 수 ' + info.steps + (info.par ? '　/　기준 ' + info.par + (info.gem && info.hasGem ? ' (곡옥 있음)' : '') : '') + (info.newBest ? '　자기 최소' : ''), W / 2, 388, 22, '#f4ead0', 'center');
     if (info.hasGem) {
       ctx.globalAlpha = a * (info.gem ? 1 : 0.3);
       ctx.drawImage(T.gem().canvas, W / 2 - 150, 404, 64, 64);
       ctx.globalAlpha = a;
-      text(info.gem ? 'まが玉を 持ち帰った' : 'まが玉は 見つけていない', W / 2 - 84, 440, 21, info.gem ? '#8ff0cc' : '#8f8068');
+      text(info.gem ? '곡옥을 가지고 돌아왔다' : '곡옥은 찾지 못했다', W / 2 - 84, 440, 21, info.gem ? '#8ff0cc' : '#8f8068');
     }
     var last = G.floor + 1 >= PARSED.length;
-    text(last ? 'Enter：奥へ進む　　R：もう一度' : 'Enter：つぎの階へ　　R：もう一度', W / 2, 508, 23, '#e8c66a', 'center');
+    text(last ? 'Enter: 안쪽으로 진행　　R: 한 번 더' : 'Enter: 다음 층으로　　R: 한 번 더', W / 2, 508, 23, '#e8c66a', 'center');
     ctx.globalAlpha = 1;
     hit(W / 2 - 300, 150, 600, 400, function () { if (G.time - G.clearT > 0.6) nextFloor(); });
   }
@@ -697,7 +697,7 @@
   function drawPause() {
     ctx.fillStyle = 'rgba(8,6,8,0.66)'; ctx.fillRect(0, 0, W, H);
     panel(W / 2 - 220, 210, 440, 290, 0.9, 18);
-    text('ひとやすみ', W / 2, 256, 30, '#ead7a8', 'center', SERIF, '700');
+    text('잠깐 쉬기', W / 2, 256, 30, '#ead7a8', 'center', SERIF, '700');
     PAUSE_ITEMS.forEach(function (s, i) {
       var y = 318 + i * 56, on = i === G.pauseSel;
       if (on) { ctx.fillStyle = 'rgba(232,198,106,0.18)'; rrect(W / 2 - 180, y - 24, 360, 48, 10); ctx.fill(); }
@@ -731,8 +731,8 @@
     var g = ctx.createLinearGradient(0, 0, 0, 250);
     g.addColorStop(0, 'rgba(8,5,8,0.85)'); g.addColorStop(1, 'rgba(8,5,8,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, 250);
-    outlined('うしろのハニワ', W / 2, 104, 92, '#f4e3b4', 'center', SERIF);
-    outlined('見ているあいだは、うごかない。', W / 2, 180, 26, '#e0c9a0', 'center', SERIF);
+    outlined('등 뒤의 하니와', W / 2, 104, 92, '#f4e3b4', 'center', SERIF);
+    outlined('보고 있는 동안에는 움직이지 않는다.', W / 2, 180, 26, '#e0c9a0', 'center', SERIF);
     TITLE_ITEMS = titleItems();
     if (G.menu >= TITLE_ITEMS.length) G.menu = 0;
     var y0 = H - 70 - TITLE_ITEMS.length * 54;
@@ -743,7 +743,7 @@
       text(it.label, W / 2, y, 25, on ? '#fff3d0' : '#b9a98a', 'center');
       hit(W / 2 - 210, y - 23, 420, 46, function () { G.menu = i; titleGo(it.k); });
     });
-    text('↑↓ でえらぶ　Enter で決定　／　音が出ます（N で消音）', W / 2, H - 28, 16, 'rgba(205,187,150,0.85)', 'center');
+    text('↑↓ 선택　Enter 결정　/　소리가 납니다 (N으로 음소거)', W / 2, H - 28, 16, 'rgba(205,187,150,0.85)', 'center');
   }
 
   // ---- 階えらび・記録 --------------------------------------------------
@@ -761,28 +761,28 @@
     var g = ctx.createRadialGradient(W / 2, 200, 60, W / 2, 300, 800);
     g.addColorStop(0, 'rgba(178,58,30,0.22)'); g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    text('階をえらぶ', W / 2, 62, 40, '#f4e3b4', 'center', SERIF, '700');
+    text('층 선택', W / 2, 62, 40, '#f4e3b4', 'center', SERIF, '700');
     var tt = totals();
-    text('★ ' + tt.stars + ' / ' + PARSED.length * 3 + '　　まが玉 ' + tt.gems + ' / ' + tt.gemsAll, W / 2, 112, 22, '#cdbb96', 'center');
+    text('★ ' + tt.stars + ' / ' + PARSED.length * 3 + '　　곡옥 ' + tt.gems + ' / ' + tt.gemsAll, W / 2, 112, 22, '#cdbb96', 'center');
     var cols = 5, cw = 244, ch = 200, x0 = (W - cols * cw) / 2 + 8, y0 = 160;
     PARSED.forEach(function (L, i) {
       var x = x0 + (i % cols) * cw, y = y0 + ((i / cols) | 0) * (ch + 14), open = i <= save.cleared, on = i === G.sel;
       panel(x, y, cw - 16, ch, on ? 0.95 : 0.6);
       if (on) { ctx.strokeStyle = '#e8c66a'; ctx.lineWidth = 3; rrect(x + 1, y + 1, cw - 18, ch - 2, 12); ctx.stroke(); }
       ctx.globalAlpha = open ? 1 : 0.35;
-      text('地下 ' + (i + 1) + ' 階', x + 20, y + 32, 18, '#cdbb96');
-      text(open ? L.def.name : '？？？', x + 20, y + 70, 24, '#f4ead0', 'left', SERIF, '700');
+      text('지하 ' + (i + 1) + '층', x + 20, y + 32, 18, '#cdbb96');
+      text(open ? L.def.name : '???', x + 20, y + 70, 24, '#f4ead0', 'left', SERIF, '700');
       var b = save.best[L.def.id];
       if (b) {
         drawStars(x + 36, y + 116, save.stars[L.def.id] || starsFor(b, L.def.par), 28);
-        text('最少 ' + b + ' 歩（めやす ' + L.def.par + (L.def.parGem !== L.def.par ? '／玉あり ' + L.def.parGem : '') + '）', x + 16, y + 166, 14, '#cdbb96');
-      } else text(open ? 'まだ' : '', x + 20, y + 116, 18, '#8f8068');
+        text('최소 ' + b + '걸음 (기준 ' + L.def.par + (L.def.parGem !== L.def.par ? ' / 곡옥 있음 ' + L.def.parGem : '') + ')', x + 16, y + 166, 14, '#cdbb96');
+      } else text(open ? '아직' : '', x + 20, y + 116, 18, '#8f8068');
       if (L.gem) { ctx.globalAlpha = (open ? 1 : 0.35) * (save.gems[L.def.id] ? 1 : 0.25); ctx.drawImage(T.gem().canvas, x + cw - 80, y + 86, 56, 56); }
       ctx.globalAlpha = 1;
       hit(x, y, cw - 16, ch, function () { G.sel = i; if (open) { AU.play('ui'); startFloor(i); } });
     });
-    text('←→↑↓ でえらぶ　Enter であそぶ　Esc でタイトルへ', W / 2, H - 34, 18, '#cdbb96', 'center');
-    if (save.finished) text('★は少ない歩数で。まが玉を取った回は「玉あり」のめやすで数える。', W / 2, H - 70, 18, '#a8987a', 'center');
+    text('←→↑↓ 선택　Enter 플레이　Esc 타이틀로', W / 2, H - 34, 18, '#cdbb96', 'center');
+    if (save.finished) text('★은 적은 걸음 수로. 곡옥을 얻은 경우는 「곡옥 있음」 기준으로 센다.', W / 2, H - 70, 18, '#a8987a', 'center');
   }
 
   function drawResult() {
@@ -790,8 +790,8 @@
     var g = ctx.createRadialGradient(W / 2, -100, 50, W / 2, 200, 900);
     g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(240,200,130,0.55)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    text('朝の光のなかへ', W / 2, 130, 60, '#5a3a22', 'center', SERIF, '700');
-    text('古墳の奥では、ハニワたちが みんな眠っている。', W / 2, 206, 25, '#6b4a30', 'center', SERIF);
+    text('아침 햇살 속으로', W / 2, 130, 60, '#5a3a22', 'center', SERIF, '700');
+    text('고분 깊은 곳에서는 하니와들이 모두 잠들어 있다.', W / 2, 206, 25, '#6b4a30', 'center', SERIF);
     var tt = totals(), n = PARSED.length;
     ctx.imageSmoothingEnabled = false;
     var names = [['r', 0, 'settled'], ['b', 1, 'settled'], ['r', 2, 'settled'], ['b', 0, 'settled'], ['r', 1, 'settled']];
@@ -799,12 +799,12 @@
       ctx.drawImage(T.sprite(s[0], s[1], s[2]).canvas, W / 2 - 400 + i * 160, 250 + Math.sin(G.time * 1.2 + i) * 4, 160, 160);
     });
     text('★ ' + tt.stars + ' / ' + n * 3, W / 2 - 150, 470, 34, '#8a5a1e', 'center', SERIF, '700');
-    text('まが玉 ' + tt.gems + ' / ' + tt.gemsAll, W / 2 + 150, 470, 34, '#1f7a5e', 'center', SERIF, '700');
-    var msg = tt.gems >= tt.gemsAll && tt.stars >= n * 3 ? 'すべての★とまが玉がそろった。これ以上ない、見事なおもり役。'
-      : tt.gems >= tt.gemsAll ? 'まが玉がぜんぶそろった。あとは、もっと少ない歩数で。'
-        : '取りのこしたまが玉と★が、まだ古墳に残っている。';
+    text('곡옥 ' + tt.gems + ' / ' + tt.gemsAll, W / 2 + 150, 470, 34, '#1f7a5e', 'center', SERIF, '700');
+    var msg = tt.gems >= tt.gemsAll && tt.stars >= n * 3 ? '모든 ★과 곡옥을 다 모았다. 더할 나위 없이 훌륭한 보모 역할.'
+      : tt.gems >= tt.gemsAll ? '곡옥을 전부 모았다. 이제 더 적은 걸음 수로.'
+        : '놓친 곡옥과 ★이 아직 고분에 남아 있다.';
     text(msg, W / 2, 540, 22, '#6b4a30', 'center');
-    text('Enter：記録と階えらびへ', W / 2, 628, 24, '#8a5a1e', 'center');
+    text('Enter: 기록과 층 선택으로', W / 2, 628, 24, '#8a5a1e', 'center');
     hit(0, 0, W, H, function () { AU.play('ui'); G.mode = 'select'; G.sel = 0; });
   }
 
