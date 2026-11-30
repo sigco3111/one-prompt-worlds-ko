@@ -373,7 +373,7 @@
     ctx.fillStyle = 'rgba(4,3,12,0.55)'; ctx.fillRect(0, 0, 1280, 720);
     panel(60, 60, 1160, 610, 0.95, '#b88a5a');
     txt('의뢰 게시판', 100, 104, 28, '#f4ecd8');
-    txt('의뢰를 고르고 "누구와 갈까?"에서 동행할 둘을 정한다', 220, 102, 15, '#c8c0e0', 'left', 'normal');
+    txt('의뢰를 고르고 "누구와 갈까?"에서 동행할 둘을 정한다', 290, 102, 15, '#c8c0e0', 'left', 'normal');
     const list = C.board(G.prof);
     // 第二章の予告の札は、第二章の依頼が貼られるまで(v0.3 で m7 に置きかわる)。風守りの里のあとは、峠の三つの依頼が貼られる(v0.4)。
     // v0.4 の m12 の予告の札(TEASER3)は、v0.5 で本物の依頼に置きかえた。第二章の結末のあとは、第三章の予告(v0.5)
@@ -618,10 +618,10 @@
     // できないこと:いまの仲間(と、この依頼のゲスト)が持つ力のうち、連れていかないもの
     const known = ['push', 'freeze', 'blast'].concat(p.roster.includes('nagi') ? ['waft'] : []);
     const cant = known.filter(k => !v.has(k)).map(k => names[k]);
-    txt('이' + (goers.length >= 3 ? '네' : '세') + ' 명으로 할 수 있는 것:' + can.join('·'), 90, ty, 18, '#a8ffb0', 'left');
+    txt((goers.length >= 3 ? '이 세 명' : '이 두 명') + '으로 할 수 있는 것:' + can.join('·'), 90, ty, 18, '#a8ffb0', 'left');
     if (cant.length && p.roster.length > 2) txt('할 수 없는 일:' + cant.join('·'), 90, ty + 26, 16, '#ffb0a0', 'left', 'normal');
     txt('단서:' + C.needText(p, r), 90, ty + 52, 16, '#bfe0ff', 'left', 'normal');
-    if (fixedNow) txt('첫 의뢰는 지금 길드에서 손이 비어 있는 두 사람이 동행한다(달성한 뒤에는 누구와든 다시 받을 수 있다', 90, ty + 78, 15, '#a8a0c8', 'left', 'normal');
+    if (fixedNow) txt('첫 의뢰는 지금 길드에서 손이 비어 있는 두 사람이 동행한다(달성한 뒤에는 누구와든 다시 받을 수 있다)', 90, ty + 78, 15, '#a8a0c8', 'left', 'normal');
     else if (locked && p.roster.length > 2) txt('이 의뢰에서 고를 수 있는 건 이 두 사람뿐', 90, ty + 78, 15, '#a8a0c8', 'left', 'normal');
     else if (p.roster.length > 2) txt('카드를 눌러 동행할 둘을 고른다(현재 ' + H.pick.length + ' / 2명)' + (showCharm ? '. 부적은 카드 아래 칸에서 한 사람에 하나' : ''), 90, ty + 78, 15, '#c8c0e0', 'left', 'normal');
     // 同行の条件に合わない二人は、出発できない(v0.3.3。v0.3.2 までの赤字の知らせ replayWarn は、これに置きかえた)
