@@ -4,7 +4,7 @@
 
 "자꾸 하게 되는 게임"의 재미란 무엇인가. 그 구조를 언어화한 게임 디자인 자료를 바탕으로, Claude가 게임의 기획·구현·테스트·개선까지를 자율적으로 진행한 프로젝트입니다. 사람의 지시는 기본적으로 처음의 1프롬프트뿐입니다.
 
-이 저장소는 그렇게 만들어진 브라우저 게임 23작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
+이 저장소는 그렇게 만들어진 브라우저 게임 24작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
 
 ### ▶ [갤러리에서 플레이](https://sigco3111.github.io/one-prompt-worlds-ko/) / [BEYOND ONE PROMPT](https://sigco3111.github.io/one-prompt-worlds-ko/beyond.html)
 
@@ -16,10 +16,10 @@
 
 ## 한글판에서 바뀐 것
 
-- 게임 23작(WORLDS 21 + BEYOND 2)의 모든 사용자 노출 텍스트를 한국어로 번역
+- 게임 24작(WORLDS 22 + BEYOND 2)의 모든 사용자 노출 텍스트를 한국어로 번역
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
-- 썸네일 23종을 한국어 플레이 화면으로 재캡처
+- 썸네일 24종을 한국어 플레이 화면으로 재캡처
 - 일본 고유 표기(関東·水·凧·凧揚祭·初売·大安·寿)는 한국어·한국 한자형으로 옮김. 한국 한자와 같은 장식 캘리그래피 글자(福·春·夢·祭·千·初·涼·酒·虎·龍·鷹·連·本部)는 원래 디자인을 살려 유지
 - 게임 규칙·수치·난이도는 원작 그대로
 
@@ -48,6 +48,7 @@
 | 19 | [하나, 둘, 별 보는 노대로 — 셋이서 가는 큰굴 원정](https://sigco3111.github.io/one-prompt-worlds-ko/game19/index.html) | 쿼터뷰 탐험·전술 | 마우스 | Claude Opus 5.5 |
 | 20 | [STAIRWARD — 고개 요새와 다섯 밤](https://sigco3111.github.io/one-prompt-worlds-ko/game20/index.html) | 쿼터뷰 방어·배치 | 마우스 | Claude Opus 5.5 |
 | 21 | [누구와 갈까? — 바람개비 길드 의뢰첩](https://sigco3111.github.io/one-prompt-worlds-ko/game21/index.html) | 길드 RPG·쿼터뷰 공략 | 마우스 | Claude Opus 5.5 |
+| 22 | [칼날 울림 — 종봉의 결투](https://sigco3111.github.io/one-prompt-worlds-ko/game22/index.html) | 3D 무기 격투 | 키보드(게임패드 지원) | Claude Opus 5.5 |
 
 ## BEYOND ONE PROMPT
 
@@ -70,6 +71,6 @@ WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거�
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game13/index.html"><img src="assets/thumbs/karari-kunitori-640.webp" alt="데굴, 나라 뺏기 — 주사위 눈의 전국 두루마리" width="100%"></a><br>13. 데굴, 나라 뺏기 — 주사위 눈의 전국 두루마리</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game14/index.html"><img src="assets/thumbs/tenka-saihai-640.webp" alt="천하 주사위 채배 — 전국 주사위 나라 뺏기" width="100%"></a><br>14. 천하 주사위 채배 — 전국 주사위 나라 뺏기</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game15/index.html"><img src="assets/thumbs/saigake-640.webp" alt="주사위 질주 — 전국·주사위 행군기" width="100%"></a><br>15. 주사위 질주 — 전국·주사위 행군기</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game16/index.html"><img src="assets/thumbs/kururi-noroihodoki-640.webp" alt="빙글, 저주 풀기 — 마법진 릴과 잿빛 왕국" width="100%"></a><br>16. 빙글, 저주 풀기 — 마법진 릴과 잿빛 왕국</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game17/index.html"><img src="assets/thumbs/zurari-toridekuzushi-640.webp" alt="줄줄이, 성채 무너뜨리기 — 영창판과 흑철 가도" width="100%"></a><br>17. 줄줄이, 성채 무너뜨리기 — 영창판과 흑철 가도</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game18/index.html"><img src="assets/thumbs/garari-meikyuhiraki-640.webp" alt="와르르, 미궁 열기 — 영창륜과 지도의 공백" width="100%"></a><br>18. 와르르, 미궁 열기 — 영창륜과 지도의 공백</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game19/index.html"><img src="assets/thumbs/seeno-hoshiminorodai-640.webp" alt="하나, 둘, 별 보는 노대로 — 셋이서 가는 큰굴 원정" width="100%"></a><br>19. 하나, 둘, 별 보는 노대로 — 셋이서 가는 큰굴 원정</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game20/index.html"><img src="assets/thumbs/stairward-640.webp" alt="STAIRWARD — 고개 요새와 다섯 밤" width="100%"></a><br>20. STAIRWARD — 고개 요새와 다섯 밤</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game21/index.html"><img src="assets/thumbs/dareto-iku-640.webp" alt="누구와 갈까? — 바람개비 길드 의뢰첩" width="100%"></a><br>21. 누구와 갈까? — 바람개비 길드 의뢰첩</td></tr>
-  <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/beyond1/index.html"><img src="assets/thumbs/beyond1-640.webp" alt="주사위 질주 천하 — 전국 주사위판 전국판" width="100%"></a><br>BEYOND 1. 주사위 질주 천하 — 전국 주사위판 전국판</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/beyond2/index.html"><img src="assets/thumbs/beyond2-640.webp" alt="GUILDWARD" width="100%"></a><br>BEYOND 2. GUILDWARD</td><td></td></tr>
+  <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game22/index.html"><img src="assets/thumbs/hanari-640.webp" alt="칼날 울림 — 종봉의 결투" width="100%"></a><br>22. 칼날 울림 — 종봉의 결투</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/beyond1/index.html"><img src="assets/thumbs/beyond1-640.webp" alt="주사위 질주 천하 — 전국 주사위판 전국판" width="100%"></a><br>BEYOND 1. 주사위 질주 천하 — 전국 주사위판 전국판</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/beyond2/index.html"><img src="assets/thumbs/beyond2-640.webp" alt="GUILDWARD" width="100%"></a><br>BEYOND 2. GUILDWARD</td><td></td></tr>
 </table>
 

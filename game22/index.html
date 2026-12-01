@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>칼날 울림 HANARI ― 종봉의 결투</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="무기를 든 전사들이 종봉 정상에서 결투한다. 가로 베기와 세로 베기, 안쪽과 바깥으로의 파고들기, 그리고 닿기 직전의 「튕겨내기」. 브라우저에서 즐기는 3D 무기 격투 게임.">
+<link rel="icon" href="../assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="top">
+    <div class="side p1">
+      <div class="nameRow"><span class="nm"></span><span class="wp"></span></div>
+      <div class="hpbar"><i class="dmg"></i><i class="cur"></i></div>
+      <div class="gbar"><i></i></div>
+      <div class="wins"><b></b><b></b><b></b></div>
+    </div>
+    <div class="timer"><span>60</span></div>
+    <div class="side p2">
+      <div class="nameRow"><span class="nm"></span><span class="wp"></span></div>
+      <div class="hpbar"><i class="dmg"></i><i class="cur"></i></div>
+      <div class="gbar"><i></i></div>
+      <div class="wins"><b></b><b></b><b></b></div>
+    </div>
+  </div>
+  <div class="meterRow">
+    <div class="meter p1"><span class="k">기</span><div class="mb"><i></i></div><span class="hint">오의 J+K(O)</span></div>
+    <div class="meter p2"><span class="k">기</span><div class="mb"><i></i></div><span class="hint">오의</span></div>
+  </div>
+  <div id="combo1" class="combo p1"></div>
+  <div id="combo2" class="combo p2"></div>
+</div>
+<div id="announce"></div>
+<div id="flash"></div>
+<div id="training" class="hidden"></div>
+<div id="menu"></div>
+<div id="touch" class="hidden"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/hn_core.js"></script>
+<script src="js/hn_rig.js"></script>
+<script src="js/hn_anim.js"></script>
+<script src="js/hn_moves_common.js"></script>
+<script src="js/chars/hibana.js"></script>
+<script src="js/chars/garmund.js"></script>
+<script src="js/chars/ishka.js"></script>
+<script src="js/chars/rio.js"></script>
+<script src="js/chars/oboro.js"></script>
+<script src="js/hn_fighter.js"></script>
+<script src="js/hn_battle.js"></script>
+<script src="js/hn_roster.js"></script>
+<script src="js/hn_mesh.js"></script>
+<script src="js/hn_models.js"></script>
+<script src="js/hn_spring.js"></script>
+<script src="js/hn_weapons.js"></script>
+<script src="js/models/hibana_model.js"></script>
+<script src="js/models/garmund_model.js"></script>
+<script src="js/models/ishka_model.js"></script>
+<script src="js/models/rio_model.js"></script>
+<script src="js/models/oboro_model.js"></script>
+<script src="js/hn_render.js"></script>
+<script src="js/hn_stage.js"></script>
+<script src="js/hn_fx.js"></script>
+<script src="js/hn_camera.js"></script>
+<script src="js/hn_view.js"></script>
+<script src="js/hn_input.js"></script>
+<script src="js/hn_audio.js"></script>
+<script src="js/hn_ui.js"></script>
+<script src="js/hn_menu.js"></script>
+<script src="js/hn_ai.js"></script>
+<script src="js/hn_game.js"></script>
+<script src="js/hn_touch.js"></script>
+<script>HN.Game.boot();</script>
+</body>
+</html>

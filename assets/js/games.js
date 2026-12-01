@@ -312,5 +312,19 @@ window.OPW_GAMES = [
     ai: 'Claude Opus 5.5',
     createdDate: '2026-11-28',
     accent: '#e8c860'
+  },
+  {
+    title: '칼날 울림',
+    subtitle: '종봉의 결투',
+    genre: '3D 무기 격투',
+    description: '도·대검·창·쌍검. 무기를 든 전사들이 1대1로 베고 부딪힌다. 가로 베기와 세로 베기를 구분해 쓰고, 안쪽과 바깥으로 돌아들며, 상대의 칼날이 닿기 직전에 가드를 눌러 튕겨낸다. 휘청인 상대에게, 한 베기.',
+    path: 'game22/index.html',
+    thumbnail: 'assets/thumbs/hanari.webp',
+    thumbnailSmall: 'assets/thumbs/hanari-640.webp',
+    thumbnailAlt: '「칼날 울림」 플레이 화면. 저녁놀의 성채 돌 무대에서, 홍백 장식의 검사 히바나가 갑옷 기사 가르문트의 대검을 도로 튕겨내고, 칼날이 닿은 지점에 푸르고 흰 섬광과 고리가 퍼진다.',
+    controls: '키보드(게임패드 지원)',
+    ai: 'Claude Opus 5.5',
+    createdDate: '2026-12-01',
+    accent: '#e0505a'
   }
 ];
