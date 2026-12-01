@@ -92,7 +92,7 @@
       if ((e.type === 'hit' || e.type === 'block') && e.by === 0) {
         T.pend = { kind: e.type, p: null, d: null };
         const m = P.moves[e.id || P.moveId];
-        T.last = `${(m && m.name) || ''}　${e.type === 'hit' ? (e.ch ? '반격 히트 ' : '히트 ') + (e.dmg || 0) : '가드당함'}${e.combo > 1 ? `　${e.combo} 連撃` : ''}`;
+        T.last = `${(m && m.name) || ''}　${e.type === 'hit' ? (e.ch ? '반격 히트 ' : '히트 ') + (e.dmg || 0) : '가드당함'}${e.combo > 1 ? `　${e.combo} 연격` : ''}`;
       }
       if (e.type === 'block' && e.who === 0) {
         const pw = (P.weapon && P.weapon.parryWindow) || HN.RULES.parryWindow;

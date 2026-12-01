@@ -102,9 +102,9 @@
     MN.w1 = null; MN.w2 = null;
     MN.setShow(a, b, HN.STAGE_ORDER[Math.floor(Math.random() * HN.STAGE_ORDER.length)], 'title');
     html(`<div class="screen" style="background:radial-gradient(ellipse at center, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 100%)">
-      <div class="titleLogo"><div class="jp">刃鳴</div><div class="en">HANARI</div><div class="sub">― 鐘ヶ峰の果たし合い ―</div></div>
-      <div class="press">PRESS ENTER ／ クリック</div>
-      <div class="foot">音が出ます　・　キーボード推奨（ゲームパッド対応）　・　ONE PROMPT WORLDS</div></div>`);
+      <div class="titleLogo"><div class="jp">칼날 울림</div><div class="en">HANARI</div><div class="sub">― 종봉의 결투 ―</div></div>
+      <div class="press">PRESS ENTER ／ 클릭</div>
+      <div class="foot">소리가 납니다　·　키보드 권장(게임패드 지원)　·　ONE PROMPT WORLDS</div></div>`);
     menu().querySelector('.screen').onclick = () => MN.main();
     if (HN.Audio) HN.Audio.music('title');
   };
@@ -126,9 +126,9 @@
     const items = MAIN.map((m, i) => `<div class="mitem" data-i="${i}">${m.jp}<small>${m.en}</small></div>`).join('');
     const pc = Object.keys(MN.save.weapons).length;
     html(`<div class="screen" style="background:linear-gradient(90deg, rgba(0,0,0,0.7), rgba(0,0,0,0.1) 60%); align-items:flex-start; padding-left:8vw">
-      <div class="titleLogo" style="text-align:left"><div class="jp" style="font-size:clamp(48px,7vw,110px)">刃鳴</div><div class="en" style="padding-left:0">HANARI</div></div>
+      <div class="titleLogo" style="text-align:left"><div class="jp" style="font-size:clamp(48px,7vw,110px)">칼날 울림</div><div class="en" style="padding-left:0">HANARI</div></div>
       <div class="mlist">${items}</div>
-      <div class="foot">↑↓ 選ぶ　<kbd>Enter</kbd>/<kbd>J</kbd> 決定　<kbd>Esc</kbd> もどる　　集めた武器 ${pc} / ${HN.WEAPONS.filter((w) => !w.base).length}</div></div>`);
+      <div class="foot">↑↓ 고르기　<kbd>Enter</kbd>/<kbd>J</kbd> 결정　<kbd>Esc</kbd> 돌아가기　　모은 무기 ${pc} / ${HN.WEAPONS.filter((w) => !w.base).length}</div></div>`);
     MN.mark();
     menu().querySelectorAll('.mitem').forEach((el) => { el.onclick = () => { MN.cur.sel = +el.dataset.i; MN.mark(); MN.ok(); }; el.onmouseenter = () => { MN.cur.sel = +el.dataset.i; MN.mark(); }; });
   };
@@ -176,7 +176,7 @@
       <div class="nm" style="color:${I.color}">${esc(I.name)}</div><div class="kana">${I.kana}</div>
       <div class="wp">${esc(w ? w.name : I.weapon)}${w && w.note ? `　<span style="opacity:.7;font-size:.85em">${esc(w.note)}</span>` : ''}</div>
       <div class="st">${esc(I.style)}</div>
-      <div class="stars"><span>間合い</span><b>${stars(I.stars.reach)}</b><span>速さ</span><b>${stars(I.stars.speed)}</b><span>重さ</span><b>${stars(I.stars.power)}</b><span>扱いやすさ</span><b>${stars(I.stars.ease)}</b></div>
+      <div class="stars"><span>거리</span><b>${stars(I.stars.reach)}</b><span>빠르기</span><b>${stars(I.stars.speed)}</b><span>무게</span><b>${stars(I.stars.power)}</b><span>다루기 쉬움</span><b>${stars(I.stars.ease)}</b></div>
       ${side === 'left' ? `<div class="bio">${esc(I.bio)}</div>` : ''}
     </div>`;
   }
@@ -209,7 +209,7 @@
       ${two ? infoHtml(st.p2, 'right', HN.baseWeapon(st.p2).id) : ''}
       <div class="sel-row">${cards}</div>
       <div class="opts">${opts}</div>
-      <div class="foot" style="bottom:0.6vh">${two ? '↑↓ 항목　←→ 변경　' : '←→ 고르기　↑↓ 무기'}<kbd>Enter</kbd> 決定　<kbd>Esc</kbd> もどる</div></div>`);
+      <div class="foot" style="bottom:0.6vh">${two ? '↑↓ 항목　←→ 변경　' : '←→ 고르기　↑↓ 무기'}<kbd>Enter</kbd> 결정　<kbd>Esc</kbd> 돌아가기</div></div>`);
     // 行の強調：戦士カード
     if (rs[st.row].k === 'p1' || rs[st.row].k === 'p2') menu().querySelector('.sel-row').style.outline = '1px solid rgba(217,178,95,0.25)';
     menu().querySelectorAll('.card').forEach((el) => {
@@ -254,7 +254,7 @@
     d.style.cssText = 'pointer-events:none;background:linear-gradient(90deg, rgba(0,0,0,0.65), rgba(0,0,0,0.15) 40%, rgba(0,0,0,0.15) 60%, rgba(0,0,0,0.65));animation:ann 2.2s ease-out forwards';
     d.innerHTML = `<div style="display:flex;gap:6vw;align-items:center;font-family:var(--serif)">
       <div style="text-align:right"><div style="font-size:clamp(14px,1.3vw,18px);color:var(--gold2);letter-spacing:.3em">${esc(A.title)}</div><div style="font-size:clamp(40px,6vw,90px);font-weight:800;color:${A.color};text-shadow:0 4px 8px #000">${esc(A.name)}</div></div>
-      <div style="font-size:clamp(30px,4vw,60px);color:#fff;text-shadow:0 0 20px rgba(255,120,60,.8)">対</div>
+      <div style="font-size:clamp(30px,4vw,60px);color:#fff;text-shadow:0 0 20px rgba(255,120,60,.8)">대</div>
       <div><div style="font-size:clamp(14px,1.3vw,18px);color:var(--gold2);letter-spacing:.3em">${esc(B.title)}</div><div style="font-size:clamp(40px,6vw,90px);font-weight:800;color:${B.color};text-shadow:0 4px 8px #000">${esc(B.name)}</div></div></div>
       <div style="margin-top:3vh;font-family:var(--serif);letter-spacing:.4em;font-size:clamp(14px,1.4vw,20px);text-shadow:0 2px 4px #000">${esc(stageName)}${sub ? '　―　' + esc(sub) : ''}</div>`;
     $('#menu').appendChild(d);
@@ -327,7 +327,7 @@
     html(`<div class="screen" style="background:linear-gradient(0deg, rgba(0,0,0,0.75), rgba(0,0,0,0.0) 55%); justify-content:flex-end; padding-bottom:7vh">
       <div style="font-family:var(--serif);font-size:clamp(46px,7vw,110px);font-weight:800;letter-spacing:.3em;color:${win ? '#ffe6a8' : '#c8d0e0'};text-shadow:0 0 30px ${win ? 'rgba(255,150,60,.8)' : 'rgba(80,120,255,.5)'},0 4px 8px #000">${title}</div>
       <div style="font-family:var(--serif);font-size:clamp(15px,1.6vw,22px);margin:.6em 0 1em;text-shadow:0 2px 4px #000">${esc(WI.name)}「${esc(quote)}」</div>
-      <div style="font-size:clamp(11px,1vw,14px);opacity:.85;letter-spacing:.08em">命中 ${s.hits[0]}　ガード ${s.blocks[0]}　弾き ${s.parries[0]}　最大連撃 ${s.maxCombo[0]}　投げ ${s.throws[0]}　場外勝ち ${s.ringouts[0]}</div>
+      <div style="font-size:clamp(11px,1vw,14px);opacity:.85;letter-spacing:.08em">명중 ${s.hits[0]}　가드 ${s.blocks[0]}　튕겨내기 ${s.parries[0]}　최대 연격 ${s.maxCombo[0]}　잡기 ${s.throws[0]}　장외 승리 ${s.ringouts[0]}</div>
       ${note ? `<div class="panel" style="margin-top:2vh;padding:1.2vh 2vw;text-align:center">${note}</div>` : ''}
       <div class="mlist" style="margin-top:3vh">${it}</div></div>`);
     MN.mark();
@@ -354,11 +354,11 @@
       oboro: '가면을 벗은 검사는, 그저 한 번 고개 숙여 예를 하고 봉우리를 내려갔다.<br>종은, 아무도 없는 정상에서, 아직 울리고 있다.',
     };
     html(`<div class="screen" style="background:rgba(0,0,0,0.82)">
-      <div style="font-family:var(--serif);font-size:clamp(34px,5vw,80px);letter-spacing:.4em;color:#ffe9c0;text-shadow:0 0 30px rgba(255,170,80,.8)">鐘が、鳴った</div>
+      <div style="font-family:var(--serif);font-size:clamp(34px,5vw,80px);letter-spacing:.4em;color:#ffe9c0;text-shadow:0 0 30px rgba(255,170,80,.8)">종이, 울렸다</div>
       <div style="font-family:var(--serif);font-size:clamp(15px,1.5vw,21px);line-height:2.2;margin-top:4vh;text-align:center;max-width:70vw">${ENDS[A.p1] || ''}</div>
-      <div style="margin-top:4vh;font-size:clamp(12px,1.05vw,15px);opacity:.85">${esc(I.name)}　命中 ${A.stats.hits}　弾き ${A.stats.parries}　最大連撃 ${A.stats.maxCombo}${A.cont ? `　컨티뉴 ${A.cont}` : ''}</div>
+      <div style="margin-top:4vh;font-size:clamp(12px,1.05vw,15px);opacity:.85">${esc(I.name)}　명중 ${A.stats.hits}　튕겨내기 ${A.stats.parries}　최대 연격 ${A.stats.maxCombo}${A.cont ? `　컨티뉴 ${A.cont}` : ''}</div>
       ${unlock ? '<div class="panel" style="margin-top:3vh;padding:1.2vh 2vw">종지기 오보로를 선택할 수 있게 되었다.</div>' : ''}
-      <div class="mlist" style="margin-top:4vh"><div class="mitem sel">メニューへ</div></div></div>`);
+      <div class="mlist" style="margin-top:4vh"><div class="mitem sel">메뉴로</div></div></div>`);
     menu().querySelector('.mitem').onclick = () => MN.main();
   };
 
@@ -395,23 +395,23 @@
     const got = Object.keys(MN.save.weapons).length;
     const total = HN.WEAPONS.filter((w) => !w.base).length + 1;
     html(`<div class="screen" style="background:rgba(0,0,0,0.6)">
-      <div class="hdr">刃の巡礼<small>試練に勝って武器を集め、鐘ヶ峰の頂をめざす　（武器 ${got} / ${total}）</small></div>
+      <div class="hdr">칼날의 순례<small>시련을 이기고 무기를 모아, 종봉 정상을 노린다　(무기 ${got} / ${total})</small></div>
       <div style="display:flex;gap:2vw;align-items:stretch;margin-top:6vh">
         <svg viewBox="0 0 100 92" style="width:min(58vw,94vh);height:auto;background:radial-gradient(ellipse at 50% 40%, #e8d8b0, #c8b088 70%, #a08860);border:2px solid #6a4a2a;box-shadow:0 10px 40px #000;pointer-events:auto">
           <path d="M5 60 Q20 40 40 55 T80 50 T98 60" fill="none" stroke="rgba(120,90,50,0.25)" stroke-width="6"/>
-          <text x="50" y="12" font-size="3" text-anchor="middle" fill="rgba(90,60,30,0.5)" font-family="serif">鐘ヶ峰</text>
+          <text x="50" y="12" font-size="3" text-anchor="middle" fill="rgba(90,60,30,0.5)" font-family="serif">종봉</text>
           ${lines}${nodes}
         </svg>
         <div class="panel" style="width:26vw;max-width:400px">
           <h2>${esc(n.name)}</h2>
-          <p>相手：<b style="color:${HN.CHAR_INFO[n.ch].color}">${esc(HN.CHAR_INFO[n.ch].name)}</b>（${['견습', '검사', '달인', '종지기'][n.lv]}）</p>
-          <p>条件：${esc(n.rule.text)}</p>
-          <p>報酬：<b style="color:var(--gold2)">${esc(rw.name)}</b>（${esc(HN.CHAR_INFO[rw.ch].name)}の武器）<br><span style="opacity:.75">${esc(rw.note)}</span>${MN.save.weapons[rw.id] ? '<br>(획득함)' : ''}</p>
+          <p>상대: <b style="color:${HN.CHAR_INFO[n.ch].color}">${esc(HN.CHAR_INFO[n.ch].name)}</b>（${['견습', '검사', '달인', '종지기'][n.lv]}）</p>
+          <p>조건: ${esc(n.rule.text)}</p>
+          <p>보상: <b style="color:var(--gold2)">${esc(rw.name)}</b>（${esc(HN.CHAR_INFO[rw.ch].name)}의 무기)<br><span style="opacity:.75">${esc(rw.note)}</span>${MN.save.weapons[rw.id] ? '<br>(획득함)' : ''}</p>
           <p style="opacity:.8">${open(n) ? (MN.save.pilgrim[n.id] ? '돌파한 시련. 다시 도전할 수 있다.' : '<b>Enter로 도전</b>') : '아직 길이 이어지지 않았다.'}</p>
-          <div style="margin-top:1.5em;font-size:.85em;opacity:.8">武器蔵：${HN.ROSTER.map((c) => `${esc(HN.CHAR_INFO[c].name)} ${HN.WEAPONS.filter((w) => w.ch === c && MN.hasWeapon(w.id)).length}/${HN.WEAPONS.filter((w) => w.ch === c).length}`).join('　')}</div>
+          <div style="margin-top:1.5em;font-size:.85em;opacity:.8">무기고: ${HN.ROSTER.map((c) => `${esc(HN.CHAR_INFO[c].name)} ${HN.WEAPONS.filter((w) => w.ch === c && MN.hasWeapon(w.id)).length}/${HN.WEAPONS.filter((w) => w.ch === c).length}`).join('　')}</div>
         </div>
       </div>
-      <div class="foot">←→↑↓ 試練を選ぶ　<kbd>Enter</kbd> 挑む　<kbd>Esc</kbd> もどる</div></div>`);
+      <div class="foot">←→↑↓ 시련 고르기　<kbd>Enter</kbd> 도전　<kbd>Esc</kbd> 돌아가기</div></div>`);
     menu().querySelectorAll('svg g').forEach((el) => {
       el.onclick = () => { const i = +el.dataset.i; if (!open(P[i])) return; if (MN.cur.sel === i) MN.ok(); else { MN.cur.sel = i; sfx('move'); MN.drawMap(); } };
     });
@@ -436,30 +436,30 @@
   MN.howto = function () {
     MN.cur = { name: 'howto' };
     html(`<div class="screen" style="background:rgba(0,0,0,0.55)"><div class="panel" style="width:min(1100px,92vw)">
-      <h2>遊び方</h2>
+      <h2>플레이 방법</h2>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:2vw">
       <div><table>
-        <tr><td class="c">A・D（←→）</td><td class="d">前へ・後ろへ（すばやく 2 回で踏み込み／飛び退き）</td></tr>
-        <tr><td class="c">W・S（↑↓）</td><td class="d">奥へ・手前へ<b>横移動</b>（押しつづけると回り込む）</td></tr>
-        <tr><td class="c">J（Z）</td><td class="d"><b>横斬り</b>：横へよけた相手にも当たる</td></tr>
-        <tr><td class="c">K（X）</td><td class="d"><b>縦斬り</b>：速く重いが、横移動でかわされる</td></tr>
-        <tr><td class="c">L（C）</td><td class="d"><b>蹴り</b>：速い。ガードを削る</td></tr>
-        <tr><td class="c">Space（I）</td><td class="d"><b>ガード</b>：押しつづけて受ける</td></tr>
-        <tr><td class="c">J＋Space（U）</td><td class="d"><b>投げ</b>：ガードしている相手に。投げられたらガードか横で抜ける</td></tr>
-        <tr><td class="c">J＋K（O）</td><td class="d"><b>奥義</b>：「気」が満ちたとき</td></tr>
-        <tr><td class="c">K 長押し</td><td class="d"><b>溜め斬り</b>：ガードできない（光る）</td></tr>
-        <tr><td class="c">Esc</td><td class="d">ポーズ（技表）</td></tr>
+        <tr><td class="c">A・D（←→）</td><td class="d">앞으로·뒤로(빠르게 2번 누르면 디딤／물러남)</td></tr>
+        <tr><td class="c">W・S（↑↓）</td><td class="d">안쪽·바깥쪽 <b>옆 이동</b>(계속 누르면 돌아간다)</td></tr>
+        <tr><td class="c">J（Z）</td><td class="d"><b>가로 베기</b>: 옆으로 피한 상대에게도 맞는다</td></tr>
+        <tr><td class="c">K（X）</td><td class="d"><b>세로 베기</b>: 빠르고 무겁지만, 옆 이동에 피해진다</td></tr>
+        <tr><td class="c">L（C）</td><td class="d"><b>차기</b>: 빠르다. 가드를 깎는다</td></tr>
+        <tr><td class="c">Space（I）</td><td class="d"><b>가드</b>: 계속 눌러 받아낸다</td></tr>
+        <tr><td class="c">J＋Space（U）</td><td class="d"><b>잡기</b>: 가드하는 상대에게. 잡히면 가드나 옆으로 빠져나간다</td></tr>
+        <tr><td class="c">J＋K（O）</td><td class="d"><b>오의</b>: 「기」가 가득 찼을 때</td></tr>
+        <tr><td class="c">K 길게 누르기</td><td class="d"><b>모아 베기</b>: 가드 불가(빛난다)</td></tr>
+        <tr><td class="c">Esc</td><td class="d">일시정지(기술표)</td></tr>
       </table>
-      <p style="opacity:.75;font-size:.9em">ゲームパッド：□/X＝横、△/Y＝縦、○/B＝蹴り、×/A・LB＝ガード、RB＝投げ、RT＝奥義</p></div>
+      <p style="opacity:.75;font-size:.9em">게임패드: □/X＝가로, △/Y＝세로, ○/B＝차기, ×/A·LB＝가드, RB＝잡기, RT＝오의</p></div>
       <div>
-        <p><b style="color:var(--gold2)">弾き</b>　相手の刃が当たる<b>直前</b>にガードを押すと、刃を弾き返す。相手は大きくのけぞり、こちらは自由に斬り返せる。押しっぱなしのガードでは弾けない。</p>
-        <p><b style="color:var(--gold2)">三すくみ</b>　縦は横移動に負け、横移動は横斬りに負け、横斬りは縦より遅い。相手の構えと距離を見て選ぶ。</p>
-        <p><b style="color:var(--gold2)">ガードの削れ</b>　受けるたびに体力の下の青いゲージが減る。尽きると構えが崩れ、大きな隙になる。</p>
-        <p><b style="color:var(--gold2)">場外</b>　台の外へ吹き飛ばすと、体力に関係なく一本。端では横へ逃げる。</p>
-        <p><b style="color:var(--gold2)">反撃</b>　相手の攻撃の出だしに当てると「反撃（カウンター）」。威力が上がり、相手がよろける。</p>
-        <p><b style="color:var(--gold2)">武器の間合い</b>　槍は遠く、双剣は近い。届かない位置で待ち、空振りの隙を斬る。</p>
+        <p><b style="color:var(--gold2)">튕겨내기</b>　상대의 칼날이 닿기 <b>직전</b>에 가드를 누르면, 칼날을 튕겨낸다. 상대는 크게 휘청이고, 이쪽은 자유롭게 베어 응수할 수 있다. 누르고 있는 가드로는 튕겨낼 수 없다.</p>
+        <p><b style="color:var(--gold2)">삼각 상성</b>　세로는 옆 이동에 지고, 옆 이동은 가로 베기에 지고, 가로 베기는 세로보다 느리다. 상대의 자세와 거리를 보고 고른다.</p>
+        <p><b style="color:var(--gold2)">가드 닳음</b>　받아낼 때마다 체력 아래의 파란 게이지가 준다. 다 닳으면 자세가 무너져 큰 빈틈이 된다.</p>
+        <p><b style="color:var(--gold2)">장외</b>　대 밖으로 날려 보내면, 체력과 관계없이 한 판. 가장자리에서는 옆으로 피한다.</p>
+        <p><b style="color:var(--gold2)">반격</b>　상대 공격의 시작에 맞히면 「반격(카운터)」. 위력이 오르고, 상대가 비틀거린다.</p>
+        <p><b style="color:var(--gold2)">무기의 거리</b>　창은 멀리, 쌍검은 가까이. 닿지 않는 위치에서 기다려, 헛스윙의 빈틈을 벤다.</p>
       </div></div>
-      <p style="text-align:center;margin-top:1em;opacity:.75">Esc／Enter でもどる</p></div></div>`);
+      <p style="text-align:center;margin-top:1em;opacity:.75">Esc／Enter로 돌아가기</p></div></div>`);
     menu().querySelector('.panel').onclick = () => MN.main(4);
   };
 
@@ -474,9 +474,9 @@
       { k: 'back', jp: '돌아가기', v: '' },
     ];
     MN.cur = { name: 'options', sel: sel || 0, n: items.length, items };
-    html(`<div class="screen" style="background:rgba(0,0,0,0.55)"><div class="hdr">設定</div>
+    html(`<div class="screen" style="background:rgba(0,0,0,0.55)"><div class="hdr">설정</div>
       <div class="mlist">${items.map((m, i) => `<div class="mitem" data-i="${i}">${m.jp}${m.v !== '' ? `<small>◀ ${m.v} ▶</small>` : ''}</div>`).join('')}</div>
-      <div class="foot">↑↓ 選ぶ　←→ 変更　<kbd>Esc</kbd> もどる</div></div>`);
+      <div class="foot">↑↓ 고르기　←→ 변경　<kbd>Esc</kbd> 돌아가기</div></div>`);
     MN.mark();
     menu().querySelectorAll('.mitem').forEach((el) => { el.onclick = (e) => { MN.cur.sel = +el.dataset.i; if (items[MN.cur.sel].k === 'back') MN.main(5); else MN.optChange(e.offsetX < el.clientWidth / 2 ? -1 : 1); }; });
   };
@@ -538,11 +538,11 @@
     const prev = MN.cur;
     MN.cur = { name: 'moves', back: back || prev };
     html(`<div class="screen" style="background:rgba(0,0,0,0.6)"><div class="panel" style="min-width:min(760px,90vw)">
-      <h2>${esc(I.name)}　技表　<span style="font-size:.6em;color:var(--gold2)">${esc(I.style)}</span></h2>
-      <table><tr><td class="c">入力</td><td class="n">技</td><td class="d">性質</td><td class="d">威力</td></tr>${rows2}</table>
+      <h2>${esc(I.name)}　기술표　<span style="font-size:.6em;color:var(--gold2)">${esc(I.style)}</span></h2>
+      <table><tr><td class="c">입력</td><td class="n">기술</td><td class="d">성질</td><td class="d">위력</td></tr>${rows2}</table>
       <p style="opacity:.8;margin-top:1em">${(I.tips || []).map(esc).join('　／　')}</p>
-      <p style="opacity:.6">横＝J　縦＝K　蹴＝L　ガード＝Space　→＝相手の方向</p>
-      <p style="text-align:center;opacity:.7">Esc／Enter でもどる</p></div></div>`);
+      <p style="opacity:.6">가로＝J　세로＝K　차기＝L　가드＝Space　→＝상대 방향</p>
+      <p style="text-align:center;opacity:.7">Esc／Enter로 돌아가기</p></div></div>`);
   };
 
   // ============ 決定・もどる ============
