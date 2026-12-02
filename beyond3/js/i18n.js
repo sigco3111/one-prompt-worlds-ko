@@ -882,7 +882,7 @@
   // ブラウザの言語設定から最初の言語を決める
   I.guess = function () {
     const l = ((typeof navigator !== 'undefined' && (navigator.languages && navigator.languages[0] || navigator.language)) || 'ja').toLowerCase();
-    return l.startsWith('ko') ? 'ko' : (l.startsWith('ja') ? 'ja' : 'en');
+    return l.startsWith('ja') ? 'ja' : (l.startsWith('en') ? 'en' : 'ko');
   };
   I.set = function (lang) { if (I.dict[lang]) I.lang = lang; if (typeof document !== 'undefined') document.documentElement.lang = I.lang; };
 })(typeof window !== 'undefined' ? window : globalThis);
