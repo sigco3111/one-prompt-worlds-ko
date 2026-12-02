@@ -1,0 +1,73 @@
+{
+ "tag": "b5",
+ "n": 24,
+ "parallel": 16,
+ "jobs": [
+  {
+   "rules": "camp20B5",
+   "calib": "try1",
+   "variant": "upx+flotC+b5strip",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20B5",
+   "calib": "try1",
+   "variant": "upx+flotC+b5strip+z5x2",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20B5",
+   "calib": "try1",
+   "variant": "upx+flotC+b5strip+z5x4",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20B5",
+   "calib": "try1",
+   "variant": "upx+flotC+b5strip+hold3",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20B5",
+   "calib": "try1",
+   "variant": "upx+flotC+b5strip+b5at11",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20B5",
+   "calib": "try1",
+   "variant": "upx+flotC+b5strip+b5at15",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  }
+ ]
+}

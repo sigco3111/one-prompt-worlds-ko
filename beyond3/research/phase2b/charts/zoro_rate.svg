@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" role="img" aria-label="ゾロ目が成立した照射の割合">
+<style>:root{--s:#fcfcfb;--t1:#0b0b0b;--t2:#52514e;--g:#e4e2dd;--b:#c9c6bf;--c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;--c3:#eda100;--c4:#e87ba4;--c5:#008300;--c6:#6250d6;--c7:#e34948}@media (prefers-color-scheme: dark){:root{--s:#1a1a19;--t1:#f0efec;--t2:#c3c2b7;--g:#33322f;--b:#4a4945;--c0:#3987e5;--c1:#d95926;--c2:#199e70;--c3:#c98500;--c4:#d55181;--c5:#0ca30c;--c6:#9085e9;--c7:#e66767}}text{fill:var(--t2);font-size:12px}.t{fill:var(--t1);font-size:16px;font-weight:700}.st{font-size:12px}.ax{stroke:var(--b);stroke-width:1}.gr{stroke:var(--g);stroke-width:1}.lb{fill:var(--t1);font-size:12px;font-weight:600}.hit{fill:transparent}.hit:hover{fill:var(--t2);fill-opacity:.25}</style>
+<rect width="760" height="380" fill="var(--s)"/>
+<text class="t" x="64" y="24">ゾロ目が成立した照射の割合</text>
+<text class="st" x="64" y="42">構築型 5 方策の平均（初案の夜）。決まりの案ごと</text>
+<rect x="64.0" y="70" width="123.8" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="125.9" y="66" text-anchor="middle" style="font-size:11px">第1章</text>
+<rect x="187.8" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0.45"/>
+<text x="258.5" y="66" text-anchor="middle" style="font-size:11px">第2章</text>
+<rect x="329.3" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="400.0" y="66" text-anchor="middle" style="font-size:11px">第3章</text>
+<rect x="470.7" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0.45"/>
+<text x="541.5" y="66" text-anchor="middle" style="font-size:11px">第4章</text>
+<rect x="612.2" y="70" width="123.8" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="674.1" y="66" text-anchor="middle" style="font-size:11px">第5章</text>
+<line class="gr" x1="64" x2="736" y1="310.0" y2="310.0"/><text x="56" y="314.0" text-anchor="end">0%</text>
+<line class="gr" x1="64" x2="736" y1="262.0" y2="262.0"/><text x="56" y="266.0" text-anchor="end">20%</text>
+<line class="gr" x1="64" x2="736" y1="214.0" y2="214.0"/><text x="56" y="218.0" text-anchor="end">40%</text>
+<line class="gr" x1="64" x2="736" y1="166.0" y2="166.0"/><text x="56" y="170.0" text-anchor="end">60%</text>
+<line class="gr" x1="64" x2="736" y1="118.0" y2="118.0"/><text x="56" y="122.0" text-anchor="end">80%</text>
+<line class="gr" x1="64" x2="736" y1="70.0" y2="70.0"/><text x="56" y="74.0" text-anchor="end">100%</text>
+<line class="ax" x1="64" x2="736" y1="310" y2="310"/>
+<text x="64.0" y="328" text-anchor="middle">1</text>
+<text x="99.4" y="328" text-anchor="middle">2</text>
+<text x="134.7" y="328" text-anchor="middle">3</text>
+<text x="170.1" y="328" text-anchor="middle">4</text>
+<text x="205.5" y="328" text-anchor="middle">5</text>
+<text x="240.8" y="328" text-anchor="middle">6</text>
+<text x="276.2" y="328" text-anchor="middle">7</text>
+<text x="311.6" y="328" text-anchor="middle">8</text>
+<text x="346.9" y="328" text-anchor="middle">9</text>
+<text x="382.3" y="328" text-anchor="middle">10</text>
+<text x="417.7" y="328" text-anchor="middle">11</text>
+<text x="453.1" y="328" text-anchor="middle">12</text>
+<text x="488.4" y="328" text-anchor="middle">13</text>
+<text x="523.8" y="328" text-anchor="middle">14</text>
+<text x="559.2" y="328" text-anchor="middle">15</text>
+<text x="594.5" y="328" text-anchor="middle">16</text>
+<text x="629.9" y="328" text-anchor="middle">17</text>
+<text x="665.3" y="328" text-anchor="middle">18</text>
+<text x="700.6" y="328" text-anchor="middle">19</text>
+<text x="736.0" y="328" text-anchor="middle">20</text>
+<text x="740" y="328" text-anchor="start">夜</text>
+<path d="M64.0 281.2L99.4 221.2L134.7 190.0L170.1 130.0L205.5 194.8L240.8 154.0L276.2 139.6L311.6 146.8L346.9 125.2L382.3 120.4L417.7 120.4L453.1 130.0L488.4 118.0L523.8 120.4L559.2 130.0L594.5 120.4L629.9 113.2L665.3 118.0L700.6 120.4L736.0 113.2" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="281.2" r="7"><title>現行の決まり・1：12%</title></circle>
+<circle class="hit" cx="99.4" cy="221.2" r="7"><title>現行の決まり・2：37%</title></circle>
+<circle class="hit" cx="134.7" cy="190.0" r="7"><title>現行の決まり・3：50%</title></circle>
+<circle class="hit" cx="170.1" cy="130.0" r="7"><title>現行の決まり・4：75%</title></circle>
+<circle class="hit" cx="205.5" cy="194.8" r="7"><title>現行の決まり・5：48%</title></circle>
+<circle class="hit" cx="240.8" cy="154.0" r="7"><title>現行の決まり・6：65%</title></circle>
+<circle class="hit" cx="276.2" cy="139.6" r="7"><title>現行の決まり・7：71%</title></circle>
+<circle class="hit" cx="311.6" cy="146.8" r="7"><title>現行の決まり・8：68%</title></circle>
+<circle class="hit" cx="346.9" cy="125.2" r="7"><title>現行の決まり・9：77%</title></circle>
+<circle class="hit" cx="382.3" cy="120.4" r="7"><title>現行の決まり・10：79%</title></circle>
+<circle class="hit" cx="417.7" cy="120.4" r="7"><title>現行の決まり・11：79%</title></circle>
+<circle class="hit" cx="453.1" cy="130.0" r="7"><title>現行の決まり・12：75%</title></circle>
+<circle class="hit" cx="488.4" cy="118.0" r="7"><title>現行の決まり・13：80%</title></circle>
+<circle class="hit" cx="523.8" cy="120.4" r="7"><title>現行の決まり・14：79%</title></circle>
+<circle class="hit" cx="559.2" cy="130.0" r="7"><title>現行の決まり・15：75%</title></circle>
+<circle class="hit" cx="594.5" cy="120.4" r="7"><title>現行の決まり・16：79%</title></circle>
+<circle class="hit" cx="629.9" cy="113.2" r="7"><title>現行の決まり・17：82%</title></circle>
+<circle class="hit" cx="665.3" cy="118.0" r="7"><title>現行の決まり・18：80%</title></circle>
+<circle class="hit" cx="700.6" cy="120.4" r="7"><title>現行の決まり・19：79%</title></circle>
+<circle class="hit" cx="736.0" cy="113.2" r="7"><title>現行の決まり・20：82%</title></circle>
+<path d="M64.0 281.2L99.4 221.2L134.7 192.4L170.1 130.0L205.5 197.2L240.8 156.4L276.2 139.6L311.6 151.6L346.9 127.6L382.3 120.4L417.7 113.2L453.1 120.4L488.4 115.6L523.8 110.8L559.2 127.6L594.5 115.6L629.9 115.6L665.3 115.6L700.6 122.8L736.0 120.4" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="281.2" r="7"><title>段階までそろえる・1：12%</title></circle>
+<circle class="hit" cx="99.4" cy="221.2" r="7"><title>段階までそろえる・2：37%</title></circle>
+<circle class="hit" cx="134.7" cy="192.4" r="7"><title>段階までそろえる・3：49%</title></circle>
+<circle class="hit" cx="170.1" cy="130.0" r="7"><title>段階までそろえる・4：75%</title></circle>
+<circle class="hit" cx="205.5" cy="197.2" r="7"><title>段階までそろえる・5：47%</title></circle>
+<circle class="hit" cx="240.8" cy="156.4" r="7"><title>段階までそろえる・6：64%</title></circle>
+<circle class="hit" cx="276.2" cy="139.6" r="7"><title>段階までそろえる・7：71%</title></circle>
+<circle class="hit" cx="311.6" cy="151.6" r="7"><title>段階までそろえる・8：66%</title></circle>
+<circle class="hit" cx="346.9" cy="127.6" r="7"><title>段階までそろえる・9：76%</title></circle>
+<circle class="hit" cx="382.3" cy="120.4" r="7"><title>段階までそろえる・10：79%</title></circle>
+<circle class="hit" cx="417.7" cy="113.2" r="7"><title>段階までそろえる・11：82%</title></circle>
+<circle class="hit" cx="453.1" cy="120.4" r="7"><title>段階までそろえる・12：79%</title></circle>
+<circle class="hit" cx="488.4" cy="115.6" r="7"><title>段階までそろえる・13：81%</title></circle>
+<circle class="hit" cx="523.8" cy="110.8" r="7"><title>段階までそろえる・14：83%</title></circle>
+<circle class="hit" cx="559.2" cy="127.6" r="7"><title>段階までそろえる・15：76%</title></circle>
+<circle class="hit" cx="594.5" cy="115.6" r="7"><title>段階までそろえる・16：81%</title></circle>
+<circle class="hit" cx="629.9" cy="115.6" r="7"><title>段階までそろえる・17：81%</title></circle>
+<circle class="hit" cx="665.3" cy="115.6" r="7"><title>段階までそろえる・18：81%</title></circle>
+<circle class="hit" cx="700.6" cy="122.8" r="7"><title>段階までそろえる・19：78%</title></circle>
+<circle class="hit" cx="736.0" cy="120.4" r="7"><title>段階までそろえる・20：79%</title></circle>
+<path d="M64.0 281.2L99.4 221.2L134.7 190.0L170.1 130.0L205.5 192.4L240.8 158.8L276.2 149.2L311.6 161.2L346.9 142.0L382.3 142.0L417.7 151.6L453.1 166.0L488.4 146.8L523.8 161.2L559.2 180.4L594.5 161.2L629.9 161.2L665.3 163.6L700.6 178.0L736.0 166.0" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="281.2" r="7"><title>同じ部品 4 つまで・1：12%</title></circle>
+<circle class="hit" cx="99.4" cy="221.2" r="7"><title>同じ部品 4 つまで・2：37%</title></circle>
+<circle class="hit" cx="134.7" cy="190.0" r="7"><title>同じ部品 4 つまで・3：50%</title></circle>
+<circle class="hit" cx="170.1" cy="130.0" r="7"><title>同じ部品 4 つまで・4：75%</title></circle>
+<circle class="hit" cx="205.5" cy="192.4" r="7"><title>同じ部品 4 つまで・5：49%</title></circle>
+<circle class="hit" cx="240.8" cy="158.8" r="7"><title>同じ部品 4 つまで・6：63%</title></circle>
+<circle class="hit" cx="276.2" cy="149.2" r="7"><title>同じ部品 4 つまで・7：67%</title></circle>
+<circle class="hit" cx="311.6" cy="161.2" r="7"><title>同じ部品 4 つまで・8：62%</title></circle>
+<circle class="hit" cx="346.9" cy="142.0" r="7"><title>同じ部品 4 つまで・9：70%</title></circle>
+<circle class="hit" cx="382.3" cy="142.0" r="7"><title>同じ部品 4 つまで・10：70%</title></circle>
+<circle class="hit" cx="417.7" cy="151.6" r="7"><title>同じ部品 4 つまで・11：66%</title></circle>
+<circle class="hit" cx="453.1" cy="166.0" r="7"><title>同じ部品 4 つまで・12：60%</title></circle>
+<circle class="hit" cx="488.4" cy="146.8" r="7"><title>同じ部品 4 つまで・13：68%</title></circle>
+<circle class="hit" cx="523.8" cy="161.2" r="7"><title>同じ部品 4 つまで・14：62%</title></circle>
+<circle class="hit" cx="559.2" cy="180.4" r="7"><title>同じ部品 4 つまで・15：54%</title></circle>
+<circle class="hit" cx="594.5" cy="161.2" r="7"><title>同じ部品 4 つまで・16：62%</title></circle>
+<circle class="hit" cx="629.9" cy="161.2" r="7"><title>同じ部品 4 つまで・17：62%</title></circle>
+<circle class="hit" cx="665.3" cy="163.6" r="7"><title>同じ部品 4 つまで・18：61%</title></circle>
+<circle class="hit" cx="700.6" cy="178.0" r="7"><title>同じ部品 4 つまで・19：55%</title></circle>
+<circle class="hit" cx="736.0" cy="166.0" r="7"><title>同じ部品 4 つまで・20：60%</title></circle>
+<path d="M64.0 281.2L99.4 238.0L134.7 223.6L170.1 163.6L205.5 242.8L240.8 223.6L276.2 216.4L311.6 209.2L346.9 192.4L382.3 204.4L417.7 190.0L453.1 197.2L488.4 170.8L523.8 187.6L559.2 202.0L594.5 182.8L629.9 185.2L665.3 178.0L700.6 190.0L736.0 187.6" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="281.2" r="7"><title>4 つまで＋持つほど高い・1：12%</title></circle>
+<circle class="hit" cx="99.4" cy="238.0" r="7"><title>4 つまで＋持つほど高い・2：30%</title></circle>
+<circle class="hit" cx="134.7" cy="223.6" r="7"><title>4 つまで＋持つほど高い・3：36%</title></circle>
+<circle class="hit" cx="170.1" cy="163.6" r="7"><title>4 つまで＋持つほど高い・4：61%</title></circle>
+<circle class="hit" cx="205.5" cy="242.8" r="7"><title>4 つまで＋持つほど高い・5：28%</title></circle>
+<circle class="hit" cx="240.8" cy="223.6" r="7"><title>4 つまで＋持つほど高い・6：36%</title></circle>
+<circle class="hit" cx="276.2" cy="216.4" r="7"><title>4 つまで＋持つほど高い・7：39%</title></circle>
+<circle class="hit" cx="311.6" cy="209.2" r="7"><title>4 つまで＋持つほど高い・8：42%</title></circle>
+<circle class="hit" cx="346.9" cy="192.4" r="7"><title>4 つまで＋持つほど高い・9：49%</title></circle>
+<circle class="hit" cx="382.3" cy="204.4" r="7"><title>4 つまで＋持つほど高い・10：44%</title></circle>
+<circle class="hit" cx="417.7" cy="190.0" r="7"><title>4 つまで＋持つほど高い・11：50%</title></circle>
+<circle class="hit" cx="453.1" cy="197.2" r="7"><title>4 つまで＋持つほど高い・12：47%</title></circle>
+<circle class="hit" cx="488.4" cy="170.8" r="7"><title>4 つまで＋持つほど高い・13：58%</title></circle>
+<circle class="hit" cx="523.8" cy="187.6" r="7"><title>4 つまで＋持つほど高い・14：51%</title></circle>
+<circle class="hit" cx="559.2" cy="202.0" r="7"><title>4 つまで＋持つほど高い・15：45%</title></circle>
+<circle class="hit" cx="594.5" cy="182.8" r="7"><title>4 つまで＋持つほど高い・16：53%</title></circle>
+<circle class="hit" cx="629.9" cy="185.2" r="7"><title>4 つまで＋持つほど高い・17：52%</title></circle>
+<circle class="hit" cx="665.3" cy="178.0" r="7"><title>4 つまで＋持つほど高い・18：55%</title></circle>
+<circle class="hit" cx="700.6" cy="190.0" r="7"><title>4 つまで＋持つほど高い・19：50%</title></circle>
+<circle class="hit" cx="736.0" cy="187.6" r="7"><title>4 つまで＋持つほど高い・20：51%</title></circle>
+<line x1="64" x2="80" y1="348" y2="348" stroke="var(--c0)" stroke-width="3"/><text x="86" y="352">現行の決まり</text>
+<line x1="162" x2="178" y1="348" y2="348" stroke="var(--c1)" stroke-width="3"/><text x="184" y="352">段階までそろえる</text>
+<line x1="284" x2="300" y1="348" y2="348" stroke="var(--c2)" stroke-width="3"/><text x="306" y="352">同じ部品 4 つまで</text>
+<line x1="430" x2="446" y1="348" y2="348" stroke="var(--c3)" stroke-width="3"/><text x="452" y="352">4 つまで＋持つほど高い</text>
+</svg>

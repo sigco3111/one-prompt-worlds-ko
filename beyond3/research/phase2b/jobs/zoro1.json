@@ -1,0 +1,85 @@
+{
+ "tag": "zoro",
+ "n": 24,
+ "parallel": 11,
+ "jobs": [
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+z_lv",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+z_add",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+z_row",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+z_cap9",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+tok_z0",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  }
+ ]
+}

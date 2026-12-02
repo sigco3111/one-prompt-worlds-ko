@@ -1,0 +1,25 @@
+{
+ "tag": "rec",
+ "n": 20,
+ "parallel": 6,
+ "jobs": [
+  {
+   "rules": "recA4",
+   "variant": "col15",
+   "policies": [
+    "B",
+    "mixed",
+    "Bcol"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "variant": "glow1",
+   "policies": [
+    "A",
+    "D",
+    "Dglow"
+   ]
+  }
+ ]
+}

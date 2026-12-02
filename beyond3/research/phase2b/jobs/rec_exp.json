@@ -1,0 +1,213 @@
+{
+ "tag": "rec",
+ "n": 20,
+ "parallel": 16,
+ "jobs": [
+  {
+   "rules": "recA4",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recB5",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "variant": "noNew",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "policies": [
+    "Bcol",
+    "Dglow"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "variant": "wild13",
+   "policies": [
+    "A",
+    "C",
+    "mixed",
+    "Cwild"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "variant": "glowKeep",
+   "policies": [
+    "D",
+    "Dglow"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "variant": "z_add",
+   "policies": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "variant": "tok_z0",
+   "policies": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "variant": "wind3",
+   "policies": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "variant": "tok_m0",
+   "policies": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recB5",
+   "variant": "z5x2",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recB5",
+   "variant": "z5x4",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recB5",
+   "variant": "hold3",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recB5",
+   "variant": "b5empty",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recB5",
+   "variant": "b5at11",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "recA4",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ],
+   "hard": true
+  },
+  {
+   "rules": "recA4",
+   "variant": "h13",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ],
+   "hard": true
+  },
+  {
+   "rules": "recA4",
+   "variant": "hB",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ],
+   "hard": true
+  },
+  {
+   "rules": "recA4",
+   "variant": "hC",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ],
+   "hard": true
+  },
+  {
+   "rules": "recB5",
+   "policies": [
+    "basic",
+    "A",
+    "C",
+    "mixed"
+   ],
+   "hard": true
+  }
+ ]
+}

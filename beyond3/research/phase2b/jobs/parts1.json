@@ -1,0 +1,50 @@
+{
+ "tag": "parts",
+ "n": 24,
+ "parallel": 16,
+ "jobs": [
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC",
+   "policies": [
+    "Bcol",
+    "Dglow",
+    "Cwild"
+   ]
+  },
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+noNew",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+wild13",
+   "policies": [
+    "A",
+    "C",
+    "mixed",
+    "Cwild"
+   ]
+  },
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+glowKeep",
+   "policies": [
+    "D",
+    "Dglow"
+   ]
+  }
+ ]
+}

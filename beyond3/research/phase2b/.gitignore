@@ -1,0 +1,34 @@
+# Phase 2B 研究フォルダ専用の .gitignore
+# 方針：シミュレーターの出力は既定では追跡しない（再生成できる・増え続ける）。
+#       残す要約（SUMMARY.md・nightly.csv）と、基準にする実験の夜ごとの集計だけを例外で追跡する。
+#       整理前の完全版は ZIP でローカルに保管している（README の「完全版のアーカイブ」）。
+
+# ゲームごとの記録と、実行ごとのプレイログ
+data/*/raw/
+data/*/logs/
+
+# 条件ごとの詳しい集計（JSON）と 55 列の CSV
+data/*/*.json
+data/*/*.csv
+
+# バッチ・較正の実行記録
+data/*.log
+*.log
+
+# 撮影の全画像（代表は proto/screenshots/ に置く）
+proto/shots/
+
+# アーカイブ・一時ファイル
+*.zip
+*.tmp
+node_modules/
+__pycache__/
+
+# ---- 例外：GitHub に入れるもの ----
+# 較正の結果（rulesets.js が読む）
+!data/calib/*.json
+# 各実験の夜ごとの主要な値（summarize.js が作る）
+!data/*/nightly.csv
+# 基準値と最終検証は、条件ごとの夜ごとの集計（ゲームごとの記録は除く）とプレイ時間の見積もりも入れる
+!data/baseline/*.json
+!data/final/*.json

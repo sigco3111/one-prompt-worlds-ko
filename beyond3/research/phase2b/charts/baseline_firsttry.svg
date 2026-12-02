@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" role="img" aria-label="現行 5 夜：初回突破率（通常・各 50 ゲーム）">
+<style>:root{--s:#fcfcfb;--t1:#0b0b0b;--t2:#52514e;--g:#e4e2dd;--b:#c9c6bf;--c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;--c3:#eda100;--c4:#e87ba4;--c5:#008300;--c6:#6250d6;--c7:#e34948}@media (prefers-color-scheme: dark){:root{--s:#1a1a19;--t1:#f0efec;--t2:#c3c2b7;--g:#33322f;--b:#4a4945;--c0:#3987e5;--c1:#d95926;--c2:#199e70;--c3:#c98500;--c4:#d55181;--c5:#0ca30c;--c6:#9085e9;--c7:#e66767}}text{fill:var(--t2);font-size:12px}.t{fill:var(--t1);font-size:16px;font-weight:700}.st{font-size:12px}.ax{stroke:var(--b);stroke-width:1}.gr{stroke:var(--g);stroke-width:1}.lb{fill:var(--t1);font-size:12px;font-weight:600}.hit{fill:transparent}.hit:hover{fill:var(--t2);fill-opacity:.25}</style>
+<rect width="760" height="380" fill="var(--s)"/>
+<text class="t" x="64" y="24">現行 5 夜：初回突破率（通常・各 50 ゲーム）</text>
+<text class="st" x="64" y="42">Phase 2A の決まり（無料の組み替え）。研究用エンジンで再計測</text>
+<line class="gr" x1="64" x2="736" y1="310.0" y2="310.0"/><text x="56" y="314.0" text-anchor="end">0%</text>
+<line class="gr" x1="64" x2="736" y1="259.6" y2="259.6"/><text x="56" y="263.6" text-anchor="end">20%</text>
+<line class="gr" x1="64" x2="736" y1="209.2" y2="209.2"/><text x="56" y="213.2" text-anchor="end">40%</text>
+<line class="gr" x1="64" x2="736" y1="158.8" y2="158.8"/><text x="56" y="162.8" text-anchor="end">60%</text>
+<line class="gr" x1="64" x2="736" y1="108.4" y2="108.4"/><text x="56" y="112.4" text-anchor="end">80%</text>
+<line class="gr" x1="64" x2="736" y1="58.0" y2="58.0"/><text x="56" y="62.0" text-anchor="end">100%</text>
+<line class="ax" x1="64" x2="736" y1="310" y2="310"/>
+<text x="64.0" y="328" text-anchor="middle">1</text>
+<text x="232.0" y="328" text-anchor="middle">2</text>
+<text x="400.0" y="328" text-anchor="middle">3</text>
+<text x="568.0" y="328" text-anchor="middle">4</text>
+<text x="736.0" y="328" text-anchor="middle">5</text>
+<text x="740" y="328" text-anchor="start">夜</text>
+<path d="M64.0 58.0L232.0 63.0L400.0 68.1L568.0 68.1L736.0 123.5" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="58.0" r="7"><title>基本型・1：100%</title></circle>
+<circle class="hit" cx="232.0" cy="63.0" r="7"><title>基本型・2：98%</title></circle>
+<circle class="hit" cx="400.0" cy="68.1" r="7"><title>基本型・3：96%</title></circle>
+<circle class="hit" cx="568.0" cy="68.1" r="7"><title>基本型・4：96%</title></circle>
+<circle class="hit" cx="736.0" cy="123.5" r="7"><title>基本型・5：74%</title></circle>
+<path d="M64.0 58.0L232.0 58.0L400.0 58.0L568.0 58.0L736.0 58.0" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="58.0" r="7"><title>A 光量増幅・1：100%</title></circle>
+<circle class="hit" cx="232.0" cy="58.0" r="7"><title>A 光量増幅・2：100%</title></circle>
+<circle class="hit" cx="400.0" cy="58.0" r="7"><title>A 光量増幅・3：100%</title></circle>
+<circle class="hit" cx="568.0" cy="58.0" r="7"><title>A 光量増幅・4：100%</title></circle>
+<circle class="hit" cx="736.0" cy="58.0" r="7"><title>A 光量増幅・5：100%</title></circle>
+<path d="M64.0 58.0L232.0 58.0L400.0 58.0L568.0 58.0L736.0 63.0" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="58.0" r="7"><title>B 光路制御・1：100%</title></circle>
+<circle class="hit" cx="232.0" cy="58.0" r="7"><title>B 光路制御・2：100%</title></circle>
+<circle class="hit" cx="400.0" cy="58.0" r="7"><title>B 光路制御・3：100%</title></circle>
+<circle class="hit" cx="568.0" cy="58.0" r="7"><title>B 光路制御・4：100%</title></circle>
+<circle class="hit" cx="736.0" cy="63.0" r="7"><title>B 光路制御・5：98%</title></circle>
+<path d="M64.0 58.0L232.0 58.0L400.0 58.0L568.0 63.0L736.0 78.2" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="58.0" r="7"><title>C ゾロ目・1：100%</title></circle>
+<circle class="hit" cx="232.0" cy="58.0" r="7"><title>C ゾロ目・2：100%</title></circle>
+<circle class="hit" cx="400.0" cy="58.0" r="7"><title>C ゾロ目・3：100%</title></circle>
+<circle class="hit" cx="568.0" cy="63.0" r="7"><title>C ゾロ目・4：98%</title></circle>
+<circle class="hit" cx="736.0" cy="78.2" r="7"><title>C ゾロ目・5：92%</title></circle>
+<path d="M64.0 58.0L232.0 58.0L400.0 58.0L568.0 58.0L736.0 58.0" fill="none" stroke="var(--c4)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="58.0" r="7"><title>D 種火・1：100%</title></circle>
+<circle class="hit" cx="232.0" cy="58.0" r="7"><title>D 種火・2：100%</title></circle>
+<circle class="hit" cx="400.0" cy="58.0" r="7"><title>D 種火・3：100%</title></circle>
+<circle class="hit" cx="568.0" cy="58.0" r="7"><title>D 種火・4：100%</title></circle>
+<circle class="hit" cx="736.0" cy="58.0" r="7"><title>D 種火・5：100%</title></circle>
+<path d="M64.0 58.0L232.0 58.0L400.0 58.0L568.0 58.0L736.0 58.0" fill="none" stroke="var(--c5)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="58.0" r="7"><title>混成・1：100%</title></circle>
+<circle class="hit" cx="232.0" cy="58.0" r="7"><title>混成・2：100%</title></circle>
+<circle class="hit" cx="400.0" cy="58.0" r="7"><title>混成・3：100%</title></circle>
+<circle class="hit" cx="568.0" cy="58.0" r="7"><title>混成・4：100%</title></circle>
+<circle class="hit" cx="736.0" cy="58.0" r="7"><title>混成・5：100%</title></circle>
+<line x1="64" x2="80" y1="348" y2="348" stroke="var(--c0)" stroke-width="3"/><text x="86" y="352">基本型</text>
+<line x1="126" x2="142" y1="348" y2="348" stroke="var(--c1)" stroke-width="3"/><text x="148" y="352">A 光量増幅</text>
+<line x1="224" x2="240" y1="348" y2="348" stroke="var(--c2)" stroke-width="3"/><text x="246" y="352">B 光路制御</text>
+<line x1="322" x2="338" y1="348" y2="348" stroke="var(--c3)" stroke-width="3"/><text x="344" y="352">C ゾロ目</text>
+<line x1="408" x2="424" y1="348" y2="348" stroke="var(--c4)" stroke-width="3"/><text x="430" y="352">D 種火</text>
+<line x1="482" x2="498" y1="348" y2="348" stroke="var(--c5)" stroke-width="3"/><text x="504" y="352">混成</text>
+</svg>

@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" role="img" aria-label="推奨案（4 本）：1 回の照射の光（三海路の合計・中央値）">
+<style>:root{--s:#fcfcfb;--t1:#0b0b0b;--t2:#52514e;--g:#e4e2dd;--b:#c9c6bf;--c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;--c3:#eda100;--c4:#e87ba4;--c5:#008300;--c6:#6250d6;--c7:#e34948}@media (prefers-color-scheme: dark){:root{--s:#1a1a19;--t1:#f0efec;--t2:#c3c2b7;--g:#33322f;--b:#4a4945;--c0:#3987e5;--c1:#d95926;--c2:#199e70;--c3:#c98500;--c4:#d55181;--c5:#0ca30c;--c6:#9085e9;--c7:#e66767}}text{fill:var(--t2);font-size:12px}.t{fill:var(--t1);font-size:16px;font-weight:700}.st{font-size:12px}.ax{stroke:var(--b);stroke-width:1}.gr{stroke:var(--g);stroke-width:1}.lb{fill:var(--t1);font-size:12px;font-weight:600}.hit{fill:transparent}.hit:hover{fill:var(--t2);fill-opacity:.25}</style>
+<rect width="760" height="380" fill="var(--s)"/>
+<text class="t" x="64" y="24">推奨案（4 本）：1 回の照射の光（三海路の合計・中央値）</text>
+<text class="st" x="64" y="42">ずらし・固定を使ったあと。縦軸は対数</text>
+<rect x="64.0" y="70" width="123.8" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="125.9" y="66" text-anchor="middle" style="font-size:11px">第1章</text>
+<rect x="187.8" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0.45"/>
+<text x="258.5" y="66" text-anchor="middle" style="font-size:11px">第2章</text>
+<rect x="329.3" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="400.0" y="66" text-anchor="middle" style="font-size:11px">第3章</text>
+<rect x="470.7" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0.45"/>
+<text x="541.5" y="66" text-anchor="middle" style="font-size:11px">第4章</text>
+<rect x="612.2" y="70" width="123.8" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="674.1" y="66" text-anchor="middle" style="font-size:11px">第5章</text>
+<line class="gr" x1="64" x2="736" y1="310.0" y2="310.0"/><text x="56" y="314.0" text-anchor="end">1</text>
+<line class="gr" x1="64" x2="736" y1="250.0" y2="250.0"/><text x="56" y="254.0" text-anchor="end">10</text>
+<line class="gr" x1="64" x2="736" y1="190.0" y2="190.0"/><text x="56" y="194.0" text-anchor="end">100</text>
+<line class="gr" x1="64" x2="736" y1="130.0" y2="130.0"/><text x="56" y="134.0" text-anchor="end">1.0k</text>
+<line class="gr" x1="64" x2="736" y1="70.0" y2="70.0"/><text x="56" y="74.0" text-anchor="end">10k</text>
+<line class="ax" x1="64" x2="736" y1="310" y2="310"/>
+<text x="64.0" y="328" text-anchor="middle">1</text>
+<text x="99.4" y="328" text-anchor="middle">2</text>
+<text x="134.7" y="328" text-anchor="middle">3</text>
+<text x="170.1" y="328" text-anchor="middle">4</text>
+<text x="205.5" y="328" text-anchor="middle">5</text>
+<text x="240.8" y="328" text-anchor="middle">6</text>
+<text x="276.2" y="328" text-anchor="middle">7</text>
+<text x="311.6" y="328" text-anchor="middle">8</text>
+<text x="346.9" y="328" text-anchor="middle">9</text>
+<text x="382.3" y="328" text-anchor="middle">10</text>
+<text x="417.7" y="328" text-anchor="middle">11</text>
+<text x="453.1" y="328" text-anchor="middle">12</text>
+<text x="488.4" y="328" text-anchor="middle">13</text>
+<text x="523.8" y="328" text-anchor="middle">14</text>
+<text x="559.2" y="328" text-anchor="middle">15</text>
+<text x="594.5" y="328" text-anchor="middle">16</text>
+<text x="629.9" y="328" text-anchor="middle">17</text>
+<text x="665.3" y="328" text-anchor="middle">18</text>
+<text x="700.6" y="328" text-anchor="middle">19</text>
+<text x="736.0" y="328" text-anchor="middle">20</text>
+<text x="740" y="328" text-anchor="start">夜</text>
+<path d="M64.0 268.1L99.4 247.5L134.7 234.7L170.1 220.5L205.5 207.0L240.8 196.8L276.2 187.5L311.6 179.3L346.9 171.8L382.3 163.7L417.7 159.2L453.1 157.1L488.4 149.2L523.8 145.5L559.2 145.8L594.5 144.1L629.9 137.6L665.3 135.9L700.6 135.6L736.0 134.4" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="268.1" r="7"><title>基本型・1：5</title></circle>
+<circle class="hit" cx="99.4" cy="247.5" r="7"><title>基本型・2：11</title></circle>
+<circle class="hit" cx="134.7" cy="234.7" r="7"><title>基本型・3：18</title></circle>
+<circle class="hit" cx="170.1" cy="220.5" r="7"><title>基本型・4：31</title></circle>
+<circle class="hit" cx="205.5" cy="207.0" r="7"><title>基本型・5：52</title></circle>
+<circle class="hit" cx="240.8" cy="196.8" r="7"><title>基本型・6：77</title></circle>
+<circle class="hit" cx="276.2" cy="187.5" r="7"><title>基本型・7：110</title></circle>
+<circle class="hit" cx="311.6" cy="179.3" r="7"><title>基本型・8：151</title></circle>
+<circle class="hit" cx="346.9" cy="171.8" r="7"><title>基本型・9：201</title></circle>
+<circle class="hit" cx="382.3" cy="163.7" r="7"><title>基本型・10：274</title></circle>
+<circle class="hit" cx="417.7" cy="159.2" r="7"><title>基本型・11：326</title></circle>
+<circle class="hit" cx="453.1" cy="157.1" r="7"><title>基本型・12：353</title></circle>
+<circle class="hit" cx="488.4" cy="149.2" r="7"><title>基本型・13：478</title></circle>
+<circle class="hit" cx="523.8" cy="145.5" r="7"><title>基本型・14：552</title></circle>
+<circle class="hit" cx="559.2" cy="145.8" r="7"><title>基本型・15：546</title></circle>
+<circle class="hit" cx="594.5" cy="144.1" r="7"><title>基本型・16：583</title></circle>
+<circle class="hit" cx="629.9" cy="137.6" r="7"><title>基本型・17：748</title></circle>
+<circle class="hit" cx="665.3" cy="135.9" r="7"><title>基本型・18：797</title></circle>
+<circle class="hit" cx="700.6" cy="135.6" r="7"><title>基本型・19：807</title></circle>
+<circle class="hit" cx="736.0" cy="134.4" r="7"><title>基本型・20：844</title></circle>
+<path d="M64.0 263.3L99.4 243.2L134.7 228.3L170.1 212.6L205.5 198.6L240.8 188.0L276.2 178.4L311.6 171.0L346.9 157.7L382.3 151.7L417.7 147.1L453.1 144.7L488.4 131.7L523.8 132.9L559.2 133.1L594.5 126.3L629.9 121.5L665.3 117.6L700.6 122.9L736.0 121.9" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>A 光量増幅・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="243.2" r="7"><title>A 光量増幅・2：13</title></circle>
+<circle class="hit" cx="134.7" cy="228.3" r="7"><title>A 光量増幅・3：23</title></circle>
+<circle class="hit" cx="170.1" cy="212.6" r="7"><title>A 光量増幅・4：42</title></circle>
+<circle class="hit" cx="205.5" cy="198.6" r="7"><title>A 光量増幅・5：72</title></circle>
+<circle class="hit" cx="240.8" cy="188.0" r="7"><title>A 光量増幅・6：108</title></circle>
+<circle class="hit" cx="276.2" cy="178.4" r="7"><title>A 光量増幅・7：156</title></circle>
+<circle class="hit" cx="311.6" cy="171.0" r="7"><title>A 光量増幅・8：207</title></circle>
+<circle class="hit" cx="346.9" cy="157.7" r="7"><title>A 光量増幅・9：346</title></circle>
+<circle class="hit" cx="382.3" cy="151.7" r="7"><title>A 光量増幅・10：435</title></circle>
+<circle class="hit" cx="417.7" cy="147.1" r="7"><title>A 光量増幅・11：519</title></circle>
+<circle class="hit" cx="453.1" cy="144.7" r="7"><title>A 光量増幅・12：568</title></circle>
+<circle class="hit" cx="488.4" cy="131.7" r="7"><title>A 光量増幅・13：936</title></circle>
+<circle class="hit" cx="523.8" cy="132.9" r="7"><title>A 光量増幅・14：894</title></circle>
+<circle class="hit" cx="559.2" cy="133.1" r="7"><title>A 光量増幅・15：888</title></circle>
+<circle class="hit" cx="594.5" cy="126.3" r="7"><title>A 光量増幅・16：1.2k</title></circle>
+<circle class="hit" cx="629.9" cy="121.5" r="7"><title>A 光量増幅・17：1.4k</title></circle>
+<circle class="hit" cx="665.3" cy="117.6" r="7"><title>A 光量増幅・18：1.6k</title></circle>
+<circle class="hit" cx="700.6" cy="122.9" r="7"><title>A 光量増幅・19：1.3k</title></circle>
+<circle class="hit" cx="736.0" cy="121.9" r="7"><title>A 光量増幅・20：1.4k</title></circle>
+<path d="M64.0 263.3L99.4 243.2L134.7 228.3L170.1 212.6L205.5 198.2L240.8 187.0L276.2 178.4L311.6 170.7L346.9 158.8L382.3 151.3L417.7 146.8L453.1 142.7L488.4 126.3L523.8 125.6L559.2 131.7L594.5 123.7L629.9 116.2L665.3 111.7L700.6 119.4L736.0 120.0" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>B 光路制御・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="243.2" r="7"><title>B 光路制御・2：13</title></circle>
+<circle class="hit" cx="134.7" cy="228.3" r="7"><title>B 光路制御・3：23</title></circle>
+<circle class="hit" cx="170.1" cy="212.6" r="7"><title>B 光路制御・4：42</title></circle>
+<circle class="hit" cx="205.5" cy="198.2" r="7"><title>B 光路制御・5：73</title></circle>
+<circle class="hit" cx="240.8" cy="187.0" r="7"><title>B 光路制御・6：112</title></circle>
+<circle class="hit" cx="276.2" cy="178.4" r="7"><title>B 光路制御・7：156</title></circle>
+<circle class="hit" cx="311.6" cy="170.7" r="7"><title>B 光路制御・8：210</title></circle>
+<circle class="hit" cx="346.9" cy="158.8" r="7"><title>B 光路制御・9：331</title></circle>
+<circle class="hit" cx="382.3" cy="151.3" r="7"><title>B 光路制御・10：441</title></circle>
+<circle class="hit" cx="417.7" cy="146.8" r="7"><title>B 光路制御・11：525</title></circle>
+<circle class="hit" cx="453.1" cy="142.7" r="7"><title>B 光路制御・12：614</title></circle>
+<circle class="hit" cx="488.4" cy="126.3" r="7"><title>B 光路制御・13：1.2k</title></circle>
+<circle class="hit" cx="523.8" cy="125.6" r="7"><title>B 光路制御・14：1.2k</title></circle>
+<circle class="hit" cx="559.2" cy="131.7" r="7"><title>B 光路制御・15：937</title></circle>
+<circle class="hit" cx="594.5" cy="123.7" r="7"><title>B 光路制御・16：1.3k</title></circle>
+<circle class="hit" cx="629.9" cy="116.2" r="7"><title>B 光路制御・17：1.7k</title></circle>
+<circle class="hit" cx="665.3" cy="111.7" r="7"><title>B 光路制御・18：2.0k</title></circle>
+<circle class="hit" cx="700.6" cy="119.4" r="7"><title>B 光路制御・19：1.5k</title></circle>
+<circle class="hit" cx="736.0" cy="120.0" r="7"><title>B 光路制御・20：1.5k</title></circle>
+<path d="M64.0 263.3L99.4 236.2L134.7 225.1L170.1 210.2L205.5 205.6L240.8 188.7L276.2 177.4L311.6 169.5L346.9 158.9L382.3 153.6L417.7 148.3L453.1 146.3L488.4 138.1L523.8 133.9L559.2 138.3L594.5 131.1L629.9 127.6L665.3 124.2L700.6 124.4L736.0 125.2" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>C ゾロ目・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="236.2" r="7"><title>C ゾロ目・2：17</title></circle>
+<circle class="hit" cx="134.7" cy="225.1" r="7"><title>C ゾロ目・3：26</title></circle>
+<circle class="hit" cx="170.1" cy="210.2" r="7"><title>C ゾロ目・4：46</title></circle>
+<circle class="hit" cx="205.5" cy="205.6" r="7"><title>C ゾロ目・5：55</title></circle>
+<circle class="hit" cx="240.8" cy="188.7" r="7"><title>C ゾロ目・6：105</title></circle>
+<circle class="hit" cx="276.2" cy="177.4" r="7"><title>C ゾロ目・7：162</title></circle>
+<circle class="hit" cx="311.6" cy="169.5" r="7"><title>C ゾロ目・8：220</title></circle>
+<circle class="hit" cx="346.9" cy="158.9" r="7"><title>C ゾロ目・9：330</title></circle>
+<circle class="hit" cx="382.3" cy="153.6" r="7"><title>C ゾロ目・10：405</title></circle>
+<circle class="hit" cx="417.7" cy="148.3" r="7"><title>C ゾロ目・11：495</title></circle>
+<circle class="hit" cx="453.1" cy="146.3" r="7"><title>C ゾロ目・12：534</title></circle>
+<circle class="hit" cx="488.4" cy="138.1" r="7"><title>C ゾロ目・13：732</title></circle>
+<circle class="hit" cx="523.8" cy="133.9" r="7"><title>C ゾロ目・14：861</title></circle>
+<circle class="hit" cx="559.2" cy="138.3" r="7"><title>C ゾロ目・15：726</title></circle>
+<circle class="hit" cx="594.5" cy="131.1" r="7"><title>C ゾロ目・16：960</title></circle>
+<circle class="hit" cx="629.9" cy="127.6" r="7"><title>C ゾロ目・17：1.1k</title></circle>
+<circle class="hit" cx="665.3" cy="124.2" r="7"><title>C ゾロ目・18：1.3k</title></circle>
+<circle class="hit" cx="700.6" cy="124.4" r="7"><title>C ゾロ目・19：1.2k</title></circle>
+<circle class="hit" cx="736.0" cy="125.2" r="7"><title>C ゾロ目・20：1.2k</title></circle>
+<path d="M64.0 263.3L99.4 243.2L134.7 228.3L170.1 211.4L205.5 197.8L240.8 185.9L276.2 175.7L311.6 168.5L346.9 157.5L382.3 152.1L417.7 146.5L453.1 145.4L488.4 134.5L523.8 133.0L559.2 134.7L594.5 129.1L629.9 125.9L665.3 122.0L700.6 126.3L736.0 125.8" fill="none" stroke="var(--c4)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>D 種火・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="243.2" r="7"><title>D 種火・2：13</title></circle>
+<circle class="hit" cx="134.7" cy="228.3" r="7"><title>D 種火・3：23</title></circle>
+<circle class="hit" cx="170.1" cy="211.4" r="7"><title>D 種火・4：44</title></circle>
+<circle class="hit" cx="205.5" cy="197.8" r="7"><title>D 種火・5：74</title></circle>
+<circle class="hit" cx="240.8" cy="185.9" r="7"><title>D 種火・6：117</title></circle>
+<circle class="hit" cx="276.2" cy="175.7" r="7"><title>D 種火・7：173</title></circle>
+<circle class="hit" cx="311.6" cy="168.5" r="7"><title>D 種火・8：228</title></circle>
+<circle class="hit" cx="346.9" cy="157.5" r="7"><title>D 種火・9：348</title></circle>
+<circle class="hit" cx="382.3" cy="152.1" r="7"><title>D 種火・10：429</title></circle>
+<circle class="hit" cx="417.7" cy="146.5" r="7"><title>D 種火・11：530</title></circle>
+<circle class="hit" cx="453.1" cy="145.4" r="7"><title>D 種火・12：554</title></circle>
+<circle class="hit" cx="488.4" cy="134.5" r="7"><title>D 種火・13：843</title></circle>
+<circle class="hit" cx="523.8" cy="133.0" r="7"><title>D 種火・14：892</title></circle>
+<circle class="hit" cx="559.2" cy="134.7" r="7"><title>D 種火・15：834</title></circle>
+<circle class="hit" cx="594.5" cy="129.1" r="7"><title>D 種火・16：1.0k</title></circle>
+<circle class="hit" cx="629.9" cy="125.9" r="7"><title>D 種火・17：1.2k</title></circle>
+<circle class="hit" cx="665.3" cy="122.0" r="7"><title>D 種火・18：1.4k</title></circle>
+<circle class="hit" cx="700.6" cy="126.3" r="7"><title>D 種火・19：1.2k</title></circle>
+<circle class="hit" cx="736.0" cy="125.8" r="7"><title>D 種火・20：1.2k</title></circle>
+<path d="M64.0 263.3L99.4 239.4L134.7 226.1L170.1 207.0L205.5 197.8L240.8 183.6L276.2 176.8L311.6 168.8L346.9 153.0L382.3 151.3L417.7 141.4L453.1 139.3L488.4 127.7L523.8 126.4L559.2 129.8L594.5 119.2L629.9 116.2L665.3 110.1L700.6 118.1L736.0 118.4" fill="none" stroke="var(--c5)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>混成・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="239.4" r="7"><title>混成・2：15</title></circle>
+<circle class="hit" cx="134.7" cy="226.1" r="7"><title>混成・3：25</title></circle>
+<circle class="hit" cx="170.1" cy="207.0" r="7"><title>混成・4：52</title></circle>
+<circle class="hit" cx="205.5" cy="197.8" r="7"><title>混成・5：74</title></circle>
+<circle class="hit" cx="240.8" cy="183.6" r="7"><title>混成・6：128</title></circle>
+<circle class="hit" cx="276.2" cy="176.8" r="7"><title>混成・7：166</title></circle>
+<circle class="hit" cx="311.6" cy="168.8" r="7"><title>混成・8：226</title></circle>
+<circle class="hit" cx="346.9" cy="153.0" r="7"><title>混成・9：414</title></circle>
+<circle class="hit" cx="382.3" cy="151.3" r="7"><title>混成・10：441</title></circle>
+<circle class="hit" cx="417.7" cy="141.4" r="7"><title>混成・11：645</title></circle>
+<circle class="hit" cx="453.1" cy="139.3" r="7"><title>混成・12：699</title></circle>
+<circle class="hit" cx="488.4" cy="127.7" r="7"><title>混成・13：1.1k</title></circle>
+<circle class="hit" cx="523.8" cy="126.4" r="7"><title>混成・14：1.1k</title></circle>
+<circle class="hit" cx="559.2" cy="129.8" r="7"><title>混成・15：1.0k</title></circle>
+<circle class="hit" cx="594.5" cy="119.2" r="7"><title>混成・16：1.5k</title></circle>
+<circle class="hit" cx="629.9" cy="116.2" r="7"><title>混成・17：1.7k</title></circle>
+<circle class="hit" cx="665.3" cy="110.1" r="7"><title>混成・18：2.1k</title></circle>
+<circle class="hit" cx="700.6" cy="118.1" r="7"><title>混成・19：1.6k</title></circle>
+<circle class="hit" cx="736.0" cy="118.4" r="7"><title>混成・20：1.6k</title></circle>
+<line x1="64" x2="80" y1="348" y2="348" stroke="var(--c0)" stroke-width="3"/><text x="86" y="352">基本型</text>
+<line x1="126" x2="142" y1="348" y2="348" stroke="var(--c1)" stroke-width="3"/><text x="148" y="352">A 光量増幅</text>
+<line x1="224" x2="240" y1="348" y2="348" stroke="var(--c2)" stroke-width="3"/><text x="246" y="352">B 光路制御</text>
+<line x1="322" x2="338" y1="348" y2="348" stroke="var(--c3)" stroke-width="3"/><text x="344" y="352">C ゾロ目</text>
+<line x1="408" x2="424" y1="348" y2="348" stroke="var(--c4)" stroke-width="3"/><text x="430" y="352">D 種火</text>
+<line x1="482" x2="498" y1="348" y2="348" stroke="var(--c5)" stroke-width="3"/><text x="504" y="352">混成</text>
+</svg>

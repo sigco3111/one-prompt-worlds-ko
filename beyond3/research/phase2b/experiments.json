@@ -1,0 +1,68 @@
+[
+ {
+  "id": "baseline",
+  "title": "現行 5 夜（Phase 2A の決まり）の基準値",
+  "status": "基準値",
+  "seed": "1000＋7919g",
+  "games": "8 方策 × 50（通常・荒海）",
+  "jobs": "`node run.js --rules current5 --n 50 --tag baseline`（荒海は `--hard` を足す）",
+  "purpose": "研究用エンジンで現行の 5 夜を遊ばせた基準値。全 20 夜の設計の入力にした（BALANCE_SIMULATION.md 4 章）。",
+  "keepJson": true
+ },
+ {
+  "id": "econ",
+  "title": "経済の比較（初案の夜）",
+  "status": "設計の途中（推奨案の数値ではない）",
+  "seed": "1000＋7919g",
+  "games": "6 方策 × 24",
+  "jobs": "コマンドを直接実行（SUMMARY.md の「再生成のコマンド」）",
+  "purpose": "全 20 夜の初案（現行の経済のまま、U は data/calib/try1.json）に、経済の変更案を一つずつ足して比べた（BALANCE_SIMULATION.md 5・6 章）。"
+ },
+ {
+  "id": "zoro",
+  "title": "ゾロ目・ゼンマイの決まりの比較（初案の夜）",
+  "status": "設計の途中（推奨案の数値ではない）",
+  "seed": "1000＋7919g",
+  "games": "6 方策 × 24",
+  "jobs": "`jobs/zoro1.json`",
+  "purpose": "強化の値段×段階・船団は全隻で 3 貨（upx+flotC）を土台に、ゾロ目とゼンマイの決まりを一つずつ変えた（BALANCE_SIMULATION.md 7 章）。"
+ },
+ {
+  "id": "mono",
+  "title": "同じ部品の偏りへの対策の比較（初案の夜）",
+  "status": "設計の途中（推奨案の数値ではない）",
+  "seed": "1000＋7919g",
+  "games": "6 方策 × 24",
+  "jobs": "`jobs/mono1.json`・`jobs/mono2.json`",
+  "purpose": "1 本のリールに同じ部品の上限（cap3・cap4）と、持つほど値上がり（own）を比べた（BALANCE_SIMULATION.md 8 章）。"
+ },
+ {
+  "id": "rec",
+  "title": "推奨の経済での比較（新部品・ゾロ目・ゼンマイ・5 本目・荒海）",
+  "status": "設計の途中（推奨の経済）",
+  "seed": "1000＋7919g",
+  "games": "4〜6 方策 × 20",
+  "jobs": "`jobs/rec2.json`・`jobs/parts2.json`・`jobs/final3.json` の rec の行",
+  "purpose": "推奨の経済で較正し直した recA4・recB5 に、変更案を一つずつ足した（BALANCE_SIMULATION.md 9〜12 章）。"
+ },
+ {
+  "id": "final",
+  "title": "最終検証（推奨案 4 本・5 本案）",
+  "status": "最終（推奨案の根拠）",
+  "seed": "500000＋7919g（設計に使っていない種）",
+  "games": "7 方策 × 100（最適化型 30）、荒海 7 方策 × 50",
+  "jobs": "`jobs/final3.json`（recA4）・`jobs/final2.json`（recB5）。recA4 の単純型は `jobs/final.json` で終わっていた分",
+  "purpose": "設計に使っていない種で、推奨案 4 本（recA4）と 5 本案（recB5）を通しで遊ばせた（BALANCE_SIMULATION.md 11・13 章）。工房には集光器（集めるだけ）と蓄光石が並ぶ設定（推奨の「集光器だけ・1.5 倍」とは違う。README の「最終結果を生成した条件」）。",
+  "keepJson": true
+ },
+ {
+  "id": "final_plan",
+  "title": "推奨案どおりの部品と第 4・8 夜の調整での最終検証",
+  "status": "未実施（次の段階の候補）",
+  "seed": "500000＋7919g",
+  "games": "final と同じ",
+  "jobs": "`jobs/next_recplan.json`",
+  "purpose": "recA4 に colOnly+col15+ease48 を足した設定（params/recPlan.json）。",
+  "files": "未実施"
+ }
+]

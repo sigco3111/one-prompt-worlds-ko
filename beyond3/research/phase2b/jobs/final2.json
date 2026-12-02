@@ -1,0 +1,45 @@
+{
+ "tag": "final",
+ "parallel": 8,
+ "jobs": [
+  {
+   "rules": "recB5",
+   "policies": [
+    "opt"
+   ],
+   "n": 30,
+   "seed0": 500000,
+   "log": true
+  },
+  {
+   "rules": "recB5",
+   "policies": [
+    "simple",
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ],
+   "n": 100,
+   "seed0": 500000,
+   "log": true
+  },
+  {
+   "rules": "recB5",
+   "policies": [
+    "simple",
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ],
+   "n": 50,
+   "seed0": 500000,
+   "hard": true
+  }
+ ]
+}

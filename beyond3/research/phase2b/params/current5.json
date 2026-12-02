@@ -1,0 +1,578 @@
+{
+ "name": "current5",
+ "label": "現行 5 夜（Phase 2A の決まり）",
+ "status": "基準（現行のゲームと同じ数値）",
+ "ruleset": "current5",
+ "calib": null,
+ "variant": null,
+ "note": "研究用の候補。制作者の承認前。船の need は必要光量（荒海は hardMul 倍）。flot（船団）の need は 1 隻あたりで、k 隻が並ぶ。turn は現れる手番（海路は乱数）。",
+ "start": {
+  "reels": [
+   "F___F___",
+   "_L___F__",
+   "__F___L_"
+  ],
+  "addReel": {
+   "3": "_F___L__"
+  },
+  "reelAt": {
+   "4": 4
+  },
+  "src0": 1,
+  "tokens0": 3,
+  "coins0": 0,
+  "hearts": 3,
+  "DIST": 6
+ },
+ "economy": {
+  "price": {
+   "flame": 3,
+   "up": 2,
+   "down": 2,
+   "lens": 6,
+   "prism": 7,
+   "ember": 5,
+   "col": 8,
+   "wild": 10,
+   "glow": 7
+  },
+  "ownScale": 0,
+  "capPerReel": null,
+  "upgradePrice": {
+   "flame": [
+    3,
+    3,
+    3
+   ],
+   "lens": [
+    6,
+    6,
+    6
+   ]
+  },
+  "upgradeRule": "部品の値段と同じ",
+  "wickPrice": [
+   10,
+   18,
+   26,
+   34,
+   42,
+   50,
+   58
+  ],
+  "zen": {
+   "cap": 6,
+   "price": [
+    6,
+    10,
+    14,
+    18,
+    22,
+    26
+   ]
+  },
+  "remove": {
+   "price": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "minCells": 5
+  },
+  "reroll": 1,
+  "offerCount": 4,
+  "coin": {
+   "boat": 2,
+   "fast": 3,
+   "fog": 3,
+   "cargo": 2,
+   "liner": 0,
+   "twin": 4,
+   "flot": 0,
+   "flotBoat": 1
+  }
+ },
+ "rules": {
+  "zoro": {
+   "mult": {
+    "3": 2,
+    "4": 3,
+    "5": 3
+   },
+   "stack": "mul"
+  },
+  "tokens": {
+   "multi": 1,
+   "zoro": 1,
+   "bonusCap": null,
+   "windEvery": 2
+  },
+  "maxHolds": "リールの本数 − 1",
+  "emberMax": 9,
+  "speed": {
+   "boat": 1,
+   "fast": 2,
+   "fog": 1,
+   "cargo": 1,
+   "liner": 0.5,
+   "twin": 0.5,
+   "flot": 1
+  },
+  "newParts": null,
+  "twinScale": 1,
+  "hard": {
+   "mul": 1.5,
+   "hearts": 3,
+   "extraGull": 0
+  }
+ },
+ "nights": [
+  {
+   "night": 1,
+   "name": "凪の夜",
+   "unlock": null,
+   "reels": 3,
+   "U": null,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 3
+    },
+    {
+     "turn": 1,
+     "type": "boat",
+     "need": 3
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 4
+    },
+    {
+     "turn": 4,
+     "type": "boat",
+     "need": 4
+    },
+    {
+     "turn": 6,
+     "type": "boat",
+     "need": 5
+    },
+    {
+     "turn": 6,
+     "type": "boat",
+     "need": 5
+    },
+    {
+     "turn": 8,
+     "type": "cargo",
+     "need": 8
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 6
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 2,
+   "name": "うねりの夜",
+   "unlock": null,
+   "reels": 3,
+   "U": null,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 7
+    },
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 6
+    },
+    {
+     "turn": 2,
+     "type": "fast",
+     "need": 3
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 9
+    },
+    {
+     "turn": 4,
+     "type": "cargo",
+     "need": 13
+    },
+    {
+     "turn": 6,
+     "type": "boat",
+     "need": 10
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 4
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 10
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 10
+    },
+    {
+     "turn": 10,
+     "type": "fast",
+     "need": 5
+    },
+    {
+     "turn": 11,
+     "type": "boat",
+     "need": 11
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 3,
+   "name": "霧の夜",
+   "unlock": null,
+   "reels": 3,
+   "U": null,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 10
+    },
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 5
+    },
+    {
+     "turn": 2,
+     "type": "boat",
+     "need": 12
+    },
+    {
+     "turn": 3,
+     "type": "fog",
+     "need": 6
+    },
+    {
+     "turn": 4,
+     "type": "fast",
+     "need": 7
+    },
+    {
+     "turn": 5,
+     "type": "cargo",
+     "need": 20
+    },
+    {
+     "turn": 7,
+     "type": "fog",
+     "need": 8
+    },
+    {
+     "turn": 7,
+     "type": "boat",
+     "need": 14
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 14
+    },
+    {
+     "turn": 10,
+     "type": "fog",
+     "need": 9
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 8
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 16
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 4,
+     "n": 1
+    },
+    {
+     "turn": 9,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 4,
+   "name": "風の夜",
+   "unlock": null,
+   "reels": 4,
+   "U": null,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 18
+    },
+    {
+     "turn": 0,
+     "type": "fast",
+     "need": 9
+    },
+    {
+     "turn": 1,
+     "type": "fog",
+     "need": 10
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 22
+    },
+    {
+     "turn": 4,
+     "type": "cargo",
+     "need": 30
+    },
+    {
+     "turn": 5,
+     "type": "fast",
+     "need": 12
+    },
+    {
+     "turn": 6,
+     "type": "fog",
+     "need": 13
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 26
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 22
+    },
+    {
+     "turn": 10,
+     "type": "fog",
+     "need": 15
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 14
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 30
+    },
+    {
+     "turn": 13,
+     "type": "fog",
+     "need": 16
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 3,
+     "n": 1
+    },
+    {
+     "turn": 7,
+     "n": 1
+    },
+    {
+     "turn": 11,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 5,
+   "name": "嵐の夜",
+   "unlock": null,
+   "reels": 4,
+   "U": null,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 30
+    },
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 16
+    },
+    {
+     "turn": 1,
+     "type": "fast",
+     "need": 16
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 36
+    },
+    {
+     "turn": 4,
+     "type": "fog",
+     "need": 20
+    },
+    {
+     "turn": 5,
+     "type": "liner",
+     "need": 110
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 18
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 40
+    },
+    {
+     "turn": 9,
+     "type": "fog",
+     "need": 22
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 20
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 44
+    },
+    {
+     "turn": 14,
+     "type": "fog",
+     "need": 24
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 2,
+     "n": 1
+    },
+    {
+     "turn": 6,
+     "n": 2
+    },
+    {
+     "turn": 10,
+     "n": 1
+    },
+    {
+     "turn": 13,
+     "n": 1
+    }
+   ]
+  }
+ ]
+}

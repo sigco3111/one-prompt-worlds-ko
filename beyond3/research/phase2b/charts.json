@@ -1,0 +1,30 @@
+[
+  { "kind": "policy", "name": "baseline_firsttry", "tag": "baseline", "prefix": "current5_normal", "metric": "firstTry", "pct": true, "yMin": 0, "yMax": 100, "title": "現行 5 夜：初回突破率（通常・各 50 ゲーム）", "sub": "Phase 2A の決まり（無料の組み替え）。研究用エンジンで再計測" },
+  { "kind": "policy", "name": "baseline_power", "tag": "baseline", "prefix": "current5_normal", "metric": "adjMed", "log": true, "title": "現行 5 夜：1 回の照射の光（三海路の合計・中央値）", "sub": "ずらし・固定を使ったあとの光。縦軸は対数" },
+  { "kind": "compare", "name": "econ_surplus", "metric": "coinsAfterShop", "title": "全 20 夜（初案の夜）：工房のあとに残った貨幣", "sub": "構築型 5 方策の平均。経済の案ごと（夜の必要光量は同じ）", "series": [
+    { "name": "現行の経済のまま", "tag": "econ", "prefix": "camp20A4@try1_normal" },
+    { "name": "強化を段階ごとに高く", "tag": "econ", "prefix": "camp20A4@try1-upx_normal" },
+    { "name": "＋船団は全隻で 3 貨", "tag": "econ", "prefix": "camp20A4@try1-upx+flotC_normal" },
+    { "name": "＋同じ部品 4 つまで・持つほど高い", "tag": "mono", "prefix": "camp20A4@try1-upx+flotC+cap4+own_normal" } ] },
+  { "kind": "compare", "name": "zoro_rate", "metric": "zoroRate", "pct": true, "yMin": 0, "yMax": 100, "title": "ゾロ目が成立した照射の割合", "sub": "構築型 5 方策の平均（初案の夜）。決まりの案ごと", "series": [
+    { "name": "現行の決まり", "tag": "zoro", "prefix": "camp20A4@try1-upx+flotC_normal" },
+    { "name": "段階までそろえる", "tag": "zoro", "prefix": "camp20A4@try1-upx+flotC+z_lv_normal" },
+    { "name": "同じ部品 4 つまで", "tag": "mono", "prefix": "camp20A4@try1-upx+flotC+cap4_normal" },
+    { "name": "4 つまで＋持つほど高い", "tag": "mono", "prefix": "camp20A4@try1-upx+flotC+cap4+own_normal" } ] },
+  { "kind": "policy", "name": "final_firsttry_A4", "tag": "final", "prefix": "recA4_normal", "metric": "firstTry", "pct": true, "yMin": 0, "yMax": 100, "title": "推奨案（4 本）：初回突破率（通常・別の種で各 100 ゲーム）", "sub": "夜の必要光量は較正した値。基本型は危ないときだけ 1 コマずらす方策" },
+  { "kind": "policy", "name": "final_firsttry_B5", "tag": "final", "prefix": "recB5_normal", "metric": "firstTry", "pct": true, "yMin": 0, "yMax": 100, "title": "5 本案：初回突破率（通常・別の種で各 100 ゲーム）", "sub": "第 13 夜に 5 本目（部品 6 つ入り）" },
+  { "kind": "policy", "name": "final_power_A4", "tag": "final", "prefix": "recA4_normal", "metric": "adjMed", "log": true, "title": "推奨案（4 本）：1 回の照射の光（三海路の合計・中央値）", "sub": "ずらし・固定を使ったあと。縦軸は対数" },
+  { "kind": "calib", "name": "calib_U", "log": true, "title": "夜ごとの光の単位 U（必要光量の物差し）", "sub": "第 1〜3 夜は現行の数値のまま。縦軸は対数", "series": [
+    { "name": "初案（現行の経済）", "id": "try1" },
+    { "name": "推奨案 4 本", "id": "recA4" },
+    { "name": "5 本案", "id": "recB5" } ] },
+  { "kind": "compare", "name": "a4b5_zoro", "metric": "zoroRate", "pct": true, "yMin": 0, "yMax": 100, "title": "4 本と 5 本：ゾロ目が成立した照射の割合", "sub": "構築型 5 方策の平均（最終検証）", "series": [
+    { "name": "4 本（推奨案）", "tag": "final", "prefix": "recA4_normal" },
+    { "name": "5 本案", "tag": "final", "prefix": "recB5_normal" } ] },
+  { "kind": "compare", "name": "a4b5_surplus", "metric": "coinsAfterShop", "title": "4 本と 5 本：工房のあとに残った貨幣", "sub": "構築型 5 方策の平均（最終検証）", "series": [
+    { "name": "4 本（推奨案）", "tag": "final", "prefix": "recA4_normal" },
+    { "name": "5 本案", "tag": "final", "prefix": "recB5_normal" } ] },
+  { "kind": "compare", "name": "a4b5_power", "metric": "adjMed", "log": true, "title": "4 本と 5 本：1 回の照射の光（中央値）", "sub": "構築型 5 方策の平均（最終検証）。縦軸は対数", "series": [
+    { "name": "4 本（推奨案）", "tag": "final", "prefix": "recA4_normal" },
+    { "name": "5 本案", "tag": "final", "prefix": "recB5_normal" } ] }
+]

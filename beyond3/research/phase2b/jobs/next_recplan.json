@@ -1,0 +1,9 @@
+{
+ "_note": "未実行。推奨案どおりの部品（集光器だけ・集めて 1.5 倍、蓄光石なし）と第 4・8 夜の調整（U 13・40）での最終検証。node batch.js jobs/next_recplan.json で data/final_plan/ に書き出す",
+ "parallel": 8,
+ "jobs": [
+  { "tag": "final_plan", "rules": "recA4", "variant": "colOnly+col15+ease48", "policies": ["opt"], "n": 30, "seed0": 500000, "log": true },
+  { "tag": "final_plan", "rules": "recA4", "variant": "colOnly+col15+ease48", "policies": ["simple", "basic", "A", "B", "C", "D", "mixed"], "n": 100, "seed0": 500000, "log": true },
+  { "tag": "final_plan", "rules": "recA4", "variant": "colOnly+col15+ease48", "policies": ["simple", "basic", "A", "B", "C", "D", "mixed"], "n": 50, "seed0": 500000, "hard": true }
+ ]
+}

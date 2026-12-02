@@ -1,0 +1,2297 @@
+{
+ "name": "recPlan",
+ "label": "推奨案 4 本（部品と第 4・8 夜の調整まで推奨どおり）",
+ "status": "研究による推奨案（未承認）。この組み合わせでの最終検証は未実施（jobs/next_recplan.json）",
+ "ruleset": "recA4",
+ "calib": "recA4",
+ "variant": "colOnly+col15+ease48",
+ "note": "研究用の候補。制作者の承認前。船の need は必要光量（荒海は hardMul 倍）。flot（船団）の need は 1 隻あたりで、k 隻が並ぶ。turn は現れる手番（海路は乱数）。",
+ "start": {
+  "reels": [
+   "F___F___",
+   "_L___F__",
+   "__F___L_"
+  ],
+  "addReel": {
+   "3": "_F___L__",
+   "4": "_F___L__"
+  },
+  "reelAt": {
+   "4": 5,
+   "5": 0
+  },
+  "src0": 1,
+  "tokens0": 3,
+  "coins0": 0,
+  "hearts": 3,
+  "DIST": 6
+ },
+ "economy": {
+  "price": {
+   "flame": 3,
+   "up": 2,
+   "down": 2,
+   "lens": 6,
+   "prism": 7,
+   "ember": 5,
+   "col": 8,
+   "wild": 10,
+   "glow": 7
+  },
+  "ownScale": 0.12,
+  "capPerReel": 4,
+  "upgradePrice": {
+   "flame": [
+    3,
+    6,
+    9
+   ],
+   "lens": [
+    6,
+    12,
+    18
+   ]
+  },
+  "upgradeRule": "(p, lv) => p * lv",
+  "wickPrice": [
+   10,
+   18,
+   26,
+   34,
+   42,
+   50,
+   58
+  ],
+  "zen": {
+   "cap": 6,
+   "price": [
+    6,
+    10,
+    14,
+    18,
+    22,
+    26
+   ]
+  },
+  "remove": {
+   "price": [
+    4,
+    4,
+    4,
+    4
+   ],
+   "minCells": 5
+  },
+  "reroll": 1,
+  "offerCount": 4,
+  "coin": {
+   "boat": 2,
+   "fast": 3,
+   "fog": 3,
+   "cargo": 2,
+   "liner": 0,
+   "twin": 4,
+   "flot": 3,
+   "flotBoat": 0
+  }
+ },
+ "rules": {
+  "zoro": {
+   "mult": {
+    "3": 2,
+    "4": 3,
+    "5": 3
+   },
+   "stack": "mul"
+  },
+  "tokens": {
+   "multi": 1,
+   "zoro": 1,
+   "bonusCap": null,
+   "windEvery": 2
+  },
+  "maxHolds": "リールの本数 − 1",
+  "emberMax": 9,
+  "speed": {
+   "boat": 1,
+   "fast": 2,
+   "fog": 1,
+   "cargo": 1,
+   "liner": 0.5,
+   "twin": 0.5,
+   "flot": 1
+  },
+  "newParts": {
+   "col": 9,
+   "glow": null,
+   "wild": null,
+   "colMul": 1.5,
+   "glowRate": 0.5,
+   "glowResetNight": true
+  },
+  "twinScale": 2.2,
+  "hard": {
+   "mul": 1.5,
+   "hearts": 3,
+   "extraGull": 0
+  }
+ },
+ "nights": [
+  {
+   "night": 1,
+   "name": "凪の夜",
+   "en": "Calm Night",
+   "chapter": 1,
+   "role": "learn",
+   "sea": "凪",
+   "unlock": null,
+   "reels": 3,
+   "U": null,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 3
+    },
+    {
+     "turn": 1,
+     "type": "boat",
+     "need": 3
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 4
+    },
+    {
+     "turn": 4,
+     "type": "boat",
+     "need": 4
+    },
+    {
+     "turn": 6,
+     "type": "boat",
+     "need": 5
+    },
+    {
+     "turn": 6,
+     "type": "boat",
+     "need": 5
+    },
+    {
+     "turn": 8,
+     "type": "cargo",
+     "need": 8
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 6
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 2,
+   "name": "うねりの夜",
+   "en": "Night of Swells",
+   "chapter": 1,
+   "role": "learn",
+   "sea": "うねり",
+   "unlock": null,
+   "reels": 3,
+   "U": null,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 7
+    },
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 6
+    },
+    {
+     "turn": 2,
+     "type": "fast",
+     "need": 3
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 9
+    },
+    {
+     "turn": 4,
+     "type": "cargo",
+     "need": 13
+    },
+    {
+     "turn": 6,
+     "type": "boat",
+     "need": 10
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 4
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 10
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 10
+    },
+    {
+     "turn": 10,
+     "type": "fast",
+     "need": 5
+    },
+    {
+     "turn": 11,
+     "type": "boat",
+     "need": 11
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 3,
+   "name": "霧の夜",
+   "en": "Night of Fog",
+   "chapter": 1,
+   "role": "discover",
+   "sea": "霧・カモメ",
+   "unlock": null,
+   "reels": 3,
+   "U": null,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 10
+    },
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 5
+    },
+    {
+     "turn": 2,
+     "type": "boat",
+     "need": 12
+    },
+    {
+     "turn": 3,
+     "type": "fog",
+     "need": 6
+    },
+    {
+     "turn": 4,
+     "type": "fast",
+     "need": 7
+    },
+    {
+     "turn": 5,
+     "type": "cargo",
+     "need": 20
+    },
+    {
+     "turn": 7,
+     "type": "fog",
+     "need": 8
+    },
+    {
+     "turn": 7,
+     "type": "boat",
+     "need": 14
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 14
+    },
+    {
+     "turn": 10,
+     "type": "fog",
+     "need": 9
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 8
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 16
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 4,
+     "n": 1
+    },
+    {
+     "turn": 9,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 4,
+   "name": "潮騒の夜",
+   "en": "Night of the Roaring Tide",
+   "chapter": 1,
+   "role": "finale",
+   "sea": "風・カモメ",
+   "unlock": null,
+   "reels": 3,
+   "U": 13,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 23
+    },
+    {
+     "turn": 0,
+     "type": "fast",
+     "need": 12
+    },
+    {
+     "turn": 1,
+     "type": "fog",
+     "need": 13
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 29
+    },
+    {
+     "turn": 4,
+     "type": "cargo",
+     "need": 39
+    },
+    {
+     "turn": 5,
+     "type": "fast",
+     "need": 16
+    },
+    {
+     "turn": 6,
+     "type": "fog",
+     "need": 17
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 34
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 29
+    },
+    {
+     "turn": 10,
+     "type": "fog",
+     "need": 20
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 18
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 39
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 3,
+     "n": 1
+    },
+    {
+     "turn": 7,
+     "n": 1
+    },
+    {
+     "turn": 11,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 5,
+   "name": "歯車の夜",
+   "en": "Night of the Fourth Gear",
+   "chapter": 2,
+   "role": "release",
+   "sea": "凪",
+   "unlock": "4 本目のリール",
+   "reels": 4,
+   "U": 22,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 33
+    },
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 33
+    },
+    {
+     "turn": 2,
+     "type": "boat",
+     "need": 44
+    },
+    {
+     "turn": 3,
+     "type": "cargo",
+     "need": 55
+    },
+    {
+     "turn": 4,
+     "type": "fast",
+     "need": 22
+    },
+    {
+     "turn": 5,
+     "type": "boat",
+     "need": 44
+    },
+    {
+     "turn": 6,
+     "type": "boat",
+     "need": 44
+    },
+    {
+     "turn": 7,
+     "type": "boat",
+     "need": 55
+    },
+    {
+     "turn": 8,
+     "type": "cargo",
+     "need": 66
+    },
+    {
+     "turn": 9,
+     "type": "fast",
+     "need": 26
+    },
+    {
+     "turn": 10,
+     "type": "boat",
+     "need": 55
+    },
+    {
+     "turn": 11,
+     "type": "boat",
+     "need": 66
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 6,
+   "name": "双子の帆の夜",
+   "en": "Night of Twin Sails",
+   "chapter": 2,
+   "role": "discover",
+   "sea": "薄霧・カモメ",
+   "unlock": "双胴船",
+   "reels": 4,
+   "U": 25,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 38
+    },
+    {
+     "turn": 1,
+     "type": "twin",
+     "need": 165
+    },
+    {
+     "turn": 3,
+     "type": "fog",
+     "need": 25
+    },
+    {
+     "turn": 4,
+     "type": "boat",
+     "need": 50
+    },
+    {
+     "turn": 5,
+     "type": "fast",
+     "need": 25
+    },
+    {
+     "turn": 6,
+     "type": "cargo",
+     "need": 63
+    },
+    {
+     "turn": 7,
+     "type": "twin",
+     "need": 195
+    },
+    {
+     "turn": 8,
+     "type": "fog",
+     "need": 30
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 63
+    },
+    {
+     "turn": 10,
+     "type": "fast",
+     "need": 30
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 63
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 6,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 7,
+   "name": "深い霧の夜",
+   "en": "Night of Deep Fog",
+   "chapter": 2,
+   "role": "mid",
+   "sea": "濃霧・カモメ",
+   "unlock": null,
+   "reels": 4,
+   "U": 38,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 38
+    },
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 57
+    },
+    {
+     "turn": 2,
+     "type": "fog",
+     "need": 46
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 76
+    },
+    {
+     "turn": 4,
+     "type": "fog",
+     "need": 49
+    },
+    {
+     "turn": 5,
+     "type": "cargo",
+     "need": 115
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 46
+    },
+    {
+     "turn": 7,
+     "type": "fog",
+     "need": 57
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 95
+    },
+    {
+     "turn": 9,
+     "type": "fog",
+     "need": 61
+    },
+    {
+     "turn": 10,
+     "type": "twin",
+     "need": 295
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 49
+    },
+    {
+     "turn": 12,
+     "type": "fog",
+     "need": 68
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 4,
+     "n": 1
+    },
+    {
+     "turn": 9,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 8,
+   "name": "ひかり丸の夜",
+   "en": "Night of the Hikari-maru",
+   "chapter": 2,
+   "role": "finale",
+   "sea": "嵐・カモメ",
+   "unlock": null,
+   "reels": 4,
+   "U": 40,
+   "wickCap": 4,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 80
+    },
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 40
+    },
+    {
+     "turn": 1,
+     "type": "fast",
+     "need": 40
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 96
+    },
+    {
+     "turn": 4,
+     "type": "fog",
+     "need": 52
+    },
+    {
+     "turn": 5,
+     "type": "liner",
+     "need": 290
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 48
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 105
+    },
+    {
+     "turn": 9,
+     "type": "fog",
+     "need": 60
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 52
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 115
+    },
+    {
+     "turn": 14,
+     "type": "fog",
+     "need": 64
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 2,
+     "n": 1
+    },
+    {
+     "turn": 6,
+     "n": 2
+    },
+    {
+     "turn": 10,
+     "n": 1
+    },
+    {
+     "turn": 13,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 9,
+   "name": "集光の夜",
+   "en": "Night of Gathering Light",
+   "chapter": 3,
+   "role": "release",
+   "sea": "凪",
+   "unlock": "集光器・灯芯の上限 5",
+   "reels": 4,
+   "U": 76,
+   "wickCap": 5,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 115
+    },
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 14
+    },
+    {
+     "turn": 1,
+     "type": "fog",
+     "need": 9
+    },
+    {
+     "turn": 2,
+     "type": "boat",
+     "need": 150
+    },
+    {
+     "turn": 3,
+     "type": "cargo",
+     "need": 190
+    },
+    {
+     "turn": 4,
+     "type": "fog",
+     "need": 99
+    },
+    {
+     "turn": 5,
+     "type": "boat",
+     "need": 150
+    },
+    {
+     "turn": 6,
+     "type": "boat",
+     "need": 22
+    },
+    {
+     "turn": 6,
+     "type": "fog",
+     "need": 13
+    },
+    {
+     "turn": 7,
+     "type": "cargo",
+     "need": 230
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 190
+    },
+    {
+     "turn": 9,
+     "type": "fast",
+     "need": 91
+    },
+    {
+     "turn": 10,
+     "type": "fog",
+     "need": 115
+    },
+    {
+     "turn": 11,
+     "type": "boat",
+     "need": 190
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 230
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 10,
+   "name": "船団の夜",
+   "en": "Night of the Convoy",
+   "chapter": 3,
+   "role": "discover",
+   "sea": "凪・カモメ",
+   "unlock": "船団",
+   "reels": 4,
+   "U": 92,
+   "wickCap": 5,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "flot",
+     "need": 46,
+     "k": 4
+    },
+    {
+     "turn": 1,
+     "type": "boat",
+     "need": 185
+    },
+    {
+     "turn": 2,
+     "type": "fog",
+     "need": 110
+    },
+    {
+     "turn": 3,
+     "type": "flot",
+     "need": 55,
+     "k": 5
+    },
+    {
+     "turn": 4,
+     "type": "boat",
+     "need": 185
+    },
+    {
+     "turn": 5,
+     "type": "cargo",
+     "need": 275
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 110
+    },
+    {
+     "turn": 7,
+     "type": "flot",
+     "need": 55,
+     "k": 5
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 230
+    },
+    {
+     "turn": 9,
+     "type": "fog",
+     "need": 130
+    },
+    {
+     "turn": 10,
+     "type": "flot",
+     "need": 64,
+     "k": 6
+    },
+    {
+     "turn": 11,
+     "type": "twin",
+     "need": 710
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 230
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 5,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 11,
+   "name": "潮目の夜",
+   "en": "Night of the Turning Tide",
+   "chapter": 3,
+   "role": "build",
+   "sea": "霧・カモメ",
+   "unlock": "（研究では蓄光石を並べた。推奨案では解放なし）",
+   "reels": 4,
+   "U": 88,
+   "wickCap": 5,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 175
+    },
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 105
+    },
+    {
+     "turn": 2,
+     "type": "twin",
+     "need": 680
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 195
+    },
+    {
+     "turn": 4,
+     "type": "cargo",
+     "need": 265
+    },
+    {
+     "turn": 5,
+     "type": "fast",
+     "need": 105
+    },
+    {
+     "turn": 6,
+     "type": "fog",
+     "need": 125
+    },
+    {
+     "turn": 7,
+     "type": "flot",
+     "need": 53,
+     "k": 5
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 220
+    },
+    {
+     "turn": 9,
+     "type": "twin",
+     "need": 775
+    },
+    {
+     "turn": 10,
+     "type": "fast",
+     "need": 115
+    },
+    {
+     "turn": 11,
+     "type": "fog",
+     "need": 140
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 265
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 3,
+     "n": 1
+    },
+    {
+     "turn": 8,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 12,
+   "name": "嵐の前触れ",
+   "en": "Omen of the Storm",
+   "chapter": 3,
+   "role": "finale",
+   "sea": "嵐・カモメ",
+   "unlock": null,
+   "reels": 4,
+   "U": 87,
+   "wickCap": 5,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 175
+    },
+    {
+     "turn": 0,
+     "type": "fast",
+     "need": 96
+    },
+    {
+     "turn": 1,
+     "type": "fog",
+     "need": 115
+    },
+    {
+     "turn": 2,
+     "type": "twin",
+     "need": 765
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 220
+    },
+    {
+     "turn": 4,
+     "type": "fog",
+     "need": 130
+    },
+    {
+     "turn": 5,
+     "type": "cargo",
+     "need": 260
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 115
+    },
+    {
+     "turn": 7,
+     "type": "flot",
+     "need": 61,
+     "k": 5
+    },
+    {
+     "turn": 8,
+     "type": "fog",
+     "need": 150
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 245
+    },
+    {
+     "turn": 10,
+     "type": "twin",
+     "need": 860
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 120
+    },
+    {
+     "turn": 12,
+     "type": "fog",
+     "need": 155
+    },
+    {
+     "turn": 13,
+     "type": "boat",
+     "need": 260
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 2,
+     "n": 1
+    },
+    {
+     "turn": 5,
+     "n": 1
+    },
+    {
+     "turn": 8,
+     "n": 2
+    },
+    {
+     "turn": 11,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 13,
+   "name": "大潮の夜",
+   "en": "Night of the Spring Tide",
+   "chapter": 4,
+   "role": "release",
+   "sea": "凪",
+   "unlock": "灯芯の上限 6",
+   "reels": 4,
+   "U": 140,
+   "wickCap": 6,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 210
+    },
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 210
+    },
+    {
+     "turn": 0,
+     "type": "flot",
+     "need": 70,
+     "k": 6
+    },
+    {
+     "turn": 1,
+     "type": "boat",
+     "need": 30
+    },
+    {
+     "turn": 2,
+     "type": "cargo",
+     "need": 350
+    },
+    {
+     "turn": 3,
+     "type": "flot",
+     "need": 84,
+     "k": 6
+    },
+    {
+     "turn": 4,
+     "type": "boat",
+     "need": 280
+    },
+    {
+     "turn": 4,
+     "type": "boat",
+     "need": 280
+    },
+    {
+     "turn": 5,
+     "type": "fog",
+     "need": 16
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 140
+    },
+    {
+     "turn": 7,
+     "type": "flot",
+     "need": 84,
+     "k": 8
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 350
+    },
+    {
+     "turn": 9,
+     "type": "cargo",
+     "need": 420
+    },
+    {
+     "turn": 10,
+     "type": "boat",
+     "need": 350
+    },
+    {
+     "turn": 11,
+     "type": "flot",
+     "need": 98,
+     "k": 8
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 14,
+   "name": "双胴船団の夜",
+   "en": "Night of the Twin Convoys",
+   "chapter": 4,
+   "role": "mid",
+   "sea": "霧・カモメ",
+   "unlock": null,
+   "reels": 4,
+   "U": 120,
+   "wickCap": 6,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "twin",
+     "need": 925
+    },
+    {
+     "turn": 1,
+     "type": "boat",
+     "need": 240
+    },
+    {
+     "turn": 2,
+     "type": "flot",
+     "need": 72,
+     "k": 6
+    },
+    {
+     "turn": 3,
+     "type": "fog",
+     "need": 170
+    },
+    {
+     "turn": 4,
+     "type": "twin",
+     "need": 1050
+    },
+    {
+     "turn": 5,
+     "type": "cargo",
+     "need": 360
+    },
+    {
+     "turn": 6,
+     "type": "fast",
+     "need": 155
+    },
+    {
+     "turn": 7,
+     "type": "flot",
+     "need": 84,
+     "k": 6
+    },
+    {
+     "turn": 8,
+     "type": "fog",
+     "need": 190
+    },
+    {
+     "turn": 9,
+     "type": "twin",
+     "need": 1200
+    },
+    {
+     "turn": 10,
+     "type": "boat",
+     "need": 335
+    },
+    {
+     "turn": 11,
+     "type": "fast",
+     "need": 170
+    },
+    {
+     "turn": 12,
+     "type": "flot",
+     "need": 96,
+     "k": 6
+    },
+    {
+     "turn": 13,
+     "type": "boat",
+     "need": 360
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 4,
+     "n": 1
+    },
+    {
+     "turn": 10,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 15,
+   "name": "嵐の夜",
+   "en": "Night of the Storm",
+   "chapter": 4,
+   "role": "challenge",
+   "sea": "嵐・カモメ多数",
+   "unlock": null,
+   "reels": 4,
+   "U": 130,
+   "wickCap": 6,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 285
+    },
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 180
+    },
+    {
+     "turn": 1,
+     "type": "fast",
+     "need": 170
+    },
+    {
+     "turn": 2,
+     "type": "fog",
+     "need": 195
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 340
+    },
+    {
+     "turn": 4,
+     "type": "twin",
+     "need": 1300
+    },
+    {
+     "turn": 5,
+     "type": "fast",
+     "need": 180
+    },
+    {
+     "turn": 6,
+     "type": "fog",
+     "need": 220
+    },
+    {
+     "turn": 7,
+     "type": "cargo",
+     "need": 390
+    },
+    {
+     "turn": 8,
+     "type": "boat",
+     "need": 390
+    },
+    {
+     "turn": 9,
+     "type": "fog",
+     "need": 235
+    },
+    {
+     "turn": 10,
+     "type": "fast",
+     "need": 195
+    },
+    {
+     "turn": 11,
+     "type": "flot",
+     "need": 105,
+     "k": 6
+    },
+    {
+     "turn": 12,
+     "type": "fog",
+     "need": 260
+    },
+    {
+     "turn": 13,
+     "type": "boat",
+     "need": 415
+    },
+    {
+     "turn": 14,
+     "type": "fast",
+     "need": 210
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 1,
+     "n": 1
+    },
+    {
+     "turn": 4,
+     "n": 2
+    },
+    {
+     "turn": 7,
+     "n": 1
+    },
+    {
+     "turn": 10,
+     "n": 2
+    },
+    {
+     "turn": 13,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 16,
+   "name": "星降る凪",
+   "en": "Starfall Calm",
+   "chapter": 4,
+   "role": "release",
+   "sea": "凪",
+   "unlock": null,
+   "reels": 4,
+   "U": 100,
+   "wickCap": 6,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "flot",
+     "need": 50,
+     "k": 8
+    },
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 44
+    },
+    {
+     "turn": 1,
+     "type": "boat",
+     "need": 200
+    },
+    {
+     "turn": 2,
+     "type": "flot",
+     "need": 60,
+     "k": 8
+    },
+    {
+     "turn": 3,
+     "type": "fog",
+     "need": 24
+    },
+    {
+     "turn": 4,
+     "type": "boat",
+     "need": 200
+    },
+    {
+     "turn": 5,
+     "type": "cargo",
+     "need": 250
+    },
+    {
+     "turn": 6,
+     "type": "flot",
+     "need": 60,
+     "k": 10
+    },
+    {
+     "turn": 7,
+     "type": "boat",
+     "need": 250
+    },
+    {
+     "turn": 8,
+     "type": "twin",
+     "need": 770
+    },
+    {
+     "turn": 9,
+     "type": "flot",
+     "need": 70,
+     "k": 10
+    },
+    {
+     "turn": 10,
+     "type": "boat",
+     "need": 250
+    },
+    {
+     "turn": 11,
+     "type": "cargo",
+     "need": 300
+    },
+    {
+     "turn": 12,
+     "type": "flot",
+     "need": 80,
+     "k": 10
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 17,
+   "name": "霧の大船団",
+   "en": "Great Convoy in the Fog",
+   "chapter": 5,
+   "role": "challenge",
+   "sea": "濃霧・カモメ",
+   "unlock": null,
+   "reels": 4,
+   "U": 170,
+   "wickCap": 7,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 240
+    },
+    {
+     "turn": 0,
+     "type": "flot",
+     "need": 120,
+     "k": 6
+    },
+    {
+     "turn": 1,
+     "type": "boat",
+     "need": 425
+    },
+    {
+     "turn": 2,
+     "type": "fog",
+     "need": 270
+    },
+    {
+     "turn": 3,
+     "type": "flot",
+     "need": 135,
+     "k": 6
+    },
+    {
+     "turn": 4,
+     "type": "twin",
+     "need": 1700
+    },
+    {
+     "turn": 5,
+     "type": "fog",
+     "need": 305
+    },
+    {
+     "turn": 6,
+     "type": "cargo",
+     "need": 510
+    },
+    {
+     "turn": 7,
+     "type": "flot",
+     "need": 135,
+     "k": 8
+    },
+    {
+     "turn": 8,
+     "type": "fog",
+     "need": 340
+    },
+    {
+     "turn": 9,
+     "type": "fast",
+     "need": 255
+    },
+    {
+     "turn": 10,
+     "type": "boat",
+     "need": 510
+    },
+    {
+     "turn": 11,
+     "type": "fog",
+     "need": 355
+    },
+    {
+     "turn": 12,
+     "type": "flot",
+     "need": 155,
+     "k": 8
+    },
+    {
+     "turn": 13,
+     "type": "twin",
+     "need": 1850
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 3,
+     "n": 1
+    },
+    {
+     "turn": 9,
+     "n": 1
+    }
+   ]
+  },
+  {
+   "night": 18,
+   "name": "灯台守の宴",
+   "en": "Keepers' Feast",
+   "chapter": 5,
+   "role": "release",
+   "sea": "凪",
+   "unlock": null,
+   "reels": 4,
+   "U": 160,
+   "wickCap": 7,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "flot",
+     "need": 96,
+     "k": 10
+    },
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 320
+    },
+    {
+     "turn": 1,
+     "type": "boat",
+     "need": 40
+    },
+    {
+     "turn": 2,
+     "type": "flot",
+     "need": 96,
+     "k": 10
+    },
+    {
+     "turn": 3,
+     "type": "boat",
+     "need": 320
+    },
+    {
+     "turn": 4,
+     "type": "cargo",
+     "need": 400
+    },
+    {
+     "turn": 5,
+     "type": "flot",
+     "need": 110,
+     "k": 10
+    },
+    {
+     "turn": 6,
+     "type": "twin",
+     "need": 1250
+    },
+    {
+     "turn": 7,
+     "type": "boat",
+     "need": 400
+    },
+    {
+     "turn": 8,
+     "type": "flot",
+     "need": 110,
+     "k": 12
+    },
+    {
+     "turn": 9,
+     "type": "boat",
+     "need": 400
+    },
+    {
+     "turn": 10,
+     "type": "fog",
+     "need": 240
+    },
+    {
+     "turn": 11,
+     "type": "flot",
+     "need": 130,
+     "k": 12
+    }
+   ],
+   "gulls": []
+  },
+  {
+   "night": 19,
+   "name": "大嵐の前夜",
+   "en": "Eve of the Tempest",
+   "chapter": 5,
+   "role": "challenge",
+   "sea": "嵐・カモメ多数",
+   "unlock": null,
+   "reels": 4,
+   "U": 160,
+   "wickCap": 7,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 400
+    },
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 255
+    },
+    {
+     "turn": 1,
+     "type": "twin",
+     "need": 1600
+    },
+    {
+     "turn": 2,
+     "type": "fast",
+     "need": 240
+    },
+    {
+     "turn": 3,
+     "type": "fog",
+     "need": 290
+    },
+    {
+     "turn": 4,
+     "type": "flot",
+     "need": 130,
+     "k": 8
+    },
+    {
+     "turn": 5,
+     "type": "boat",
+     "need": 480
+    },
+    {
+     "turn": 6,
+     "type": "fog",
+     "need": 320
+    },
+    {
+     "turn": 7,
+     "type": "twin",
+     "need": 1750
+    },
+    {
+     "turn": 8,
+     "type": "fast",
+     "need": 255
+    },
+    {
+     "turn": 9,
+     "type": "cargo",
+     "need": 480
+    },
+    {
+     "turn": 10,
+     "type": "fog",
+     "need": 350
+    },
+    {
+     "turn": 11,
+     "type": "flot",
+     "need": 145,
+     "k": 8
+    },
+    {
+     "turn": 12,
+     "type": "boat",
+     "need": 530
+    },
+    {
+     "turn": 13,
+     "type": "fast",
+     "need": 270
+    },
+    {
+     "turn": 14,
+     "type": "fog",
+     "need": 370
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 2,
+     "n": 1
+    },
+    {
+     "turn": 5,
+     "n": 2
+    },
+    {
+     "turn": 9,
+     "n": 1
+    },
+    {
+     "turn": 12,
+     "n": 2
+    }
+   ]
+  },
+  {
+   "night": 20,
+   "name": "ひかり丸の帰還",
+   "en": "Return of the Hikari-maru",
+   "chapter": 5,
+   "role": "final",
+   "sea": "大嵐・カモメ多数",
+   "unlock": null,
+   "reels": 4,
+   "U": 130,
+   "wickCap": 7,
+   "maxlv": {
+    "flame": 3,
+    "lens": 3
+   },
+   "pool": [
+    "flame",
+    "flame",
+    "lens",
+    "up",
+    "down",
+    "prism",
+    "lens",
+    "ember",
+    "ember",
+    "prism",
+    "col",
+    "col"
+   ],
+   "ships": [
+    {
+     "turn": 0,
+     "type": "boat",
+     "need": 325
+    },
+    {
+     "turn": 0,
+     "type": "fog",
+     "need": 210
+    },
+    {
+     "turn": 1,
+     "type": "flot",
+     "need": 105,
+     "k": 8
+    },
+    {
+     "turn": 2,
+     "type": "fast",
+     "need": 195
+    },
+    {
+     "turn": 3,
+     "type": "twin",
+     "need": 1300
+    },
+    {
+     "turn": 4,
+     "type": "fog",
+     "need": 235
+    },
+    {
+     "turn": 5,
+     "type": "liner",
+     "need": 1150
+    },
+    {
+     "turn": 6,
+     "type": "flot",
+     "need": 115,
+     "k": 8
+    },
+    {
+     "turn": 7,
+     "type": "fast",
+     "need": 210
+    },
+    {
+     "turn": 8,
+     "type": "fog",
+     "need": 260
+    },
+    {
+     "turn": 9,
+     "type": "twin",
+     "need": 1450
+    },
+    {
+     "turn": 10,
+     "type": "boat",
+     "need": 390
+    },
+    {
+     "turn": 11,
+     "type": "flot",
+     "need": 130,
+     "k": 10
+    },
+    {
+     "turn": 12,
+     "type": "fog",
+     "need": 285
+    },
+    {
+     "turn": 13,
+     "type": "boat",
+     "need": 430
+    },
+    {
+     "turn": 14,
+     "type": "fast",
+     "need": 235
+    }
+   ],
+   "gulls": [
+    {
+     "turn": 2,
+     "n": 1
+    },
+    {
+     "turn": 6,
+     "n": 2
+    },
+    {
+     "turn": 10,
+     "n": 1
+    },
+    {
+     "turn": 13,
+     "n": 2
+    }
+   ]
+  }
+ ]
+}

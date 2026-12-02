@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" role="img" aria-label="現行 5 夜：1 回の照射の光（三海路の合計・中央値）">
+<style>:root{--s:#fcfcfb;--t1:#0b0b0b;--t2:#52514e;--g:#e4e2dd;--b:#c9c6bf;--c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;--c3:#eda100;--c4:#e87ba4;--c5:#008300;--c6:#6250d6;--c7:#e34948}@media (prefers-color-scheme: dark){:root{--s:#1a1a19;--t1:#f0efec;--t2:#c3c2b7;--g:#33322f;--b:#4a4945;--c0:#3987e5;--c1:#d95926;--c2:#199e70;--c3:#c98500;--c4:#d55181;--c5:#0ca30c;--c6:#9085e9;--c7:#e66767}}text{fill:var(--t2);font-size:12px}.t{fill:var(--t1);font-size:16px;font-weight:700}.st{font-size:12px}.ax{stroke:var(--b);stroke-width:1}.gr{stroke:var(--g);stroke-width:1}.lb{fill:var(--t1);font-size:12px;font-weight:600}.hit{fill:transparent}.hit:hover{fill:var(--t2);fill-opacity:.25}</style>
+<rect width="760" height="380" fill="var(--s)"/>
+<text class="t" x="64" y="24">現行 5 夜：1 回の照射の光（三海路の合計・中央値）</text>
+<text class="st" x="64" y="42">ずらし・固定を使ったあとの光。縦軸は対数</text>
+<line class="gr" x1="64" x2="736" y1="310.0" y2="310.0"/><text x="56" y="314.0" text-anchor="end">1</text>
+<line class="gr" x1="64" x2="736" y1="184.0" y2="184.0"/><text x="56" y="188.0" text-anchor="end">10</text>
+<line class="gr" x1="64" x2="736" y1="58.0" y2="58.0"/><text x="56" y="62.0" text-anchor="end">100</text>
+<line class="ax" x1="64" x2="736" y1="310" y2="310"/>
+<text x="64.0" y="328" text-anchor="middle">1</text>
+<text x="232.0" y="328" text-anchor="middle">2</text>
+<text x="400.0" y="328" text-anchor="middle">3</text>
+<text x="568.0" y="328" text-anchor="middle">4</text>
+<text x="736.0" y="328" text-anchor="middle">5</text>
+<text x="740" y="328" text-anchor="start">夜</text>
+<path d="M64.0 221.9L232.0 178.8L400.0 151.8L568.0 122.1L736.0 97.0" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="221.9" r="7"><title>基本型・1：5</title></circle>
+<circle class="hit" cx="232.0" cy="178.8" r="7"><title>基本型・2：11</title></circle>
+<circle class="hit" cx="400.0" cy="151.8" r="7"><title>基本型・3：18</title></circle>
+<circle class="hit" cx="568.0" cy="122.1" r="7"><title>基本型・4：31</title></circle>
+<circle class="hit" cx="736.0" cy="97.0" r="7"><title>基本型・5：49</title></circle>
+<path d="M64.0 212.0L232.0 165.6L400.0 133.9L568.0 106.8L736.0 79.9" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="212.0" r="7"><title>A 光量増幅・1：6</title></circle>
+<circle class="hit" cx="232.0" cy="165.6" r="7"><title>A 光量増幅・2：14</title></circle>
+<circle class="hit" cx="400.0" cy="133.9" r="7"><title>A 光量増幅・3：25</title></circle>
+<circle class="hit" cx="568.0" cy="106.8" r="7"><title>A 光量増幅・4：41</title></circle>
+<circle class="hit" cx="736.0" cy="79.9" r="7"><title>A 光量増幅・5：67</title></circle>
+<path d="M64.0 212.0L232.0 165.6L400.0 133.9L568.0 106.8L736.0 75.2" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="212.0" r="7"><title>B 光路制御・1：6</title></circle>
+<circle class="hit" cx="232.0" cy="165.6" r="7"><title>B 光路制御・2：14</title></circle>
+<circle class="hit" cx="400.0" cy="133.9" r="7"><title>B 光路制御・3：25</title></circle>
+<circle class="hit" cx="568.0" cy="106.8" r="7"><title>B 光路制御・4：41</title></circle>
+<circle class="hit" cx="736.0" cy="75.2" r="7"><title>B 光路制御・5：73</title></circle>
+<path d="M64.0 212.0L232.0 146.1L400.0 123.9L568.0 113.9L736.0 83.3" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="212.0" r="7"><title>C ゾロ目・1：6</title></circle>
+<circle class="hit" cx="232.0" cy="146.1" r="7"><title>C ゾロ目・2：20</title></circle>
+<circle class="hit" cx="400.0" cy="123.9" r="7"><title>C ゾロ目・3：30</title></circle>
+<circle class="hit" cx="568.0" cy="113.9" r="7"><title>C ゾロ目・4：36</title></circle>
+<circle class="hit" cx="736.0" cy="83.3" r="7"><title>C ゾロ目・5：63</title></circle>
+<path d="M64.0 212.0L232.0 165.6L400.0 131.7L568.0 105.5L736.0 76.0" fill="none" stroke="var(--c4)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="212.0" r="7"><title>D 種火・1：6</title></circle>
+<circle class="hit" cx="232.0" cy="165.6" r="7"><title>D 種火・2：14</title></circle>
+<circle class="hit" cx="400.0" cy="131.7" r="7"><title>D 種火・3：26</title></circle>
+<circle class="hit" cx="568.0" cy="105.5" r="7"><title>D 種火・4：42</title></circle>
+<circle class="hit" cx="736.0" cy="76.0" r="7"><title>D 種火・5：72</title></circle>
+<path d="M64.0 212.0L232.0 158.3L400.0 123.9L568.0 106.8L736.0 73.0" fill="none" stroke="var(--c5)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="212.0" r="7"><title>混成・1：6</title></circle>
+<circle class="hit" cx="232.0" cy="158.3" r="7"><title>混成・2：16</title></circle>
+<circle class="hit" cx="400.0" cy="123.9" r="7"><title>混成・3：30</title></circle>
+<circle class="hit" cx="568.0" cy="106.8" r="7"><title>混成・4：41</title></circle>
+<circle class="hit" cx="736.0" cy="73.0" r="7"><title>混成・5：76</title></circle>
+<line x1="64" x2="80" y1="348" y2="348" stroke="var(--c0)" stroke-width="3"/><text x="86" y="352">基本型</text>
+<line x1="126" x2="142" y1="348" y2="348" stroke="var(--c1)" stroke-width="3"/><text x="148" y="352">A 光量増幅</text>
+<line x1="224" x2="240" y1="348" y2="348" stroke="var(--c2)" stroke-width="3"/><text x="246" y="352">B 光路制御</text>
+<line x1="322" x2="338" y1="348" y2="348" stroke="var(--c3)" stroke-width="3"/><text x="344" y="352">C ゾロ目</text>
+<line x1="408" x2="424" y1="348" y2="348" stroke="var(--c4)" stroke-width="3"/><text x="430" y="352">D 種火</text>
+<line x1="482" x2="498" y1="348" y2="348" stroke="var(--c5)" stroke-width="3"/><text x="504" y="352">混成</text>
+</svg>

@@ -1,0 +1,33 @@
+{
+ "tag": "mono",
+ "n": 24,
+ "parallel": 12,
+ "jobs": [
+  {
+   "rules": "camp20A4",
+   "calib": "try1",
+   "variant": "upx+flotC+cap4+own",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  },
+  {
+   "rules": "camp20B5",
+   "calib": "try1",
+   "variant": "upx+flotC+b5strip+cap4",
+   "policies": [
+    "basic",
+    "A",
+    "B",
+    "C",
+    "D",
+    "mixed"
+   ]
+  }
+ ]
+}
