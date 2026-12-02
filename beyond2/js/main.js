@@ -12,10 +12,11 @@
   const HC = { riko: S.HERO.riko.color, gard: S.HERO.gard.color, sena: S.HERO.sena.color, tobi: S.HERO.tobi.color, tb: S.HERO.tobi.color, nagi: S.HERO.nagi.color, hiba: '#e8c060',
     mimoza: '#e8c84a', dora: '#e8823a', tonbo: '#9aa6ba', turu: '#d8a878', hans: '#c8a070', kid: '#d86a5a', elder: '#b0b0b8', bolo: '#b0b0b8', dan: '#b0b0b8', m1: '#b0b0b8', m2: '#b0b0b8', narr: '#c8c0e0',
     gohei: '#8aa8c8', fa: '#8aa8c8', mitsu: '#e8a860', fb: '#e8a860', fisher: '#8aa8c8', otane: '#c8a0c8', hanzo: '#a8b0c0' };
-  const SAVE_KEY = 'beyond2_guildward_save';
-  const OPT_KEY = 'beyond2_guildward_opt';
   const QS = new URLSearchParams(location.search);
-  // 確認用(開発者向け):URL に ?test(または ?test=倍率)を付けたときだけ、時間を速く進める(既定 4 倍)。ふつうに遊ぶときは変わらない
+  const evaluating = QS.has('eval');
+  const SAVE_KEY = evaluating ? 'beyond2_guildward_eval' : 'beyond2_guildward_save';
+  const OPT_KEY = evaluating ? 'beyond2_guildward_eval_opt' : 'beyond2_guildward_opt';
+  // 確認用（開発者向け）：URL に ?test（または ?test=倍率）を付けたときだけ、時間を速く進める（既定 4 倍）。ふつうに遊ぶときは変わらない
   const TEST_SCALE = QS.has('test') ? Math.max(1, Math.min(10, +QS.get('test') || 4)) : 1;
   const VERBNAME = { move: '걷기', push: '밀기', shoot: '쏘기', rope: '갈고리 밧줄로 건너기', freeze: '얼리기', blast: '발파', light: '불 켜기', pull: '당김 갈고리로 당기기', waft: '부채질' };
 
@@ -83,12 +84,22 @@
       void err;
     } else G.saveFailSaid = false;
   }
-  // v0.1 の保存は、読みこむときに v0.2 の形へ移す(依頼の途中の保存だけ、ギルドからの再開になる)
-  function loadSave() {
+  // v0.1 の保存は、読みこむときに v0.2 の形へ移す（依頼の途中の保存だけ、ギルドからの再開になる）
+  function loadSave(raw) {
     try {
-      const s = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+      const s = JSON.parse((raw === undefined ? localStorage.getItem(SAVE_KEY) : raw) || 'null');
       if (!s || !s.prof) return null;
-      return C.migrate(s);
+      if (evaluating !== !!s.prof.evaluation) return null;
+      const save = C.migrate(s);
+      if (save && save.play) {
+        const model = evaluating ? save.prof.evaluation.model : 'R';
+        const p = save.play;
+        if ([p.st, p.entry, p.combat, p.phaseStart, ...(p.undo || [])].some(board => board && (board.model || 'R') !== model)) {
+          save.play = null;
+          save.migratedPlay = true;
+        }
+      }
+      return save;
     } catch (e) { return null; }
   }
 
@@ -112,7 +123,11 @@
     const r = D.req(reqId);
     const def = D.map(r.map);
     G.req = reqId; G.sec = def;
-    G.st = S.create(def, C.carry(G.prof, party, reqId));
+    const carry = C.carry(G.prof, party, reqId);
+    const condition = evaluating && G.prof.evaluation;
+    carry.model = condition ? condition.model : 'R';
+    G.st = S.create(def, carry);
+    if (condition) G.st.evaluation = { ...condition, rank: C.rankInfo(G.prof).star, up: { ...carry.up }, charms: { ...carry.charms } };
     G.entry = S.clone(G.st);
     G.cleared = false;
     G.stampSeen = [];
@@ -1075,13 +1090,13 @@
     A.init();
     const k = ev.key;
     if (k === ' ' || k === 'Tab') ev.preventDefault();
-    if (G.scene === 'title') { if (k === 'Enter' || k === ' ') { const b = G.buttons.find(b => b.key === 'cont') || G.buttons.find(b => b.key === 'new'); if (b) b.fn(); } return; }
+    if (G.scene === 'title') { if (k === 'Enter' || k === ' ') { const b = G.buttons.find(b => b.key === 'cont') || G.buttons.find(b => b.key === (evaluating ? 'eval_start' : 'new')); if (b) b.fn(); } return; }
     if (G.scene === 'story') { if (k === 'Enter' || k === ' ' || k === 'Escape') storyNext(k === 'Escape'); return; }
     if (G.scene === 'guild') { if (window.HUB21) window.HUB21.key(k, ev); return; }
     if (G.scene !== 'play') return;
     if (G.help) { if (k === 'Escape' || k === 'Enter' || k === ' ' || k === '?') G.help = false; return; }
     if (G.menu) { if (k === 'Escape') G.menu = false; return; }
-    if (k === 'Escape') { G.menu = true; return; }
+    if (k === 'Escape') { G.ovl = null; G.menu = true; return; }
     if (k === 'm' || k === 'M') { toggleSound(); return; }
     if (G.loseMenu || G.trans) return;
     if ((k === ' ' || k === 'Enter') && G.camLook && G.camLook.intro) { G.camLook = null; G.camLooks = []; return; }
@@ -1308,13 +1323,37 @@
     // かさなりの札(v0.6·U-7 の 7.4):札が出ているあいだ、ポインタが札の上か、札が出たときの位置から 16px 以内なら、候補は札が出たときの位置で数える
     const ov = G.ovl;
     const onChip = !!(ov && ov.shown && ov.rect && mx >= ov.rect.x && my >= ov.rect.y && mx < ov.rect.x + ov.rect.w && my < ov.rect.y + ov.rect.h);
-    // 札へポインタを運ぶ途中(札が出た位置と札のあいだ)でも、札は消えない·候補は変わらない
-    const toChip = !!(ov && ov.shown && ov.rect && mx >= Math.min(ov.ax, ov.rect.x) - 4 && mx <= Math.max(ov.ax, ov.rect.x + ov.rect.w) + 4 && my >= Math.min(ov.ay, ov.rect.y) - 4 && my <= Math.max(ov.ay, ov.rect.y + ov.rect.h) + 4);
-    if (ov && ov.shown && (onChip || toChip || Math.hypot(mx - ov.ax, my - ov.ay) <= 16)) { mx = ov.ax; my = ov.ay; }
+    // 札へポインタを運ぶ途中（札が出た位置と札のあいだ）でも、札は消えない・候補は変わらない
+    let keep = false;
+    if (ov && ov.shown && ov.rect) {
+      const r = ov.rect;
+      const corners = [[r.x-12,r.y-12],[r.x+r.w+12,r.y-12],[r.x+r.w+12,r.y+r.h+12],[r.x-12,r.y+r.h+12]];
+      const cross = (a,b) => (b[0]-a[0])*(my-a[1]) - (b[1]-a[1])*(mx-a[0]);
+      const anchor = [ov.ax,ov.ay];
+      const inside = Math.hypot(mx-ov.ax,my-ov.ay) <= 16 || corners.some((p,i) => {
+        const q = corners[(i+1)%4];
+        if ((p[0]-ov.ax)*(q[1]-ov.ay) === (p[1]-ov.ay)*(q[0]-ov.ax)) return false;
+        const a=cross(anchor,p), b=cross(p,q), c=cross(q,anchor);
+        return (a>=0 && b>=0 && c>=0) || (a<=0 && b<=0 && c<=0);
+      });
+      if (inside) ov.outside = null;
+      else if (ov.outside == null) ov.outside = performance.now();
+      keep = inside || performance.now() - ov.outside < 300;
+      if (!keep) G.ovl = null;
+    }
+    if (keep) { mx = ov.ax; my = ov.ay; }
     else if (hitButton(mx, my) || inUI(mx, my)) { G.ovl = null; return; }
     if (overBubble(mx, my)) { G.ovl = null; return; }
     if (G.camLook && G.camLook.intro) return;
     G.hoverPt = [mx, my];
+    // 同じ視点で札を保持している間は、待機アニメの1ピクセルの揺れで相手を取り直さない。
+    // 盤面の操作・選び直し・視点回転では refresh が候補を破棄する。
+    const sameView = keep && !G.camLook && !G.shake &&
+      Math.abs(ov.camX - R.cam.x) < 0.5 && Math.abs(ov.camY - R.cam.y) < 0.5;
+    if (keep && (onChip || sameView)) {
+      G.hv = ov.cands[ov.idx];
+      return;
+    }
     overlapPick(baseHover(mx, my), mx, my, onChip);
   }
   // 指している所の、いつもの相手(v0.5 までの computeHover の決め方そのまま。v0.6 で、結果を返す形にした)
@@ -1446,11 +1485,14 @@
     }
     ov.n = cands.length;
     ov.cands = cands;
+    ov.camX = R.cam.x; ov.camY = R.cam.y;
     ov.names = cands.map(candName);
     if (!onChip && !ov.shown) { ov.ax = mx; ov.ay = my; }
     if (ov.idx >= cands.length) ov.idx = 0;
     const hv = cands[ov.idx];
     if (ov.idx > 0 && !hv.derived) { deriveIntent(hv); hv.derived = true; }
+    const ent = hv.unit || hv.obj;
+    hv.foot = ent ? [ent.x, ent.y, ent.z] : hv.cell;
     G.hv = hv;
   }
   // F·Shift+F·中ボタン·札:次(前)の候補へ。かさなりでない所·演出の途中·メニューのあいだは、何もしない(音も出さない)
@@ -1463,6 +1505,8 @@
     if (!ov.shown) { ov.shown = true; ov.ax = G.hoverPt ? G.hoverPt[0] : G.mouse[0]; ov.ay = G.hoverPt ? G.hoverPt[1] : G.mouse[1]; }
     const hv = ov.cands[ov.idx];
     if (!hv.derived && ov.idx > 0) { deriveIntent(hv); hv.derived = true; }
+    const ent = hv.unit || hv.obj;
+    hv.foot = ent ? [ent.x, ent.y, ent.z] : hv.cell;
     G.hv = hv;
     tipOnce('overlap', '겹쳐 있다. F(또는 카드를 누름)로 가리키는 상대를 바꿀 수 있다');
     A.sfx('click');
@@ -1478,6 +1522,7 @@
   }
   // かさなりの札(7.4):かさなりの所でポインタが 0.4 秒止まったとき、または一度でも切りかえたあと。ポインタの右下(見こみの札·吹き出しとは重ねない)
   function drawOverlapChip() {
+    if (G.ovl && G.ovl.outside != null && performance.now() - G.ovl.outside >= 300) computeHover();
     const ov = G.ovl;
     if (!ov || ov.n < 2 || G.busy || G.scene !== 'play' || G.menu || G.help || G.loseMenu || G.trans) { if (ov) ov.rect = null; return; }
     if (!ov.shown && G.t - ov.still >= 0.4) { ov.shown = true; tipOnce('overlap', '겹쳐 있다. F(또는 카드를 누름)로 가리키는 상대를 바꿀 수 있다'); }
@@ -1485,15 +1530,23 @@
     const line1 = '겹침 ' + (ov.idx + 1) + '/' + ov.n + ':' + (ov.names[ov.idx] || '') + ' F로 다음으로';
     const others = ov.names.filter((n, i) => i !== ov.idx).slice(0, 3).join('·');
     ctx.font = 'bold 15px ' + FONT;
-    const w = Math.ceil(Math.max(ctx.measureText(line1).width, others.length * 13)) + 24, h = others ? 46 : 28;
+    const w = Math.ceil(Math.max(...ov.names.map((name,i) => ctx.measureText('겹침 ' + (i+1) + '/' + ov.n + ': ' + name + ' F 다음').width),
+      ...ov.names.map((_,i) => ('그 외: ' + ov.names.filter((n,j) => i !== j).slice(0,3).join('·')).length * 13))) + 24, h = others ? 46 : 28;
     const avoid = [G.tipRect, G.bubbleRect, G.narrRect].filter(Boolean);
     const hit = (x, y) => avoid.some(r => x < r.x + r.w && x + w > r.x && y < r.y + r.h && y + h > r.y);
     const ax = ov.ax, ay = ov.ay;
+    const coversAnchor = (x,y) => ax >= x-3 && ax <= x+w+3 && ay >= y-3 && ay <= y+h+3;
     const tries = [[ax + 22, ay + 18], [ax - w - 16, ay + 18], [ax + 22, ay - h - 14], [ax - w - 16, ay - h - 14]];
-    if (G.tipRect) tries.unshift([G.tipRect.x, G.tipRect.y - h - 4], [G.tipRect.x, G.tipRect.y + G.tipRect.h + 4]);
-    let pos = null;
-    for (const [x0, y0] of tries) { const x = Math.max(6, Math.min(1274 - w, x0)), y = Math.max(70, Math.min(612 - h, y0)); if (!hit(x, y)) { pos = [x, y]; break; } }
-    if (!pos) pos = [Math.max(6, Math.min(1274 - w, ax + 22)), Math.max(70, Math.min(612 - h, ay + 18))];
+    if (G.tipRect) tries.push([G.tipRect.x, G.tipRect.y - h - 4], [G.tipRect.x, G.tipRect.y + G.tipRect.h + 4]);
+    let pos = ov.rect && ![G.bubbleRect, G.narrRect].filter(Boolean).some(r =>
+      ov.rect.x < r.x + r.w && ov.rect.x + w > r.x && ov.rect.y < r.y + r.h && ov.rect.y + h > r.y) ? [ov.rect.x, ov.rect.y] : null;
+    // 画面端では、元の対象を覆う位置へ丸める前に、反対側の置き場所を探す。
+    if (!pos) pos = tries.find(([x,y]) => x >= 6 && y >= 70 && x+w <= 1274 && y+h <= 612 && !coversAnchor(x,y) && !hit(x,y));
+    if (!pos) for (const [x0, y0] of tries) { const x = Math.max(6, Math.min(1274 - w, x0)), y = Math.max(70, Math.min(612 - h, y0)); if (!coversAnchor(x,y) && !hit(x, y)) { pos = [x, y]; break; } }
+    if (!pos) {
+      const x = ax + 22 + w <= 1274 ? ax + 22 : ax - w - 16;
+      pos = [Math.max(6, Math.min(1274-w, x)), Math.max(70, Math.min(612-h, ay+18))];
+    }
     const [x, y] = pos;
     ov.rect = { x, y, w, h };
     button('ovl', '', x, y, w, h, () => cycleOverlap(1), { bg: 'rgba(24,30,52,0.94)' });
@@ -1727,12 +1780,7 @@
     }
   }
   function needWho(v) { return { push: '밀 수 있는 동료(갈드)', freeze: '얼릴 수 있는 동료(세나)', blast: '발파할 수 있는 동료(토비)', rope: '리코', shoot: '리코', pull: '당김 갈고리를 가진 리코', waft: '부채질할 수 있는 동료(나기)' }[v]; }
-  const FUT_R = [['되었다', '된다'], ['졌다', '진다'], ['혔다', '힌다'], ['앉았다', '앉는다'], ['렸다', '린다'], ['했다', '한다'], ['됐다', '된다'], ['갔다', '간다'], ['얼었다', '언다'], ['밀었다', '민다'], ['건넜다', '건넌다'], ['부쉈다', '부순다'], ['만들었다', '만든다'], ['쏘았다', '쏜다'], ['췄다', '춘다'], ['났다', '난다'], ['섰다', '선다'], ['녹았다', '녹는다'], ['켰다', '켠다'], ['텼다', '틴다'], ['았다', '는다'], ['었다', '는다'], ['였다', '인다']];
-  function fut(s) {
-    const o = s.replace('(Z로 되돌릴 수 있음)', '');
-    return o.replace(/[가-힣]+다(?=[.!,]|\s*\(|$)/g, t => { for (const r of FUT_R) if (t.endsWith(r[0])) return t.slice(0, -r[0].length) + r[1]; return t; });
-  }
-
+  const fut = S.futureCaption;
   function finishPlan(hv) {
     const p = hv.plan;
     if (!p) return;
@@ -1749,7 +1797,16 @@
     if (dt < 0) dt = 0;
     last = now;
     dt *= TEST_SCALE;
-    try { update(dt); draw(); } catch (err) { console.error(err); }
+    try {
+      update(dt); draw();
+      if (evaluating && G.scene !== 'title' && G.prof && G.prof.evaluation) {
+        const label = evaluationLabel(G.prof.evaluation);
+        ctx.font = '13px ' + FONT;
+        const w = Math.ceil(ctx.measureText(label).width) + 16;
+        ctx.fillStyle = 'rgba(16,13,24,0.88)'; ctx.fillRect(1280-w, 699, w, 21);
+        txt(label, 1273, 714, 13, '#e7dbc2', 'right', 'normal');
+      }
+    } catch (err) { console.error(err); }
     requestAnimationFrame(frame);
   }
   function update(dt) {
@@ -1938,8 +1995,8 @@
     }, extraView || {});
     const su = S.unitById(st, G.sel);
     if (su && !su.ko && G.scene === 'play') { const d = G.disp[su.id] || (G.disp[su.id] = { x: su.x, y: su.y, z: su.z, temp: true }); d.ring = colorOf(G.sel); }
-    // かさなりで選んでいる人·敵(v0.6·U-7):白い輪
-    const ou = G.scene === 'play' && G.ovl && G.ovl.shown && G.hv && !G.busy ? (G.hv.unit || (G.hv.target && G.hv.target.team ? G.hv.target : null)) : null;
+    // かさなりで選んでいる人・敵（v0.6・U-7）：白い輪
+    const ou = G.scene === 'play' && G.hv && !G.busy ? (G.hv.unit || (G.hv.target && G.hv.target.team ? G.hv.target : null)) : null;
     const ouS = ou && S.unitById(st, ou.id);
     if (ouS && !ouS.ko && ouS.id !== G.sel) { const d = G.disp[ouS.id] || (G.disp[ouS.id] = { x: ouS.x, y: ouS.y, z: ouS.z, temp: true }); d.ring = '#ffffff'; }
     const shk = G.shake > 0 ? [Math.round((Math.random() - 0.5) * G.shake * 8), Math.round((Math.random() - 0.5) * G.shake * 6)] : [0, 0];
@@ -2080,10 +2137,10 @@
       c.lineWidth = 1;
       R.diamondLine(c, Math.round(px), Math.round(py), 12, `rgba(255,140,120,${a * 0.8})`);
     }
-    if (hv.cell) {
-      const [x, y] = hv.cell;
+    if (hv.foot) {
+      const [x, y, height] = hv.foot;
       const sf = S.surface(st, x, y);
-      const z = sf.void ? 0 : (st.t[S.idx(st, x, y)] === 'w' ? st.h[S.idx(st, x, y)] : sf.z);
+      const z = height !== undefined ? height : sf.void ? 0 : (st.t[S.idx(st, x, y)] === 'w' ? st.h[S.idx(st, x, y)] : sf.z);
       const [sx, sy] = R.proj(st, x, y, z);
       const bad = !!hv.why && !(hv.plan && hv.plan.ok);
       R.diamondLine(c, sx, sy, 16, bad ? 'rgba(255,110,100,0.9)' : 'rgba(255,255,255,0.85)');
@@ -2629,18 +2686,32 @@
         const sum = {};
         for (const it of G.intents) { if (it.target) sum[it.target] = (sum[it.target] || 0) + it.dmg; for (const a of it.also || []) sum[a.id] = (sum[a.id] || 0) + a.dmg; }
         const res = G.intents.heroes || {};
-        for (const id in sum) {
-          const h = S.unitById(G.st, id); if (!h) continue;
-          const [sx, sy] = toScreen(h.x, h.y, h.z + 3.3);
-          const r = res[id] || {};
+        const labels = Object.keys(sum).map(id => {
+          const h = S.unitById(G.st, id), r = res[id] || {};
+          const [x, head] = toScreen(h.x, h.y, h.z+3.3);
           const lethal = r.ko !== undefined ? r.ko : sum[id] >= h.hp;
-          txt((lethal ? '쓰러짐 ' : r.endure ? '버틴다 ' : '') + '−' + sum[id], sx, sy - 14, 18, lethal ? '#ff5040' : r.endure ? '#ffe9a0' : '#ff9a80', 'center');
+          const text = nameOf(id).slice(0,1) + ' ' + (lethal ? '쓰러짐 ' : r.endure ? '버틴다 ' : '') + '−' + sum[id];
+          ctx.font = 'bold 18px ' + FONT;
+          return { id, x, y:head-14, head, text, width:ctx.measureText(text).width+18, color:lethal ? '#ff5040' : r.endure ? '#ffe9a0' : '#ff9a80' };
+        }).sort((a,b) => b.y-a.y);
+        const placed = [];
+        for (const label of labels) {
+          const { id, x, head, text, width, color } = label;
+          let y = label.y;
+          const overlaps = () => placed.some(p => Math.abs(x-p.x) < (p.width+width)/2+2 && Math.abs(y-p.y) < 20);
+          while (y >= 70 && overlaps()) y -= 20;
+          if (y < 70) { y = Math.max(70,label.y); while (overlaps()) y += 20; }
+          if (y !== label.y) {
+            ctx.strokeStyle = colorOf(id); ctx.beginPath(); ctx.moveTo(x,y+3); ctx.lineTo(x,head+3); ctx.stroke();
+          }
+          ctx.fillStyle = colorOf(id); ctx.beginPath(); ctx.arc(x-width/2+6,y-6,4,0,Math.PI*2); ctx.fill();
+          txt(text,x+6,y,18,color,'center'); placed.push({x,y,width});
         }
         for (const it of G.intents) if (it.steal) { const e = S.unitById(G.st, it.id); if (e) { const [sx, sy] = toScreen(it.to[0], it.to[1], S.surface(G.st, it.to[0], it.to[1]).z + 3); txt('쌀가마 −1', sx, sy, 18, '#ffd070', 'center'); } }
         // 敵の次の手番:逃げていく(すきの「休む·起きあがる」は、すきの札にまとめて出す)
         for (const it of G.intents) {
           const e = S.unitById(G.st, it.id); if (!e || e.ko || e.flipped > 0) continue;
-          const lab = it.rest ? '쉰다(틈인 채)' : it.rise ? (e.k === 'boar' ? '눈이 원래대로 돌아온다' : '일어난다') : it.stuck ? '도망쳐 간다' : (it.idle && S.ENEMY[e.k].raid ? '갈 곳이 없어 기다린다' : '');
+          const lab = it.rest ? '쉰다(틈인 채)' : it.rise ? (e.k === 'boar' ? '눈이 원래대로 돌아온다' : '일어난다') : it.staying ? '갈 곳이 없다. 기다리고 있다' : it.stuck ? '도망쳐 간다' : (it.idle && S.ENEMY[e.k].raid ? '갈 곳이 없어 기다린다' : '');
           if (!lab) continue;
           const [sx, sy] = toScreen(e.x, e.y, e.z + (e.k === 'turtle' ? 4.4 : 3.8));
           txt(lab, sx, sy - 6, 15, it.rest ? '#ffe680' : it.rise ? '#ff9a80' : '#c8c0e0', 'center');
@@ -2803,10 +2874,10 @@
       const who = p.hero;
       const I = p.intent;
       const DIRW = ['동', '남', '서', '북'];
-      const dirW = (I.k === 'push' || I.k === 'pull' || I.k === 'waft') && I.dir !== undefined && I.ref ? '(' + DIRW[I.dir] + '으로)' : '';   // v0.6(U-12):向きを言葉でも
+      const dirW = (I.k === 'push' || I.k === 'pull' || I.k === 'waft') && I.dir !== undefined && I.ref ? '（' + DIRW[I.dir] + '으로)' : '';   // v0.6（U-12）：向きを言葉でも
       const verb = I.k === 'move' ? (st.mode === 'explore' ? '여기로 걷기' : '여기로 이동') : (p.make ? '얼음덩이 만들기' : I.floor ? '바닥을 얼리기' : I.set ? '발파를 놓기' : VERBNAME[I.k] + dirW);
-      lines.push([nameOf(who) + ':' + verb, colorOf(who)]);
-      if (hv.pv && hv.pv.cap) lines.push(['▶ ' + fut(hv.pv.cap.text), '#ffe9a0']);
+      lines.push([nameOf(who) + '：' + verb, colorOf(who)]);
+      if (hv.pv && hv.pv.cap && (hv.pv.cap.action || !hv.pv.safe.length)) lines.push(['▶ ' + fut(hv.pv.cap.text), '#ffe9a0']);
       if (st.mode === 'combat' && S.carryFree(st, S.unitById(st, who), I)) lines.push(['(옮겨도 나기는 아직 움직일 수 있다)', '#d8f4ff']);
       const meetE = hv.pv && st.mode === 'explore' && hv.pv.evs.find(e => e.k === 'meet');
       if (meetE) lines.push([hv.meetTalk ? '▶ ' + nameOf(meetE.id) + '에게 말을 건다' : '!걷는 도중에 ' + nameOf(meetE.id) + '(을)를 만난다(그곳에서 멈춘다)', '#d8f4ff']);
@@ -2824,24 +2895,30 @@
         else if (Object.keys(hv.pv.moves).length) lines.push(['(힌트의 빛나는 칸에는 들어가지 않는다)', '#c8c0e0']);
       }
       if (I.k === 'blast' && I.set) lines.push(['지금은 아무 일도 일어나지 않는다. 이 턴을 끝낸 뒤 적이 모두 움직이고 나서 폭발한다(놓을 수 있는 건 한 번에 하나)', '#ffd0a0']);
-      else if (I.k === 'blast') lines.push(['폭심과 상하좌우 4칸. 옆의 물건과 적은 바깥으로 ' + (st.up.bigbomb ? '2' : '1') + '칸 날아간다(동료에게는 효과 없음)', '#ffd0a0']);
+      else if (I.k === 'blast') lines.push(['폭심과 상하좌우 4칸. 옆의 물건과 적은 바깥으로 ' + (st.up.bigbomb ? S.balance(st).bigDist : S.balance(st).blastDist) + '칸 날아간다(동료에게는 효과 없음)', '#ffd0a0']);
       if (I.k === 'freeze' && I.floor) lines.push(['하늘색 칸이 얼음 바닥이 된다(걷는 건 보통. 물건·적이 실려 있어도 얼지 않는다)', '#bfefff']);
       if (hv.pv) {
         const ds = [];
         for (const id in hv.pv.dmg) { const u = S.unitById(st, id); if (u && u.team === 'e') ds.push(S.ENEMY[u.k].name + ' −' + hv.pv.dmg[id] + (hv.pv.ko.includes(id) ? '(쓰러짐)' : '')); }
-        if (ds.length) lines.push([ds.join(' '), '#ffd0a0']);
+        if (ds.length) lines.push([ds.join('　'), '#ffd0a0']);
         if (hv.pv.flips.length) lines.push(['뒤집힌다!(다음 턴이 끝날 때까지 배에 공격이 통한다)', '#ffe680']);
-        if (hv.pv.evs.some(e => e.k === 'clang') && !hv.pv.flips.length) lines.push(['등딱지에 튕겨 나간다(뒤집어 보자. 2단 위에서의 화살이라면 틈에 상처 1)', '#c8c8d8']);
+        if (hv.pv.evs.some(e => e.k === 'clang') && !hv.pv.flips.length) lines.push(['등딱지에 튕겨 나간다(뒤집어 보자. 2단 위에서의 화살이라면 틈에 상처 ' + (S.balance(st).armorGap + (st.up.bow2 ? S.balance(st).bow2Gap : 0)) + '）', '#c8c8d8']);
         if (hv.pv.evs.some(e => e.k === 'endure')) lines.push(['대신 맞는 나무 패로 체력 1로 버틴다', '#ffe9a0']);
         if (hv.pv.bloom) lines.push(['길이 열린다!(' + hv.pv.bloom + '칸)', '#a8ffb0']);
-        if (hv.pv.safe.length) lines.push([hv.pv.safe.map(id => (S.unitById(st, id) || {}).name || '').join('·') + '(이)가 짐마차까지 돌아갈 수 있게 된다!', '#a8ffb0']);
-        const rn = hv.pv.evs.find(e => e.k === 'rune'); if (rn) lines.push(['문의 등이 켜진다(' + rn.n + ' / ' + (st.obj.need || 3) + ')', '#a8e8ff']);
+        if (hv.pv.safe.length) lines.push([hv.pv.safe.map(id => (S.unitById(st, id) || {}).name || '').join('·') + (st.obj.k === 'escort' ? '(이)가 이번 행동으로 짐마차에 도착한다(' + S.escorts(hv.pv.state).filter(n => n.safe).length + '/' + S.escorts(st).length + '）' : '(이)가 짐마차까지 돌아갈 수 있게 된다!'), '#a8ffb0']);
+        if (hv.pv.evs.some(e => e.k === 'win')) lines.push(['이번 행동으로 전투가 끝난다', '#a8ffb0']);
+        const rn = hv.pv.evs.find(e => e.k === 'rune'); if (rn) lines.push([(G.sec.runeName ? G.sec.runeName + '(이)가 울린다' : '문의 등이 켜진다') + '(' + rn.n + ' / ' + (st.obj.need || 3) + ')' + (st.furRunes && rn.n === st.furRunes.flags.length ? '. 큰 멧돼지 털가죽의 서리가 벗겨진다' : ''), '#a8e8ff']);
         if (st.mode === 'combat' && hv.pv.state) {
           const after = S.intents(hv.pv.state);
           let tot = 0; for (const it of after) { if (it.target) tot += it.dmg; for (const a of it.also || []) tot += a.dmg; }
           let now = 0; for (const it of G.intents) { if (it.target) now += it.dmg; for (const a of it.also || []) now += a.dmg; }
-          if (I.k !== 'move' || tot !== now) lines.push(['이후 적에게 받을 예상 피해: ' + tot + (tot < now ? '(' + (now - tot) + '줄어듦)' : tot > now ? '(' + (tot - now) + '늘어남)' : ''), tot < now ? '#a8ffb0' : tot > now ? '#ffb0a0' : '#ccc']);
-          // 置き発破の予告(v0.4。05 2.6):赤い線と同じ写しの中で、爆発まで進めた結果
+          if (I.k !== 'move' || tot !== now) lines.push(['이후 적에게 받을 예상 피해: ' + tot + (tot < now ? '（' + (now - tot) + '줄어듦)' : tot > now ? '（' + (tot - now) + '늘어남)' : ''), tot < now ? '#a8ffb0' : tot > now ? '#ffb0a0' : '#ccc']);
+          // 置き発破の予告（v0.4。05 2.6）：赤い線と同じ写しの中で、爆発まで進めた結果
+          const arrivals = (after.escort || []).filter(e => e.safe);
+          if (arrivals.length) {
+            const names = arrivals.map(e => S.unitById(st, e.id).name).join('·');
+            lines.push([names + '(이)가 적의 턴 뒤에 짐마차에 도착한다', '#a8ffb0']);
+          }
           if (after.bomb) { lines.push(['▶ 적이 움직이고 나면:' + fut(after.bomb.text), '#ffd0a0']); if (after.bomb.ko.length) lines.push(['설치 발파로 쓰러질 예상:' + after.bomb.ko.length + '체', '#ffe680']); }
           if (st.raid) { const st2 = after.filter(it => it.steal).length, st1 = G.intents.filter(it => it.steal).length; if (st2 || st1) lines.push(['빼앗길 쌀가마 예상: ' + st2 + (st2 < st1 ? '(줄어듦)' : ''), st2 < st1 ? '#a8ffb0' : '#ffd070']); }
         }
@@ -2853,15 +2930,15 @@
     } else if (hv.why) {
       lines.push([hv.why, '#ffb0a0']);
       if (hv.plan && hv.plan.whyAt) lines.push(['붉은 ×에서 막혀 있다', '#ff9a80']);
-      if (hv.cell) { const sf = S.surface(st, hv.cell[0], hv.cell[1]); if (!sf.void) lines.push(['높이 ' + (st.t[S.idx(st, hv.cell[0], hv.cell[1])] === 'w' ? st.h[S.idx(st, hv.cell[0], hv.cell[1])] : sf.z) + (st.t[S.idx(st, hv.cell[0], hv.cell[1])] === 'n' && !sf.top ? ' 깊은 눈(전투에서는 2걸음분)' : ''), '#ccc']); }
+      if (!hv.unit && !hv.obj && hv.cell) { const sf = S.surface(st, hv.cell[0], hv.cell[1]); if (!sf.void) lines.push(['높이 ' + (st.t[S.idx(st, hv.cell[0], hv.cell[1])] === 'w' ? st.h[S.idx(st, hv.cell[0], hv.cell[1])] : sf.z) + (st.t[S.idx(st, hv.cell[0], hv.cell[1])] === 'n' && !sf.top ? ' 깊은 눈(전투에서는 2걸음분)' : ''), '#ccc']); }
     }
     if (hv.target && hv.target.k && !hv.target.team) {
       const o = hv.target;
       const nm = { bridge: '도개교', crate: '나무 상자(밀 수 있음)', block: '돌 블록(밀 수 있음, 날릴 수 있음)', iceblock: '얼음덩이(밀면 미끄러짐)', boulder: '큰 바위(밀면 굴러감)', pillar: st.up.gauntlet ? '돌기둥(강철 건틀릿으로 쓰러뜨릴 수 있음)' : '돌기둥(무거워서 움직이지 않음)', anchor: '쇠고리(리코의 갈고리 밧줄을 걸 수 있음)', target: '과녁(리코가 쏘면 장치가 움직임)', fall: '폭포(세나가 얼릴 수 있음)', chest: o.item ? '중요한 물건' : '보물 상자', crack: o.on ? '봉인석(발파로 부술 수 있음)' : '갈라진 바위(발파로 부술 수 있음)', crystal: o.lit ? '서리 수정(불이 켜져 있음)' : '서리 수정(세나가 얼리면 불이 켜짐)',
-        icicle: '고드름(쏘면 떨어진다. 물이면 징검돌, 바닥이면 얼음 덩어리, 적에게는 상처 3)', lever: o.done ? '레버(이미 당김)' : '레버(리코의 당김 갈고리로 당길 수 있다)',
+        icicle: '고드름(쏘면 떨어진다. 물이면 징검돌, 바닥이면 얼음덩이, 적에게는 상처 ' + S.balance(st).drop + '）', lever: o.done ? '레버(이미 당김)' : '레버(리코의 당김 갈고리로 당길 수 있다)',
         chime: o.rung ? '바람울음 돌(울렸다)' : '바람울음 돌(나기가 옆에서 부채질하면 울린다)',
         // v0.4
-        snowball: '눈덩이(크기' + (o.sz || 1) + '·맞히는 상처' + S.SNOW_DMG[o.sz || 1] + '. 밀면 굴러간다. 깊은 눈을 2칸 지날 때마다 커진다' + ((o.sz || 1) > 1 ? '' : '. 나기가 부채질할 수 있다') + ')',
+        snowball: '눈덩이(크기' + (o.sz || 1) + '·맞히는 상처' + S.balance(st).snow[o.sz || 1] + '. 밀면 굴러간다. 깊은 눈을 2칸 지날 때마다 커진다' + ((o.sz || 1) > 1 ? '' : '. 나기가 부채질할 수 있다') + '）',
         rubble: o.snow ? '눈 더미(올라탈 수 있음·발판이 된다)' : '잔해(올라탈 수 있음·발판이 된다)',
         plate: o.need === 'block' ? (o.done ? '무게 바닥(가라앉아 있다)' : '무게 바닥(돌의 무게가 아니면 가라앉지 않는다)') : o.done ? '무게 바닥(가라앉아 있다)' : '무게 바닥(물건을 올리면 가라앉는다)',
         // v0.5
@@ -2870,11 +2947,11 @@
         statue: o.sub === 'windstone' ? '바람의 돌(잠들어 있다. 단단함: 큰 멧돼지는 앞에서 멈춘다)' : '상(단단함)' }[o.k];
       if (nm) lines.unshift([nm, '#c8c0e0']);
     }
-    if (hv.waftAlly && hv.target) lines.push(['(' + nameOf(hv.target.id) + '(을)를 고를 때는 카드나 Tab)', '#a8a0c8']);
-    // 重さの床(升の上にある。v0.4 で、石の重さだけで沈む床ができた)
-    if (hv.cell) { const pl = st.objs.find(o => !o.gone && o.k === 'plate' && o.x === hv.cell[0] && o.y === hv.cell[1]); if (pl) lines.push([(pl.need === 'block' ? '무게 바닥: 돌의 무게가 아니면 가라앉지 않는다' : '무게 바닥: 물건을 올리면 가라앉는다') + (pl.done ? '(이미 가라앉아 있다)' : ''), '#c8c0e0']); }
-    // ねぐらの印(v0.5。05 4.8 の3):立てる·ふさがない。合図で、ここに敵が起きあがる
-    if (hv.cell) { const dn = st.objs.find(o => !o.gone && o.k === 'den' && o.x === hv.cell[0] && o.y === hv.cell[1]); if (dn && !(hv.target && hv.target.id === dn.id)) lines.push([denText(dn), '#d8d0f0']); }
+    if (hv.waftAlly && hv.target) lines.push(['（' + nameOf(hv.target.id) + '(을)를 고를 때는 카드나 Tab)', '#a8a0c8']);
+    // 重さの床（升の上にある。v0.4 で、石の重さだけで沈む床ができた）
+    if (!hv.unit && !hv.obj && hv.cell) { const pl = st.objs.find(o => !o.gone && o.k === 'plate' && o.x === hv.cell[0] && o.y === hv.cell[1]); if (pl) lines.push([(pl.need === 'block' ? '무게 바닥: 돌의 무게가 아니면 가라앉지 않는다' : '무게 바닥: 물건을 올리면 가라앉는다') + (pl.done ? '(이미 가라앉아 있다)' : ''), '#c8c0e0']); }
+    // ねぐらの印（v0.5。05 4.8 の3）：立てる・ふさがない。合図で、ここに敵が起きあがる
+    if (!hv.unit && !hv.obj && hv.cell) { const dn = st.objs.find(o => !o.gone && o.k === 'den' && o.x === hv.cell[0] && o.y === hv.cell[1]); if (dn && !(hv.target && hv.target.id === dn.id)) lines.push([denText(dn), '#d8d0f0']); }
     if (hv.target && hv.target.team === 'e') {
       const e = hv.target;
       const E = S.ENEMY[e.k];
@@ -2883,15 +2960,17 @@
       if (E.charge) lines.unshift([e.aim !== undefined && e.aim !== null ? '조준을 정하고 있다: 다음 턴, 붉은 띠의 줄로 돌진한다(부딪히면 눈이 핑그르르)' : '노리는 상대는 체력이 가장 낮은 동료. 그 동료와 같은 줄이나 행으로 움직인다', '#ffc8b8']);
       lines.unshift([E.name + ' 체력 ' + e.hp + '/' + e.mhp + (E.fly ? ' 비행' : '') + (E.iceBody ? ' 얼지 않음' : '') + (E.heavy ? ' 무거움' : '') + (E.ranged ? ' 활 ' + E.range : '') + (E.raid ? ' 쌀창고로 일직선' : '') + (E.armor ? (e.k === 'boar' ? (e.furOff ? ' 털가죽의 서리가 벗겨짐(공격이 통한다)' : ' 얼어붙은 털가죽(눈이 핑그르르하게 하면 공격이 통한다)') : ' 등딱지(뒤집으면 공격이 통한다)') : '') + (E.climb ? ' 단을 2단 오름·무리' : E.snow ? ' 눈에서도 느려지지 않는다' : ''), '#ffb8a0']);
     }
+    if (hv.target && hv.target.team === 'e' && G.intents.some(it => it.id === hv.target.id && it.staying)) lines.push(['갈 곳이 없다. 기다리고 있다', '#f2d59d']);
+    if (hv.behind) lines.push(['(앞쪽 ' + (hv.behind.team ? S.info(hv.behind).name : S.objName(hv.behind)) + ' 그림 뒤의 칸. F 전환)', '#c8c0e0']);
     if (!lines.length) return;
     const w = Math.max(...lines.map(l => l[0].length)) * 17 + 26, h = lines.length * 24 + 14;
-    const [mx, my] = G.mouse;
+    const [mx, my] = G.ovl && G.ovl.shown ? [G.ovl.ax, G.ovl.ay] : G.mouse;
     let x = mx + 22, y = my + 18;
     if (x + w > 1270) x = mx - w - 16;
     if (y + h > 610) y = my - h - 14;
     x = Math.max(6, x); y = Math.max(6, y);
-    // 会話が先(v0.6·U-2):吹き出し·語りの帯が出ているあいだは、それに重ならない所へ。右下 → 左下 → 右上 → 左上、どれも重なれば下に
-    const avoid = [G.bubbleRect, G.narrRect].filter(Boolean);
+    // 会話が先（v0.6・U-2）：吹き出し・語りの帯が出ているあいだは、それに重ならない所へ。右下 → 左下 → 右上 → 左上、どれも重なれば下に
+    const avoid = [G.bubbleRect, G.narrRect, G.ovl && G.ovl.shown && G.ovl.rect].filter(Boolean);
     if (avoid.length) {
       const fit = (x0, y0) => [Math.max(6, Math.min(1274 - w, x0)), Math.max(6, Math.min(714 - h, y0))];
       const hit = (q) => avoid.some(r => q[0] < r.x + r.w && q[0] + w > r.x && q[1] < r.y + r.h && q[1] + h > r.y);
@@ -2987,7 +3066,64 @@
 
   // ---------- タイトル ----------
   let titleSt = null;
+  let evalChoice = null;
+  function gearLabel(gear) { return gear === 'first' ? '첫 단계만' : '표준 장비'; }
+  function evaluationLabel(c) { return '평가용 | 저장 ' + c.slot + ' | 모델 ' + c.model + '｜' + gearLabel(c.gear); }
+  function openEvaluation() {
+    evalChoice = { ...(G.prof && G.prof.evaluation || { slot: 'A', model: 'R', gear: 'standard' }) };
+    G.scene = 'title'; G.confirmNew = 0;
+  }
+  // 長いUndo履歴は、入口を描くたびに解析せず、保存文字列が変わったときに読み直す。
+  let titleRaw, titleRecord;
+  function titleSave() {
+    try {
+      const raw = localStorage.getItem(SAVE_KEY);
+      if (raw !== titleRaw) { titleRaw = raw; titleRecord = loadSave(raw); }
+      return titleRecord;
+    } catch (e) { return null; }
+  }
+  function drawEvaluation() {
+    const sv = titleSave();
+    if (!evalChoice) evalChoice = { ...(sv ? sv.prof.evaluation : { slot: 'A', model: 'R', gear: 'standard' }) };
+    ctx.fillStyle = '#181524'; ctx.fillRect(0, 0, 1280, 720);
+    panel(130, 52, 1020, 614, 0.98, '#a88b5d');
+    txt('GUILDWARD 비교 플레이', 185, 123, 36, '#ffe6aa');
+    txt('평가를 위해 준비한 상태입니다. 평소 플레이로 얻은 물건이 아닙니다.', 186, 168, 18, '#ddd6eb');
+    function choices(key, title, values, names, y) {
+      txt(title, 186, y + 31, 19, '#ebdfc4');
+      values.forEach((value, i) => button('eval_' + value, names[i], 362 + i*232, y, 220, 48,
+        () => { evalChoice[key] = value; G.confirmNew = 0; }, { bg: value === evalChoice[key] ? '#63503a' : '#302b40' }));
+    }
+    choices('slot', '평가용 세이브', ['A','B','C'], ['A m8 달성 후','B m11 달성 후','C m12 달성 후'], 203);
+    choices('model', '전투 모델', ['R','Rn','R7'], ['R 기본','Rn 적 수 비교','R7 밀기·서리 비교'], 278);
+    choices('gear', '구매 장비', ['standard','first'], ['표준 장비','첫 단계만'], 353);
+    const reset = () => {
+      if (sv && !G.confirmNew) { G.confirmNew = 1; return; }
+      A.init(); G.prof = C.evaluationProfile(evalChoice.slot, evalChoice.model, evalChoice.gear);
+      G.firstFight = false; G.confirmNew = 0; window.HUB21.enter(null); save();
+    };
+    button('eval_start', sv ? '처음 상태로 되돌리기' : '새로 평가 시작', 185, 444, 400, 52, reset);
+    if (sv) {
+      const old = sv.prof.evaluation;
+      const changeModel = evalChoice.slot === old.slot && evalChoice.gear === old.gear && evalChoice.model !== old.model;
+      const resume = () => {
+        A.init();
+        if (changeModel) {
+          sv.prof.evaluation.model = evalChoice.model;
+          sv.play = null;
+        }
+        resumeSave(sv);
+        if (changeModel) save();
+      };
+      button('cont', changeModel ? '고른 모델로 길드로' : '평가용 기록에서 이어하기', 615, 444, 460, 52, resume);
+      if (changeModel && sv.play && !G.confirmNew) txt('모델을 바꾸면 진행 중 의뢰는 길드에서 다시 받게 됩니다.', 188, 591, 17, '#ffe09a');
+      txt('기록 중 ' + evaluationLabel(sv.prof.evaluation), 188, 539, 17, '#cec7da');
+      if (G.confirmNew) txt('한 번 더 누르면 평가용 기록을 위 조건으로 다시 만들고 길드로 돌아갑니다.', 188, 591, 17, '#ffe09a');
+    }
+    txt('v0.7', 1095, 637, 15, '#a8a0bc', 'right');
+  }
   function drawTitle() {
+    if (evaluating) return drawEvaluation();
     if (!titleSt) {
       titleSt = S.create({ id: 'title', W: 9, H: 7, hmap: ['..5555...', '.555555..', '45555554.', '4444444..', '.44444...', '..333....', '.........'],
         tmap: ['..pppp...', '.gppppg..', 'ggggdgg..', 'gggdggg..', '.ggggd...', '..ggg....', '.........'],
@@ -3021,7 +3157,7 @@
     ctx.restore();
     ctx.fillStyle = 'rgba(0,0,0,0.75)'; ctx.fillRect(110, 220, tw, 3);
     ctx.fillStyle = '#e8c860'; ctx.fillRect(108, 218, tw, 3);
-    const sv = loadSave();
+    const sv = titleSave();
     let y = 320;
     const bx = 760;
     if (sv) {
@@ -3036,10 +3172,11 @@
     y += sv && sv.revDropped && !(G.confirmNew && G.t - G.confirmNew < 4) ? 148 : 96;
     button('sound', '소리: ' + (G.opt.on ? '켬' : '끔'), bx, y, 180, 44, toggleSound);
     txt('마우스로 플레이. 키보드도 쓸 수 있다(플레이 중 ?로 조작 목록)', 114, 690, 15, '#a8a0c8', 'left', 'normal');
-    txt('BEYOND ONE PROMPT 02 v0.6', 1260, 700, 14, '#8a84a8', 'right', 'normal');
+    txt('BEYOND ONE PROMPT 02　v0.7', 1260, 700, 14, '#8a84a8', 'right', 'normal');
   }
   let titleDirty = false;
   function resumeSave(sv) {
+    titleRaw = undefined; titleRecord = null;
     G.prof = sv.prof; G.firstFight = sv.firstFight !== undefined ? sv.firstFight : true;
     G.confirmNew = 0;
     if (sv.play) resumePlay(sv);
@@ -3095,6 +3232,7 @@
 
   // ---------- ギルドの画面(hub.js)に渡す口 ----------
   window.APP21 = {
+    evaluating, openEvaluation, evaluationLabel,
     G, S, R, D, SP, A, C, ctx, lx, low, FONT, HC,
     txt, panel, button, wrap, say, popup, queue, save, saveOpt, burst, darker, pips, nameOf, colorOf, drawBubbles, drawBanner, drawWorld, drawFxLow, lightsOn,
     startMission: (req, party) => { G.trans = { t: 0, mission: req, party }; A.sfx('select', { f: 660 }); },

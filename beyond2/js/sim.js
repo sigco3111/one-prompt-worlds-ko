@@ -5,7 +5,19 @@
   'use strict';
 
   const DIRS = [[1, 0], [0, 1], [-1, 0], [0, -1]];
-  // 冒険者。verbs はその人ができる働きかけ(行動の判定は名前ではなく、これで行う)
+  // 冒険者。verbs はその人ができる働きかけ（行動の判定は名前ではなく、これで行う）
+  // 戦闘の共通値。予測も実行も、その盤面の表を参照する。
+  const BAL = Object.freeze({
+    snowgobHp: 4, wolfHp: 4,
+    arrow: 2, bow: 1, bow2Heavy: 1, bowRange: 1, high: 1, frozenArrow: 1,
+    armorGap: 1, bow2Gap: 1, blast: 2, bigBlast: 1, frozenBlast: 1,
+    blastDist: 1, bigDist: 2, side: 1, push: 1, bearPush: 2, frost: 1,
+    fall2: 1, fall3: 4, rock: 4, drop: 4, snow: Object.freeze([0, 3, 4, 5]),
+  });
+  const MODELS = Object.freeze({
+    R: BAL, Rn: BAL, R7: Object.freeze({ ...BAL, push: 2, bearPush: 3, frost: 2 }),
+  });
+  function balance(st) { return st.tuning || MODELS[st.model] || BAL; }
   const HERO = {
     // 「引く」は引き鉤(up.hook)を持っているときだけ(v0.3。can·heroWith で見る)
     riko: { name: '리코', role: '척후', hp: 6, mov: 4, verbs: ['shoot', 'rope', 'pull'], verbName: '쏘기·갈고리 밧줄', color: '#8fd45e' },
@@ -25,14 +37,14 @@
     golem: { name: '바위 인형', hp: 7, mov: 2, atk: 2, range: 1, heavy: true },
     wisp: { name: '물의 정령', hp: 3, mov: 3, atk: 2, range: 3, ranged: true, swim: true },
     turtle: { name: '바위 먹는 큰 거북', hp: 22, mov: 2, atk: 3, range: 1, heavy: true, armor: true, slam: true, big: true },
-    // 第二章(v0.3)。snow: 深い雪でも遅くならない
-    snowgob: { name: '눈 꼬마 도깨비', hp: 3, mov: 3, atk: 2, range: 1, snow: true },
-    // climb: のぼり下りできる段(2段)／pack: ねらった相手のとなりに、ほかの雪狼がいれば傷+1(05 4.3)
-    wolf: { name: '눈 늑대', hp: 3, mov: 5, atk: 2, range: 1, snow: true, climb: 2, pack: 1 },
-    // 第二章(v0.4):氷の岩人形。凍らない(iceBody)·重い。倒れると氷のかたまりが残る(05 4.4)
+    // 第二章（v0.3）。snow: 深い雪でも遅くならない
+    snowgob: { name: '눈 꼬마 도깨비', hp: BAL.snowgobHp, mov: 3, atk: 2, range: 1, snow: true },
+    // climb: のぼり下りできる段（2段）／pack: ねらった相手のとなりに、ほかの雪狼がいれば傷+1（05 4.3）
+    wolf: { name: '눈 늑대', hp: BAL.wolfHp, mov: 5, atk: 2, range: 1, snow: true, climb: 2, pack: 1 },
+    // 第二章（v0.4）：氷の岩人形。凍らない（iceBody）・重い。倒れると氷のかたまりが残る（05 4.4）
     icegolem: { name: '얼음 바위 인형', hp: 8, mov: 2, atk: 3, range: 1, heavy: true, iceBody: true },
-    // 第二章(v0.5):雪喰い大猪(05 4.6)。凍った毛皮(armor:甲羅と同じ)·重い·大きい。「ねらう」と「突進」を一手番ずつ交互に(charge:突進の傷)
-    // atk は牙ではらう傷。風鳴り石を三つ鳴らすと毛皮の霜がはがれる(furOff。以後、毛皮は効かない)
+    // 第二章（v0.5）：雪喰い大猪（05 4.6）。凍った毛皮（armor：甲羅と同じ）・重い・大きい。「ねらう」と「突進」を一手番ずつ交互に（charge：突進の傷）
+    // atk は牙ではらう傷。風鳴り石を三つ鳴らすと毛皮の霜がはがれる（furOff。以後、毛皮は効かない）
     boar: { name: '눈 먹는 큰 멧돼지', hp: 30, mov: 2, atk: 2, range: 1, heavy: true, armor: true, big: true, charge: 4 },
   };
   // お守りの効果(一人に一つ。新しい働きかけは持たせない)。名前と手に入れ方は data.js の CHARMS
@@ -54,9 +66,9 @@
   const PUSHABLE = ['crate', 'block', 'iceblock', 'boulder', 'snowball'];
   // 転がる物(ぶつかるまで転がる。1升以上転がってから当たると傷。05 1.3)。雪玉は v0.4(05 3.3)
   const ROLLERS = ['boulder', 'snowball'];
-  // 雪玉:大きさ1〜3。当てる傷は 2·3·4。深い雪の升を二つ通るごとに +1
-  const SNOW_DMG = [0, 2, 3, 4], SNOW_MAX = 3;
-  // 引き鉤で引ける物(軽い物。05 2.2)。つららは升の真上にぶら下がる(その升には立てる)。雪玉はどの大きさでも引ける
+  // 雪玉：大きさ1〜3。当てる傷は BAL.snow。深い雪の升を二つ通るごとに +1
+  const SNOW_DMG = BAL.snow, SNOW_MAX = 3;
+  // 引き鉤で引ける物（軽い物。05 2.2）。つららは升の真上にぶら下がる（その升には立てる）。雪玉はどの大きさでも引ける
   const PULLABLE = ['crate', 'iceblock', 'snowball'];
   const ICICLE_Z = 3;   // つららがぶら下がっている高さ(升の地面から)
   const PULL_MAX = 4, PULL_MOVE = 2;
@@ -100,13 +112,14 @@
     const W = def.W, H = def.H;
     const party = (carry.party || def.party || ['riko', 'gard', 'sena']).slice();
     const st = {
-      sec: def.id, W, H, h: [], t: [], by: {}, objs: [], units: [], links: [],
+      sec: def.id, model: Object.hasOwn(MODELS, carry.model) ? carry.model : 'R', W, H, h: [], t: [], by: {}, objs: [], units: [], links: [],
       mode: 'explore', turn: 0, flags: {}, said: {}, party,
       up: Object.assign({}, carry.up || {}), hpb: carry.hpb || 0, items: (carry.items || []).slice(),
       stats: carry.stats ? clone(carry.stats) : newStats(),
       moments: carry.moments ? clone(carry.moments) : [],
       seq: 1, obj: clone(def.objective || { k: 'none' }), coins: 0, found: [],
     };
+    if (carry.tuning) st.tuning = Object.assign({}, balance(st), clone(carry.tuning));
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
         const hc = def.hmap[y][x];
@@ -182,7 +195,8 @@
     let n = 1;
     // 合図で起きる組(hide。v0.5。05 4.8 の3):合図まで地図に出さない。升には、ねぐらの印だけを置く
     const hidden = [];
-    for (const e of def.enemies || []) {
+    const appears = e => !e.lite || st.model === 'Rn';
+    for (const e of (def.enemies || []).filter(appears)) {
       const u = makeEnemy(st, e, 'e' + (n++));
       if (!e.hide) { st.units.push(u); continue; }
       hidden.push(u);
@@ -211,11 +225,13 @@
     for (const k of ['furRunes', 'halfSay', 'bossFallSay', 'aimSay', 'aim2Say']) if (def[k] !== undefined) st[k] = clone(def[k]);
     // v0.5(m13):fallSay { 敵の種類: 台詞 } はじめて段から落ちた(生きている)／tripleSay 二度落ちたあと谷へ／clearSay 依頼を達成した
     for (const k of ['fallSay', 'tripleSay', 'clearSay']) if (def[k] !== undefined) st[k] = clone(def[k]);
-    // v0.6(m13):edgeSay { k: 敵の種類, cells: [[x,y]...], say } その種類の敵が、はじめてその升のどれかへ来た(敵の手番のあと。一度だけ)
+    // v0.6（m13）：edgeSay { k: 敵の種類, cells: [[x,y]...], say } その種類の敵が、はじめてその升のどれかへ来た（敵の手番のあと。一度だけ）
+    if (def.stay) st.stay = def.stay;
     if (def.edgeSay !== undefined) st.edgeSay = clone(def.edgeSay);
     st.drains = clone(def.drains || []);
     st.waves = clone(def.waves || []);
-    // 波のねぐらの印(v0.6·S1。05 4.8 の5):den のある波は、地図のはじめから、出る升に印を置く(立てる·ふさがない)。波が出たら消える
+    for (const wave of st.waves) wave.units = wave.units.filter(appears);
+    // 波のねぐらの印（v0.6・S1。05 4.8 の5）：den のある波は、地図のはじめから、出る升に印を置く（立てる・ふさがない）。波が出たら消える
     let dn = 0;
     st.waves.forEach((w, wi) => {
       if (!w.den) return;
@@ -241,9 +257,34 @@
     }
     return added;
   }
+  // m13 の離脱保険。手番をまたげば届く手と、取り除ける障害物を考慮する。
+  function canReachStranded(st, enemy) {
+    const board = clone(st);
+    board.objs = board.objs.filter(o => !PUSHABLE.includes(o.k) && !(o.k === 'rubble' && o.snow));
+    const ref = { u: enemy.id };
+    for (const hero of heroes(board)) {
+      if (hero.ko) continue;
+      hero.mv = board.W * board.H * 3;
+      hero.acted = false;
+      for (const k of verbsOf(board, hero.k)) {
+        if (k === 'rope') continue;
+        if (k === 'blast') {
+          for (const [dx, dy] of [[0, 0], ...DIRS]) {
+            const x = enemy.x + dx, y = enemy.y + dy;
+            if (!plan(board, hero.id, { k, x, y }).ok) continue;
+            const hit = blastSet(board,x,y);
+            if (hit.center?.id === enemy.id || hit.push.some(item => item.ref.u === enemy.id)) return true;
+          }
+        } else if (k === 'push' || k === 'waft') {
+          for (let dir = 0; dir < 4; dir++) if (plan(board, hero.id, { k, ref, dir }).ok) return true;
+        } else if (plan(board, hero.id, { k, ref }).ok) return true;
+      }
+    }
+    return false;
+  }
   function makeEnemy(st, e, id) {
     const E = ENEMY[e.k];
-    const hp = e.hp || E.hp;
+    const hp = e.hp ?? balance(st)[e.k + 'Hp'] ?? E.hp;
     return { id, k: e.k, team: 'e', x: e.x, y: e.y, z: e.z === undefined ? 0 : e.z, zz: e.z, hp, mhp: hp, mv: E.mov, acted: false, frozen: 0, flipped: 0, ko: false, face: e.face === undefined ? 1 : e.face, grp: e.grp || 1, active: !!e.active, wake: e.wake === undefined ? 5 : e.wake, boss: !!e.boss };
   }
   function placeZ(st, u, def) {
@@ -414,7 +455,7 @@
         // 重い相手でも、段のふち(押す先が低い·谷·水)なら一押しで落とせる
         let edge = false;
         if (opt.dir !== undefined) { const [dx, dy] = DIRS[opt.dir]; const n = surface(st, ent.x + dx, ent.y + dy); edge = !n.out && !n.block && !n.wall && (n.void || n.water || ent.z - n.z >= 1) && !unitAt(st, ent.x + dx, ent.y + dy); }
-        if (!edge) return { ok: false, why: '너무 무거워서 평평한 곳에서는 움직이지 않는다(단 가장자리라면 밀어 떨어뜨릴 수 있다. 얼리면 미끄러지고, 강철 건틀릿이 있으면 밀 수 있다)', heavy: true };
+        if (!edge) return { ok: false, why: E.iceBody ? '너무 무거워서 평평한 곳에서는 움직이지 않는다(얼지 않는 적. 단 가장자리라면 밀어 떨어뜨릴 수 있다·강철 건틀릿이라면 밀 수 있다)' + (st.up.staff2 && st.party.includes('sena') ? '(바닥을 얼려 두면 움직인 뒤 미끄러진다)' : '') : '너무 무거워서 평평한 곳에서는 움직이지 않는다(단 가장자리라면 밀어 떨어뜨릴 수 있다. 얼리면 미끄러지고, 강철 건틀릿이 있으면 밀 수 있다)', heavy: true };
       }
       if (E.swim && !(ent.frozen > 0)) return { ok: false, why: '물의 정령은 손에 닿는 느낌이 없다(물째로 얼리면 가둘 수 있다)' };
       return { ok: true, ent, kind };
@@ -448,7 +489,7 @@
       if (!ent.active) return { ok: false, why: '잠든 적은 부채질할 수 없다' };
       const E = ENEMY[ent.k];
       if (E.swim) return { ok: false, why: '물의 정령에게는 바람이 통하지 않는다' };
-      if (E.heavy) return ent.frozen > 0 ? { ok: true, ent, kind: 'e', slide: true } : { ok: false, why: '너무 무겁다(얼리면 미끄러지기 시작한다)', heavy: true };
+      if (E.heavy) return ent.frozen > 0 ? { ok: true, ent, kind: 'e', slide: true } : { ok: false, why: E.iceBody ? '너무 무거워서 부채질할 수 없다(얼지 않는 적. 위에서 물건을 부딪히거나 단 가장자리에서 밀어 달라)' : '너무 무겁다(얼리면 미끄러지기 시작한다)', heavy: true };
       if (fly(ent)) return { ok: true, ent, kind: 'e', flyer: true };
       return { ok: true, ent, kind: 'e' };
     }
@@ -516,7 +557,7 @@
       if (!ent.active) return { ok: false, why: '잠든 적은 당길 수 없다' };
       const E = ENEMY[ent.k];
       if (E.swim && !(ent.frozen > 0)) return { ok: false, why: '물의 정령은 손에 닿는 느낌이 없다(물째로 얼리면 가둘 수 있다)' };
-      if (E.heavy && !(ent.frozen > 0)) return { ok: false, why: '너무 무거워 당길 수 없다(얼리면 미끄러져 다가온다)', heavy: true };
+      if (E.heavy && !(ent.frozen > 0)) return { ok: false, why: E.iceBody ? '너무 무거워서 당길 수 없다(얼지 않는 적)' : '너무 무거워 당길 수 없다(얼리면 미끄러져 다가온다)', heavy: true };
       return { ok: true, ent, isU };
     }
     if (ent.k === 'lever') {
@@ -689,7 +730,7 @@
         if (unitAt(st, tx, ty, u)) return { ok: false, why: '고리 아래에 누군가 있다' };
         if (u.x === tx && u.y === ty) return { ok: false, why: '이미 고리 앞에 있다' };
       } else if (intent.k === 'shoot') {
-        R = RANGE.shoot + (st.up.bow ? 1 : 0) + (u.rangeUp || 0);
+        R = RANGE.shoot + (st.up.bow ? balance(st).bowRange : 0) + (u.rangeUp || 0);
         if (intent.ref.u) {
           const t = unitById(st, intent.ref.u);
           if (!t || t.ko || !isFoe(t)) return { ok: false, why: '쏠 상대가 없다' };
@@ -1258,8 +1299,8 @@
       if (!(u.flipped > 0)) {
         // drop:つらら·あおいだ物が上から落ちて当たった(05 2.1·3.2)
         if (why === 'fall' || why === 'crush' || why === 'rock' || why === 'drop') { flip(st, u, evs, credit, why); if (fur) n = 2; }
-        // 甲羅のすきまに刺さる高所の矢は、傷1に固定(05 1.2。風切りの弓で2)
-        else if (fur && why === 'arrowHigh') { if (credit) credit.gap = true; n = 1 + (st.up.bow2 ? 1 : 0); }
+        // 甲羅のすきまに刺さる高所の矢は、傷1に固定（05 1.2。風切りの弓で2）
+        else if (fur && why === 'arrowHigh') { if (credit) credit.gap = true; n = balance(st).armorGap + (st.up.bow2 ? balance(st).bow2Gap : 0); }
         else if (fur) { evs.push({ k: 'clang', id: u.id }); if (credit) credit.clang = (credit.clang || 0) + 1; return; }
       } else if (why !== 'fall') n += 1; // ひっくり返ったお腹は、やわらかい(重ねても、すきは延びない)
     }
@@ -1269,6 +1310,9 @@
       evs.push({ k: 'endure', id: u.id });
       if (n <= 0) return;
     }
+    const lostHp = Math.min(u.hp, n);
+    if (isHero(u)) st.stats.damageTaken = (st.stats.damageTaken || 0) + lostHp;
+    if (u.escort) st.stats.escortDamage = (st.stats.escortDamage || 0) + lostHp;
     u.hp -= n;
     evs.push({ k: 'dmg', id: u.id, n, why, hp: Math.max(0, u.hp) });
     // 護衛される人が傷を受けた(v0.5。m12 の9章):ひとこと(一度だけ)と字幕。印①(一度も傷を受けない)のために数える
@@ -1332,9 +1376,13 @@
       if (u.boss) st.stats.bossTurn = st.turn;
       const ks = st.koSay && st.koSay[u.k + ':' + how];
       if (ks && !st.said['ko_' + u.k + how]) { st.said['ko_' + u.k + how] = 1; sayLines(st, ks, evs); }
-      // 二度落ちたあと、谷へ(三段落とし。m13。一度だけ)
-      if (how === 'void' && (u.falls || 0) >= 2 && st.tripleSay && !st.said.triple) { st.said.triple = 1; sayLines(st, st.tripleSay, evs); }
-    } else if (isHero(u)) st.stats.downs = (st.stats.downs || 0) + 1;
+      // 二度落ちたあと、谷へ（三段落とし。m13。一度だけ）
+      if (u.k === 'icegolem' && ((how === 'fall' && u.falls >= 2) || (how === 'void' && u.falls >= 1)) && st.tripleSay && !st.said.triple) { st.said.triple = 1; sayLines(st, st.tripleSay, evs); }
+    } else if (isHero(u)) {
+      st.stats.downs = (st.stats.downs || 0) + 1;
+      const downed = st.stats.downedHeroes || (st.stats.downedHeroes = []);
+      if (!downed.includes(u.id)) downed.push(u.id);
+    }
     if (isFoe(u) && credit) {
       credit.kills++;
       st.stats.kills[credit.who[0]] = (st.stats.kills[credit.who[0]] || 0) + 1;
@@ -1347,7 +1395,7 @@
     if (!a || !a.fang || a.ko) return 0;
     return heroes(st).some(h => h !== a && !h.ko && Math.abs(h.x - a.x) + Math.abs(h.y - a.y) === 1) ? 1 : 0;
   }
-  function fallDmg(drop) { return drop >= 4 ? 99 : drop === 3 ? 3 : drop === 2 ? 1 : 0; }
+  function fallDmg(st, drop) { return drop >= 4 ? 99 : drop === 3 ? balance(st).fall3 : drop === 2 ? balance(st).fall2 : 0; }
 
   function doPush(st, g, ref, dir, evs, credit) {
     const pi = pushInfo(st, ref, { dir });
@@ -1409,9 +1457,9 @@
     const roll = !isU && ROLLERS.includes(ent.k);
     const snowball = !isU && ent.k === 'snowball';
     if (slip && (ent.frozenBy || ent.by) === 'sena') addWho(credit, 'sena');
-    if (isU) rouse(st, ent);   // 動かされた眠っている敵も起きる(v0.3.3)
-    // 熊の籠手(v0.4。05 2.4):ガルドが押す傷は 1→2(連ね押しの先の敵にも)
-    if (isU && !opt.noHit) hurt(st, ent, (!opt.why && st.up.gauntlet2 ? 2 : 1) + (!opt.why ? fangBonus(st, credit) : 0), opt.why || 'push', evs, credit);
+    if (isU) rouse(st, ent);   // 動かされた眠っている敵も起きる（v0.3.3）
+    // 熊の籠手（v0.4。05 2.4）：ガルドが押す傷は 1→2（連ね押しの先の敵にも）
+    if (isU && !opt.noHit) hurt(st, ent, (opt.why ? balance(st).side : st.up.gauntlet2 ? balance(st).bearPush : balance(st).push) + (!opt.why ? fangBonus(st, credit) : 0), opt.why || 'push', evs, credit);
     if (isU && ent.ko) return { end: 'ko', path: [[ent.x, ent.y, ent.z]], moved: 0 };
     let x = ent.x, y = ent.y, z = ent.z;
     const path = [[x, y, z]];
@@ -1460,10 +1508,10 @@
       if (top > z) { end = 'bump'; bumpInto = s.block || 'wall'; break; }
       if (occ) {
         if (occ.z >= z - 1) {
-          // 転がる物は、1升以上転がってから当たったときだけ傷を与え、すきを作る(05 1.3)。雪玉の傷は大きさで 2·3·4
+          // 転がる物は、1升以上転がってから当たったときだけ傷を与え、すきを作る（05 1.3）。雪玉の傷は大きさで決まる
           if (roll && isFoe(occ) && pushes >= 1) {
             const h0 = evs.length, wasFlipped = occ.flipped > 0;
-            const dmg = snowball ? SNOW_DMG[ent.sz || 1] : 3;
+            const dmg = snowball ? balance(st).snow[ent.sz || 1] : balance(st).rock;
             const hp0 = occ.hp;
             CAUSE = ent.k; hurt(st, occ, dmg, 'crush', evs, credit); CAUSE = null; crushed++;
             rollDmg = Math.max(0, hp0 - Math.max(0, occ.hp)) || dmg;   // 実際に入った傷(甲羅·毛皮は2。v0.5)
@@ -1491,7 +1539,7 @@
           const sl0 = { k: 'slide', ref: ref2, path: path.slice(), roll, sz: szs ? szs.slice() : undefined };
           evs.push(hits.length ? { k: 'group', evs: [sl0].concat(hits), roll: true } : sl0);
           if (rollKills) st.stats.bestRoll = Math.max(st.stats.bestRoll || 0, rollKills);
-          if (isFoe(occ)) hurt(st, occ, snowball ? SNOW_DMG[ent.sz || 1] : 3, 'rock', evs, credit);
+          if (isFoe(occ)) hurt(st, occ, snowball ? balance(st).snow[ent.sz || 1] : roll ? balance(st).rock : balance(st).drop, 'rock', evs, credit);
           if (occ.ko || !isFoe(occ)) { ent.x = nx; ent.y = ny; ent.z = surface(st, nx, ny, ent).z; if (!occ.ko) { ent.gone = true; evs.push({ k: 'break', ref: ref2, x: nx, y: ny, z: occ.z + 2 }); } else { evs.push({ k: 'fall', ref: ref2, from: [nx, ny, z], to: [nx, ny, s.z], drop: z - s.z }); afterLand(st, ent, evs, credit); } }
           else { ent.gone = true; evs.push({ k: 'break', ref: ref2, x: nx, y: ny, z: occ.z + 2 }); }
           return { end: 'rock', path, moved: path.length - 1, already: true };
@@ -1507,7 +1555,7 @@
       if (s.ice) { iceUsed = true; const i = idx(st, x, y); if (st.by[i] === 'sena') addWho(credit, 'sena'); }
       if (s.water) { end = isU ? (ENEMY[ent.k].swim ? 'stop' : 'drown') : 'sink'; break; }
       if (isU && drop >= 2) {
-        const fd = fallDmg(drop);
+        const fd = fallDmg(st, drop);
         if (fd) { end = 'fall'; ent._fallDmg = fd; ent._drop = drop; break; }
       }
       // 重さの床:条件(need: 'block')に合う物だけが止まって沈める(v0.4。05 3.6)
@@ -1606,6 +1654,7 @@
     if (isU && ent.ko && end === 'bump') t = name + ': 부딪혀서 쓰러졌다';
     if (credit.flip && end !== 'fall') t += flipNote(credit);
     credit.text = t;
+    if (!isU && !ent.gone && r.path && r.path.length && r.path[0][2] > ent.z) credit.landed = ent.id;
   }
   // 転がる大岩の字幕。pre は「爆風で」など
   function rollCaption(st, ent, isU, r, pre) {
@@ -1729,8 +1778,8 @@
       const c = set.center;
       if (stepped && c.k === 'boar') { flip(st, c, evs, credit, 'stepbomb'); hurt(st, c, 3 + (big ? 1 : 0), 'stepbomb', evs, credit); }
       else {
-        let n = 2 + (big ? 1 : 0) + fangBonus(st, credit);
-        if (c.frozen > 0) { n++; if (c.frozenBy === 'sena') addWho(credit, 'sena'); }
+        let n = balance(st).blast + (big ? balance(st).bigBlast : 0) + fangBonus(st, credit);
+        if (c.frozen > 0) { n += balance(st).frozenBlast; if (c.frozenBy === 'sena') addWho(credit, 'sena'); }
         hurt(st, c, n, 'blast', evs, credit);
       }
     }
@@ -1751,7 +1800,7 @@
       const isU = !!it.ref.u;
       const ent = isU ? unitById(st, it.ref.u) : objById(st, it.ref.o);
       if (!ent || ent.gone || ent.ko) continue;
-      const r = pushEntity(st, ent, isU, it.dir, evs, credit, { dist: big ? 2 : 1, why: 'blast' });
+      const r = pushEntity(st, ent, isU, it.dir, evs, credit, { dist: big ? balance(st).bigDist : balance(st).blastDist, why: 'blast' });
       if (r.moved) { flung++; flungNames.push(isU ? ENEMY[ent.k].name : objName(ent)); flungEnds.push(r.end); }
       const rc = rollCaption(st, ent, isU, r, '폭풍으로 ');
       if (rc) rolled = rc;
@@ -1807,16 +1856,22 @@
   function doShoot(st, r, ref, evs, credit) {
     if (ref.u) {
       const t = unitById(st, ref.u);
-      let n = 2 + (st.up.bow ? 1 : 0) + (st.up.bow2 ? 1 : 0) + fangBonus(st, credit);   // 風切りの弓(v0.5)·狼の牙の首かざり
+      let n = balance(st).arrow + (st.up.bow ? balance(st).bow : 0) + (st.up.bow2 && ENEMY[t.k].heavy ? balance(st).bow2Heavy : 0) + fangBonus(st, credit);   // 風切りの弓（v0.5）・狼の牙の首かざり
       const high = r.z >= t.z + 2;
-      if (high) n++;
+      if (high) n += balance(st).high;
       const shatter = t.frozen > 0;
-      if (shatter) { n++; if (t.frozenBy === 'sena') addWho(credit, 'sena'); }
+      if (shatter) { n += balance(st).frozenArrow; if (t.frozenBy === 'sena') addWho(credit, 'sena'); }
       evs.push({ k: 'act', id: r.id, verb: 'shoot', tx: t.x, ty: t.y, tz: t.z });
       evs.push({ k: 'arrow', from: [r.x, r.y, r.z], to: [t.x, t.y, t.z], hit: true });
       hurt(st, t, n, high ? 'arrowHigh' : 'arrow', evs, credit);
-      if (credit.clang) { credit.text = '화살은 등딱지에 튕겨 나갔다. 뒤집으면 듣는다(2단 위에서라면 틈에 상처 1)'; return; }
-      if (credit.gap && !(t.flipped > 0)) { credit.text = t.ko ? '높은 곳에서의 화살이 등딱지 틈에 꽂혔다. 쓰러졌다' : '틈에 꽂혔다(상처' + (1 + (st.up.bow2 ? 1 : 0)) + '). 뒤집으면 더 잘 통한다'; return; }
+      if (st.sec === 'm7' && st.up.bow && t.k === 'snowgob' && !t.ko && !st.said.longbow) {
+        st.said.longbow = 1;
+        const ally = st.party.slice(1).find(id => !unitById(st, id).ko);
+        const replies = { gard: '내가 민다. 그쪽으로 쏴라', sena: '얼리겠습니다. 부서지기 쉬워집니다', tobi: '같이 날려 버리겠슴다', nagi: '떨어뜨릴 수 있는 곳까지 옮겨 볼까' };
+        sayLines(st, [['riko', '단단해…! 화살 한 방으로는 부족해']].concat(ally ? [[ally, replies[ally]]] : []), evs);
+      }
+      if (credit.clang) { credit.text = '화살은 등딱지에 튕겨 나갔다. 뒤집으면 통한다(2단 위에서라면 틈에 상처 ' + (balance(st).armorGap + (st.up.bow2 ? balance(st).bow2Gap : 0)) + '）'; return; }
+      if (credit.gap && !(t.flipped > 0)) { credit.text = t.ko ? '높은 곳에서의 화살이 등딱지 틈에 꽂혔다. 쓰러졌다' : '틈에 꽂혔다(상처' + (balance(st).armorGap + (st.up.bow2 ? balance(st).bow2Gap : 0)) + '). 뒤집으면 더 잘 통한다'; return; }
       credit.text = ENEMY[t.k].name + '을(를) 쏘았다' + (high ? ' (높은 곳에서)' : '') + (shatter ? ' (얼어서 깨지기 쉬움)' : '') + (t.flipped > 0 && ENEMY[t.k].armor ? '(배에 통했다)' : '') + (t.ko ? '. 쓰러졌다' : '');
       return;
     }
@@ -1973,8 +2028,8 @@
       }
       ent.x = dest.x; ent.y = dest.y; ent.z = dest.z;
       const drop = z0 - dest.z;
-      // 2段以上低い升へ下りれば落下の傷。凍っていれば+1(落差がなくても1。05 2.1)
-      const dmg = fallDmg(drop) + (ent.frozen > 0 ? 1 : 0);
+      // 2段以上低い升へ下りれば落下の傷。凍っていれば+1（落差がなくても1。05 2.1）
+      const dmg = fallDmg(st, drop) + (ent.frozen > 0 ? 1 : 0);
       if (dmg) hurt(st, ent, dmg, 'fall', evs, credit);
       if (ent.ko) { noteWaftKo(st, ent, 'fall', evs); credit.text = name + '(을)를 부채질해서 ' + (drop >= 2 ? '단 아래로 떨어뜨렸다. 쓰러뜨렸다' : '쓰러뜨렸다'); return; }
       if (dest.land === 'ice') { const r = pushEntity(st, ent, true, dir, evs, credit, { noHit: true, why: 'waft' }); if (ent.ko) noteWaftKo(st, ent, r.end, evs); credit.text = name + '(을)를 부채질하자 얼음 위를 미끄러져 갔다' + (r.end === 'void' ? '. 골짜기로 떨어졌다' : r.end === 'drown' ? '. 물에 가라앉았다' : ''); return; }
@@ -1987,8 +2042,8 @@
     if (dest.land === 'hit') {
       const foe = dest.foe, fname = ENEMY[foe.k].name;
       const hp0 = foe.hp;
-      hurt(st, foe, 3, 'drop', evs, credit);
-      const got = Math.max(0, hp0 - Math.max(0, foe.hp)) || 3;   // 実際に入った傷(甲羅·毛皮は2。v0.5)
+      hurt(st, foe, balance(st).drop, 'drop', evs, credit);
+      const got = Math.max(0, hp0 - Math.max(0, foe.hp));   // 実際に入った傷（甲羅・毛皮は2。v0.5）
       if (foe.ko) {
         const s = surface(st, dest.x, dest.y, ent);
         ent.x = dest.x; ent.y = dest.y; ent.z = s.z;
@@ -2019,6 +2074,11 @@
       return;
     }
     afterLand(st, ent, evs, credit);
+    if (!credit.plateLabel && z0 > ent.z) {
+      credit.landed = ent.id;
+      credit.text = name + ': 단 아래로 떨어져 발판이 되었다';
+      return;
+    }
     credit.text = credit.plateLabel || (name + '을(를) ' + how + '옮겼다' + (up ? '(부채질하면 2단 위까지 오른다)' : ''));
   }
   // あおいで倒した記録(印 m8①)と、はじめて雪狼を谷へ落としたときのひとこと
@@ -2027,8 +2087,8 @@
     if (ent.k === 'wolf' && (how === 'void' || how === 'drown') && st.waftSay && !st.said.waftWolf) { st.said.waftWolf = 1; sayLines(st, st.waftSay, evs); }
   }
 
-  // ---------- つらら(05 3.2) ----------
-  // 落ちると:その升の敵に傷3(上から落ちた物)。敵がいない·倒れた → 水なら氷の飛び石、床なら氷のかたまり。敵が生き残れば砕ける
+  // ---------- つらら（05 3.2） ----------
+  // 落ちると：その升の敵に上から落ちる物の傷（上から落ちた物）。敵がいない・倒れた → 水なら氷の飛び石、床なら氷のかたまり。敵が生き残れば砕ける
   function dropIcicle(st, o, evs, credit) {
     o.gone = true;
     const i = idx(st, o.x, o.y);
@@ -2042,7 +2102,7 @@
     let dmg = 0;
     if (foe) {
       const hp0 = foe.hp;
-      CAUSE = 'icicle'; hurt(st, foe, 3, 'drop', evs, credit); CAUSE = null;
+      CAUSE = 'icicle'; hurt(st, foe, balance(st).drop, 'drop', evs, credit); CAUSE = null;
       dmg = Math.max(0, hp0 - Math.max(0, foe.hp));
       if (foe.ko) st.stats.icicleKo = (st.stats.icicleKo || 0) + 1;
       if (!foe.ko) { res = 'shatter'; evs.push({ k: 'iceShatter', x: o.x, y: o.y, z: foe.z + 1 }); }
@@ -2093,13 +2153,13 @@
       }
       // すきの間の甲羅:凍らせても、すきは解けない。止める効果はなく、霜の傷(1+お腹の1)だけが入る(05 1.1)
       if (ENEMY[t.k].armor && t.flipped > 0) {
-        hurt(st, t, 1 + fangBonus(st, credit), 'frost', evs, credit);
+        hurt(st, t, balance(st).frost + fangBonus(st, credit), 'frost', evs, credit);
         credit.text = t.ko ? '서리가 배에 통해서 ' + ENEMY[t.k].name + '(은)는 쓰러졌다' : '서리가 배에 통했다(틈새 사이는 얼려도 멈추지 않는다)';
         return;
       }
       t.frozen = 1; t.frozenBy = 'sena'; t.flipped = 0;
       evs.push({ k: 'freezeUnit', id: t.id });
-      if (!ENEMY[t.k].armor) hurt(st, t, 1 + fangBonus(st, credit), 'frost', evs, credit);
+      if (!ENEMY[t.k].armor) hurt(st, t, balance(st).frost + fangBonus(st, credit), 'frost', evs, credit);
       if (!t.ko && ENEMY[t.k].fly) {
         const sf = surface(st, t.x, t.y);
         const from = [t.x, t.y, t.z];
@@ -2108,7 +2168,7 @@
         const drop = t.z - sf.z;
         t.z = sf.z;
         if (drop > 0) evs.push({ k: 'fall', ref: { u: t.id }, from, to: [t.x, t.y, sf.z], drop });
-        if (drop >= 2) hurt(st, t, fallDmg(drop), 'fall', evs, credit);
+        if (drop >= 2) hurt(st, t, fallDmg(st, drop), 'fall', evs, credit);
         credit.text = ENEMY[t.k].name + ': 얼어서 떨어졌다';
         return;
       }
@@ -2413,15 +2473,42 @@
       else if (heroes(st).every(h => h.ko)) { evs.push({ k: 'lose' }); st.lost = true; }
     }
     const after0 = st.mode === 'explore' && before ? partyReach(st) : null;
-    if (credit && credit.text && after0 && /が段の下へ落ちて、足場になった$/.test(credit.text)) {
-      let fresh0 = 0; for (const k of after0) if (!before.has(k)) fresh0++;
-      if (!fresh0) credit.text = credit.text.replace(/が段の下へ落ちて、足場になった$/, ': 단 아래로 떨어졌다. 여기서는 발판이 되지 않는다(Z로 되돌릴 수 있다)');
+    if (credit && credit.landed && /が段の下へ落ちて、足場になった$/.test(credit.text)) {
+      const o = objById(st, credit.landed);
+      const fresh = after0 && [...after0].some(i => !before.has(i));
+      if (!fresh) {
+        let suffix = ': 단 아래로 떨어졌다';
+        if (after0) {
+          const movable = heroes(st).some(h => DIRS.some(([dx, dy], dir) => {
+            const ref = { o: o.id };
+            for (const k of verbsOf(st, h.k)) {
+              const intent = k === 'blast' ? { k, x: o.x - dx, y: o.y - dy } : { k, ref, dir };
+              if (!['blast','push','pull','waft'].includes(k)) continue;
+              const p = plan(st, h.id, intent);
+              if (!p.ok) continue;
+              // となりを爆心にできても、壁で物が動かない場合を除く。
+              const trial = clone(st), copy = objById(trial, o.id);
+              const credit2 = { who: [h.id], kills: 0 };
+              if (k === 'blast' || k === 'push') {
+                if (k === 'blast' && !blastSet(st, intent.x, intent.y).push.some(b => b.ref.o === o.id)) continue;
+                pushEntity(trial, copy, false, dir, [], credit2, { why: k === 'blast' ? 'blast' : undefined });
+                if (!copy.gone && copy.x === o.x && copy.y === o.y) continue;
+              }
+              return true;
+            }
+            return false;
+          }));
+          const stone = 'ci'.includes(st.t[idx(st, o.x, o.y)]);
+          suffix = movable ? (stone ? '은(는) 징검돌 위에 올라섰다' : '은(는) 아래 단에 올라섰다') + '(아직 움직일 수 있다)' : suffix + '. 여기서는 발판이 되지 않는다(Z로 되돌릴 수 있다)';
+        }
+        credit.text = credit.text.replace(/が段の下へ落ちて、足場になった$/, suffix);
+      }
     }
     // 重さの床に、条件に合わない物をのせた(v0.4)／氷の岩人形が倒れて、氷のかたまりが残った(v0.4)
     if (credit && credit.text && credit.plateNo && credit.text.indexOf('돌의 무게') < 0) credit.text = credit.plateNo;
     if (credit && credit.text && credit.golemIce && credit.text.indexOf('얼음덩이') < 0) credit.text += '(얼음 덩어리가 남았다)';
     if (credit && credit.text) {
-      evs.push({ k: 'caption', who: credit.who.slice(), text: credit.text, combo: credit.combo, kills: credit.kills });
+      evs.push({ k: 'caption', action: true, who: credit.who.slice(), text: credit.text, combo: credit.combo, kills: credit.kills });
       if (credit.combo) st.stats.combos++;
     }
     if (st.mode === 'explore' && before) {
@@ -2476,6 +2563,7 @@
     if (st.setBomb) { evs.push({ k: 'setbombGone', x: st.setBomb.x, y: st.setBomb.y }); st.setBomb = null; }
     st.stats.fightLen = st.stats.fightLen || {};
     st.stats.fightLen[st.grp] = len === undefined ? st.turn : len;
+    st.stats.battleTurns = (st.stats.battleTurns || 0) + st.stats.fightLen[st.grp];
     for (const h of heroes(st)) { h.ko = false; h.hp = h.mhp; h.acted = false; h.mv = h.fixed ? 0 : movOf(h); h.frozen = 0; delete h.carried; }
     evs.push({ k: 'win', grp: st.grp, turns: st.stats.fightLen[st.grp] });
     st.flags['won' + st.grp] = true;
@@ -2668,6 +2756,7 @@
         }
       }
       if (best) {
+        if (st.stay === e.k) e.stuck = 0;
         if (best.i !== idx(st, e.x, e.y)) {
           const pth = cellsXYZ(st, pathTo(st, dist, best.i));
           moveUnitTo(st, e, best.x, best.y);
@@ -2694,8 +2783,14 @@
         }
       }
       if (goal === null) {
-        // どこへも行けない敵は、しばらくすると逃げていく(行き詰まりを防ぐ)
-        const lim = E.raid ? STUCK.raid : STUCK.normal;
+        // どこへも行けない敵は、しばらくすると逃げていく（行き詰まりを防ぐ）
+        const stays = st.stay === e.k;
+        if (stays && canReachStranded(st, e)) {
+          e.stuck = 0;
+          if (record) record.push({ id: e.id, idle: true, staying: true });
+          continue;
+        }
+        const lim = stays ? 3 : E.raid ? STUCK.raid : STUCK.normal;
         if (!record) { e.stuck = (e.stuck || 0) + 1; if (e.stuck >= lim && !e.boss) { e.ko = true; e.gone = true; evs.push({ k: 'flee', id: e.id }); continue; } }
         if (record) record.push({ id: e.id, idle: true, stuck: (e.stuck || 0) + 1 >= lim && !e.boss, wait: E.raid ? Math.max(0, lim - (e.stuck || 0) - 1) : 0 });
         continue;
@@ -3029,7 +3124,7 @@
     for (const e of flat) {
       if (e.k === 'dmg') out.dmg[e.id] = (out.dmg[e.id] || 0) + e.n;
       if (e.k === 'ko') out.ko.push(e.id);
-      if (e.k === 'caption') out.cap = e;
+      if (e.k === 'caption' && (e.action || !out.cap)) out.cap = e;
       if (e.k === 'bloom') out.bloom = e.cells.length;
       if (e.k === 'flip') out.flips.push(e.id);
       if (e.k === 'shatter') out.shatter.push(e.o);
@@ -3040,10 +3135,27 @@
     return out;
   }
 
+  const FUT = [['前に来たとき、もう持ち帰った','取得済み'], ['空だった','空'], ['気づかれた','気づかれる'],
+    ['受けた','受ける'], ['押せなかった','押せない'], ['置いた','置く'], ['あおげなかった','あおげない'],
+    ['爆発した','爆発する'], ['見えなくなった','見えなくなる'], ['目を回した','目を回す'], ['着いた', '着く'], ['はがれた', 'はがれる'], ['終わった', '終わる'], ['落ちていった', '落ちていく'], ['すべっていった', 'すべっていく'], ['沈んだ', '沈む'], ['倒れた', '倒れる'], ['ぶつかった', 'ぶつかる'], ['ぶつけた', 'ぶつける'],
+    ['押しつぶした', '押しつぶす'], ['なぎ倒した', 'なぎ倒す'], ['押した', '押す'], ['射ぬいた', '射ぬく'], ['射た', '射る'], ['渡った', '渡る'], ['凍らせた', '凍らせる'],
+    ['閉じこめた', '閉じこめる'], ['なった', 'なる'], ['凍った', '凍る'], ['落ちた', '落ちる'], ['のった', 'のる'], ['入れた', '入れる'], ['動いた', '動く'],
+    ['開いた', '開く'], ['ひらいた', 'ひらく'], ['下りた', '下りる'], ['止まった', '止まる'], ['崩れた', '崩れる'], ['ひらけた', 'ひらける'], ['かかった', 'かかる'], ['ともった', 'ともる'],
+    ['砕いた', '砕く'], ['吹き飛ばした', '吹き飛ばす'], ['倒した', '倒す'], ['ひっくり返った', 'ひっくり返る'], ['はじかれた', 'はじかれる'], ['刺さった', '刺さる'], ['命中した', '命中する'], ['つくった', 'つくる'], ['発破した', '発破する'], ['光った', '光る'],
+    ['当たった', '当たる'], ['通った', '通る'], ['ふさいだ', 'ふさぐ'], ['引きよせた', '引きよせる'], ['残った', '残る'], ['砕けた', '砕ける'], ['引いた', '引く'], ['出た', '出る'],
+    ['運んだ', '運ぶ'], ['飛ばした', '飛ばす'], ['越えた', '越える'], ['落とした', '落とす'], ['沈めた', '沈める'], ['鳴った', '鳴る'], ['流された', '流される'], ['飛び去った', '飛び去る'], ['すべりだした', 'すべりだす']];
+  function futureCaption(s) {
+    let o = s.replace('（Z で戻せる）', '');
+    for (const [a, b] of FUT) o = o.split(a + '。').join(b + '。').split(a + '（').join(b + '（').split(a + '、').join(b + '、').split(a + '！').join(b + '！').split(a + '）').join(b + '）');
+    for (const [a, b] of FUT) if (o.endsWith(a)) { o = o.slice(0, -a.length) + b; break; }
+    return o;
+  }
+
   const api = {
+    futureCaption,
     DIRS, HERO, COMPANIONS, ENEMY, NPC, RANGE, OBJ_H, PUSHABLE, PULLABLE, ICICLE_Z, PULL_MAX, CHARM_FX, STUCK, movOf, speaker,
     verbsOf, verbLabel, pullInfo, snowCost, waftInfo, waftDest, waftDist, waftD, WAFTABLE, leverCrack,
-    ROLLERS, SNOW_DMG, SNOW_MAX, DRY, floorCells, plateTakes, chainFront,
+    BAL, MODELS, balance, ROLLERS, SNOW_DMG, SNOW_MAX, DRY, floorCells, plateTakes, chainFront,
     clone, idx, inside, inRange, create, addNewObjs, surface, standZ, canStep, reach, pathTo, partyReach,
     plan, apply, preview, options, intents, endPlayerPhase, startCombat, wakeCheck, triggersAt, objective, nextWave, fightWaves, runeCount,
     unitById, objById, unitAt, heroes, npcs, enemies, liveEnemies, freezeCells, pushInfo, objName, whyNot, isHero, isNpc, isFoe, fly, faceTo,
