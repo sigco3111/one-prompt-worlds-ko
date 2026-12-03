@@ -26,5 +26,7 @@
     { "name": "5 本案", "tag": "final", "prefix": "recB5_normal" } ] },
   { "kind": "compare", "name": "a4b5_power", "metric": "adjMed", "log": true, "title": "4 本と 5 本：1 回の照射の光（中央値）", "sub": "構築型 5 方策の平均（最終検証）。縦軸は対数", "series": [
     { "name": "4 本（推奨案）", "tag": "final", "prefix": "recA4_normal" },
-    { "name": "5 本案", "tag": "final", "prefix": "recB5_normal" } ] }
+    { "name": "5 本案", "tag": "final", "prefix": "recB5_normal" } ] },
+  {"kind": "policy", "name": "plan_firsttry", "tag": "final_plan", "prefix": "recA4-colOnly+col15+ease48_normal", "metric": "firstTry", "pct": true, "yMin": 0, "yMax": 100, "title": "推奨案どおり（recPlan）：初回突破率（通常・別の種で各 100 ゲーム）", "sub": "集光器だけ（1.5 倍）・蓄光石なし・第 4 夜 U13・第 8 夜 U40"},
+  {"kind": "compare", "name": "plan_vs_a4_basic", "metric": "firstTry", "pct": true, "yMin": 0, "yMax": 100, "pols": ["basic"], "title": "基本型の初回突破率：recA4 と recPlan", "sub": "同じ種・各 100 ゲーム。違いは部品（集光器 1.5 倍・蓄光石なし）と第 4・8 夜の U", "series": [{"name": "recA4（最終検証の土台）", "tag": "final", "prefix": "recA4_normal"},{"name": "recPlan（推奨案どおり）", "tag": "final_plan", "prefix": "recA4-colOnly+col15+ease48_normal"}]}
 ]

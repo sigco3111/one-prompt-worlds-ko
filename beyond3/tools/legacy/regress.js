@@ -16,7 +16,7 @@ const fs = require('fs');
 const path = require('path');
 const { loadGame4 } = require('./headless.js');
 
-const ROOT = path.resolve(__dirname, '..', '..');
+const ROOT = path.resolve(__dirname, '..', '..', '..');
 const ARGS = process.argv.slice(2).filter(a => !a.startsWith('--'));
 const MODE2A = process.argv.includes('--2a');
 const N = +ARGS[0] || 40;
@@ -27,8 +27,8 @@ const simA = fs.readFileSync(path.join(ROOT, 'game4/js/sim.js'));
 const simB = fs.readFileSync(path.join(ROOT, 'beyond3/js/sim.js'));
 if (!simA.equals(simB)) { console.error('NG: beyond3/js/sim.js が原版 game4/js/sim.js と異なる'); process.exit(1); }
 
-const LR = require('../js/sim.js');
-const F = require('../js/flow.js');
+const LR = require('../../js/sim.js');
+const F = require('../../js/flow.js');
 // 「コマを押して移動」は画面の操作なので、ここでは両モードとも原版と同じ（道具で入れ替え）にそろえる
 F.setRules(MODE2A ? { swapPrice: F.PHASE2A.swapPrice, tapToMove: false, moveHistory: true } : F.PHASE1);
 

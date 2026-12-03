@@ -131,7 +131,10 @@
   {
    "night": 1,
    "name": "凪の夜",
-   "unlock": null,
+   "unlock": [
+    "炎・レンズ・上の鏡・下の鏡",
+    "小舟・貨物船"
+   ],
    "reels": 3,
    "U": null,
    "wickCap": 4,
@@ -193,7 +196,10 @@
   {
    "night": 2,
    "name": "うねりの夜",
-   "unlock": null,
+   "unlock": [
+    "プリズム（この夜のあとの工房から）",
+    "早舟"
+   ],
    "reels": 3,
    "U": null,
    "wickCap": 4,
@@ -272,7 +278,11 @@
   {
    "night": 3,
    "name": "霧の夜",
-   "unlock": null,
+   "unlock": [
+    "種火（この夜のあとの工房から）",
+    "霧の船",
+    "カモメ"
+   ],
    "reels": 3,
    "U": null,
    "wickCap": 4,
@@ -368,7 +378,9 @@
   {
    "night": 4,
    "name": "風の夜",
-   "unlock": null,
+   "unlock": [
+    "4 本目のリール"
+   ],
    "reels": 4,
    "U": null,
    "wickCap": 4,
@@ -473,7 +485,9 @@
   {
    "night": 5,
    "name": "嵐の夜",
-   "unlock": null,
+   "unlock": [
+    "ひかり丸"
+   ],
    "reels": 4,
    "U": null,
    "wickCap": 4,

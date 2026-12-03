@@ -4,17 +4,20 @@
 'use strict';
 const fs = require('fs');
 const F = require('../js/flow.js');
+// Phase 3：新しいゲームは F.newGame（乱数の種と荒海）から再生する。積み荷は光を放った直後（舟が進む前）に開く
 
 const log = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 let G = null, lastAdv = null, lastEv = null, n = 0;
 const hooks = {};
 for (const e of log) {
-  if (e.f === 'beginNight') {
+  if (e.f === 'newGame') {
+    G = F.create(hooks); F.newGame(G, e.a[0], e.a[1]);
+  } else if (e.f === 'beginNight') {
     G = F.create(hooks); G.S = JSON.parse(e.pre); F.beginNight(G);
   } else if (e.f === 'restore') {
     G = F.create(hooks); F.restore(G, e.pre);
   } else if (e.f === 'afterAdvance') {
-    F.afterAdvance(G, lastAdv, lastEv);
+    F.afterAdvance(G, lastAdv);
   } else {
     const r = F[e.f].apply(null, [G].concat(e.a));
     if (e.f === 'fire') lastEv = r;

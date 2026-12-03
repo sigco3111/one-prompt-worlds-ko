@@ -446,7 +446,7 @@
         break;
       }
       case 'iceblock': A.sfx(e.made ? 'frost' : 'crack'); if (e.golem) burst(e.o.x, e.o.y, e.o.z + 1, 22, '#dff8ff', 2.2); break;
-      case 'say': if (G.talkQ.length) { const w = e.who, t = e.text; G.talkQ.push(() => say(w, t)); } else say(e.who, e.text); break;
+      case 'say': if (e.queued || G.talkQ.length) { const w = e.who, t = e.text; G.talkQ.push(() => say(w, t)); } else say(e.who, e.text); break;
       case 'caption':
         G.caption = { who: e.who, text: e.text, combo: e.combo, t: 0 };
         if (e.combo) A.sfx('select', { f: 990 });
@@ -512,6 +512,10 @@
       case 'steal': { popup(e.x, e.y, e.z + 3, '쌀가마를 도둑맞았다! 남은 ' + e.left, '#ff9a80', true); A.sfx('lose'); G.shake = Math.max(G.shake, 0.25); break; }
       case 'flee': { const u = U(e.id); if (u) popup(u.x, u.y, u.z + 3, e.back ? '철수해 갔다' : '도망쳤다', '#c8c0e0'); break; }
       case 'combat': {
+        if (e.beforeDiscovery) {
+          G.combatEntry = e.beforeDiscovery; G.combatStarted = G.st.stats.fights;
+          G.phaseStart = null; G.undo = []; G.undoCut = false;
+        }
         A.sfx('combat'); A.bgm(G.sec.bossMusic || (G.sec.music === 'boss' ? 'boss' : 'combat'));
         const cn = e.cancel;
         const bn = { text: '전투', sub: G.firstFight ? '붉은 선은 "턴을 끝냈을 때 적의 움직임". 턴을 끝내기 전에는 Z로 몇 번이든 되돌릴 수 있다' : cn ? '걷는 도중 적에게 들켰다' : '지형을 이용해 헤쳐 나가자', t: 0, life: G.firstFight ? 3.4 : cn ? 2.2 : 1.4, col: '#ff8a6a', prio: G.firstFight };
@@ -1189,9 +1193,21 @@
     for (const k of ['hints', 'undo', 'retries']) to.stats[k] = Math.max(to.stats[k] || 0, from.stats[k] || 0);
     return to;
   }
+  // 護衛の最初の手番では、通常の手をすべて戻したあと、発見した一手も戻せる。
+  function canUndoDiscovery() {
+    return G.st?.mode === 'combat' && G.st.turn === 1 && G.st.grp === G.st.obj.discovery?.grp &&
+      !G.undoCut && G.combatEntry?.mode === 'explore' && !G.combatEntry.units.some(u => u.escort && u.found);
+  }
   function undo() {
-    if (G.busy || !G.undo.length) { A.sfx('deny'); return; }
-    G.st = keepMeta(G.st, G.undo.pop());
+    if (G.busy || (!G.undo.length && !canUndoDiscovery())) { A.sfx('deny'); return; }
+    if (G.undo.length) G.st = keepMeta(G.st, G.undo.pop());
+    else {
+      G.st = keepMeta(G.st, S.clone(G.combatEntry));
+      G.combatEntry = null; G.phaseStart = null;
+      enterPlay();
+      G.banner = null;
+      A.bgm(G.sec.music || 'field');
+    }
     G.st.stats.undo++;
     // 戻した先で、選んでいた人がまだ仲間でない(出会う前のナギ·見つける前のトビ)なら、リコを選ぶ(v0.3.2)
     { const su = S.unitById(G.st, G.sel); if (!su || su.team !== 'h') G.sel = 'riko'; }
@@ -2731,7 +2747,7 @@
     top('sound', G.opt.on ? '♪' : '×', 44, toggleSound);
     top('help', '？', 44, () => { G.help = true; });
     top('hint', '힌트 H', 100, hint, { off: G.busy });
-    top('undo', '되돌리기 Z', 92, undo, { off: G.busy || !G.undo.length });
+    top('undo', '되돌리기 Z', 92, undo, { off: G.busy || (!G.undo.length && !canUndoDiscovery()) });
     top('rotR', '돌리기 E', 88, () => rotate(1), { off: G.busy });
     top('rotL', '돌리기 Q', 88, () => rotate(-1), { off: G.busy });
     if (G.cleared && G.st.mode !== 'combat') button('goGuild', '길드로 돌아가기 ▶', 1280 - 16 - 230, 62, 230, 46, () => goGuild(true), { pulse: true, bg: 'rgba(110,80,30,0.95)', size: 19, off: G.busy });
@@ -3117,10 +3133,11 @@
       };
       button('cont', changeModel ? '고른 모델로 길드로' : '평가용 기록에서 이어하기', 615, 444, 460, 52, resume);
       if (changeModel && sv.play && !G.confirmNew) txt('모델을 바꾸면 진행 중 의뢰는 길드에서 다시 받게 됩니다.', 188, 591, 17, '#ffe09a');
+      if (sv.migratedPlay && !G.confirmNew) txt('이전 버전에서 진행 중이던 의뢰는 길드에서 다시 받을 수 있습니다.', 188, 591, 17, '#ffe09a');
       txt('기록 중 ' + evaluationLabel(sv.prof.evaluation), 188, 539, 17, '#cec7da');
       if (G.confirmNew) txt('한 번 더 누르면 평가용 기록을 위 조건으로 다시 만들고 길드로 돌아갑니다.', 188, 591, 17, '#ffe09a');
     }
-    txt('v0.7', 1095, 637, 15, '#a8a0bc', 'right');
+    txt('v0.7.1', 1095, 637, 15, '#a8a0bc', 'right');
   }
   function drawTitle() {
     if (evaluating) return drawEvaluation();
@@ -3172,7 +3189,7 @@
     y += sv && sv.revDropped && !(G.confirmNew && G.t - G.confirmNew < 4) ? 148 : 96;
     button('sound', '소리: ' + (G.opt.on ? '켬' : '끔'), bx, y, 180, 44, toggleSound);
     txt('마우스로 플레이. 키보드도 쓸 수 있다(플레이 중 ?로 조작 목록)', 114, 690, 15, '#a8a0c8', 'left', 'normal');
-    txt('BEYOND ONE PROMPT 02　v0.7', 1260, 700, 14, '#8a84a8', 'right', 'normal');
+    txt('BEYOND ONE PROMPT 02　v0.7.1', 1260, 700, 14, '#8a84a8', 'right', 'normal');
   }
   let titleDirty = false;
   function resumeSave(sv) {

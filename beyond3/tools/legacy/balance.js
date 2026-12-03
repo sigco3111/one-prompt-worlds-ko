@@ -9,8 +9,8 @@
 // 「P1all と P2A の差」＝無料化で浮いた貨幣の効果、「P1few と P1all の差」＝組み替えの自由の効果（どちらも Phase 1 の値段のまま）。
 // 部品の値段・舟・報酬・ゾロ目の倍率などは、どの条件でも同じ（sim.js をそのまま使う）。
 'use strict';
-const LR = require('../js/sim.js');
-const F = require('../js/flow.js');
+const LR = require('../../js/sim.js');
+const F = require('../../js/flow.js');
 
 const ARG = process.argv.slice(2);
 const opt = (k, d) => { const i = ARG.indexOf(k); return i >= 0 ? ARG[i + 1] : d; };

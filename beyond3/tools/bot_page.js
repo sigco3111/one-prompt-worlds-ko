@@ -1,56 +1,143 @@
 // 通しプレイ用の自動操作（ページに読みこむ）。次に押すボタンのキーを返すだけで、
 // 実際のタップ・クリックは tools/playthrough.py が画面の座標に対して行う。
-// ルールの判定には sim.js（LR）の計算だけを使い、進行ルール（flow.js）は呼ばない。
+// ルールの判定には sim.js（LR）の計算だけを使い、進行の状態は読むだけ（flow.js の関数は呼ばない）。
+// Phase 3：全 20 夜を越えられるよう、工房では「見本の止まり方」で光の伸びを見積もって、
+//   部品の購入・重ね強化・灯芯・ゼンマイ・無料の入れ替えを選ぶ（研究用の方策 mixed を簡単にしたもの）。
 (function () {
   'use strict';
-  const LR = window.LR;
-  const B = window.__bot = { shopKey: null, tried: {}, steps: 0, planTurn: null, plan: null, wickTry: 0, weak: false };
+  const LR = window.LR, F = window.LRF;
+  const B = window.__bot = { shopKey: null, plan: null, step: 0, steps: 0, planTurn: null, offs: null, weak: false, log: [] };
   const urgent = sh => sh.dist - LR.SHIP[sh.type].speed <= 0.01;
+  const clone = o => JSON.parse(JSON.stringify(o));
 
+  // ---------- 夜：ずらし ----------
   function value(S, offs) {
     const res = LR.compute(LR.windowOf(S, offs), S.src), hit = LR.hitLanes(S, res.exits, false);
-    let v = hit.guided.length * 10 + res.zoro.length * 3;
-    for (const sh of S.ships) if (urgent(sh) && hit.guided.indexOf(sh) < 0) v -= 30;
-    for (const l of hit.lanes) for (const h of l.hits) v += h.take * 0.3;
+    let v = hit.guided.length * 10 + res.zoro.length * 3 + hit.flotBoats * 2;
+    for (const sh of S.ships) if (urgent(sh) && hit.guided.indexOf(sh) < 0) v -= sh.type === 'liner' ? 300 : 30;
+    for (const l of hit.lanes) for (const h of l.hits) v += Math.min(h.take, 400) * 0.02 + (h.take > 0 ? 0.5 : 0);
     return v;
   }
-  // ゼンマイの範囲で、良さそうなずらし方を探す（一本 ±2、または二本 ±1）
   B.bestOffs = function (G) {
-    const S = G.S, n = S.reels.length;
-    let best = value(S, new Array(n).fill(0)) + 2, bo = new Array(n).fill(0);
-    for (let c = 0; c < n; c++) for (const o of [-2, -1, 1, 2]) {
-      if (Math.abs(o) > S.tokens) continue;
+    const S = G.S, n = S.reels.length, tok = S.tokens;
+    let best = value(S, new Array(n).fill(0)) + 1.5, bo = new Array(n).fill(0);
+    for (let c = 0; c < n; c++) for (const o of [-3, -2, -1, 1, 2, 3]) {
+      if (Math.abs(o) > tok) continue;
       const offs = new Array(n).fill(0); offs[c] = o;
-      const v = value(S, offs) - Math.abs(o) * 2.5;
+      const v = value(S, offs) - Math.abs(o) * 1.6;
       if (v > best) { best = v; bo = offs; }
     }
-    if (S.tokens >= 2) for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (const oa of [-1, 1]) for (const ob of [-1, 1]) {
+    if (tok >= 2) for (let a = 0; a < n; a++) for (let b = a + 1; b < n; b++) for (const oa of [-2, -1, 1, 2]) for (const ob of [-2, -1, 1, 2]) {
+      if (Math.abs(oa) + Math.abs(ob) > tok) continue;
       const offs = new Array(n).fill(0); offs[a] = oa; offs[b] = ob;
-      const v = value(S, offs) - 5;
+      const v = value(S, offs) - (Math.abs(oa) + Math.abs(ob)) * 1.6;
       if (v > best) { best = v; bo = offs; }
     }
     return bo;
   };
-  // 部品の置き場所（素通しガラスか、同じ部品への重ね強化だけ）
-  B.target = function (S, t) {
-    const n = S.reels.length, cand = [];
-    S.reels.forEach((r, c) => r.strip.forEach((cell, i) => {
-      const res = LR.placeResult(cell, t);
-      if (!res) return;
-      let score;
-      if (res === 'upgrade') score = 6; else if (cell.t === 'blank') score = 4; else return;
-      if (t === 'flame' || t === 'ember') score += (n - c);
-      if (t === 'lens') score += c * 1.2;
-      if (t === 'prism') score += c === 1 ? 2 : 0;
-      cand.push([score, c, i]);
-    }));
-    cand.sort((a, b) => b[0] - a[0]);
-    return cand.length ? [cand[0][1], cand[0][2]] : null;
-  };
+
+  // ---------- 工房：見本の止まり方で、組み立ての強さを見積もる ----------
+  function samples(S, k) {
+    let seed = (S.night * 7919 + (S.retries | 0) * 31 + 17) | 0 || 1;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const out = [];
+    for (let i = 0; i < k; i++) out.push(S.reels.map(() => Math.floor(rnd() * 1e6)));
+    return out;
+  }
+  function target(S, night) {
+    const def = LR.NIGHTS[Math.min(night, LR.NIGHTS.length) - 1], mul = S.hard ? LR.RULES.hardMul : 1;
+    let mx = 1;
+    for (const e of def.ships) mx = Math.max(mx, (e[1] === 'flot' ? e[2] * (e[3] || 4) * 0.6 : e[2]) * mul);
+    return mx * 1.25;
+  }
+  function obj(S, smp, cap) {
+    let tot = 0;
+    for (const p of smp) {
+      const win = S.reels.map((r, c) => [0, 1, 2].map(row => r.strip[(p[c] + row) % r.strip.length]));
+      const ex = LR.compute(win, S.src).exits;
+      tot += Math.min(ex[0], cap) + Math.min(ex[1], cap) + Math.min(ex[2], cap) + 0.1 * Math.min(ex[0] + ex[1] + ex[2], cap * 6) + 0.25 * Math.min(ex[0], ex[1], ex[2], cap);
+    }
+    return tot / smp.length;
+  }
+  // 工房で行う操作の計画（写しの上で、得なものを一つずつ選ぶ）
+  function planShop(G) {
+    const S0 = G.S, sh = G.shop, cargo = sh.mode === 'cargo', night = F.shopNight(G);
+    const S = clone(S0), smp = samples(S, 24), cap = target(S, night), plan = [];
+    const offers = clone(F.offers(G));
+    const cost = (cell, t) => cargo ? 0 : LR.placeCost(S, cell, t);
+    let base = obj(S, smp, cap);
+    // 無料の入れ替え（良くなる組み合わせを少しだけ探す）
+    function swaps(times) {
+      if (cargo) return;
+      const cells = []; S.reels.forEach((r, c) => r.strip.forEach((x, i) => cells.push([c, i])));
+      let seed = (S.night * 131 + plan.length * 7 + 3) | 0;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let it = 0; it < times; it++) {
+        let best = null;
+        for (let k = 0; k < 50; k++) {
+          const a = cells[Math.floor(rnd() * cells.length)], b = cells[Math.floor(rnd() * cells.length)];
+          if (a[0] === b[0] && a[1] === b[1]) continue;
+          const A = S.reels[a[0]].strip[a[1]], Bc = S.reels[b[0]].strip[b[1]];
+          if (A.t === Bc.t && A.lv === Bc.lv && (A.n || 0) === (Bc.n || 0)) continue;
+          if (!LR.swapOk(S, a[0], a[1], b[0], b[1])) continue;
+          LR.swap(S, a[0], a[1], b[0], b[1]);
+          const v = obj(S, smp, cap);
+          LR.swap(S, a[0], a[1], b[0], b[1]);
+          if (v > base * 1.02 + 0.05 && (!best || v > best.v)) best = { v: v, a: a, b: b };
+        }
+        if (!best) break;
+        LR.swap(S, best.a[0], best.a[1], best.b[0], best.b[1]); base = best.v;
+        plan.push({ type: 'swap', a: best.a, b: best.b });
+      }
+    }
+    swaps(3);
+    for (let guard = 0; guard < 14; guard++) {
+      const full = !S.reels.some(r => r.strip.some(x => x.t === 'blank'));
+      let best = null;
+      offers.forEach((o, k) => {
+        if (o.sold) return;
+        S.reels.forEach((r, c) => r.strip.forEach((cell, i) => {
+          const kind = LR.placeResult(cell, o.t);
+          if (!kind || !LR.capOk(S, c, i, o.t)) return;
+          if (kind === 'replace' && cell.t !== 'blank' && !(full && cell.lv === 1 && cell.t !== o.t && !(cell.t === 'ember' && cell.n > 2))) return;
+          const p = cost(cell, o.t);
+          if (p > S.coins) return;
+          const old = r.strip[i];
+          r.strip[i] = kind === 'upgrade' ? Object.assign({}, old, { lv: old.lv + 1 }) : LR.cell(o.t);
+          const g = obj(S, smp, cap) - base;
+          r.strip[i] = old;
+          if (g <= 0.02 * Math.max(1, base) && !(cargo && g > 0)) return;
+          const v = cargo ? g : g / Math.max(1, p);
+          if (!best || v > best.v) best = { v: v, type: 'buy', k: k, c: c, i: i, t: o.t, p: p, kind: kind };
+        }));
+      });
+      if (!cargo && S.src < F.wickCap(G) && LR.wickPrice(S) <= S.coins) {
+        S.src++; const g = obj(S, smp, cap) - base; S.src--;
+        const v = g / LR.wickPrice(S) * 1.2;
+        if (g > 0 && (!best || v > best.v)) best = { v: v, type: 'wick' };
+      }
+      if (!cargo && S.maxTokens < LR.MAX_TOKENS && LR.zenPrice(S) + 2 <= S.coins && night >= 3) {
+        const v = 0.04 * Math.max(1, base) / LR.zenPrice(S);
+        if (!best || v > best.v) best = { v: v, type: 'zen' };
+      }
+      if (!best) break;
+      if (best.type === 'wick') { S.coins -= LR.wickPrice(S); S.src++; S.wickLv++; plan.push({ type: 'wick', want: S.src }); }
+      else if (best.type === 'zen') { S.coins -= LR.zenPrice(S); S.maxTokens++; S.zenLv++; plan.push({ type: 'zen', want: S.maxTokens }); }
+      else {
+        S.coins -= best.p; LR.place(S, best.c, best.i, best.t); offers[best.k].sold = true;
+        plan.push(best);
+        if (cargo) break;
+      }
+      base = obj(S, smp, cap);
+    }
+    swaps(2);
+    return plan;
+  }
+
   B.state = function () {
     const V = LRB.V, G = LRB.G;
     return { scene: V.scene, overlay: V.overlay ? V.overlay.kind : null, phase: G.phase, night: G.S ? G.S.night : 0, turn: G.S ? G.S.turn : 0,
-      coins: G.S ? G.S.coins : 0, shop: G.shop ? G.shop.mode : null, tab: V.shopUI && V.shopUI.tab, lang: window.I18N.lang, card: !!V.card };
+      coins: G.S ? G.S.coins : 0, shop: G.shop ? G.shop.mode : null, tab: V.shopUI && V.shopUI.tab, lang: window.I18N.lang, card: !!V.card, endStage: V.endStage || null };
   };
   B.act = function () {
     const V = LRB.V, G = LRB.G, S = G.S;
@@ -58,21 +145,22 @@
     if (V.overlay) {
       const k = V.overlay.kind;
       if (k === 'intro') return { btn: 'introTap' };
+      if (k === 'chapter') return { btn: 'chapterTap' };
       if (k === 'dawn') return { btn: 'dawnGo' };
       if (k === 'fail') return { btn: 'failGo' };
       return { btn: 'close' };
     }
-    if (V.scene === 'ending') return { done: true };
+    if (V.scene === 'ending') return V.endStage === 'result' ? { btn: 'resNext' } : { done: true };
     if (V.scene === 'shop') return shopAct(G, V);
     if (V.scene !== 'play') return { wait: 100 };
     if (G.phase === 'ready') return { btn: 'main' };
     if (G.phase === 'aim') {
       if (V.reels.some(r => r.tw)) return { wait: 50 };
       const key = S.night + ':' + S.turn + ':' + S.retries;
-      if (B.planTurn !== key) { B.planTurn = key; B.plan = B.weak ? new Array(S.reels.length).fill(0) : B.bestOffs(G); }
-      for (let c = 0; c < B.plan.length; c++) {
-        if (G.offs[c] < B.plan[c]) return { btn: 'up:' + c };
-        if (G.offs[c] > B.plan[c]) return { btn: 'dn:' + c };
+      if (B.planTurn !== key) { B.planTurn = key; B.offs = B.weak ? new Array(S.reels.length).fill(0) : B.bestOffs(G); }
+      for (let c = 0; c < B.offs.length; c++) {
+        if (G.offs[c] < B.offs[c]) return { btn: 'up:' + c };
+        if (G.offs[c] > B.offs[c]) return { btn: 'dn:' + c };
       }
       return { btn: 'main' };
     }
@@ -81,31 +169,35 @@
   function shopAct(G, V) {
     const S = G.S, sh = G.shop, cargo = sh.mode === 'cargo';
     const key = S.night + ':' + sh.mode + ':' + S.retries + ':' + (cargo ? sh.left + ':' + JSON.stringify(sh.offers) : '');
-    if (B.shopKey !== key) { B.shopKey = key; B.tried = {}; B.steps = 0; B.wickTry = 0; }
-    if (++B.steps > 60) return { btn: 'leave' };
+    if (B.shopKey !== key) { B.shopKey = key; B.plan = B.weak ? [] : planShop(G); B.step = 0; B.steps = 0; B.log.push({ night: S.night, mode: sh.mode, plan: B.plan.map(p => p.type + (p.t ? ':' + p.t : '')) }); }
+    if (++B.steps > 90) return { btn: 'leave' };
     if (sh.busy) return { wait: 100 };
-    if (B.weak) return { btn: 'leave' };
-    const offers = cargo ? sh.offers : S.offers;
     const portrait = LRB.layout() && LRB.layout().mode === 'portrait';
-    if (sh.held && sh.held.kind === 'offer') {
-      const tgt = B.target(S, offers[sh.held.k].t);
-      if (!tgt) { B.tried[sh.held.k] = 1; return { btn: 'offer:' + sh.held.k }; }
-      return { btn: 'scell:' + tgt[0] + ':' + tgt[1] };
+    const cur = B.plan[B.step];
+    if (!cur) { if (sh.held) return { key: 'Escape' }; return { btn: 'leave' }; }
+    if (cur.type === 'swap') {
+      const A = S.reels[cur.a[0]].strip[cur.a[1]];
+      if (!sh.held) { cur.from = JSON.stringify(A); return { btn: 'scell:' + cur.a[0] + ':' + cur.a[1] }; }
+      if (sh.held.kind === 'move') { B.step++; return { btn: 'scell:' + cur.b[0] + ':' + cur.b[1] }; }
+      return { key: 'Escape' };
     }
-    if (sh.held) return { key: 'Escape' };
-    for (let k = 0; k < offers.length; k++) {
-      const o = offers[k];
-      if (o.sold || B.tried[k]) continue;
-      if (S.coins < (cargo ? 0 : LR.PRICE[o.t])) continue;
-      if (!B.target(S, o.t)) { B.tried[k] = 1; continue; }
+    if (cur.type === 'buy') {
+      const offers = F.offers(G), o = offers[cur.k];
+      if (o.sold) { B.step++; return { wait: 30 }; }
+      if (sh.held && sh.held.kind === 'offer' && sh.held.k === cur.k) return { btn: 'scell:' + cur.c + ':' + cur.i };
+      if (sh.held) return { key: 'Escape' };
       if (portrait && !cargo && V.shopUI.tab !== 'parts') return { btn: 'stab:parts' };
-      return { btn: 'offer:' + k };
+      return { btn: 'offer:' + cur.k };
     }
-    if (!cargo && S.src < 3 && S.coins >= LR.wickPrice(S) && B.wickTry < 3) {
+    if (cur.type === 'wick' || cur.type === 'zen') {
+      const have = cur.type === 'wick' ? S.src : S.maxTokens;
+      if (have >= cur.want) { B.step++; return { wait: 30 }; }
+      if (sh.held) return { key: 'Escape' };
       if (portrait && V.shopUI.tab !== 'tools') return { btn: 'stab:tools' };
-      if (V.shopUI.pend !== 'wick') { B.wickTry++; return { btn: 'tool:wick' }; }
+      if (V.shopUI.pend !== cur.type) return { btn: 'tool:' + cur.type };
       return { btn: 'buy' };
     }
-    return { btn: 'leave' };
+    B.step++;
+    return { wait: 30 };
   }
 })();

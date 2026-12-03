@@ -1,5 +1,7 @@
 # 通しプレイ（実ブラウザ・実際のタップ／クリック）
-#   python beyond3/tools/playthrough.py [--mobile] [--vw 390 --vh 844] [--seed 3] [--fast] [--hard] [--extras] [--shots DIR] [--log 記録.json]
+#   python beyond3/tools/playthrough.py [--mobile] [--vw 390 --vh 844] [--seed 3] [--fast] [--hard] [--extras] [--reloads] [--shots DIR] [--log 記録.json] [--botlog 記録.json]
+# Phase 3：全 20 夜。--reloads は、回したあと・光を放った直後・積み荷・夜明け・工房・失敗・夜の予告で、それぞれ一度ずつ
+#   ページを読みこみ直して「つづきから」を押し、保存した状態が画面の状態と同じか・報酬が二重にならないかを確かめる。
 # タイトルから結末まで、画面のボタンの座標を実際に押して進める。--mobile はタッチ操作（タップ・スワイプ）。
 # --extras を付けると、途中で次の確認もはさむ：
 #   部品と舟の説明（タップ）／リール表／あそびかた／固定／スワイプでずらす／言語の切り替え（英語→日本語）
@@ -28,6 +30,8 @@ ap.add_argument('--max-min', type=float, default=20)
 ap.add_argument('--weak', action='store_true', help='ずらさず、何も買わない（失敗とやり直しを通すため）')
 ap.add_argument('--until-retries', type=int, default=0, help='やり直しがこの回数に達したら止める')
 ap.add_argument('--keys', action='store_true', help='キーボードでの操作を確かめる（PC）')
+ap.add_argument('--reloads', action='store_true', help='いろいろな場面で読みこみ直して「つづきから」を確かめる')
+ap.add_argument('--botlog', default=None, help='夜ごとの記録（F.exportLog）を書き出す')
 a = ap.parse_args()
 vw = a.vw or (390 if a.mobile else 1280)
 vh = a.vh or (844 if a.mobile else 720)
@@ -98,8 +102,8 @@ with sync_playwright() as p:
         flog.extend(page.evaluate('window.__flog.splice(0)'))
 
     if a.hard:
-        # 荒海は、記録のあるときだけタイトルに出る。記録を一つ入れてから選ぶ
-        page.evaluate("localStorage.setItem('lumenreel_beyond.best', JSON.stringify({n: {wrecks: 3, stars: 100, shot: 50}})); LRB.toTitle()")
+        # 荒海は、全 20 夜の記録があるときだけタイトルに出る。記録を一つ入れてから選ぶ
+        page.evaluate("localStorage.setItem('lumenreel_beyond.best20', JSON.stringify({n: {wrecks: 3, stars: 100, shot: 50, clears: 1}})); LRB.toTitle()")
         page.wait_for_timeout(200)
         ok('荒海のボタンがある', press('hard'))
     t0 = time.time()
@@ -323,6 +327,32 @@ with sync_playwright() as p:
             page.keyboard.press('Space'); page.wait_for_timeout(100)
             ok('スペースで光を放つ', page.evaluate('LRB.G.phase') in ('fire', 'ready'))
             continue
+        # ---- 読みこみ直し（つづきから） ----
+        if a.reloads:
+            kind = None
+            if s['scene'] == 'play' and s['overlay'] == 'intro': kind = 'intro'
+            elif s['scene'] == 'play' and s['overlay'] == 'dawn': kind = 'dawn'
+            elif s['scene'] == 'play' and s['overlay'] == 'fail': kind = 'fail'
+            elif s['scene'] == 'play' and not s['overlay'] and s['phase'] == 'aim' and s['night'] >= 2: kind = 'aim'
+            elif s['scene'] == 'play' and not s['overlay'] and s['phase'] == 'fire' and s['night'] >= 2: kind = 'fire'
+            elif s['scene'] == 'shop' and s['shop'] == 'cargo': kind = 'cargo'
+            elif s['scene'] == 'shop' and s['shop'] in ('advance', 'retry') and s['night'] >= 3: kind = 'shop'
+            if kind and ('rl_' + kind) not in done:
+                done.add('rl_' + kind)
+                pre = page.evaluate("(() => { const G2 = LRF.create({}); const raw = localStorage.getItem('lumenreel_beyond.save'); const r = LRF.restore(G2, raw); "
+                                    "return { same: JSON.stringify(G2.S) === JSON.stringify(LRB.G.S), coins: LRB.G.S.coins, stars: LRB.G.S.stars, guided: LRB.G.S.guided, night: LRB.G.S.night, turn: LRB.G.S.turn, mode: r.mode }; })()")
+                collect()
+                page.reload(); page.wait_for_timeout(500)
+                page.evaluate(BOT)  # 読みこみ直すと自動操作の台本が消えるので入れ直す（記録係は init script なので残る）
+                if a.weak: page.evaluate('__bot.weak = true')
+                ok('読みこみ直し（%s）：つづきからが出る' % kind, press('continue'))
+                page.wait_for_timeout(300)
+                post = page.evaluate("({ coins: LRB.G.S.coins, stars: LRB.G.S.stars, guided: LRB.G.S.guided, night: LRB.G.S.night, turn: LRB.G.S.turn, scene: LRB.V.scene, phase: LRB.G.phase })")
+                ok('読みこみ直し（%s）：保存＝その時点の状態' % kind, pre['same'], json.dumps(pre, ensure_ascii=False))
+                ok('読みこみ直し（%s）：貨幣・星・救助が増えも減りもしない' % kind, (post['coins'], post['stars'], post['guided'], post['night']) == (pre['coins'], pre['stars'], pre['guided'], pre['night']), json.dumps([pre, post], ensure_ascii=False))
+                print('reload', kind, pre['mode'], '->', post['scene'], post['phase'], flush=True)
+                shot('reload_' + kind)
+                continue
         # ---- ふつうの進行 ----
         act = page.evaluate('__bot.act()')
         if act.get('done'):
@@ -338,14 +368,17 @@ with sync_playwright() as p:
     collect()
     page.wait_for_timeout(2600 if a.fast else 3500)
     shot('ending')
-    res = page.evaluate('({scene: LRB.V.scene, S: LRB.G.S, best: localStorage.getItem("lumenreel_beyond.best"), save: localStorage.getItem("lumenreel_beyond.save"), orig: localStorage.getItem("lumenreel.save")})')
+    res = page.evaluate('({scene: LRB.V.scene, S: LRB.G.S, best: localStorage.getItem("lumenreel_beyond.best20"), save: localStorage.getItem("lumenreel_beyond.save"), orig: localStorage.getItem("lumenreel.save"), log: LRB.exportLog()})')
+    if a.botlog:
+        with open(a.botlog, 'w', encoding='utf-8', newline='\n') as f:
+            json.dump(res['log'], f, ensure_ascii=False, indent=1)
     S_ = res['S']
     if not a.until_retries:
         ok('結末まで到達した', res['scene'] == 'ending', '経過 %.0f 秒' % (time.time() - t0))
         ok('記録が保存された', res['best'] is not None)
         ok('結末で途中の保存が消えた', res['save'] is None)
     ok('原版の保存データには触れていない', res['orig'] is None)
-    print('結果: 難破 %d・導いた舟 %d・星明かり %d・やり直し %d・ゾロ目 %d' % (S_['wrecks'], S_['guided'], S_['stars'], S_['retries'], S_['zoros']))
+    print('結果: 第 %d 夜・難破 %d・導いた舟 %d（港へ帰した舟 %d）・星明かり %d・やり直し %d・ゾロ目 %d・最大の光 %d・経過 %.0f 秒' % (S_['night'], S_['wrecks'], S_['guided'], S_['guidedBoats'], S_['stars'], S_['retries'], S_['zoros'], S_['bestShot'], time.time() - t0))
     browser.close()
 
 uniq = list(dict.fromkeys(errors))

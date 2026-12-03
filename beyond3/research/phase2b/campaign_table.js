@@ -38,7 +38,8 @@ R.nights.forEach((d, i) => {
   out.push('');
   out.push(`- 章：第${d.ch}章／役割：${ROLE[d.role] || d.role}（狙いの初回突破率 ${Math.round(RS.ROLE_TARGET[d.role] * 100)}%、基本型の下限 ${Math.round(RS.BASIC_FLOOR[d.role] * 100)}%）`);
   out.push(`- リール：${d.reels} 本／海況：${d.sea || '-'}${d.gulls.length ? `（カモメ：${d.gulls.map(x => `手番${x[0] + 1}に${x[1]}羽`).join('、')}）` : '（カモメなし）'}`);
-  if (d.unlock) out.push(`- 解放：${d.unlock}`);
+  const ul = RS.unlocksOf(R, n);
+  if (ul.length) out.push(`- 解放：${ul.join("、")}`);
   out.push(`- 光の単位 U：${d.U == null ? '現行の数値をそのまま使う' : d.U + '（必要光量＝相対値×U を見やすく丸めた数）'}${i > 0 && d.U && R.nights[i - 1].U ? `　前夜比 ×${(d.U / R.nights[i - 1].U).toFixed(2)}` : ''}`);
   const rows = d.ships.map(e => { const t = e[0], type = e[1], need = e[2], o = e[3] || {}; const tpl = d.tpl ? null : null; void tpl;
     const desc = type === 'flot' ? `${o.k || 4} 隻 × ${need}（計 ${(o.k || 4) * need}）` : type === 'fog' ? `一度に ${need} 以上` : type === 'liner' ? `三海路それぞれ ${need}` : type === 'twin' ? `隣り合う二海路それぞれ ${need}` : String(need);

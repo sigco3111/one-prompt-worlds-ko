@@ -581,6 +581,35 @@
       g.fillStyle = 'rgba(255,255,255,0.55)'; g.beginPath(); g.moveTo(-s * 0.02, -s * 0.18); g.lineTo(-s * 0.12, s * 0.12); g.lineTo(-s * 0.06, s * 0.12); g.closePath(); g.fill();
       g.restore();
     },
+    col(g, s, cell, t) {
+      g.save(); g.lineCap = 'round';
+      // 上下から寄ってくる光（脈打ちながら中心へ）
+      const ph = (t * 1.4) % 1;
+      for (const d of [-1, 1]) {
+        g.strokeStyle = 'rgba(255,200,100,0.32)'; g.lineWidth = s * 0.1;
+        g.beginPath(); g.moveTo(-s * 0.42, d * s * 0.36); g.quadraticCurveTo(-s * 0.2, d * s * 0.34, -s * 0.12, d * s * 0.08); g.stroke();
+        g.strokeStyle = C.gold; g.lineWidth = s * 0.04;
+        g.beginPath(); g.moveTo(-s * 0.42, d * s * 0.36); g.quadraticCurveTo(-s * 0.2, d * s * 0.34, -s * 0.12, d * s * 0.08); g.stroke();
+        const q = ph, bx = -s * 0.42 + q * s * 0.3, by = d * s * (0.36 - q * 0.28);
+        g.fillStyle = 'rgba(255,244,200,' + (1 - q) * 0.9 + ')'; g.beginPath(); g.arc(bx, by, s * 0.03, 0, TAU); g.fill();
+      }
+      // 真ん中の段から入る光
+      g.strokeStyle = C.gold; g.lineWidth = s * 0.04; g.beginPath(); g.moveTo(-s * 0.42, 0); g.lineTo(-s * 0.14, 0); g.stroke();
+      // 漏斗（真鍮の円錐を横向きに）
+      g.beginPath(); g.moveTo(-s * 0.16, -s * 0.24); g.lineTo(s * 0.12, -s * 0.07); g.lineTo(s * 0.12, s * 0.07); g.lineTo(-s * 0.16, s * 0.24); g.closePath();
+      g.fillStyle = A.brassGrad(g, -s * 0.16, -s * 0.24, s * 0.28, s * 0.48); g.fill();
+      g.strokeStyle = C.brassK; g.lineWidth = Math.max(1, s * 0.015); g.stroke();
+      g.fillStyle = 'rgba(255,240,200,0.35)'; g.beginPath(); g.moveTo(-s * 0.13, -s * 0.2); g.lineTo(s * 0.08, -s * 0.06); g.lineTo(s * 0.06, -s * 0.03); g.lineTo(-s * 0.14, -s * 0.15); g.closePath(); g.fill();
+      // 口金
+      g.fillStyle = C.brassD; A.rr(g, -s * 0.2, -s * 0.27, s * 0.06, s * 0.54, s * 0.02); g.fill();
+      A.rivet(g, -s * 0.17, -s * 0.2, Math.max(1.2, s * 0.022)); A.rivet(g, -s * 0.17, s * 0.2, Math.max(1.2, s * 0.022));
+      // 出ていく、太く明るい一本の光
+      g.strokeStyle = 'rgba(255,210,110,0.4)'; g.lineWidth = s * 0.16; g.beginPath(); g.moveTo(s * 0.12, 0); g.lineTo(s * 0.4, 0); g.stroke();
+      g.strokeStyle = '#fff1c4'; g.lineWidth = s * 0.075; g.beginPath(); g.moveTo(s * 0.12, 0); g.lineTo(s * 0.36, 0); g.stroke();
+      g.fillStyle = '#fff1c4'; g.beginPath(); g.moveTo(s * 0.46, 0); g.lineTo(s * 0.33, -s * 0.08); g.lineTo(s * 0.33, s * 0.08); g.closePath(); g.fill();
+      g.restore();
+      badge(g, s, '×1.5', '#ffe6a6', s * 0.5, s * 0.5);
+    },
   };
   A.gull = function (g, s, t) {
     g.save(); g.translate(0, s * 0.02 + Math.sin(t * 3) * s * 0.012);
@@ -747,6 +776,64 @@
     g.restore();
   };
 
+  // 双胴船：隣り合う二つの海路に一つずつ船体があり、真鍮の梁でつながる。y1・y2 はそれぞれの喫水線
+  // o：{ lit1, lit2（海路ごとの浴びた割合）, done1, done2（その海路は満たした）, glow, will, danger }
+  A.twin = function (g, x, y1, y2, s, t, o) {
+    o = o || {};
+    const bob = Math.sin(t * 1.6 + x * 0.04) * 1.6 * s;
+    g.save(); g.translate(x, bob);
+    const halo = Math.max(o.glow || 0, o.will ? 0.4 + 0.15 * Math.sin(t * 5) : 0);
+    if (halo > 0 || o.danger) {
+      g.save(); g.globalCompositeOperation = 'lighter';
+      const bad = o.danger && !o.will, col = bad ? 'rgba(255,80,50,' : 'rgba(255,214,120,';
+      const a = bad ? 0.3 + 0.25 * Math.sin(t * 8) : halo, cy = (y1 + y2) / 2 - 20 * s, rad = (y2 - y1) * 0.9 + 40 * s;
+      const gr = g.createRadialGradient(0, cy, 6, 0, cy, rad); gr.addColorStop(0, col + a + ')'); gr.addColorStop(1, col + '0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(0, cy, rad, 0, TAU); g.fill(); g.restore();
+    }
+    // 二つの船体をつなぐ真鍮の梁
+    g.strokeStyle = C.brassD; g.lineWidth = 3.2 * s; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(-14 * s, y1 - 10 * s); g.lineTo(-10 * s, y2 - 12 * s); g.stroke();
+    g.beginPath(); g.moveTo(18 * s, y1 - 10 * s); g.lineTo(22 * s, y2 - 12 * s); g.stroke();
+    g.strokeStyle = 'rgba(255,214,150,0.35)'; g.lineWidth = 1.2 * s;
+    g.beginPath(); g.moveTo(-14 * s, y1 - 10 * s); g.lineTo(22 * s, y2 - 12 * s); g.stroke();
+    g.beginPath(); g.moveTo(18 * s, y1 - 10 * s); g.lineTo(-10 * s, y2 - 12 * s); g.stroke();
+    const hull = (y, lit, done) => {
+      g.save(); g.translate(0, y); g.scale(s, s);
+      g.fillStyle = 'rgba(0,10,30,0.35)'; g.beginPath(); g.ellipse(0, 2, 40, 5, 0, 0, TAU); g.fill();
+      hullPath(g, 58, 12, 12, 6);
+      const gr = g.createLinearGradient(0, -12, 0, 0); gr.addColorStop(0, '#8a5a8e'); gr.addColorStop(1, '#3a2240'); g.fillStyle = gr; g.fill();
+      g.fillStyle = C.brass; g.fillRect(-34, -11.5, 66, 2);
+      g.fillStyle = '#3a2a40'; g.fillRect(4, -50, 3, 40);
+      g.fillStyle = A.mix('#7d7aa0', '#fff1d0', lit);
+      g.beginPath(); g.moveTo(8, -48); g.quadraticCurveTo(24, -32, 26, -14); g.lineTo(8, -14); g.closePath(); g.fill();
+      lantern(g, -22, -16, 3, done ? 1 : lit * 0.6, t);
+      if (done) { g.fillStyle = '#ffe08a'; g.beginPath(); g.arc(-22, -30, 3.2, 0, TAU); g.fill(); }
+      g.restore();
+    };
+    hull(y1, clamp(o.lit1 || 0, 0, 1), o.done1);
+    hull(y2, clamp(o.lit2 || 0, 0, 1), o.done2);
+    g.restore();
+  };
+  // 船団：同じ海路に小舟が一列に並ぶ。left＝まだ帰っていない隻数、frac＝先頭の小舟が浴びた割合、gap＝小舟の間隔
+  A.flot = function (g, x, y, s, t, o) {
+    o = o || {};
+    const n = Math.max(0, o.left | 0), gap = (o.gap || 15) * s;
+    if (o.danger || o.will || o.glow > 0) {
+      g.save(); g.globalCompositeOperation = 'lighter';
+      const bad = o.danger && !o.will, col = bad ? 'rgba(255,80,50,' : 'rgba(255,214,120,';
+      const a = bad ? 0.3 + 0.25 * Math.sin(t * 8) : Math.max(o.glow || 0, o.will ? 0.4 : 0);
+      const w = gap * Math.max(1, n) + 40 * s;
+      const gr = g.createLinearGradient(x - 20 * s, 0, x + w, 0); gr.addColorStop(0, col + a + ')'); gr.addColorStop(1, col + '0)');
+      g.fillStyle = gr; A.rr(g, x - 30 * s, y - 52 * s, w + 20 * s, 58 * s, 26 * s); g.fill(); g.restore();
+    }
+    // 後ろの小舟から描く（先頭がいちばん手前）
+    for (let i = n - 1; i >= 0; i--) {
+      const bx = x + i * gap, by = y - (i % 2) * 3 * s;
+      A.ship(g, 'boat', bx, by, s * 0.62, t + i * 0.37, { lit: i === 0 ? clamp(o.frac || 0, 0, 1) : 0.1, glow: i === 0 ? o.glow : 0 });
+    }
+    if (n > 0) { g.fillStyle = '#e0a94e'; g.beginPath(); g.moveTo(x + 2 * s, y - 40 * s); g.lineTo(x + 14 * s, y - 36 * s); g.lineTo(x + 2 * s, y - 32 * s); g.closePath(); g.fill(); }
+  };
+
   // 舟の上に出す札（必要な光など）
   // o: {num, ge(霧は ≥), frac(すでに浴びた割合), prev(この照射で浴びる割合), danger, will, swallow, short, tone}
   A.shipLabel = function (g, x, y, k, t, o) {
@@ -762,10 +849,10 @@
     if (danger) { g.save(); g.globalCompositeOperation = 'lighter'; g.shadowColor = 'rgba(255,80,50,0.9)'; g.shadowBlur = 10 + 6 * Math.sin(t * 8); A.rr(g, bx, by, w, h, h * 0.45); g.fillStyle = 'rgba(255,70,40,0.25)'; g.fill(); g.restore(); }
     A.rr(g, bx, by, w, h, h * 0.45);
     if (o.will) { const gr = g.createLinearGradient(0, by, 0, by + h); gr.addColorStop(0, '#ffe7a0'); gr.addColorStop(1, '#f0a634'); g.fillStyle = gr; }
-    else g.fillStyle = o.tone === 'fog' ? 'rgba(30,38,60,0.94)' : 'rgba(8,14,32,0.92)';
+    else g.fillStyle = o.tone === 'fog' ? 'rgba(30,38,60,0.94)' : o.tone === 'twin' ? 'rgba(30,16,40,0.93)' : 'rgba(8,14,32,0.92)';
     g.fill();
     g.lineWidth = danger ? 2.4 : 1.4;
-    g.strokeStyle = danger ? 'rgba(255,' + Math.round(110 + 60 * Math.sin(t * 8)) + ',70,1)' : o.will ? '#fff4cc' : o.tone === 'cargo' ? '#ffb86a' : o.tone === 'fog' ? '#cbd6f0' : 'rgba(240,200,120,0.8)';
+    g.strokeStyle = danger ? 'rgba(255,' + Math.round(110 + 60 * Math.sin(t * 8)) + ',70,1)' : o.will ? '#fff4cc' : o.tone === 'cargo' ? '#ffb86a' : o.tone === 'fog' ? '#cbd6f0' : o.tone === 'twin' ? '#d8b0ff' : o.tone === 'flot' ? '#ffe08a' : 'rgba(240,200,120,0.8)';
     g.stroke();
     // 浴びた光のゲージ
     if (!o.ge && o.frac != null && !o.will) {
@@ -784,6 +871,10 @@
     }
     const col = o.will ? '#3a2206' : o.tone === 'cargo' ? '#ffd29a' : o.tone === 'fog' ? '#e4ecff' : C.light;
     A.text(g, str, tx, by + h / 2 + 0.5, fs, col, 'center', 800);
+    if (o.sub && !danger) {
+      const ss = Math.max(10, fs * 0.66);
+      A.text(g, o.sub, x, by + h + ss * 0.72, ss, '#ffe6a6', 'center', 800, { stroke: 'rgba(6,8,20,0.85)', sw: 3 });
+    }
     if (o.short && danger) {
       const ss = Math.max(11, fs * 0.72);
       A.text(g, o.short, x, by + h + ss * 0.75, ss, '#ff9a7a', 'center', 800, { stroke: 'rgba(10,4,4,0.85)', sw: 3 });
@@ -1231,7 +1322,7 @@
     g.beginPath(); g.arc(x, y, r * 0.66, 0, TAU); g.stroke();
     // 番号の宝石
     A.laneGem(g, x - r * 0.95, y - r * 0.95, Math.max(3, r * 0.24), o.lane || 0, hot);
-    const str = val == null ? '·' : String(val);
+    const str = val == null ? '·' : (val >= 10000 && typeof I18N !== 'undefined' && I18N.big ? I18N.big(val) : String(val));
     const fs = Math.min(r * 0.95, (r * 1.75) / Math.max(1, str.length * 0.62));
     A.text(g, str, x, y + 1, fs * (1 + hot * 0.15), val ? (hot ? '#3a1c02' : '#fff6da') : 'rgba(255,255,255,0.35)', 'center', 900, val && !hot ? { stroke: 'rgba(40,20,0,0.65)', sw: 3 } : null);
     g.restore();

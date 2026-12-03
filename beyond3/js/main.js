@@ -9,7 +9,8 @@
   const probe = document.getElementById('safe');
   const QS = new URLSearchParams(location.search);
   const STEP = 0.15;
-  const KEY = { save: 'lumenreel_beyond.save', best: 'lumenreel_beyond.best', prefs: 'lumenreel_beyond.prefs' };
+  // best：旧版（全 5 夜）の記録（消さずに残す）。best20：全 20 夜の記録。saveV1：旧版の保存を読み替える前の写し（戻せるように）
+  const KEY = { save: 'lumenreel_beyond.save', best: 'lumenreel_beyond.best', best20: 'lumenreel_beyond.best20', prefs: 'lumenreel_beyond.prefs', saveV1: 'lumenreel_beyond.save.v1backup', lastLog: 'lumenreel_beyond.lastlog' };
   const mod = (a, n) => ((a % n) + n) % n;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const TAU = Math.PI * 2;
@@ -62,9 +63,16 @@
   function loadPrefs() { try { return JSON.parse(localStorage.getItem(KEY.prefs)) || {}; } catch (e) { return {}; } }
   function savePrefs() { try { localStorage.setItem(KEY.prefs, JSON.stringify({ lang: I.lang, muted: SND.muted })); } catch (e) { /* 保存できなくても遊べる */ } }
   function saveGame(mode) { try { localStorage.setItem(KEY.save, F.serialize(G, mode)); V.hasSave = true; } catch (e) { /* noop */ } }
+  function lastLog() { try { return localStorage.getItem(KEY.lastLog); } catch (e) { return null; } }
   function clearSave() { try { localStorage.removeItem(KEY.save); } catch (e) { /* noop */ } V.hasSave = false; }
-  function loadBest() { try { V.best = JSON.parse(localStorage.getItem(KEY.best)) || {}; V.hasSave = !!localStorage.getItem(KEY.save); } catch (e) { V.best = {}; } }
-  function saveBest() { try { localStorage.setItem(KEY.best, JSON.stringify(V.best)); } catch (e) { /* noop */ } }
+  function loadBest() {
+    try { V.best = JSON.parse(localStorage.getItem(KEY.best20)) || {}; } catch (e) { V.best = {}; }
+    try { V.legacy = JSON.parse(localStorage.getItem(KEY.best)) || {}; } catch (e) { V.legacy = {}; }
+    try { V.hasSave = !!localStorage.getItem(KEY.save); } catch (e) { V.hasSave = false; }
+  }
+  function saveBest() { try { localStorage.setItem(KEY.best20, JSON.stringify(V.best)); } catch (e) { /* noop */ } }
+  // 荒海は、通常の全 20 夜を越えると選べる（旧版の 5 夜の記録では開かない。旧版の荒海の途中の保存は、そのまま続けられる）
+  const hardOpen = () => !!(V.best && V.best.n) || QS.has('hardopen');
   function setLang(l) { I.set(l); savePrefs(); V.lkey = ''; }
   function setMuted(m) { SND.setMuted(m); savePrefs(); }
 
@@ -78,7 +86,7 @@
     const next = V.ships.filter(v => v.state !== 'sail');
     for (const sh of G.S.ships) {
       const v = old[sh.id] || { id: sh.id, type: sh.type, lane: sh.lane, dist: sh.dist, shown: sh.need, shownParts: sh.parts ? sh.parts.slice() : null, glow: 0, alpha: 0, state: 'sail', born: V.time };
-      v.need = sh.need; v.thr = sh.thr; v.max = sh.max; v.parts = sh.parts; v.target = sh.dist;
+      v.need = sh.need; v.thr = sh.thr; v.max = sh.max; v.parts = sh.parts; v.target = sh.dist; v.lanes = sh.lanes; v.k = sh.k; v.per = sh.per;
       v.danger = sh.dist - LR.SHIP[sh.type].speed <= 0.01;
       next.push(v);
     }
@@ -93,30 +101,55 @@
     clearPending();
     const seed = QS.has('seed') ? ((+QS.get('seed') + 7919 * V.gameCount++) | 0) : ((Date.now() ^ (Math.random() * 1e9)) & 0x7fffffff);
     G = F.create(hooks);
-    G.S = LR.newGame(seed, hard);
     V.disp.coins = 0; V.disp.stars = 0; V.ships = [];
-    enterNight(F.beginNight(G));
+    enterNight(F.newGame(G, seed, hard));
   }
-  // 夜のはじめの見た目（ルール側の F.beginNight は呼び出し元で済ませる）
-  function enterNight(news) {
+  // 海況（空・海・天気の絵）：夜の定義の「海況」から 5 種類に
+  function moodOf(n) {
+    const sea = (LR.NIGHTS[Math.max(1, Math.min(n, LR.NIGHTS.length)) - 1] || {}).sea || '';
+    return /嵐/.test(sea) ? 5 : /霧/.test(sea) ? 3 : /風/.test(sea) ? 4 : /うねり/.test(sea) ? 2 : 1;
+  }
+  // 夜のはじめの見た目（ルール側の F.beginNight は呼び出し元で済ませる）。章の最初の夜は、章の扉を先に出す
+  function enterNight(news, opts) {
+    opts = opts || {};
     clearPending();
     V.pops = []; V.parts = []; V.beam = null; V.pv = null; V.will = {}; V.dawn = 0; V.banner = null; V.toast = null; V.card = null; V.notices = [];
     V.ships = []; syncReels(); syncShips();
-    V.scene = 'play'; V.overlay = { kind: 'intro', t0: V.time };
-    V.lkey = '';
-    SND.setRoot([0, -2, 3, 5, -4][G.S.night - 1]);
+    V.scene = 'play'; V.lkey = '';
+    const ch = LR.chapterOf(G.S.night);
+    if (opts.noIntro) V.overlay = null;
+    else if (ch.from === G.S.night && !(G.S.tryN > 0)) V.overlay = { kind: 'chapter', t0: V.time, ch: ch.n };
+    else V.overlay = { kind: 'intro', t0: V.time };
+    SND.setRoot([0, -2, 3, 5, -4][moodOf(G.S.night) - 1]);
     announce(news);
   }
+  // つづきから：手番ごとの保存（v2）から、その場面へ戻る。旧版（v1）の保存は、読み替える前に写しを残す
   function continueGame() {
     clearPending();
+    let raw = null;
+    try { raw = localStorage.getItem(KEY.save); } catch (e) { raw = null; }
     try {
-      const raw = localStorage.getItem(KEY.save);
+      const d0 = JSON.parse(raw);
+      if (!d0.v || d0.v < 2) { try { if (!localStorage.getItem(KEY.saveV1)) localStorage.setItem(KEY.saveV1, raw); } catch (e) { /* noop */ } }
       G = F.create(hooks);
       const r = F.restore(G, raw);
       V.disp.coins = G.S.coins; V.disp.stars = G.S.stars; V.ships = [];
-      if (r.mode === 'shop') { syncReels(); openShopView(); }
-      else enterNight(r.news);
-    } catch (e) { newGame(false); }
+      resumeAt(r);
+      if (r.migrated) toast(T('msg.migrated'), 4);
+    } catch (e) {
+      console.error(e);
+      toTitle();
+      toast(T('msg.loadFail'), 4, true);
+    }
+  }
+  function resumeAt(r) {
+    if (r.mode === 'shop' || r.mode === 'cargo') { syncReels(); V.ships = []; syncShips(); openShopView(); return; }
+    if (r.mode === 'night') { enterNight(r.news, { noIntro: G.phase !== 'intro' }); return; }
+    enterNight([], { noIntro: true });
+    if (r.mode === 'aim') { G.phase = 'spin'; F.stopped(G); enterAim(); }
+    else if (r.mode === 'advance') doAdvance(null);
+    else if (r.mode === 'fail') { V.overlay = { kind: 'fail', t0: V.time - 1.2, liner: false }; }
+    else if (r.mode === 'dawn') openDawnView();
   }
   function announce(types) {
     for (const ty of types) V.notices.push({ kind: 'ship', type: ty, t0: null });
@@ -175,6 +208,24 @@
   function recalc() {
     V.pv = F.preview(G);
     V.will = {}; for (const sh of V.pv.hit.guided) V.will[sh.id] = true;
+    nudgeTip();
+  }
+  // ずらしの導入（第 1〜3 夜）：1 コマずらすと助かる舟が増えるときだけ、そのリールの矢印を光らせる。説明を読ませず、試して分かるように
+  function nudgeTip() {
+    V.nudgeTip = null;
+    const S = G.S;
+    if (G.phase !== 'aim' || S.night > 3 || !V.pv || S.tokens - F.usedTokens(G) <= 0) return;
+    const urgent = sh => sh.dist - LR.SHIP[sh.type].speed <= 0.01;
+    const base = V.pv.hit.guided.length, lost0 = S.ships.filter(sh => urgent(sh) && !V.will[sh.id]).length;
+    let best = null;
+    for (let c = 0; c < S.reels.length; c++) for (const d of [1, -1]) {
+      if (F.nudgeCheck(G, c, d) !== 'ok') continue;
+      const offs = G.offs.slice(); offs[c] += d;
+      const hit = LR.hitLanes(S, LR.compute(LR.windowOf(S, offs), S.src).exits, false), ids = new Set(hit.guided.map(x => x.id));
+      const lost = S.ships.filter(sh => urgent(sh) && !ids.has(sh.id)).length, v = (lost0 - lost) * 10 + (hit.guided.length - base);
+      if (v > 0 && (!best || v > best.v)) best = { c: c, d: d, v: v, save: lost < lost0 };
+    }
+    V.nudgeTip = best;
   }
   function enterAim() {
     F.stopped(G); V.reach = null; recalc();
@@ -210,14 +261,21 @@
     const win = LR.windowOf(S);
     for (const q of ev.res.grow) win[q.c][q.r]._lag = 1;
     for (const q of ev.res.shoo) win[q.c][q.r]._gull = true;
-    V.pv = null; V.will = {}; V.card = null;
+    V.pv = null; V.will = {}; V.card = null; V.nudgeTip = null;
     V.beam = { ev: ev, t0: V.time, n: n, sea: null, exit: null, pipe: null };
     V.holdDisp = true;
     for (let c = 0; c < n; c++) after((c + 1) * STEP, () => colArrive(ev, c, win));
     const tExit = (n + 1) * STEP, zd = ev.res.zoro.length ? 0.7 : 0, pt = pipeTime();
     after(tExit, () => exitArrive(ev));
     after(tExit + zd + pt + 0.3, () => resolveHits(ev));
-    after(tExit + zd + pt + 0.3 + (ev.guided.length ? 1.0 : 0.6), () => doAdvance(ev));
+    const flotT = ev.boats > ev.guided.length ? Math.min(0.9, 0.06 * (ev.boats - ev.guided.length)) : 0;
+    after(tExit + zd + pt + 0.3 + (ev.guided.length || ev.boats ? 1.0 : 0.6) + flotT, () => afterHits(ev));
+  }
+  // 光が届いたあと：積み荷（貨物船の部品）があれば先に受け取り、それから舟が進む（研究の検証と同じ順）
+  function afterHits(ev) {
+    V.beam = null;
+    if (ev.cargo > 0) { F.openCargo(G, ev.cargo); openShopView(); return; }
+    doAdvance(ev);
   }
   function colArrive(ev, c, win) {
     const L = V.lay, col = ev.res.cols[c];
@@ -255,7 +313,7 @@
   function resolveHits(ev) {
     const L = V.lay;
     V.holdDisp = false;
-    let k = 0, any = false;
+    let k = 0, any = false, flotBoats = 0;
     ev.lanes.forEach((ln, l) => {
       for (const h of ln.hits) {
         const v = vship(h.id); if (!v) continue;
@@ -264,19 +322,23 @@
         v.glow = 1;
         if (h.swallowed != null) { pop(px, py - L.laneH * 0.62, T('pop.fog'), '#cdd6ee', fs(L, 14, 11), 1.2); SND.swallow(); continue; }
         any = true;
-        if (v.type === 'liner') { v.tParts = v.tParts || v.shownParts.slice(); v.tParts[l] = h.after; }
+        if (v.lanes) { v.tParts = v.tParts || v.shownParts.slice(); v.tParts[l] = h.after; v.litLane = v.litLane || {}; if (h.after <= 0) v.litLane[l] = V.time; }
         else if (v.type !== 'fog') v.tShown = h.after;
-        if (h.take > 0) pop(px + L.laneH * 0.42, py - L.laneH * 0.45, '-' + h.take, C.light, fs(L, 19, 14), 0.9);
+        if (h.take > 0) pop(px + L.laneH * 0.42, py - L.laneH * 0.45, '-' + I.big(h.take), C.light, fs(L, 19, 14), 0.9);
+        // 船団：1 隻ぶんの光がたまるごとに、先頭の小舟から順に光に包まれて港へ帰る
+        if (v.type === 'flot' && h.boats > 0) { flotReturn(v, h.boats, l); flotBoats += h.boats; }
       }
-      if (ln.left > 0) pop(L.laneX1 - L.laneH * 0.5, L.laneY[l] - L.laneH * 0.3, '★+' + ln.left, '#fff3a8', fs(L, 18, 13), 1.2);
+      if (ln.left > 0) pop(L.laneX1 - L.laneH * 0.5, L.laneY[l] - L.laneH * 0.3, '★+' + I.big(ln.left), '#fff3a8', fs(L, 18, 13), 1.2);
     });
+    // 帯は船団の小舟だけを数える（ほかの舟もいっしょに帰っても、船団の数として出さない）
+    if (flotBoats >= 5) { V.banner = { str: T('banner.flot', { n: flotBoats }), sub: T('banner.flotSub'), t0: V.time + 0.15, dur: 1.6, gold: true }; SND.zoro(); }
     if (any) SND.hit();
     if (ev.stars > 0) SND.star();
     for (const sh of ev.guided) {
       const v = vship(sh.id); if (!v) continue;
       const kk = k++;
       after(0.12 + kk * 0.1, () => {
-        v.state = 'guided'; v.t0 = V.time; if (v.type === 'liner') v.tParts = [0, 0, 0]; else v.tShown = 0;
+        v.state = 'guided'; v.t0 = V.time; if (v.lanes) v.tParts = [0, 0, 0]; else v.tShown = 0;
         const p = shipPos(v); spark(p.x, p.y - L.laneH * 0.2, 18, C.light, 180); SND.guided(kk);
         const coin = LR.SHIP[sh.type].coin;
         if (coin) pop(p.x, p.y - L.laneH * 0.95, T('pop.coin', { n: coin }), '#ffd166', fs(L, 16, 12), 1.3);
@@ -284,7 +346,15 @@
       });
     }
     if (ev.tokens > 0) after(0.5, () => { const r = V.lay.springs; pop(r.x + r.w * 0.5, r.y - 4, T('pop.spring', { n: ev.tokens }), C.gold, fs(V.lay, 15, 12), 1.4); });
-    if (ev.guided.length >= 2) { V.banner = { str: T('banner.multi', { n: ev.guided.length }), sub: '', t0: V.time + 0.1, dur: 1.4, gold: true, small: true }; }
+    if (ev.guided.length >= 2 && ev.boats < 5) { V.banner = { str: T('banner.multi', { n: ev.guided.length }), sub: '', t0: V.time + 0.1, dur: 1.4, gold: true, small: true }; }
+  }
+  // 船団の小舟が港へ帰る演出（ルールの結果は照射の時点で決まっている。見せ方だけ）
+  function flotReturn(v, n, l) {
+    const L = V.lay, p = shipPos(v), gap = 15 * L.ss, done0 = v.k - Math.ceil((v.shown != null ? v.shown : v.need) / v.per);
+    V.home = V.home || [];
+    for (let i = 0; i < n; i++) V.home.push({ x: p.x + (done0 + i) * gap, y: p.y, lane: l, t0: V.time + 0.05 + i * 0.07, s: L.ss * 0.62 });
+    after(0.05, () => SND.guided(0));
+    if (n >= 3) after(0.05 + n * 0.07, () => SND.guided(2));
   }
   function doAdvance(ev) {
     V.beam = null;
@@ -300,12 +370,13 @@
     if (adv.wound) after(0.3, () => { const r = V.lay.springs; pop(r.x + r.w * 0.5, r.y - 4, '+1', C.gold, fs(V.lay, 15, 12), 0.9); });
     for (const q of adv.gulls) after(0.2, () => { const L = V.lay; pop(L.cx(q.c), L.rowY(q.r) - L.cellH * 0.55, T('pop.gullOn'), '#fff', fs(L, 13, 11), 1.6); SND.gull(); });
     if (adv.firstGull) V.notices.push({ kind: 'gull', t0: null });
+    if (adv.lostBoats > 1) after(0.5, () => toast(T('msg.wreckFlot', { n: adv.lostBoats }), 2.8, true));
     after(adv.wrecks.length ? 1.2 : 0.55, () => {
-      const next = F.afterAdvance(G, adv, ev);
+      const next = F.afterAdvance(G, adv);
       if (next === 'fail') { V.overlay = { kind: 'fail', t0: V.time, liner: adv.linerLost }; SND.fail(); }
-      else if (next === 'cargo') openShopView();
       else if (next === 'dawn') openDawnView();
     });
+    void ev;
   }
   function openDawnView() { V.overlay = { kind: 'dawn', t0: V.time, bonus: G.dawnBonus }; SND.dawn(); }
   function dawnNext() {
@@ -319,8 +390,10 @@
     syncReels(); openShopView();
   }
   function openEnding() {
-    V.overlay = null; V.scene = 'ending'; V.endT0 = V.time; V.dawn = 1; V.lkey = '';
+    V.overlay = null; V.scene = 'ending'; V.endT0 = V.time; V.dawn = 1; V.lkey = ''; V.endStage = 'result';
     V.newBest = F.updateBest(V.best, G.S); saveBest();
+    // 進行の保存は結末で消えるので、最後に遊んだ 20 夜の記録だけを残す（設定の「検証ログを保存」で、開き直したあとも書き出せる）
+    try { localStorage.setItem(KEY.lastLog, JSON.stringify(F.exportLog(G))); } catch (e) { /* noop */ }
   }
   function toTitle() {
     clearPending();
@@ -347,9 +420,9 @@
     V.lab = null; V.labV = null; V.shopUI.lab = false;
     if (r.r === 'cargo-next') { V.shopUI.pend = null; return; }
     if (r.r === 'night') { enterNight(r.news); return; }
-    // 積み荷のあと、夜にもどる
+    // 積み荷のあと、夜にもどって舟が進む
     V.scene = 'play'; V.lkey = ''; syncReels();
-    if (r.r === 'dawn') openDawnView();
+    if (r.r === 'cargo-done') doAdvance(null);
   }
   function shopCell(c, i) {
     const sh = G.shop;
@@ -367,6 +440,7 @@
         break;
       case 'need-select': SND.click(); shopMsg(T('shop.msg.pick')); break;
       case 'deny-max': deny(); shopMsg(T('shop.msg.max'), true); break;
+      case 'deny-cap': deny(); shopMsg(G.shop.held && G.shop.held.kind === 'offer' ? T('shop.msg.cap', { name: I.comp(r.t), n: LR.RULES.capPerReel }) : T('shop.msg.capMove', { name: I.comp(r.t || 'flame'), n: LR.RULES.capPerReel }), true); break;
       case 'confirm': SND.click(); V.shopUI.confirmT = now(); shopMsg(T('shop.msg.confirm', { name: I.comp(r.old) })); break;
       case 'placed': case 'upgraded':
         SND.buy(); V.flashes['s' + c + ':' + i] = V.time;
@@ -547,6 +621,7 @@
     const o = V.overlay; if (!o) return;
     if (V.time - o.t0 < 0.35) return;
     if (o.kind === 'intro') { V.overlay = null; F.dismissIntro(G); SND.click(); }
+    else if (o.kind === 'chapter') { V.overlay = { kind: 'intro', t0: V.time }; SND.click(); }
     else if (o.kind === 'dawn') { if (V.time - o.t0 < 1.2) return; dawnNext(); }
     else if (o.kind === 'fail') { if (V.time - o.t0 > 1.0) { SND.click(); retryNight(); } }
     else if (o.kind === 'help' || o.kind === 'chart' || o.kind === 'settings') { V.overlay = null; SND.click(); }
@@ -713,9 +788,11 @@
       V.disp.coins += (G.S.coins - V.disp.coins) * Math.min(1, dt * 8); if (Math.abs(G.S.coins - V.disp.coins) < 0.5) V.disp.coins = G.S.coins;
       V.disp.stars += (G.S.stars - V.disp.stars) * Math.min(1, dt * 6); if (Math.abs(G.S.stars - V.disp.stars) < 0.5) V.disp.stars = G.S.stars;
     }
-    if (G.S && V.scene === 'play' && G.S.night === 5 && V.dawn === 0 && Math.random() < dt * 0.09 && !QS.has('still')) { V.lightning = 1; SND.thunder(); }
+    if (G.S && V.scene === 'play' && moodOf(G.S.night) === 5 && V.dawn === 0 && Math.random() < dt * 0.09 && !QS.has('still')) { V.lightning = 1; SND.thunder(); }
     if (V.overlay && V.overlay.kind === 'dawn') V.dawn = clamp((t - V.overlay.t0) / 2.2, 0, 1);
-    if (V.overlay && V.overlay.kind === 'intro' && t - V.overlay.t0 > 3.2) { V.overlay = null; F.dismissIntro(G); }
+    if (V.overlay && V.overlay.kind === 'intro' && t - V.overlay.t0 > 3.6) { V.overlay = null; F.dismissIntro(G); }
+    if (V.overlay && V.overlay.kind === 'chapter' && t - V.overlay.t0 > 2.8) V.overlay = { kind: 'intro', t0: t };
+    if (V.home) V.home = V.home.filter(b => t - b.t0 < 1.15);
     if (V.toast && t > V.toast.until) V.toast = null;
     if (V.card && t - V.card.t0 > 8) V.card = null;
     const nt = V.notices[0];
@@ -750,7 +827,7 @@
     let x = L.beamX, p = ln.power;
     for (const h of ln.hits) {
       const v = vship(h.id); if (!v) continue;
-      const sx = v.type === 'liner' ? (V.linerBow != null ? V.linerBow : shipPos(v).x) : shipPos(v).x - 12 * L.ss;
+      const sx = v.type === 'liner' ? (V.linerBow != null ? V.linerBow : shipPos(v).x) : shipPos(v).x - (v.type === 'twin' ? 30 : 12) * L.ss;
       if (sx > x) segs.push({ x1: x, x2: sx, p: p });
       x = Math.max(x, sx);
       if (h.swallowed != null) { p = 0; segs.push({ x1: x, x2: x, p: 0, stop: true }); break; }
@@ -784,6 +861,7 @@
       let x = L.shipX(v.dist);
       if (v.state === 'guided' && v.home) x -= v.home * v.home * (x - L.reefX + 40 * L.ss);
       if (v.type === 'liner') { V.shipVis[v.id] = { x: x, y: L.laneY[1] }; V.linerBow = x - 170 * (L.laneH * 3 / 260) + 6; continue; }
+      if (v.type === 'twin') { const l0 = v.lanes[0]; V.shipVis[v.id] = { x: x, y: L.laneY[l0] + L.laneH * 0.26, y2: L.laneY[l0 + 1] + L.laneH * 0.26 }; continue; }
       lanes[v.lane].push({ v: v, x: x, r: rank(v.id) });
     }
     for (let l = 0; l < 3; l++) {
@@ -839,6 +917,14 @@
       if (v.type === 'liner') {
         const total = v.max * 3, left = v.parts[0] + v.parts[1] + v.parts[2];
         A.liner(g, x, L.laneY[0] - L.laneH * 0.62, L.laneY[2] + L.laneH * 0.5, L.ss, t, { lit: 1 - left / total, glow: v.glow, will: will, danger: danger });
+      } else if (v.type === 'twin') {
+        // 双胴船：二つの海路に一つずつ船体。満たした海路の船体から灯がともる
+        const sp = v.shownParts || v.parts, l0 = v.lanes[0], ph = h => pinfo[v.id] && pinfo[v.id].lanes[h];
+        const fin = h => (v.state === 'guided') || (sp[h] <= 0.5) || (aim && ph(h) && ph(h).after <= 0);
+        A.twin(g, x, p.y, p.y2, L.ss, t, { lit1: v.state === 'guided' ? 1 : 1 - sp[l0] / v.max, lit2: v.state === 'guided' ? 1 : 1 - sp[l0 + 1] / v.max, done1: fin(l0), done2: fin(l0 + 1), glow: v.glow, will: will, danger: danger });
+      } else if (v.type === 'flot') {
+        const cur = v.shown != null ? v.shown : v.need;
+        A.flot(g, x, y, L.ss * [0.92, 1, 1.08][v.lane], t, { left: v.state === 'guided' ? 0 : Math.ceil(cur / v.per - 1e-6), k: v.k, frac: 1 - (cur % v.per || (cur > 0 ? v.per : 0)) / v.per, glow: v.glow, will: will, danger: danger, gap: 15 / ([0.92, 1, 1.08][v.lane]) });
       } else {
         const lit = v.type === 'fog' ? 0 : 1 - (v.shown != null ? v.shown : v.need) / (v.max || 1);
         A.ship(g, v.type, x, y, L.ss * [0.92, 1, 1.08][v.lane], t, { lit: v.state === 'guided' ? 1 : lit, glow: v.glow, will: will, danger: danger });
@@ -847,14 +933,18 @@
       if (v.state !== 'sail') continue;
       // 札
       const pi = pinfo[v.id];
-      if (v.type === 'liner') {
-        for (let l = 0; l < 3; l++) {
+      if (v.type === 'liner' || v.type === 'twin') {
+        for (const l of (v.type === 'twin' ? v.lanes : [0, 1, 2])) {
           const cur = v.shownParts ? v.shownParts[l] : v.parts[l], done = v.parts[l] <= 0;
           const h = pi && pi.lanes[l];
           const after = h ? h.after : v.parts[l];
-          labels[l].push({ v: v, ax: V.linerBow + 26 * L.ss, ay: L.laneY[l] - L.laneH * 0.1, o: {
-            num: done ? '✓' : String(Math.ceil(cur)), frac: 1 - v.parts[l] / v.max, prev: h && h.take ? h.take / v.max : 0,
-            will: aim && (done || (h && after <= 0)), danger: v.danger && showDanger && !done && !(h && after <= 0) && !will, short: h ? T('short', { n: after }) : T('short', { n: v.parts[l] }), tone: 'liner' } });
+          labels[l].push({ v: v, ax: v.type === 'twin' ? x : V.linerBow + 26 * L.ss, ay: v.type === 'twin' ? L.laneY[l] + L.laneH * 0.26 - 50 * L.ss : L.laneY[l] - L.laneH * 0.1, o: {
+            num: done ? '✓' : I.big(Math.ceil(cur)), frac: 1 - v.parts[l] / v.max, prev: h && h.take ? h.take / v.max : 0,
+            will: aim && (done || (h && after <= 0)), danger: v.danger && showDanger && !done && !(h && after <= 0) && !will, short: h ? T('short', { n: after }) : T('short', { n: v.parts[l] }), tone: v.type === 'twin' ? 'twin' : 'liner' } });
+        }
+        if (interactive && v.type === 'twin') {
+          const l0 = v.lanes[0];
+          item(x - 40 * L.ss, L.laneY[l0] - L.laneH * 0.35, 80 * L.ss, L.laneY[l0 + 1] - L.laneY[l0] + L.laneH * 0.7, { key: 'ship:' + v.id, info: { title: I.ship('twin'), desc: T('ship.twin.d') + ' ' + T('ship.twinNeed', { a: T('lane', { l: l0 }), b: T('lane', { l: l0 + 1 }), n: v.parts[l0], m: v.parts[l0 + 1] }) + (v.danger ? T('ship.danger') : ''), kind: 'ship', type: 'twin' } });
         }
         continue;
       }
@@ -865,15 +955,16 @@
         if (aim && pi && pi.swallow) { o.swallow = true; const sw = pi.lanes[v.lane].swallowed; o.short = T('short', { n: v.thr - sw }); }
         else if (aim && !will) o.short = T('short', { n: v.thr });
       } else {
-        o.num = String(Math.ceil(v.shown != null ? v.shown : v.need));
-        o.frac = 1 - v.need / v.max; o.tone = v.type === 'cargo' ? 'cargo' : null;
+        o.num = I.big(Math.ceil(v.shown != null ? v.shown : v.need));
+        o.frac = 1 - v.need / v.max; o.tone = v.type === 'cargo' ? 'cargo' : v.type === 'flot' ? 'flot' : null;
+        if (v.type === 'flot') o.sub = T('flot.left', { n: Math.ceil(v.need / v.per - 1e-6), p: v.per });
         if (aim && pi && pi.take) o.prev = pi.take / v.max;
         o.short = T('short', { n: aim && pi ? pi.lanes[v.lane].after : v.need });
       }
       labels[v.lane].push({ v: v, ax: x, ay: y - 58 * sk, o: o });
       if (interactive) {
         const d = I.ship(v.type);
-        item(x - 34 * sk, y - 62 * sk, 68 * sk, 70 * sk, { key: 'ship:' + v.id, info: { title: d, desc: T('ship.' + v.type + '.d') + (v.type === 'fog' ? ' ' + T('ship.thr', { n: v.thr }) : ' ' + T('ship.need', { n: v.need })) + (v.danger ? T('ship.danger') : ''), kind: 'ship', type: v.type } });
+        item(x - 34 * sk, y - 62 * sk, 68 * sk, 70 * sk, { key: 'ship:' + v.id, info: { title: d, desc: T('ship.' + v.type + '.d') + (v.type === 'fog' ? ' ' + T('ship.thr', { n: v.thr }) : v.type === 'flot' ? ' ' + T('ship.flotNeed', { n: v.need, k: Math.ceil(v.need / v.per - 1e-6), p: v.per }) : ' ' + T('ship.need', { n: v.need })) + (v.danger ? T('ship.danger') : ''), kind: 'ship', type: v.type } });
       }
     }
     if (interactive) for (const v of list) if (v.type === 'liner' && v.state === 'sail') {
@@ -899,13 +990,30 @@
       for (const p of placed) {
         if (Math.abs(p.cx - p.lb.ax) > 4) { g.strokeStyle = 'rgba(240,210,150,0.55)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(p.cx, p.lb.ay - 2); g.lineTo(p.lb.ax, p.lb.ay + 10 * k); g.stroke(); }
         const r = A.shipLabel(g, p.cx, p.lb.ay, k, t, p.lb.o);
-        if (nt && nt.kind === 'ship' && nt.type === p.lb.v.type && (p.lb.v.type !== 'liner' || l === 0)) {
+        if (nt && nt.kind === 'ship' && nt.type === p.lb.v.type && (p.lb.v.type === 'liner' ? l === 0 : p.lb.v.type === 'twin' ? l === p.lb.v.lanes[0] : true)) {
           const ns = Math.max(10, 10.5 * k), str = T('new.tag'), tw = A.measure(g, str, ns, 900) + ns;
           const ny = r.y - ns * 1.45 + Math.sin(t * 5) * 1.5, nx = Math.min(p.cx, L.laneX1 - tw / 2 - 2);
           A.rr(g, nx - tw / 2, ny, tw, ns * 1.3, ns * 0.65); g.fillStyle = '#ffcf5a'; g.fill();
           A.text(g, str, nx, ny + ns * 0.68, ns, '#3a2206', 'center', 900);
         }
       }
+    }
+  }
+  // 港へ帰る船団の小舟（光に包まれて、灯台の側へ）
+  function drawHomeBoats(L) {
+    if (!V.home || !V.home.length) return;
+    const t = V.time;
+    for (const b of V.home) {
+      const k = (t - b.t0) / 1.1;
+      if (k < 0) continue;
+      const e = k * k, x = b.x - e * (b.x - L.reefX + 30 * L.ss) * 0.9, y = b.y - Math.sin(k * Math.PI) * 6 * L.ss;
+      g.save(); g.globalAlpha = clamp(1.4 - k * 1.4, 0, 1);
+      g.globalCompositeOperation = 'lighter';
+      const gr = g.createRadialGradient(x, y - 10 * b.s, 1, x, y - 10 * b.s, 34 * b.s); gr.addColorStop(0, 'rgba(255,226,150,0.85)'); gr.addColorStop(1, 'rgba(255,200,100,0)');
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y - 10 * b.s, 34 * b.s, 0, TAU); g.fill();
+      g.globalCompositeOperation = 'source-over';
+      A.ship(g, 'boat', x, y, b.s, t, { lit: 1 });
+      g.restore();
     }
   }
   function drawSeaWorld(L, interactive, night, dawn) {
@@ -918,6 +1026,7 @@
     placeShips(L);
     drawSeaBeams(L);
     drawShipsAndLabels(L, interactive);
+    drawHomeBoats(L);
     A.weather(g, V.W, seaBottom(L), night, t, dawn, 0);
     // 灯台
     const b = V.beam;
@@ -992,6 +1101,8 @@
     if (q0 > 0) for (let r = 0; r < 3; r++) A.beamLine(g, sx, L.rowY(r), A.lerp(sx, L.cx(0), q0), L.rowY(r), S.src, alpha, dashed, tint);
     for (let c = 0; c < res.cols.length; c++) {
       const q = clamp(upto - (c + 1), 0, 1); if (q <= 0) break;
+      // 集光器：上下の段の光が、列に入るところで集光器の段へ寄り集まる
+      for (const m of res.cols[c].merges || []) { const x0 = L.cx(c) - L.cellW * 0.42; A.beamLine(g, x0, L.rowY(m.from), A.lerp(x0, L.cx(c), Math.min(1, q * 2)), A.lerp(L.rowY(m.from), L.rowY(m.to), Math.min(1, q * 2)), m.p, alpha, dashed, tint); }
       for (let r = 0; r < 3; r++) {
         const lk = res.cols[c].links[r]; if (lk.o <= 0) continue;
         for (const to of lk.to) {
@@ -1085,15 +1196,17 @@
     else if (M.pv && M.phase !== 'spin') vals = M.pv.exits;
     for (let r = 0; r < 3; r++) {
       A.exitLens(g, L.exitX, L.rowY(r), L.exitR, vals ? vals[r] : null, { lane: r, hot: vals && vals[r] > 0 ? hot : 0 });
-      if (interactive) item(L.exitX - L.exitR, L.rowY(r) - L.exitR, L.exitR * 2, L.exitR * 2, { key: M.keyP + 'exit:' + r, info: { title: T('lane', { l: r }), desc: T('tip.aim0') } });
+      if (interactive) item(L.exitX - L.exitR, L.rowY(r) - L.exitR, L.exitR * 2, L.exitR * 2, { key: M.keyP + 'exit:' + r, info: { title: T('lane', { l: r }) + (vals && vals[r] != null ? '　' + T('exit.val', { n: vals[r] }) : ''), desc: T('tip.aim0') } });
     }
     // ゾロ目・リーチの札
     const plateY = L.btnUpY - 2;
     if (M.pv && M.pv.zoro.length && M.phase !== 'spin') {
       const str = T('fc.zoro', { n: M.pv.zmul }), s = fs(L, 14, 12);
       const w = A.measure(g, str, s, 900) + s * 1.4;
-      A.plate(g, L.exitX - w / 2 - 4, plateY - s * 1.6, w, s * 1.5, s * 0.5, { tone: 'brass', lw: 1 });
-      A.text(g, str, L.exitX - 4, plateY - s * 0.85, s, '#3a1c02', 'center', 900);
+      // 倍率の桁が増えても画面の右端からはみ出さないように寄せる
+      const px = Math.min(L.exitX - w / 2 - 4, V.W - (V.safe.r || 0) - w - 4);
+      A.plate(g, px, plateY - s * 1.6, w, s * 1.5, s * 0.5, { tone: 'brass', lw: 1 });
+      A.text(g, str, px + w / 2, plateY - s * 0.85, s, '#3a1c02', 'center', 900);
     }
     if (M.reach && M.phase === 'spin') {
       const s = fs(L, 16, 13) + 2 * Math.sin(t * 20);
@@ -1106,6 +1219,7 @@
       const up = { x: x, y: L.btnUpY, w: w, h: L.btnH };
       button(M.keyP + 'up:' + c, up, { kind: 'key', icon: 'up', iconSize: Math.min(w, L.btnH) * 0.55, disabled: !M.canNudge, r: 8, guard: false, info: { title: T('nudge.t'), desc: M.keyP ? T('lab.nudge.d') : T('nudge.d', { up: 1, key: keyU }) } }, () => M.onNudge(c, 1));
       if (offs > 0) offBadge(L, x + w - 4, L.btnUpY + 4, '▲' + offs);
+      if (!M.keyP && V.nudgeTip && V.nudgeTip.c === c) { const b = V.nudgeTip.d > 0 ? up : { x: x, y: L.btnDnY, w: w, h: L.btnH }, a = 0.55 + 0.4 * Math.sin(V.time * 6); g.save(); g.shadowColor = 'rgba(255,214,110,' + a + ')'; g.shadowBlur = 16; g.lineWidth = 3; g.strokeStyle = 'rgba(255,226,140,' + a + ')'; A.rr(g, b.x - 2, b.y - 2, b.w + 4, b.h + 4, 10); g.stroke(); g.restore(); }
       const dn = { x: x, y: L.btnDnY, w: w, h: L.btnH };
       if (M.holdRow) {
         const hd = M.holds[c];
@@ -1144,6 +1258,7 @@
     if (G.phase === 'aim') {
       if (n === 1 && t === 0) return [T('tip.title'), T('tip.aim0')];
       if (n === 1 && t === 1) return [T('tip.title'), T('tip.aim1')];
+      if (V.nudgeTip) return [T('tip.nudge.t'), T('tip.nudge', { dir: '' }) + (V.nudgeTip.save ? ' ' + T('tip.nudge.save') : '')];
       const miss = S.ships.filter(sh => sh.dist - LR.SHIP[sh.type].speed <= 0.01 && !V.will[sh.id]);
       if (miss.length) return [T('tip.danger.t'), T('tip.danger.aim')];
       return [T('tip.aim.t'), T('tip.aim', { w: Object.keys(V.will).length })];
@@ -1279,13 +1394,13 @@
       const nightW = clamp(s.w * 0.27, 84, 150);
       A.text(g, I.night(S.night), lx, cy - nameSz * 0.42, nameSz, C.cream, 'left', 900, { serif: true, maxW: nightW });
       A.text(g, T('night.' + S.night) + (S.hard ? ' · ' + T('night.hard') : ''), lx, cy + nameSz * 0.62, fs(L, 10.5, 9.5), 'rgba(246,236,214,0.7)', 'left', 700, { maxW: nightW });
-      item(lx, s.y, nightW, s.h, { key: 'nightInfo', info: { title: I.night(S.night) + ' ' + T('night.' + S.night), desc: T('night.' + S.night + '.d') + ' ' + T('hud.left', { n: left }) } });
+      item(lx, s.y, nightW, s.h, { key: 'nightInfo', info: { title: I.night(S.night) + ' ' + T('night.' + S.night), desc: T('ch.label', { n: LR.chapterOf(S.night).n }) + ' 「' + T('ch.' + LR.chapterOf(S.night).n) + '」 ' + T('night.' + S.night + '.d') + ' ' + T('hud.left', { n: left }) } });
       lx += nightW + 4;
     } else {
       const str = I.night(S.night) + ' ' + T('night.' + S.night) + (S.hard ? ' (' + T('night.hard') + ')' : '');
       const w0 = Math.min(A.measure(g, str, nameSz, 900, true), L.mach.w * 0.62);
       A.text(g, str, lx, cy, nameSz, C.cream, 'left', 900, { serif: true, maxW: L.mach.w * 0.62 });
-      A.text(g, T('hud.left', { n: left }), lx + w0 + 14, cy + 1, fs(L, 13, 11), 'rgba(246,236,214,0.75)', 'left', 700);
+      A.text(g, T('ch.label', { n: LR.chapterOf(S.night).n }) + ' · ' + T('hud.night', { n: S.night }) + ' · ' + T('hud.left', { n: left }), lx + w0 + 14, cy + 1, fs(L, 13, 11), 'rgba(246,236,214,0.75)', 'left', 700, { maxW: Math.max(60, L.mach.x + L.mach.w - (lx + w0 + 14) - 8) });
       lx = L.tower.cx + L.tower.w * 1.2;
     }
     // 信頼・貨幣・星明かり
@@ -1303,12 +1418,15 @@
     item(x, s.y, cw, s.h, { key: 'coins', info: { title: T('hud.coins'), desc: T('hud.coins.d') } });
     x += cw + ns * 0.7;
     A.star(g, x + ns * 0.5, cy, ns * 0.52);
-    const sstr = String(Math.round(V.disp.stars));
-    A.text(g, sstr, x + ns * 1.15, cy + 1, ns, '#fff3a8', 'left', 800, { maxW: Math.max(20, rx - x - ns * 1.3) });
-    item(x, s.y, ns * 1.2 + A.measure(g, sstr, ns, 800), s.h, { key: 'stars', info: { title: T('hud.stars'), desc: T('hud.stars.d') } });
+    // 狭い画面で桁が多いときは「万」（k）で縮める。正確な値は、押したときの説明に出す
+    const smax = Math.max(20, rx - x - ns * 1.3);
+    let sstr = String(Math.round(V.disp.stars));
+    if (V.disp.stars >= 10000 && A.measure(g, sstr, ns * 0.8, 800) > smax) sstr = I.big(V.disp.stars);
+    A.text(g, sstr, x + ns * 1.15, cy + 1, ns, '#fff3a8', 'left', 800, { maxW: smax });
+    item(x, s.y, ns * 1.2 + Math.min(smax, A.measure(g, sstr, ns, 800)), s.h, { key: 'stars', info: { title: T('hud.stars') + '　' + Math.round(S.stars), desc: T('hud.stars.d') } });
     if (L.mode === 'portrait') {
       // のこりの舟（海の右上）
-      const str = T('hud.left', { n: left }), sz = fs(L, 11.5, 10.5);
+      const str = T('ch.label', { n: LR.chapterOf(S.night).n }) + ' · ' + T('hud.night', { n: S.night }) + '　' + T('hud.left', { n: left }), sz = fs(L, 11.5, 10.5);
       const w = A.measure(g, str, sz, 800) + sz * 1.2, yy = L.sea.y + 6;
       A.rr(g, L.x1 - w - 6, yy, w, sz * 1.7, sz * 0.85); g.fillStyle = 'rgba(6,10,24,0.6)'; g.fill();
       A.text(g, str, L.x1 - 6 - w / 2, yy + sz * 0.88, sz, 'rgba(246,236,214,0.85)', 'center', 800);
@@ -1421,7 +1539,7 @@
     const t = V.time;
     g.save();
     if (V.shake > 0 && !QS.has('still')) g.translate((Math.random() - 0.5) * V.shake * 12, (Math.random() - 0.5) * V.shake * 12);
-    drawSeaWorld(L, !V.overlay, S.night, V.dawn);
+    drawSeaWorld(L, !V.overlay, moodOf(S.night), V.dawn);
     drawMachine(L, !V.overlay, playModel());
     g.restore();
     if (V.lightning > 0) { g.fillStyle = 'rgba(220,230,255,' + V.lightning * 0.3 + ')'; g.fillRect(0, 0, V.W, V.H); }
@@ -1457,20 +1575,39 @@
       A.text(g, T('night.' + G.S.night), cx, cy, big, C.cream, 'center', 900, { stroke: '#0a1024', sw: big * 0.12, serif: true, maxW: R.w * 0.95 });
       A.para(g, T('night.' + G.S.night + '.d'), cx, cy + big * 0.85, R.w * 0.9, big * 0.3, '#fff', big * 0.42, { align: 'center', weight: 600 });
       if (G.S.hard) A.text(g, T('night.hard'), cx, cy - big * 1.6, big * 0.3, '#ff9a7a', 'center', 800, { stroke: '#0a1024' });
+      drawShipForecast(R, cx, cy + big * 2.05, big);
       g.globalAlpha = 1;
       item(0, 0, V.W, V.H, { key: 'introTap', cb: overlayPrimary });
+    } else if (o.kind === 'chapter') {
+      dim(0.55 * k);
+      g.globalAlpha = k;
+      const cx = R.x + R.w / 2, cy = R.y + R.h * 0.44;
+      const big = clamp(Math.min(R.w * 0.11, R.h * 0.17), 28, 76);
+      const rise = (1 - k) * 18;
+      A.text(g, T('ch.label', { n: o.ch }), cx, cy - big * 1.05 + rise, big * 0.42, C.gold, 'center', 800, { stroke: '#0a1024', serif: true });
+      A.text(g, T('ch.' + o.ch), cx, cy + rise, big, C.cream, 'center', 900, { stroke: '#0a1024', sw: big * 0.12, serif: true, maxW: R.w * 0.95, glow: 'rgba(255,190,80,0.45)', blur: 24 });
+      A.para(g, T('ch.' + o.ch + '.d'), cx, cy + big * 0.9 + rise, R.w * 0.9, big * 0.34, '#fff', big * 0.46, { align: 'center', weight: 600 });
+      // 章の飾り：五つの灯（いまの章まで点る）
+      for (let i = 1; i <= 5; i++) { const x = cx + (i - 3) * big * 0.62, y = cy - big * 1.75 + rise; g.fillStyle = i <= o.ch ? C.gold : 'rgba(246,236,214,0.22)'; g.beginPath(); g.arc(x, y, big * 0.09, 0, TAU); g.fill(); }
+      g.globalAlpha = 1;
+      item(0, 0, V.W, V.H, { key: 'chapterTap', cb: overlayPrimary });
     } else if (o.kind === 'dawn') {
       dim(0.25 * k);
       if (t - o.t0 > 0.8) {
         const a = clamp((t - o.t0 - 0.8) / 0.5, 0, 1); g.globalAlpha = a;
         const last = G.S.night >= LR.NIGHTS.length;
-        const w = Math.min(R.w, 460 * L.u), sz = fs(L, 17, 14), h = sz * 13.5;
+        const w = Math.min(R.w, 480 * L.u), sz = fs(L, 16, 13), h = Math.min(R.h, sz * 18);
         const x = R.x + (R.w - w) / 2, y = R.y + Math.max(0, (R.h - h) / 2);
         A.panel(g, x, y, w, h);
         A.text(g, T(last ? 'dawn.last' : 'dawn.t'), x + w / 2, y + sz * 2.2, sz * 1.8, C.gold, 'center', 900, { serif: true, maxW: w - 30 });
         A.text(g, T('dawn.guided', { n: G.S.guided }), x + w / 2, y + sz * 4.6, sz, C.cream, 'center', 600, { maxW: w - 30 });
         A.text(g, T('dawn.wrecks', { n: G.S.wrecks }), x + w / 2, y + sz * 6.2, sz, C.cream, 'center', 600, { maxW: w - 30 });
         if (!last) { const str = T('dawn.bonus', { n: o.bonus }); const tw = A.measure(g, str, sz, 700); A.coin(g, x + w / 2 - tw / 2 - sz * 0.7, y + sz * 8, sz * 0.55); A.text(g, str, x + w / 2 + sz * 0.3, y + sz * 8, sz, '#ffd166', 'center', 700); }
+        if (!last) {
+          const nx = G.S.night + 1, lines = dawnNews(G.S.night);
+          A.text(g, T('dawn.next', { night: I.night(nx), name: T('night.' + nx) }), x + w / 2, y + sz * 9.6, sz * 0.92, C.gold, 'center', 800, { maxW: w - 30 });
+          lines.slice(0, 2).forEach((ln, i) => A.text(g, '✦ ' + ln, x + w / 2, y + sz * (10.9 + i * 1.25), sz * 0.82, '#bdf0ff', 'center', 700, { maxW: w - 30 }));
+        }
         const bw = Math.min(w - 40, 260 * L.u), bh = Math.max(50, sz * 3);
         if (t - o.t0 > 1.2) button('dawnGo', { x: x + (w - bw) / 2, y: y + h - bh - sz * 1.2, w: bw, h: bh }, { kind: 'primary', label: T(last ? 'dawn.goLast' : 'dawn.go'), size: sz * 1.25, guard: true }, overlayPrimary);
         g.globalAlpha = 1;
@@ -1489,6 +1626,39 @@
     } else if (o.kind === 'chart') drawChart(L);
     else if (o.kind === 'help') drawHelp(L);
     else if (o.kind === 'settings') drawSettings(L);
+  }
+  // 今夜の船の予告（種類ごとの数。初めての種類には「新しい」）
+  function drawShipForecast(R, cx, y, big) {
+    const def = LR.NIGHTS[G.S.night - 1], cnt = {}, order = [];
+    for (const e of def.ships) { if (!cnt[e[1]]) order.push(e[1]); cnt[e[1]] = (cnt[e[1]] || 0) + 1; }
+    const un = LR.unlocksOf(G.S.night), news = new Set(un.ships);
+    const sz = clamp(big * 0.26, 12, 18), cw = sz * 4.6, n = order.length;
+    const per = Math.max(1, Math.min(n, Math.floor((R.w * 0.95) / cw)));
+    A.text(g, T('intro.ships') + (def.gulls.length ? '　' + T('gull') + ' ×' + def.gulls.reduce((a, b) => a + b[1], 0) : ''), cx, y - sz * 1.2, sz * 0.86, 'rgba(246,236,214,0.8)', 'center', 700, { stroke: '#0a1024' });
+    order.forEach((ty, i) => {
+      const row = Math.floor(i / per), col = i % per, m = Math.min(per, n - row * per);
+      const x = cx + (col - (m - 1) / 2) * cw, yy = y + row * sz * 3.4 + sz * 1.2;
+      g.save(); g.globalAlpha *= 0.95;
+      if (ty === 'liner') A.liner(g, x - sz * 0.2, yy - sz * 1.3, yy + sz * 0.25, sz * 0.03, V.time, { lit: 1 });
+      else if (ty === 'twin') A.twin(g, x - sz * 0.4, yy - sz * 0.75, yy, sz * 0.026, V.time, { lit1: 0.8, lit2: 0.8 });
+      else if (ty === 'flot') A.flot(g, x - sz * 0.9, yy, sz * 0.042, V.time, { left: 3, gap: 14 });
+      else A.ship(g, ty, x - sz * 0.4, yy, sz * 0.03, V.time, { lit: 0.8 });
+      g.restore();
+      A.text(g, '×' + cnt[ty], x + sz * 1.1, yy - sz * 0.4, sz, C.cream, 'center', 800, { stroke: '#0a1024' });
+      A.text(g, I.ship(ty), x, yy + sz * 0.95, sz * 0.72, news.has(ty) ? '#ffcf5a' : 'rgba(246,236,214,0.85)', 'center', 700, { stroke: '#0a1024', maxW: cw - 4 });
+      if (news.has(ty)) A.text(g, T('intro.new'), x, yy - sz * 1.55, sz * 0.62, '#3a2206', 'center', 900, { stroke: '#ffcf5a', sw: sz * 0.5 });
+    });
+    if (un.reel) A.text(g, '✦ ' + T('intro.newReel', { n: un.reel }), cx, y + (Math.ceil(n / per)) * sz * 3.4 + sz * 1.6, sz * 0.84, '#bdf0ff', 'center', 700, { stroke: '#0a1024' });
+  }
+  // 夜明けに出す、次の夜からの新しいこと
+  function dawnNews(night) {
+    const out = [], un = LR.unlocksOf(night + 1), cur = LR.unlocksOf(night);
+    const sep = I.lang === 'ja' ? '・' : I.lang === 'ko' ? '·' : ', ';
+    if (un.wick) out.push(T('dawn.newWick', { n: un.wick }));
+    if (cur.parts.length && night > 1) out.push(T('dawn.newParts', { list: cur.parts.map(t => I.comp(t)).join(sep) }));
+    if (un.reel) out.push(T('dawn.newReel', { n: un.reel }));
+    if (un.ships.length) out.push(T('dawn.newShips', { list: un.ships.map(t => I.ship(t)).join(sep) }));
+    return out;
   }
   function fullPanel(L, maxW, maxH) {
     const w = Math.min(V.W - 16 - (V.safe.l + V.safe.r), maxW), h = Math.min(V.H - 16 - (V.safe.t + V.safe.b), maxH);
@@ -1551,9 +1721,9 @@
       y += h;
     };
     if (V.helpTab === 'play') for (const [a, b] of T('help.play')) row(a, b);
-    else if (V.helpTab === 'parts') for (const p of ['flame', 'lens', 'up', 'down', 'prism', 'ember', 'blank']) row(I.comp(p), T('comp.' + p + '.d'), (x, yy, s) => A.cell(g, LR.cell(p), x, yy, s, s, V.time));
+    else if (V.helpTab === 'parts') for (const p of ['flame', 'lens', 'up', 'down', 'prism', 'ember', 'col', 'blank']) row(I.comp(p), T('comp.' + p + '.d'), (x, yy, s) => A.cell(g, LR.cell(p), x, yy, s, s, V.time));
     else if (V.helpTab === 'ships') {
-      for (const p of ['boat', 'fast', 'fog', 'cargo', 'liner']) row(I.ship(p), T('ship.' + p + '.d'), (x, yy, s) => { g.save(); g.beginPath(); g.rect(x, yy, s, s); g.clip(); if (p === 'liner') A.liner(g, x + s * 0.7, yy + s * 0.1, yy + s, 0.4, V.time, {}); else A.ship(g, p, x + s / 2, yy + s * 0.78, s / 100, V.time, { lit: 0.5 }); g.restore(); });
+      for (const p of ['boat', 'fast', 'fog', 'cargo', 'twin', 'flot', 'liner']) row(I.ship(p), T('ship.' + p + '.d'), (x, yy, s) => { g.save(); g.beginPath(); g.rect(x, yy, s, s); g.clip(); if (p === 'liner') A.liner(g, x + s * 0.7, yy + s * 0.1, yy + s, 0.4, V.time, {}); else if (p === 'twin') A.twin(g, x + s * 0.5, yy + s * 0.42, yy + s * 0.88, s / 120, V.time, { lit1: 0.5, lit2: 0.5 }); else if (p === 'flot') A.flot(g, x + s * 0.22, yy + s * 0.78, s / 80, V.time, { left: 3, gap: 16 }); else A.ship(g, p, x + s / 2, yy + s * 0.78, s / 100, V.time, { lit: 0.5 }); g.restore(); });
       row(T('gull'), T('gull.d'), (x, yy, s) => { g.save(); g.translate(x + s / 2, yy + s / 2); A.gull(g, s * 0.8, V.time); g.restore(); });
     } else for (const [a, b] of T('help.keys')) row(a, b);
     const contentH = y + V.helpScroll - box.y;
@@ -1563,11 +1733,12 @@
   }
   function drawSettings(L) {
     dim(0.72);
-    const P = fullPanel(L, 440 * L.u, 470 * L.u);
+    const P = fullPanel(L, 440 * L.u, 540 * L.u);
     A.panel(g, P.x, P.y, P.w, P.h);
     item(P.x, P.y, P.w, P.h, { key: 'block', block: true });
     const sz = fs(L, 15, 13);
     A.text(g, T('set.t'), P.x + 20, P.y + 30, sz * 1.4, C.gold, 'left', 900, { serif: true });
+    if (G.S || lastLog()) button('saveLog', { x: P.x + 20, y: P.y + P.h - 46, w: P.w - 40, h: 36 }, { kind: 'ghost', label: T('set.log'), size: sz * 0.85, info: { title: T('set.log'), desc: T('set.log.d') } }, downloadLog);
     closeBtn(L, P);
     let y = P.y + 74;
     const bw = (P.w - 50) / 2, bh = 48;
@@ -1594,6 +1765,17 @@
     }
   }
 
+  // プレイテスト用の記録を JSON で保存する（設定の「検証ログを保存」）
+  function downloadLog() {
+    try {
+      const data = JSON.stringify(G.S ? F.exportLog(G) : JSON.parse(lastLog()), null, 1), d = new Date();
+      const name = 'lumen-reel-beyond-log-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + String(d.getHours()).padStart(2, '0') + String(d.getMinutes()).padStart(2, '0') + '.json';
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      SND.click();
+    } catch (e) { console.error(e); }
+  }
   // ---------- 光学実験室の画面 ----------
   function benchRect(L) {
     return L.mode === 'portrait' ? { x: 0, y: 0, w: V.W, h: L.sea.bottom } : { x: L.mach.x + L.mach.w, y: 0, w: V.W - (L.mach.x + L.mach.w), h: L.ctrl.y };
@@ -1909,6 +2091,8 @@
     if (pv.r === 'picked') { mark(T('shop.mark.move'), '#08233a', '#bdf0ff'); return; }
     if (pv.r === 'upgrade') mark('▲' + (cell && cell.t === 'lens' ? '×' + (cell.lv + 2) : cell && cell.t === 'flame' ? '+' + (cell.lv + 1) : T('shop.mark.up')), '#123a1e', '#9ff0b0');
     else if (pv.r === 'max') mark(T('shop.mark.max'), '#ffd0c0', 'rgba(80,20,10,0.85)');
+    else if (pv.r === 'cap' || pv.r === 'cap-move') { g.save(); g.globalAlpha = 0.5; A.rr(g, r.x + 2, r.y + 2, r.w - 4, r.h - 4, 8); g.fillStyle = 'rgba(60,10,6,0.55)'; g.fill(); g.restore(); mark(T('shop.mark.cap', { n: LR.RULES.capPerReel }), '#ffd0c0', 'rgba(80,20,10,0.9)'); }
+    else if (pv.r === 'coins') mark(pv.cost + (I.lang === 'ja' ? '貨' : I.lang === 'ko' ? ' 화폐' : ''), '#ffd0c0', 'rgba(80,20,10,0.85)');
     else if (pv.r === 'min') mark(T('shop.mark.min'), '#ffd0c0', 'rgba(80,20,10,0.85)');
     else if (pv.r === 'replace') { g.save(); g.globalAlpha = 0.6; A.icon(g, 'swap', r.x + s * 0.8, r.y + s * 0.75, s * 0.95, '#ffcf5a'); g.restore(); }
     else if (pv.r === 'blank') { g.save(); g.globalAlpha = 0.5 + 0.3 * Math.sin(V.time * 5); A.rr(g, r.x + 2, r.y + 2, r.w - 4, r.h - 4, 8); g.strokeStyle = '#ffd36a'; g.lineWidth = 2; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); g.restore(); mark('+', '#2a1804', '#ffd36a'); }
@@ -1932,16 +2116,21 @@
       const [, c, i] = hv.key.split(':').map(Number);
       const pv = F.cellPreview(G, c, i), name = I.comp(offers[held.k].t);
       title = T('shop.here');
-      desc = pv.r === 'max' ? T('shop.pv.max') : pv.r === 'upgrade' ? T('shop.pv.up') : pv.r === 'blank' ? T('shop.pv.blank', { name: name }) : T('shop.pv.replace', { name: I.comp(pv.old) });
+      desc = pv.r === 'max' ? T('shop.pv.max') : pv.r === 'cap' ? T('shop.msg.cap', { name: name, n: pv.cap }) : pv.r === 'coins' ? T('shop.msg.coins') + '（' + pv.cost + (I.lang === 'ja' ? '貨' : ' coins') + '）'
+        : pv.r === 'upgrade' ? T('shop.pv.up') + ' ' + T('shop.upgradeCost', { n: pv.cost }) : pv.r === 'blank' ? T('shop.pv.blank', { name: name }) : T('shop.pv.replace', { name: I.comp(pv.old) });
+    } else if (held && held.kind === 'move' && hv && hv.key && hv.key.startsWith('scell:') && (() => { const [, c, i] = hv.key.split(':').map(Number); return F.cellPreview(G, c, i).r === 'cap-move'; })()) {
+      const [, c, i] = hv.key.split(':').map(Number), pv = F.cellPreview(G, c, i);
+      title = T('tool.swap'); desc = T('shop.msg.capMove', { name: I.comp(pv.t), n: LR.RULES.capPerReel }); warn = true;
     } else if (hv && hv.info && !held && !ui.pend) { title = hv.info.title; desc = hv.info.desc; }
-    else if (held && held.kind === 'offer') { const ot = offers[held.k].t; title = T('shop.holding', { name: I.comp(ot) }) + (sh.mode === 'cargo' ? '' : ' ' + LR.PRICE[ot] + (I.lang === 'ja' ? '貨' : I.lang === 'ko' ? ' 화폐' : ' coins')); desc = T('comp.' + ot + '.d') + ' ' + T(LR.MAXLV[ot] ? 'shop.add.vs.up' : 'shop.add.plain'); }
+    else if (held && held.kind === 'offer') { const ot = offers[held.k].t; title = T('shop.holding', { name: I.comp(ot) }) + (sh.mode === 'cargo' ? '' : ' ' + LR.price(S, ot) + (I.lang === 'ja' ? '貨' : I.lang === 'ko' ? ' 화폐' : ' coins')); desc = T('comp.' + ot + '.d') + ' ' + T(LR.MAXLV[ot] ? 'shop.add.vs.up' : 'shop.add.plain') + (LR.RULES.capPerReel ? ' ' + T('shop.capNote', { n: LR.RULES.capPerReel }) + '.' : ''); }
     else if (held && held.kind === 'swap') { title = T('tool.swap'); desc = held.a ? T('shop.swap.b') : T('shop.swap.a'); }
     else if (held && held.kind === 'remove') { title = T('tool.remove'); desc = T('shop.remove.d'); }
     else if (ui.pend) {
       const k = ui.pend;
       title = T('tool.' + k); desc = T('tool.' + k + '.d');
       const price = k === 'wick' ? LR.wickPrice(S) : k === 'zen' ? LR.zenPrice(S) : F.rerollPrice(G);
-      const dis = (k === 'wick' && S.src >= LR.MAX_SRC) || (k === 'zen' && S.maxTokens >= LR.MAX_TOKENS);
+      const dis = (k === 'wick' && S.src >= F.wickCap(G)) || (k === 'zen' && S.maxTokens >= LR.MAX_TOKENS);
+      if (k === 'wick') desc += ' ' + T('shop.wickCap', { n: F.wickCap(G) }) + (I.lang === 'ja' ? '（夜が進むと上がる）。' : I.lang === 'ko' ? '(밤이 지나면 오릅니다).' : ' (rises as the nights go on).');
       action = { label: dis ? T('tool.max') : T('shop.buy', { p: price }), disabled: dis || S.coins < price, cb: () => shopBuy(k) };
     } else if (sh.mode === 'cargo') { title = T('shop.cargo.t'); desc = T('shop.cargo.d'); }
     else { title = T('shop.idle.t'); desc = T(F.canMove(G) ? 'shop.idle.d2' : 'shop.idle.d'); }
@@ -1968,7 +2157,7 @@
   // リールの中身：部品の数と、窓（続いた三コマ）に入る停止位置の数
   function reelText(c) {
     const reel = G.S.reels[c], d = LAB.density(reel.strip);
-    const order = ['flame', 'ember', 'lens', 'up', 'down', 'prism', 'blank'];
+    const order = ['flame', 'ember', 'lens', 'up', 'down', 'prism', 'col', 'blank'];
     const sep = I.lang === 'ja' ? '・' : I.lang === 'ko' ? '·' : ', ';
     const parts = order.filter(t => d.count[t]).map(t => T('short.' + t) + (I.lang === 'ja' ? '' : ' ') + d.count[t]);
     const wins = order.filter(t => t !== 'blank' && d.window[t]).map(t => T('short.' + t) + ' ' + d.window[t] + '/' + d.len);
@@ -1985,7 +2174,7 @@
     const sz = L.mode === 'landscape' ? fs(L, 16, 11) : fs(L, 13, 11);
     offers.forEach((o, k) => {
       const x = x0 + k * (cw + gap);
-      const price = cargo ? 0 : LR.PRICE[o.t], can = !o.sold && S.coins >= price;
+      const price = cargo ? 0 : LR.price(S, o.t), can = !o.sold && F.affordable(G, o.t), upd = !cargo && price > LR.PRICE[o.t];
       const sel = held && held.kind === 'offer' && held.k === k;
       const key = 'offer:' + k;
       const lift = sel ? -4 : pressed(key) ? 2 : 0;
@@ -2003,17 +2192,19 @@
         const ps = String(price), pw = A.measure(g, ps, sz * 1.1, 900);
         A.coin(g, x + cw / 2 - pw / 2 - sz * 0.45, y + lift + ch - sz * 0.95, sz * 0.48);
         A.text(g, ps, x + cw / 2 + sz * 0.25, y + lift + ch - sz * 0.92, sz * 1.1, can || o.sold ? '#ffd166' : '#ff8a6a', 'center', 900);
+        if (upd) A.text(g, '▲', x + cw / 2 + sz * 0.45 + pw / 2 + sz * 0.15, y + lift + ch - sz * 1.05, sz * 0.62, '#ffb08a', 'left', 900);
       }
       g.restore();
       if (o.sold) A.text(g, T('shop.sold'), x + cw / 2, y + ch * 0.42, sz * 0.95, C.cream, 'center', 800, { stroke: 'rgba(0,0,0,0.7)', maxW: cw - 6 });
-      item(x, y, cw, ch, { key: key, cb: o.sold ? null : () => shopSelectOffer(k), info: { title: I.comp(o.t), desc: T('comp.' + o.t + '.d'), kind: 'part', cell: LR.cell(o.t) } });
+      const own = LR.owned(S, o.t);
+      item(x, y, cw, ch, { key: key, cb: o.sold ? null : () => shopSelectOffer(k), info: { title: I.comp(o.t) + (cargo ? '' : ' ' + price + (I.lang === 'ja' ? '貨' : I.lang === 'ko' ? ' 화폐' : ' coins')), desc: T('comp.' + o.t + '.d') + (upd ? ' ' + T('shop.price.up', { n: own }) + '(' + T('shop.ownNote') + ')' : ''), kind: 'part', cell: LR.cell(o.t) } });
     });
   }
   function drawTools(L, P) {
     const S = G.S, sh = G.shop, held = sh.held, ui = V.shopUI;
     const sz = L.mode === 'landscape' ? fs(L, 15.5, 11) : fs(L, 13, 11);
     const tools = [
-      ['wick', 'wick', T('tool.wick.s', { a: S.src, b: S.src + 1 }), LR.wickPrice(S), S.src >= LR.MAX_SRC],
+      ['wick', 'wick', T('tool.wick.s', { a: S.src, b: S.src + 1 }), LR.wickPrice(S), S.src >= F.wickCap(G)],
       ['zen', 'gear', T('tool.zen.s', { a: S.maxTokens, b: S.maxTokens + 1 }), LR.zenPrice(S), S.maxTokens >= LR.MAX_TOKENS],
       ['remove', 'remove', T('tool.remove.s'), LR.REMOVE_PRICE, false],
       ['reroll', 'reroll', '', F.rerollPrice(G), false],
@@ -2027,7 +2218,7 @@
       const armed = k === 'undoAll' && V.shopUI.undoArm && now() - V.shopUI.undoArm < 3;
       const active = (held && held.kind === k) || ui.pend === k || armed;
       const label = k === 'undoAll' ? T('shop.undo') : T('tool.' + k);
-      const subT = maxed ? T('tool.max') : price == null ? (armed ? T('shop.undo.arm') : sub) : (sub ? sub + ' · ' : '') + price + (I.lang === 'ja' ? '貨' : I.lang === 'ko' ? ' 화폐' : '');
+      const subT = maxed ? (k === 'wick' ? T('shop.wickMax', { n: F.wickCap(G) }) : T('tool.max')) : price == null ? (armed ? T('shop.undo.arm') : sub) : (sub ? sub + ' · ' : '') + price + (I.lang === 'ja' ? '貨' : I.lang === 'ko' ? ' 화폐' : '');
       button('tool:' + k, { x: x, y: y, w: bw, h: bh }, { kind: armed ? 'brass' : 'dark', active: active, icon: icon, label: label, size: sz, sub: subT, info: { title: label, desc: k === 'undoAll' ? T('shop.undo.d') : T('tool.' + k + '.d') } }, () => shopTool(k));
     });
   }
@@ -2063,15 +2254,17 @@
     button('start', { x: m.x, y: y, w: m.w, h: bh * 1.15 }, { kind: 'primary', label: T('title.start'), size: sz * 1.35, guard: true }, () => { SND.init(); SND.click(); newGame(false); });
     y += bh * 1.15 + gap;
     if (V.hasSave) { button('continue', { x: m.x, y: y, w: m.w, h: bh }, { kind: 'dark', label: T('title.continue'), size: sz, guard: true }, () => { SND.init(); SND.click(); continueGame(); }); y += bh + gap; }
-    if (V.best.n) { button('hard', { x: m.x, y: y, w: m.w, h: bh }, { kind: 'dark', label: T('title.hard'), size: sz, guard: true, info: { title: T('title.hard'), desc: T('hard.desc') } }, () => { SND.init(); SND.click(); newGame(true); }); y += bh + gap; }
+    if (hardOpen()) { button('hard', { x: m.x, y: y, w: m.w, h: bh }, { kind: 'dark', label: T('title.hard'), size: sz, guard: true, info: { title: T('title.hard'), desc: T('hard.desc') } }, () => { SND.init(); SND.click(); newGame(true); }); y += bh + gap; }
     const hw = (m.w - gap) / 2;
     button('thelp', { x: m.x, y: y, w: hw, h: bh }, { kind: 'dark', icon: 'help', label: T('title.help'), size: sz * 0.85 }, () => { V.overlay = { kind: 'help', t0: V.time }; V.helpScroll = 0; SND.click(); });
     button('tset', { x: m.x + hw + gap, y: y, w: hw, h: bh }, { kind: 'dark', icon: 'gear', label: T('title.settings'), size: sz * 0.85 }, () => { V.overlay = { kind: 'settings', t0: V.time }; SND.click(); });
     y += bh + gap;
-    if (V.best.n) {
-      A.text(g, T('title.best', { w: V.best.n.wrecks, s: V.best.n.stars }), m.x + m.w / 2, y + sz * 0.5, sz * 0.8, C.cream, 'center', 600, { stroke: '#0a1024', maxW: m.w });
-      if (V.best.h) A.text(g, T('title.bestHard', { w: V.best.h.wrecks, s: V.best.h.stars }), m.x + m.w / 2, y + sz * 1.6, sz * 0.8, C.cream, 'center', 600, { stroke: '#0a1024', maxW: m.w });
-    }
+    let tly = y + sz * 0.5;
+    const line = (str, col) => { A.text(g, str, m.x + m.w / 2, tly, sz * 0.8, col || C.cream, 'center', 600, { stroke: '#0a1024', maxW: m.w }); tly += sz * 1.1; };
+    if (V.best.n) line(T('title.best', { w: V.best.n.wrecks, s: V.best.n.stars }));
+    if (V.best.h) line(T('title.bestHard', { w: V.best.h.wrecks, s: V.best.h.stars }));
+    if (!hardOpen()) line(T('title.hardLocked'), 'rgba(246,236,214,0.6)');
+    if (V.legacy && V.legacy.n) line(T('title.legacy', { w: V.legacy.n.wrecks }), 'rgba(246,236,214,0.55)');
     // 言語の切り替え（右上）
     const lw = 116, lh = 40, lx = L.x1 - lw - 10, ly = L.y0 + 8;
     const LCYC = ['ko', 'ja', 'en'], LNAM = { ko: '日本語', ja: 'English', en: '한국어' };
@@ -2084,31 +2277,75 @@
     const t = V.time - V.endT0;
     drawSeaBack(L, 1, V.time, 1);
     A.laneMarks(g, L, V.time);
-    // 港へ帰る船たち
+    // 港へ帰る船たち（ひかり丸、双胴船、船団、そして小舟たち）
     const k = L.laneH * 3 / 260;
     A.liner(g, L.laneX1 + 240 * k - Math.min(t, 24) * 26 * L.u, L.laneY[0] - L.laneH * 0.6, L.laneY[2] + L.laneH * 0.5, L.ss, V.time, { lit: 1 });
     for (let i = 0; i < 6; i++) { const x = L.laneX1 + 60 + i * 90 * L.u - Math.min(t, 16) * 40 * L.u; A.ship(g, ['boat', 'fast', 'cargo'][i % 3], x, L.laneY[i % 3] + L.laneH * 0.3, L.ss, V.time, { lit: 1 }); }
-    A.lighthouse(g, L.tower, V.time, { glow: [0.35, 0.35, 0.35] });
+    A.flot(g, L.laneX1 + 420 * L.u - Math.min(t, 20) * 34 * L.u, L.laneY[2] + L.laneH * 0.3, L.ss, V.time, { left: 8, frac: 1, gap: 15 });
+    A.twin(g, L.laneX1 + 640 * L.u - Math.min(t, 22) * 30 * L.u, L.laneY[0] + L.laneH * 0.26, L.laneY[1] + L.laneH * 0.26, L.ss, V.time, { lit1: 1, lit2: 1, done1: true, done2: true });
+    A.lighthouse(g, L.tower, V.time, { glow: [0.55, 0.55, 0.55] });
     V.items.length = 0;
-    if (t > 1.5) {
-      const a = clamp((t - 1.5) / 0.8, 0, 1); g.globalAlpha = a;
+    if (V.endStage === 'result') { if (t > 1.0) drawResult(L, t); return; }
+    if (t > 0.3) {
+      const a = clamp((t - 0.3) / 0.8, 0, 1); g.globalAlpha = a;
       const S = G.S, sz = L.mode === 'landscape' ? Math.min(fs(L, 18, 13), (L.h - 30) / 25) : fs(L, 15, 13);
       const w = Math.min(L.w - 20, (L.mode === 'landscape' ? 600 : 520) * L.u), h = Math.min(L.h - 20, sz * 25);
       const x = L.mode === 'portrait' ? L.x0 + (L.w - w) / 2 : L.x0 + L.w * 0.6 - w / 2, y = L.mode === 'portrait' ? L.y1 - h - 10 : L.y0 + (L.h - h) / 2;
       A.panel(g, x, y, w, h);
       A.text(g, T('end.t'), x + w / 2, y + sz * 2, sz * 2.2, C.gold, 'center', 900, { serif: true, maxW: w - 30 });
-      A.para(g, T('end.d'), x + w / 2, y + sz * 3.8, w - 40, sz * 0.95, C.cream, sz * 1.35, { align: 'center' });
-      A.text(g, T('rank.' + F.rankKey(S)), x + w / 2, y + sz * 6.6, sz * 1.9, '#fff', 'center', 900, { serif: true, glow: 'rgba(255,210,120,0.6)', maxW: w - 30 });
-      const rows = [['end.guided', T('unit.ship', { n: S.guided })], ['end.wrecks', T('unit.ship', { n: S.wrecks })], ['end.stars', String(S.stars)], ['end.shot', String(S.bestShot)], ['end.zoros', T('unit.times', { n: S.zoros })], ['end.retries', T('unit.times', { n: S.retries })]];
+      // 結びの文は二行になっても称号に重ならないよう、決まった高さに収める
+      A.paraFit(g, T('end.d'), x + w / 2, y + sz * 3.15, w - 40, sz * 2.6, sz * 0.95, sz * 0.7, C.cream, { align: 'center' });
+      A.text(g, T('rank.' + F.rankKey(S)), x + w / 2, y + sz * 7.0, sz * 1.9, '#fff', 'center', 900, { serif: true, glow: 'rgba(255,210,120,0.6)', maxW: w - 30 });
+      const rows = [['end.guided', T('unit.ship', { n: S.guided })], ['end.boats', T('unit.ship', { n: S.guidedBoats })], ['end.wrecks', T('unit.ship', { n: S.wrecks })], ['end.shot', I.big(S.bestShot)], ['end.zoros', T('unit.times', { n: S.zoros })], ['end.retries', T('unit.times', { n: S.retries })]];
       rows.forEach((r, i) => { const yy = y + sz * 8.8 + i * sz * 1.75; A.text(g, T(r[0]), x + sz * 1.5, yy, sz, C.cream, 'left', 600, { maxW: w * 0.62 }); A.text(g, r[1], x + w - sz * 1.5, yy, sz * 1.1, C.light, 'right', 800); });
       if (V.newBest) A.text(g, T('end.best'), x + w / 2, y + sz * 19.6, sz, C.gold, 'center', 800);
       const bw = (w - sz * 3 - 16) / 3, bh = Math.max(48, sz * 3);
       const by = y + h - bh - sz;
       button('again', { x: x + sz * 1.5, y: by, w: bw, h: bh }, { kind: 'dark', label: T('end.again'), size: sz * 0.92, guard: true }, () => { SND.click(); newGame(false); });
-      button('ehard', { x: x + sz * 1.5 + bw + 8, y: by, w: bw, h: bh }, { kind: 'dark', label: T('end.hard'), size: sz * 0.92, guard: true, info: { title: T('title.hard'), desc: T('hard.desc') } }, () => { SND.click(); newGame(true); });
+      button('ehard', { x: x + sz * 1.5 + bw + 8, y: by, w: bw, h: bh }, { kind: 'dark', disabled: !hardOpen(), label: T('end.hard'), size: sz * 0.92, guard: true, info: { title: T('title.hard'), desc: T('hard.desc') } }, () => { SND.click(); newGame(true); });
       button('etitle', { x: x + sz * 1.5 + 2 * (bw + 8), y: by, w: bw, h: bh }, { kind: 'dark', label: T('end.title'), size: sz * 0.92, guard: true }, () => { SND.click(); toTitle(); });
       g.globalAlpha = 1;
     }
+  }
+
+  // 二十夜の記録：通算の成果、章ごとの救助、完成した灯台（最後のリールの中身）
+  function drawResult(L, t) {
+    const S = G.S, hist = G.ext.hist || [], rec = G.ext.rec || {};
+    const a = clamp((t - 1.0) / 0.6, 0, 1); g.globalAlpha = a;
+    const port = L.mode === 'portrait';
+    const sz = port ? fs(L, 14, 12) : Math.min(fs(L, 16, 12), (L.h - 30) / 31);
+    const w = Math.min(L.w - 20, (port ? 520 : 720) * L.u), h = Math.min(L.h - 20, sz * 31);
+    const x = port ? L.x0 + (L.w - w) / 2 : L.x0 + L.w * 0.58 - w / 2, y = port ? L.y0 + (L.h - h) / 2 : L.y0 + (L.h - h) / 2;
+    A.panel(g, x, y, w, h);
+    A.text(g, T('res.t'), x + w / 2, y + sz * 1.9, sz * 1.9, C.gold, 'center', 900, { serif: true, maxW: w - 30 });
+    // 通算
+    const rows = [['end.guided', T('unit.ship', { n: S.guided })], ['res.boats', T('unit.ship', { n: S.guidedBoats })], ['end.maxBoats', T('unit.ship', { n: rec.maxBoats || 0 })],
+      ['end.wrecks', T('unit.ship', { n: S.wrecks })], ['end.shot', I.big(S.bestShot)], ['end.zoros', T('unit.times', { n: S.zoros })], ['end.retries', T('unit.times', { n: S.retries })]];
+    const colW = (w - sz * 3) / 2;
+    rows.forEach((r, i) => { const cx = x + sz * 1.5 + (i % 2) * colW, yy = y + sz * 4.1 + Math.floor(i / 2) * sz * 1.55; const vw = A.measure(g, r[1], sz, 800); A.text(g, T(r[0]), cx, yy, sz * 0.86, C.cream, 'left', 600, { maxW: Math.max(sz * 3, colW - sz * 1.6 - vw), min: sz * 0.5 }); A.text(g, r[1], cx + colW - sz, yy, sz, C.light, 'right', 800); });
+    // 章ごとの救助（船団の小舟も一隻ずつ）
+    let yy = y + sz * 10.6;
+    A.text(g, T('res.chapters'), x + sz * 1.5, yy, sz * 0.9, C.gold, 'left', 800);
+    const chs = LR.CHAPTERS.map(c => hist.filter(e => e.night >= c.from && e.night <= c.to).reduce((s2, e) => s2 + (e.boats || 0), 0));
+    const mx = Math.max(1, ...chs), bw = (w - sz * 3) / 5;
+    chs.forEach((v, i) => {
+      const bx = x + sz * 1.5 + i * bw, bh = sz * 3.2 * v / mx;
+      g.fillStyle = 'rgba(246,236,214,0.12)'; g.fillRect(bx + bw * 0.18, yy + sz * 0.9, bw * 0.64, sz * 3.2);
+      const gr = g.createLinearGradient(0, yy + sz * 4.1 - bh, 0, yy + sz * 4.1); gr.addColorStop(0, '#ffe08a'); gr.addColorStop(1, '#c8782a');
+      g.fillStyle = gr; g.fillRect(bx + bw * 0.18, yy + sz * 0.9 + sz * 3.2 - bh, bw * 0.64, bh);
+      A.text(g, String(v), bx + bw / 2, yy + sz * 0.9 + sz * 3.2 - bh - sz * 0.45, sz * 0.78, C.light, 'center', 800);
+      A.text(g, T('ch.label', { n: i + 1 }), bx + bw / 2, yy + sz * 4.75, sz * 0.72, 'rgba(246,236,214,0.75)', 'center', 700, { maxW: bw - 2 });
+    });
+    // 完成した灯台：最後のリールの中身
+    yy += sz * 6.0;
+    A.text(g, T('res.build'), x + sz * 1.5, yy, sz * 0.9, C.gold, 'left', 800);
+    const n = S.reels.length, maxLen = Math.max(...S.reels.map(r => r.strip.length));
+    const bh2 = Math.max(46, sz * 2.8), availH = (y + h - bh2 - sz * 1.4) - (yy + sz * 0.8);
+    const cs = Math.min((w - sz * 3) / Math.max(maxLen, 8), availH / n, sz * 3.2);
+    S.reels.forEach((r, c) => r.strip.forEach((cell, i) => A.cell(g, cell, x + sz * 1.5 + i * cs, yy + sz * 0.8 + c * cs, cs, cs, V.time, { k: 0.86 })));
+    const bw2 = Math.min(w - 40, 260 * L.u);
+    button('resNext', { x: x + (w - bw2) / 2, y: y + h - bh2 - sz * 0.8, w: bw2, h: bh2 }, { kind: 'primary', label: T('res.next'), size: sz * 1.2, guard: true }, () => { SND.click(); V.endStage = 'ending'; V.endT0 = V.time; });
+    g.globalAlpha = 1;
   }
 
   // ---------- 画面の大きさ ----------
@@ -2170,6 +2407,7 @@
       G = F.create(hooks);
       G.S = LR.newGame(opts.seed || 777, !!opts.hard);
       G.S.night = nightNo;
+      LR.seedShop(G.S, 0); LR.rollOffers(G.S);
       if (opts.prep) opts.prep(G.S);
       V.disp.coins = G.S.coins; V.disp.stars = G.S.stars;
       enterNight(F.beginNight(G));
@@ -2177,7 +2415,8 @@
       return G;
     },
     shop(mode) { F.openShop(G, mode || 'advance'); openShopView(); },
-    cargo(count) { F.openCargo(G, count || 1, { over: false }); openShopView(); },
+    cargo(count) { F.openCargo(G, count || 1); openShopView(); },
+    exportLog: () => F.exportLog(G),
     dawn() { F.openDawn(G); openDawnView(); },
     fail() { G.phase = 'fail'; V.overlay = { kind: 'fail', t0: V.time - 2, liner: false }; },
     overlay(kind) { V.overlay = { kind: kind, t0: V.time - 2 }; },

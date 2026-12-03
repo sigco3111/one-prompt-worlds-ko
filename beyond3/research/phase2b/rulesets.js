@@ -49,9 +49,9 @@ RS.CAMP_TPL = [
     tpl: [[0, 'boat', 1.8], [0, 'fast', 0.9], [1, 'fog', 1.0], [3, 'boat', 2.2], [4, 'cargo', 3.0], [5, 'fast', 1.2], [6, 'fog', 1.3], [8, 'boat', 2.6], [8, 'boat', 2.2], [10, 'fog', 1.5], [11, 'fast', 1.4], [12, 'boat', 3.0]],
     gulls: [[3, 1], [7, 1], [11, 1]] },
   // ---- 第 2 章 霧を照らす光（4 本リール） ----
-  { name: '歯車の夜', en: 'Night of the Fourth Gear', ch: 2, role: 'release', sea: '凪', unlock: '4 本目のリール',
+  { name: '歯車の夜', en: 'Night of the Fourth Gear', ch: 2, role: 'release', sea: '凪',
     tpl: [[0, 'boat', 1.5], [0, 'boat', 1.5], [2, 'boat', 2.0], [3, 'cargo', 2.5], [4, 'fast', 1.0], [5, 'boat', 2.0], [6, 'boat', 2.0], [7, 'boat', 2.5], [8, 'cargo', 3.0], [9, 'fast', 1.2], [10, 'boat', 2.5], [11, 'boat', 3.0]], gulls: [] },
-  { name: '双子の帆の夜', en: 'Night of Twin Sails', ch: 2, role: 'discover', sea: '薄霧・カモメ', unlock: '双胴船',
+  { name: '双子の帆の夜', en: 'Night of Twin Sails', ch: 2, role: 'discover', sea: '薄霧・カモメ',
     tpl: [[0, 'boat', 1.5], [1, 'twin', 3.0], [3, 'fog', 1.0], [4, 'boat', 2.0], [5, 'fast', 1.0], [6, 'cargo', 2.5], [7, 'twin', 3.5], [8, 'fog', 1.2], [9, 'boat', 2.5], [10, 'fast', 1.2], [12, 'boat', 2.5]], gulls: [[6, 1]] },
   { name: '深い霧の夜', en: 'Night of Deep Fog', ch: 2, role: 'mid', sea: '濃霧・カモメ',
     tpl: [[0, 'fog', 1.0], [0, 'boat', 1.5], [2, 'fog', 1.2], [3, 'boat', 2.0], [4, 'fog', 1.3], [5, 'cargo', 3.0], [6, 'fast', 1.2], [7, 'fog', 1.5], [8, 'boat', 2.5], [9, 'fog', 1.6], [10, 'twin', 3.5], [11, 'fast', 1.3], [12, 'fog', 1.8]], gulls: [[4, 1], [9, 1]] },
@@ -59,17 +59,17 @@ RS.CAMP_TPL = [
     tpl: [[0, 'boat', 2.0], [0, 'fog', 1.0], [1, 'fast', 1.0], [3, 'boat', 2.4], [4, 'fog', 1.3], [5, 'liner', 7.3], [6, 'fast', 1.2], [8, 'boat', 2.6], [9, 'fog', 1.5], [11, 'fast', 1.3], [12, 'boat', 2.9], [14, 'fog', 1.6]],
     gulls: [[2, 1], [6, 2], [10, 1], [13, 1]] },
   // ---- 第 3 章 光学装置の発展 ----
-  { name: '集光の夜', en: 'Night of Gathering Light', ch: 3, role: 'release', sea: '凪', unlock: '集光器・灯芯の上限 5',
+  { name: '集光の夜', en: 'Night of Gathering Light', ch: 3, role: 'release', sea: '凪',
     tpl: [[0, 'boat', 1.5], [0, 'boat', 0, abs(14)], [1, 'fog', 0, abs(9)], [2, 'boat', 2.0], [3, 'cargo', 2.5], [4, 'fog', 1.3], [5, 'boat', 2.0], [6, 'boat', 0, abs(22)], [6, 'fog', 0, abs(13)], [7, 'cargo', 3.0], [8, 'boat', 2.5], [9, 'fast', 1.2], [10, 'fog', 1.5], [11, 'boat', 2.5], [12, 'boat', 3.0]], gulls: [] },
-  { name: '船団の夜', en: 'Night of the Convoy', ch: 3, role: 'discover', sea: '凪・カモメ', unlock: '船団',
+  { name: '船団の夜', en: 'Night of the Convoy', ch: 3, role: 'discover', sea: '凪・カモメ',
     tpl: [[0, 'flot', 0.5, { k: 4 }], [1, 'boat', 2.0], [2, 'fog', 1.2], [3, 'flot', 0.6, { k: 5 }], [4, 'boat', 2.0], [5, 'cargo', 3.0], [6, 'fast', 1.2], [7, 'flot', 0.6, { k: 5 }], [8, 'boat', 2.5], [9, 'fog', 1.4], [10, 'flot', 0.7, { k: 6 }], [11, 'twin', 3.5], [12, 'boat', 2.5]], gulls: [[5, 1]] },
-  { name: '潮目の夜', en: 'Night of the Turning Tide', ch: 3, role: 'build', sea: '霧・カモメ', unlock: '（研究では蓄光石を並べた。推奨案では解放なし）',
+  { name: '潮目の夜', en: 'Night of the Turning Tide', ch: 3, role: 'build', sea: '霧・カモメ',
     tpl: [[0, 'boat', 2.0], [0, 'fog', 1.2], [2, 'twin', 3.5], [3, 'boat', 2.2], [4, 'cargo', 3.0], [5, 'fast', 1.2], [6, 'fog', 1.4], [7, 'flot', 0.6, { k: 5 }], [8, 'boat', 2.5], [9, 'twin', 4.0], [10, 'fast', 1.3], [11, 'fog', 1.6], [12, 'boat', 3.0]], gulls: [[3, 1], [8, 1]] },
   { name: '嵐の前触れ', en: 'Omen of the Storm', ch: 3, role: 'finale', sea: '嵐・カモメ',
     tpl: [[0, 'boat', 2.0], [0, 'fast', 1.1], [1, 'fog', 1.3], [2, 'twin', 4.0], [3, 'boat', 2.5], [4, 'fog', 1.5], [5, 'cargo', 3.0], [6, 'fast', 1.3], [7, 'flot', 0.7, { k: 5 }], [8, 'fog', 1.7], [9, 'boat', 2.8], [10, 'twin', 4.5], [11, 'fast', 1.4], [12, 'fog', 1.8], [13, 'boat', 3.0]],
     gulls: [[2, 1], [5, 1], [8, 2], [11, 1]] },
   // ---- 第 4 章 嵐を越える灯台 ----
-  { name: '大潮の夜', en: 'Night of the Spring Tide', ch: 4, role: 'release', sea: '凪', unlock: '灯芯の上限 6',
+  { name: '大潮の夜', en: 'Night of the Spring Tide', ch: 4, role: 'release', sea: '凪',
     tpl: [[0, 'boat', 1.5], [0, 'boat', 1.5], [0, 'flot', 0.5, { k: 6 }], [1, 'boat', 0, abs(30)], [2, 'cargo', 2.5], [3, 'flot', 0.6, { k: 6 }], [4, 'boat', 2.0], [4, 'boat', 2.0], [5, 'fog', 0, abs(16)], [6, 'fast', 1.0], [7, 'flot', 0.6, { k: 8 }], [8, 'boat', 2.5], [9, 'cargo', 3.0], [10, 'boat', 2.5], [11, 'flot', 0.7, { k: 8 }]], gulls: [] },
   { name: '双胴船団の夜', en: 'Night of the Twin Convoys', ch: 4, role: 'mid', sea: '霧・カモメ',
     tpl: [[0, 'twin', 3.5], [1, 'boat', 2.0], [2, 'flot', 0.6, { k: 6 }], [3, 'fog', 1.4], [4, 'twin', 4.0], [5, 'cargo', 3.0], [6, 'fast', 1.3], [7, 'flot', 0.7, { k: 6 }], [8, 'fog', 1.6], [9, 'twin', 4.5], [10, 'boat', 2.8], [11, 'fast', 1.4], [12, 'flot', 0.8, { k: 6 }], [13, 'boat', 3.0]], gulls: [[4, 1], [10, 1]] },
@@ -94,11 +94,30 @@ RS.CAMP_TPL = [
 RS.nice = function (v) { if (v < 1) return 1; if (v < 100) return Math.round(v); if (v < 1000) return Math.round(v / 5) * 5; return Math.round(v / 50) * 50; };
 // 相対値の表と U から、夜の定義（engine.js の形）を作る
 RS.materialize = function (t, U, reels, R) {
-  const head = { name: t.name, en: t.en, ch: t.ch, role: t.role, sea: t.sea, unlock: t.unlock, reels: reels };
+  const head = { name: t.name, en: t.en, ch: t.ch, role: t.role, sea: t.sea, reels: reels };
   if (t.fixed) return Object.assign(head, { U: null, ships: t.fixed.ships.map(e => e.slice()), gulls: t.fixed.gulls.map(g => g.slice()) });
   // R.twinScale：双胴船の相対値に掛ける数（初案は 1。推奨案は 2.2＝初案では易しすぎたため）
   const ships = t.tpl.map(e => { const o = e[3] || {}; const k = (e[1] === 'twin' && R && R.twinScale) ? R.twinScale : 1; const need = o.abs != null ? o.abs : RS.nice(e[2] * k * U); return o.k ? [e[0], e[1], need, { k: o.k }] : [e[0], e[1], need]; });
   return Object.assign(head, { U: U, ships: ships, gulls: (t.gulls || []).map(g => g.slice()) });
+};
+// 夜 n に新しく加わるもの（表示用）。手書きのラベルではなく、ルールセットの設定から求める（設定と資料が食い違わないように）
+//   いつ使えるかは研究用エンジンの決まりどおり：リール＝その夜のはじめ、灯芯の上限＝その夜の前の工房から、
+//   部品＝その夜のあとの工房から（品ぞろえ R.pool(n) は第 n 夜を越えたあとの工房で使う）、船・カモメ＝その夜に初めて現れる
+const JA_PART = { flame: '炎', lens: 'レンズ', up: '上の鏡', down: '下の鏡', prism: 'プリズム', ember: '種火', col: '集光器', glow: '蓄光石', wild: '万華鏡' };
+const JA_SHIP = { boat: '小舟', fast: '早舟', fog: '霧の船', cargo: '貨物船', liner: 'ひかり丸', twin: '双胴船', flot: '船団' };
+RS.unlocksOf = function (R, n) {
+  const out = [], at = k => R.nights[k - 1];
+  if (n > 1 && at(n).reels > at(n - 1).reels) out.push(at(n).reels + ' 本目のリール');
+  const cap = k => typeof R.wick.cap === 'function' ? R.wick.cap(k) : R.wick.cap;
+  if (n > 1 && cap(n) > cap(n - 1)) out.push('灯芯の上限 ' + cap(n) + '（この夜の前の工房から）');
+  const lv = (t, k) => typeof R.maxlv[t] === 'function' ? R.maxlv[t](k) : R.maxlv[t];
+  for (const t of ['flame', 'lens']) if (n > 1 && lv(t, n) > lv(t, n - 1)) out.push(JA_PART[t] + 'の強化 Lv' + lv(t, n) + '（この夜のあとの工房から）');
+  if (R.pool) { const prev = new Set(n > 1 ? R.pool(n - 1) : []); const now = [...new Set(R.pool(n))].filter(t => !prev.has(t)); if (now.length) out.push(now.map(t => JA_PART[t] || t).join('・') + (n > 1 ? '（この夜のあとの工房から）' : '')); }
+  const seen = new Set(); for (let k = 1; k < n; k++) at(k).ships.forEach(e => seen.add(e[1]));
+  const ships = [...new Set(at(n).ships.map(e => e[1]))].filter(t => !seen.has(t));
+  if (ships.length) out.push(ships.map(t => JA_SHIP[t]).join('・'));
+  if (at(n).gulls.length && !R.nights.slice(0, n - 1).some(d => d.gulls.length)) out.push('カモメ');
+  return out;
 };
 // 部品の品ぞろえ（夜ごと）
 RS.campPool = R => n => {

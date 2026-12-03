@@ -32,3 +32,4 @@ __pycache__/
 # 基準値と最終検証は、条件ごとの夜ごとの集計（ゲームごとの記録は除く）とプレイ時間の見積もりも入れる
 !data/baseline/*.json
 !data/final/*.json
+!data/final_plan/*.json

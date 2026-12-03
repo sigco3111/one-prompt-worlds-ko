@@ -5,7 +5,7 @@
   'use strict';
   window.__flog = [];
   let depth = 0;
-  const MUT = ['beginNight', 'dismissIntro', 'toggleHold', 'spin', 'stopped', 'nudge', 'fire', 'advance', 'afterAdvance',
+  const MUT = ['newGame', 'beginNight', 'dismissIntro', 'toggleHold', 'spin', 'stopped', 'nudge', 'fire', 'advance', 'afterAdvance',
     'openDawn', 'dawnNext', 'retry', 'openShop', 'openCargo', 'leaveShop', 'cargoDone', 'selectOffer', 'selectTool',
     'dropHeld', 'cellAction', 'buyWick', 'buyZen', 'reroll', 'resetShop', 'restore', 'undoMove', 'redoMove'];
   function wrap(F) {

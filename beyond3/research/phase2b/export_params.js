@@ -16,7 +16,7 @@ const SETS = [
   { file: 'camp20B5@try1', rules: 'camp20B5', calib: 'try1', label: '全 20 夜の初案・5 本（第 13 夜に 5 本目）', status: '設計の途中' },
   { file: 'recA4', rules: 'recA4', label: '推奨の経済・4 本（最終検証に使った設定）', status: '研究による推奨案の土台（未承認）。工房に集光器（集めるだけ）と蓄光石が並ぶ' },
   { file: 'recB5', rules: 'recB5', label: '推奨の経済・5 本（最終検証に使った設定）', status: '比較した候補（未承認）' },
-  { file: 'recPlan', rules: 'recA4', variant: 'colOnly+col15+ease48', label: '推奨案 4 本（部品と第 4・8 夜の調整まで推奨どおり）', status: '研究による推奨案（未承認）。この組み合わせでの最終検証は未実施（jobs/next_recplan.json）' },
+  { file: 'recPlan', rules: 'recA4', variant: 'colOnly+col15+ease48', label: '推奨案 4 本（部品と第 4・8 夜の調整まで推奨どおり）', status: '研究による推奨案（未承認）。通しの検証は data/final_plan（jobs/next_recplan.json、2026-12-02）' },
 ];
 
 const TYPES = ['boat', 'fast', 'fog', 'cargo', 'liner', 'twin', 'flot'];
@@ -33,7 +33,7 @@ function exportSet(s) {
   const removeP = []; for (let k = 0; k < 4; k++) removeP.push(typeof R.remove.price === 'function' ? R.remove.price(k) : R.remove.price);
   const nights = R.nights.map((d, i) => {
     const n = i + 1;
-    return { night: n, name: d.name, en: d.en, chapter: d.ch, role: d.role, sea: d.sea, unlock: d.unlock || null, reels: d.reels, U: d.U == null ? null : d.U,
+    return { night: n, name: d.name, en: d.en, chapter: d.ch, role: d.role, sea: d.sea, unlock: RS.unlocksOf(R, n), reels: d.reels, U: d.U == null ? null : d.U,
       wickCap: evalN(R.wick.cap, n), maxlv: { flame: evalN(R.maxlv.flame, n), lens: evalN(R.maxlv.lens, n) },
       pool: R.pool ? R.pool(n) : null,
       ships: d.ships.map(e => ({ turn: e[0], type: e[1], need: e[2], k: e[3] && e[3].k ? e[3].k : undefined })),

@@ -57,12 +57,12 @@
  },
  {
   "id": "final_plan",
-  "title": "推奨案どおりの部品と第 4・8 夜の調整での最終検証",
-  "status": "未実施（次の段階の候補）",
-  "seed": "500000＋7919g",
-  "games": "final と同じ",
-  "jobs": "`jobs/next_recplan.json`",
-  "purpose": "recA4 に colOnly+col15+ease48 を足した設定（params/recPlan.json）。",
-  "files": "未実施"
+  "title": "推奨案どおりの通しの検証（recPlan：集光器だけ・1.5 倍、第 4・8 夜の調整）",
+  "status": "最終（推奨案の通しの検証）",
+  "seed": "500000＋7919g（final と同じ）",
+  "games": "7 方策 × 100（最適化型 30）、荒海 7 方策 × 50",
+  "jobs": "`jobs/next_recplan.json`（`--parallel 15` で実行）",
+  "purpose": "final（recA4）と同じ種・試行数で、推奨案どおりの設定（recA4 ＋ colOnly＋col15＋ease48、`params/recPlan.json`）を通しで遊ばせた。recA4 との比較は `COMPARE_recA4.md`。",
+  "keepJson": true
  }
 ]

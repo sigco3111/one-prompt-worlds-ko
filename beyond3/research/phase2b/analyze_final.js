@@ -1,22 +1,23 @@
 // 最終検証（別の種）の分析：方策ごとの成績・夜の種類ごとの得意不得意・船の種類ごとの難破率・構築の完成時期・実績の目安
-//   node analyze_final.js --tag final --rules recA4 [--hard]
+//   node analyze_final.js --tag final --rules recA4 [--variant 変更案] [--hard]
 'use strict';
 const fs = require('fs'), path = require('path');
 const RS = require('./rulesets.js');
 const ARG = process.argv.slice(2);
 const opt = (k, d) => { const i = ARG.indexOf(k); return i >= 0 ? ARG[i + 1] : d; };
-const TAG = opt('--tag', 'final'), RULES = opt('--rules', 'recA4'), MODE = ARG.includes('--hard') ? 'hard' : 'normal';
+const TAG = opt('--tag', 'final'), RULES = opt('--rules', 'recA4'), VARIANT = opt('--variant', null), MODE = ARG.includes('--hard') ? 'hard' : 'normal';
 const POLS = ['simple', 'basic', 'A', 'B', 'C', 'D', 'mixed', 'opt'];
 const NAME = { simple: '単純型', basic: '基本型', A: 'A 光量増幅', B: 'B 光路制御', C: 'C ゾロ目特化', D: 'D 種火成長', mixed: '混成', opt: '最適化（内部情報）' };
-const R = RS.get(RULES);
+const R = RS.get(RULES, VARIANT);
+const PRE = RULES + (VARIANT ? '-' + VARIANT : '');
 const data = {};
 // 夜ごとの集計は data/<tag>/<名前>.json、ゲームごとの記録は data/<tag>/raw/<名前>.games.json（GitHub には入れていない）
 const missing = [];
 for (const p of POLS) {
-  const f = path.join(__dirname, 'data', TAG, `${RULES}_${MODE}_${p}.json`);
+  const f = path.join(__dirname, 'data', TAG, `${PRE}_${MODE}_${p}.json`);
   if (!fs.existsSync(f)) continue;
   const d = JSON.parse(fs.readFileSync(f, 'utf8'));
-  if (!d.games) { const g = path.join(__dirname, 'data', TAG, 'raw', `${RULES}_${MODE}_${p}.games.json`); if (fs.existsSync(g)) d.games = JSON.parse(fs.readFileSync(g, 'utf8')).games; else { missing.push(p); continue; } }
+  if (!d.games) { const g = path.join(__dirname, 'data', TAG, 'raw', `${PRE}_${MODE}_${p}.games.json`); if (fs.existsSync(g)) d.games = JSON.parse(fs.readFileSync(g, 'utf8')).games; else { missing.push(p); continue; } }
   data[p] = d;
 }
 if (missing.length) { console.error(`ゲームごとの記録（data/${TAG}/raw/）がない：${missing.join(',')}。GitHub には入れていないので、先に最終検証を実行して作り直す（README の「再現の手順」）。`); process.exit(1); }
@@ -26,7 +27,7 @@ const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const P = v => Math.round(v * 100) + '%';
 const N = v => Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en-US') : Math.abs(v) >= 100 ? String(Math.round(v)) : String(Math.round(v * 10) / 10);
 const out = [];
-out.push(`### ${RULES}・${MODE === 'hard' ? '荒海' : '通常'}（種 ${data[have[0]].seed0}＋7919g）\n`);
+out.push(`### ${PRE}・${MODE === 'hard' ? '荒海' : '通常'}（種 ${data[have[0]].seed0}＋7919g）\n`);
 out.push('| 方策 | ゲーム数 | 完走 | 行き詰まった夜 | やり直し（平均・中央値・最大） | 公式の難破 | 最大照射（中央値） | 総手番 | 救助した船（平均） |');
 out.push('|---|---:|---:|---|---|---:|---:|---:|---:|');
 for (const p of have) {

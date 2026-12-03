@@ -12,7 +12,7 @@
 | [camp20B5@try1.json](camp20B5%40try1.json) | 全 20 夜の初案・5 本（第 13 夜に 5 本目）（ルールセット `camp20B5`、U は `data/calib/try1.json`） | 設計の途中 |
 | [recA4.json](recA4.json) | 推奨の経済・4 本（最終検証に使った設定）（ルールセット `recA4`、U は `data/calib/recA4.json`） | 研究による推奨案の土台（未承認）。工房に集光器（集めるだけ）と蓄光石が並ぶ |
 | [recB5.json](recB5.json) | 推奨の経済・5 本（最終検証に使った設定）（ルールセット `recB5`、U は `data/calib/recB5.json`） | 比較した候補（未承認） |
-| [recPlan.json](recPlan.json) | 推奨案 4 本（部品と第 4・8 夜の調整まで推奨どおり）（ルールセット `recA4`、U は `data/calib/recA4.json`、変更案 `colOnly+col15+ease48`） | 研究による推奨案（未承認）。この組み合わせでの最終検証は未実施（jobs/next_recplan.json） |
+| [recPlan.json](recPlan.json) | 推奨案 4 本（部品と第 4・8 夜の調整まで推奨どおり）（ルールセット `recA4`、U は `data/calib/recA4.json`、変更案 `colOnly+col15+ease48`） | 研究による推奨案（未承認）。通しの検証は data/final_plan（jobs/next_recplan.json、2026-12-02） |
 
 ## 夜ごとの光の単位 U とリールの本数
 
@@ -85,11 +85,11 @@
 | `zen4` | `R.zen.cap = 4;` | — |
 | `zen8` | `R.zen.cap = 8;` | — |
 | `noNew` | 新部品なし（集光器・蓄光石・万華鏡を並べない） | rec |
-| `colOnly` | 新部品は集光器だけ（第 9 夜）。推奨の部品構成は colOnly+col15 | — |
+| `colOnly` | 新部品は集光器だけ（第 9 夜）。推奨の部品構成は colOnly+col15 | final_plan |
 | `glowOnly` | 新部品は蓄光石だけ（第 11 夜） | — |
 | `wild13` | 万華鏡（どの種類ともそろう）を第 13 夜から並べる | rec |
 | `glowKeep` | 蓄光石の光を夜をまたいで持ち越す | rec |
-| `col15` | 改訂案：集光器は集めた光を 1.5 倍にして渡す | rec |
+| `col15` | 改訂案：集光器は集めた光を 1.5 倍にして渡す | final_plan・rec |
 | `glow1` | 改訂案：蓄光石は通った光を全部ためる（半分でなく） | rec |
 | `rmEsc` | コマを外す値段が回数ごとに上がる | econ |
 | `rmMin6` | `R.remove.min = 6;` | — |
@@ -111,7 +111,7 @@
 | `b5empty` | 5 本目が 4 本目と同じく部品 2 つで届く（空き 6） | rec |
 | `hold3` | `R.maxHolds = 3;` | rec |
 | `hold2` | `R.maxHolds = 2;` | — |
-| `ease48` | 推奨の調整：第 4 夜の U を 13、第 8 夜を 40 に（recA4 の較正値は 16・50。night_sweep.js で決めた） | — |
+| `ease48` | 推奨の調整：第 4 夜の U を 13、第 8 夜を 40 に（recA4 の較正値は 16・50。night_sweep.js で決めた） | final_plan |
 | `h13` | `R.hardMul = 1.3;` | rec |
 | `h17` | `R.hardMul = 1.7;` | — |
 | `hB` | 荒海の別案：必要光量 1.3 倍＋灯（失敗までの余裕）が 2 | rec |

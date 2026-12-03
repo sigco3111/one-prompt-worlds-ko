@@ -1,48 +1,84 @@
 // LUMEN REEL Beyond — 進行のルール
-// 原版 game4/js/main.js のうち、画面に依存しない「ゲームの決まりごと」をそのまま取り出したもの。
-//   ずらしの上限、固定の制約、照射後の分岐、やり直しと差し入れ、工房の各操作、夜の進行、保存の形式。
-// ルール本体の sim.js（原版と同一ファイル）を呼ぶだけで、描画・音・入力には触れない。
+// 画面に依存しない「ゲームの決まりごと」：ずらしの上限、固定の制約、照射後の分岐、やり直しと差し入れ、工房の各操作、
+// 夜の進行、手番ごとの保存の形式、プレイテスト用の記録。
+// ルール本体の sim.js を呼ぶだけで、描画・音・入力には触れない。
 // ブラウザでは window.LRF、node では module.exports として使う（回帰テストから直接呼ぶ）。
+//
+// Phase 3 で変えたこと（研究用の runner.js と同じ流れ。CAMPAIGN_IMPLEMENTATION.md）：
+//   ・積み荷（貨物船の部品）は、光を放った直後、舟が進む前に受け取る
+//   ・工房の品ぞろえの乱数は、夜明け・やり直し・積み荷ごとに種から作り直す（再読み込みで引き直せない）
+//   ・同じ部品の上限（LR.capOk・LR.swapOk）と、持つほど値上がり（LR.price）・強化の値段（LR.upgradePrice）
+//   ・保存は手番ごと（形式 v2）。旧版（v1：夜のはじめ・工房）の保存も読める
 (function (root) {
   'use strict';
   const LR = root.LR || (typeof require !== 'undefined' ? require('./sim.js') : null);
   const F = {};
+  F.SAVE_V = 2;
 
   // ---------- 工房の決まり ----------
-  // Phase 1（原版と同じ）：入れ替えは道具を選んでから行い、1 回 1 貨。
-  // Phase 2A（いまの既定）：持っている部品の入れ替えは無料。コマを押して選び、移す先を押すだけで入れ替わる。
-  //   無料の入れ替えは、何度でも取り消し・やり直しができる（リールの中身を変える有料の操作で、履歴を区切る）。
-  // 原版との回帰テスト（tools/regress.js）は F.RULES を PHASE1 にして走らせる。
+  // Phase 1：入れ替えは道具を選んでから行い、1 回 1 貨。Phase 2A 以降（いまの既定）：持っている部品の入れ替えは無料。
   F.PHASE1 = { swapPrice: 1, tapToMove: false, moveHistory: false };
   F.PHASE2A = { swapPrice: 0, tapToMove: true, moveHistory: true };
   F.RULES = Object.assign({}, F.PHASE2A);
   F.setRules = function (r) { F.RULES = Object.assign({}, r); return F.RULES; };
 
-  // G：進行の状態。S は sim.js の状態（保存されるのはこれ）。
+  // G：進行の状態。S は sim.js の状態。ext は保存される付属の記録（積み荷の順番・プレイテスト用の記録）
   F.create = function (hooks) {
-    return { S: null, snap: null, phase: 'idle', offs: [], holds: [], heldSpin: [], shop: null, dawnBonus: 0, hooks: hooks || {} };
+    return { S: null, snap: null, phase: 'idle', offs: [], holds: [], heldSpin: [], shop: null, dawnBonus: 0, pend: null, hooks: hooks || {}, ext: F.newExt() };
   };
+  F.newExt = () => ({ cargoN: 0, cur: newAttempt(), acc: newAcc(), hist: [], rec: newRec() });
   function emit(G, name, a) { const h = G.hooks[name]; if (h) h(a); }
+  const save = (G, mode) => emit(G, 'save', mode);
 
   F.resetReelState = function (G) {
     const n = G.S.reels.length;
     G.offs = new Array(n).fill(0); G.holds = new Array(n).fill(false); G.heldSpin = new Array(n).fill(false);
   };
 
+  // ---------- プレイテスト用の記録 ----------
+  // cur：いまの挑戦、acc：いまの夜（失敗した挑戦と、その夜の前の工房を含む）、hist：越えた夜ごとの記録、rec：全体（将来の実績用）
+  function newAttempt() { return { turns: 0, guided: 0, boats: 0, wrecks: 0, shots: 0, best: 0, zoros: 0, maxBoats: 0, maxGuided: 0, tokSpent: 0, tokGain: 0, holds: 0, nudges: 0, coinsShips: 0 }; }
+  function newAcc() { return { failed: [], shop: newShopRec(), coinsStart: null }; }
+  function newShopRec() { return { buys: 0, upgrades: 0, moves: 0, removes: 0, wick: 0, zen: 0, rerolls: 0, cargo: 0, spent: 0, shops: 0 }; }
+  function newRec() {
+    return { shots: 0, boats: 0, guided: 0, maxBoats: 0, zoroRows: [0, 0, 0, 0], multi: 0, flotWhole: 0, liner: 0, prismSplit: 0, colMerge: 0, emberGrow: 0, gullShoo: 0, bestShot: 0, wrecks: 0, retries: 0, shipTypes: {} };
+  }
+  function buildOf(S) {
+    const parts = {}, lv = {};
+    let cells = 0, blanks = 0, emberMax = 0;
+    for (const r of S.reels) for (const c of r.strip) {
+      cells++;
+      if (c.t === 'blank') { blanks++; continue; }
+      parts[c.t] = (parts[c.t] || 0) + 1;
+      if (c.lv > 1) lv[c.t] = (lv[c.t] || 0) + (c.lv - 1);
+      if (c.t === 'ember' && c.n > emberMax) emberMax = c.n;
+    }
+    return { reels: S.reels.length, cells: cells, blanks: blanks, parts: parts, lvUps: lv, src: S.src, maxTokens: S.maxTokens, emberMax: emberMax };
+  }
+  F.buildOf = buildOf;
+  function shopRec(G) { return G.ext.acc.shop; }
+
   // ---------- 開始・夜のはじめ ----------
   F.newGame = function (G, seed, hard) {
     G.S = LR.newGame(seed, hard);
+    G.ext = F.newExt();
+    LR.seedShop(G.S, 0); LR.rollOffers(G.S);   // 研究用 runner.js の newState と同じ（品ぞろえの乱数の流れをそろえる）
     return F.beginNight(G);
   };
-  // 夜のはじめ。夜の頭の状態を snap に取っておき（やり直し用）、保存してから夜を始める。
+  // 夜のはじめ。夜の頭の状態を snap に取っておき（やり直し用）、舟を並べてから保存する。
   // 返り値：はじめて見た舟の種類（ひとこと説明を出す）
   F.beginNight = function (G) {
-    G.snap = JSON.stringify(G.S); G.shop = null;
-    emit(G, 'save', 'night');
-    LR.startNight(G.S);
+    const S = G.S;
+    G.snap = JSON.stringify(S); G.shop = null; G.pend = null;
+    if (G.ext.acc.coinsStart == null) G.ext.acc.coinsStart = S.coins;
+    G.ext.acc.build = buildOf(S);   // 記録には、越えた挑戦のはじめの組み立てを残す
+    LR.startNight(S, S.tryN || 0);
+    G.ext.cargoN = 0; G.ext.cur = newAttempt();
     F.resetReelState(G);
     G.phase = 'intro';
-    return F.announce(G, G.S.ships);
+    const news = F.announce(G, S.ships);
+    save(G, 'turn');
+    return news;
   };
   F.dismissIntro = function (G) { if (G.phase === 'intro') G.phase = 'ready'; };
 
@@ -59,17 +95,6 @@
     return out;
   };
 
-  // ---------- 保存の形式（原版と同じ） ----------
-  F.serialize = function (G, mode) {
-    return JSON.stringify({ mode: mode, s: mode === 'night' ? G.snap : JSON.stringify(G.S), shopMode: G.shop ? G.shop.mode : null });
-  };
-  F.restore = function (G, str) {
-    const d = JSON.parse(str);
-    G.S = JSON.parse(d.s);
-    if (d.mode === 'shop') { F.resetReelState(G); F.openShop(G, d.shopMode || 'advance', true); return { mode: 'shop', news: [] }; }
-    return { mode: 'night', news: F.beginNight(G) };
-  };
-
   // ---------- 固定・回す ----------
   F.toggleHold = function (G, c) {
     const S = G.S;
@@ -81,19 +106,22 @@
     G.holds[c] = true;
     return 'on';
   };
+  // 回す。止まり方はこの時点で決まり、演出より先に保存する（再読み込みしても引き直せない）
   F.spin = function (G) {
     if (G.phase !== 'ready') return null;
     const S = G.S, holds = G.holds.slice(), old = S.reels.map(r => r.pos);
     LR.spin(S, holds);
+    const nh = holds.filter(Boolean).length;
+    G.ext.cur.holds += nh; G.ext.cur.tokSpent += nh;
     G.heldSpin = holds; G.holds = S.reels.map(() => false);
     G.phase = 'spin';
+    save(G, 'aim');
     return { holds: holds, old: old };
   };
   F.stopped = function (G) { if (G.phase === 'spin') G.phase = 'aim'; };
 
   // ---------- ずらす ----------
   F.usedTokens = G => G.offs.reduce((a, b) => a + Math.abs(b), 0);
-  // ずらすと何コマ・何ゼンマイになるか（実際には動かさない）
   F.nudgeCheck = function (G, c, d) {
     const S = G.S;
     if (G.phase !== 'aim' || c >= S.reels.length) return 'ignore';
@@ -114,40 +142,89 @@
     return { res: res, hit: hit };
   };
 
-  // ---------- 光を放つ・舟が進む ----------
+  // ---------- 光を放つ・積み荷・舟が進む ----------
+  // 光を放つ。結果（救助・報酬・種火・カモメ）はこの時点で確定し、保存する（演出の途中で閉じても二重に起きない）
   F.fire = function (G) {
     if (G.phase !== 'aim') return null;
     G.phase = 'fire';
     const offs = G.offs.slice();
     const ev = LR.fire(G.S, offs);
     G.offs = G.S.reels.map(() => 0); G.heldSpin = G.S.reels.map(() => false);
+    tally(G, ev);
+    G.pend = { cargo: ev.cargo };
+    save(G, 'fired');
     return ev;
   };
+  function tally(G, ev) {
+    const c = G.ext.cur, rec = G.ext.rec;
+    c.shots++; c.guided += ev.guided.length; c.boats += ev.boats; c.coinsShips += ev.coins;
+    c.best = Math.max(c.best, ev.total); c.maxBoats = Math.max(c.maxBoats, ev.boats); c.maxGuided = Math.max(c.maxGuided, ev.guided.length);
+    c.nudges += ev.cost; c.tokSpent += ev.cost; c.tokGain += ev.tokens;
+    if (ev.res.zoro.length) c.zoros++;
+    // 光学現象（将来の図鑑・実績のための集計。成功した夜のぶんだけを rec に足す）
+    c.ph = c.ph || { zoroRows: [0, 0, 0, 0], multi: 0, flotWhole: 0, liner: 0, prismSplit: 0, colMerge: 0, emberGrow: 0, gullShoo: 0, types: {} };
+    c.ph.zoroRows[ev.res.zoro.length]++;
+    if (ev.guided.length >= 2) c.ph.multi++;
+    for (const sh of ev.guided) { c.ph.types[sh.type] = (c.ph.types[sh.type] || 0) + 1; if (sh.type === 'flot') c.ph.flotWhole++; if (sh.type === 'liner') c.ph.liner++; }
+    for (const col of ev.res.cols) { c.ph.colMerge += col.merges.length; for (let r = 0; r < 3; r++) if (col.links[r].o > 0 && col.links[r].to.length > 1) c.ph.prismSplit++; }
+    c.ph.emberGrow += ev.res.grow.length; c.ph.gullShoo += ev.res.shoo.length;
+    void rec;
+  }
+  // 積み荷：光を放った直後（舟が進む前）に、3 つから 1 つ選んで置く（無料）。品ぞろえは挑戦と順番から決まる
+  F.openCargo = function (G, count) {
+    const S = G.S, keep = S.offers;
+    LR.seedShop(S, 500 + (S.tryN || 0) * 40 + G.ext.cargoN);
+    const offers = LR.rollOffers(S, 3).map(o => ({ t: o.t, sold: false }));
+    S.offers = keep;
+    G.pend = { cargo: count };
+    G.shop = { mode: 'cargo', held: null, confirm: null, offers: offers, left: count, hist: [], redo: [] };
+    G.phase = 'shop';
+    return offers;
+  };
+  // 舟が進む（積み荷のあと）。返り値は演出用
   F.advance = function (G) {
     const S = G.S;
     const adv = LR.advance(S);
+    G.pend = null;
+    G.ext.cur.turns++; G.ext.cur.wrecks += adv.wrecks.length;
     adv.news = adv.spawns.length ? F.announce(G, adv.spawns) : [];
     adv.firstGull = false;
     if (adv.gulls.length && !(S.seen && S.seen.gull)) { S.seen = S.seen || { boat: 1 }; S.seen.gull = 1; adv.firstGull = true; }
     return adv;
   };
-  // 照射と前進の演出が終わったあとの分岐（原版 doAdvance の最後と同じ順）
-  F.afterAdvance = function (G, adv, ev) {
-    if (adv.failed) { G.phase = 'fail'; return 'fail'; }
-    if (ev.cargo > 0) { F.openCargo(G, ev.cargo, adv); return 'cargo'; }
-    return F.afterTurn(G, adv);
-  };
-  F.afterTurn = function (G, adv) {
+  // 照射と前進の演出が終わったあとの分岐
+  F.afterAdvance = function (G, adv) {
+    if (adv.failed) { G.phase = 'fail'; save(G, 'fail'); return 'fail'; }
     if (adv.over) { F.openDawn(G); return 'dawn'; }
     G.phase = 'ready';
+    save(G, 'turn');
     return 'ready';
   };
+  F.afterTurn = F.afterAdvance;
   F.openDawn = function (G) {
     G.phase = 'dawn';
     const bonus = LR.nightBonus(G.S);
     G.S.coins += bonus; G.dawnBonus = bonus;
+    closeNightLog(G, bonus);
+    save(G, 'dawn');
     return bonus;
   };
+  // 夜を越えたときの記録（プレイテスト用）。rec（全体）にも足す
+  function closeNightLog(G, bonus) {
+    const S = G.S, c = G.ext.cur, a = G.ext.acc, rec = G.ext.rec, ph = c.ph || {};
+    const def = LR.NIGHTS[S.night - 1];
+    G.ext.hist.push({
+      night: S.night, name: def.name, hard: S.hard, attempts: (S.tryN || 0) + 1, turns: c.turns, turnsFailed: a.failed.reduce((x, f) => x + f.turns, 0),
+      guided: c.guided, boats: c.boats, wrecks: c.wrecks, wrecksFailed: a.failed.reduce((x, f) => x + f.wrecks, 0),
+      coinsStart: a.coinsStart, coinsShips: c.coinsShips, dawn: bonus, coinsEnd: S.coins,
+      shop: a.shop, build: a.build, bestShot: c.best, zoros: c.zoros, maxBoats: c.maxBoats, maxGuided: c.maxGuided,
+      tokens: { spent: c.tokSpent, gained: c.tokGain, holds: c.holds, nudges: c.nudges, max: S.maxTokens }, src: S.src,
+    });
+    rec.shots += c.shots; rec.boats += c.boats; rec.guided += c.guided; rec.maxBoats = Math.max(rec.maxBoats, c.maxBoats); rec.bestShot = Math.max(rec.bestShot, c.best);
+    rec.wrecks += c.wrecks; rec.retries += S.tryN || 0;
+    if (ph.zoroRows) { for (let k = 0; k < 4; k++) rec.zoroRows[k] += ph.zoroRows[k]; rec.multi += ph.multi; rec.flotWhole += ph.flotWhole; rec.liner += ph.liner; rec.prismSplit += ph.prismSplit; rec.colMerge += ph.colMerge; rec.emberGrow += ph.emberGrow; rec.gullShoo += ph.gullShoo; for (const k in ph.types) rec.shipTypes[k] = (rec.shipTypes[k] || 0) + ph.types[k]; }
+    G.ext.acc = newAcc();
+  }
   F.dawnNext = function (G) {
     if (G.S.night >= LR.NIGHTS.length) { G.phase = 'ending'; emit(G, 'clear'); return 'ending'; }
     F.openShop(G, 'advance');
@@ -156,52 +233,66 @@
 
   // ---------- 失敗とやり直し ----------
   // 同じ夜でつまずくほど、差し入れが少しずつ増える（詰み防止）
-  F.retryGift = G => LR.RETRY_GIFT + 3 * (G.S.tryN || 0);
+  F.retryGift = G => LR.retryGift(G.S.tryN || 0);
   F.retry = function (G) {
-    const tries = G.S.retries + 1, gift = F.retryGift(G);
+    const old = G.S, tries = old.retries + 1, gift = F.retryGift(G), attempt = old.tryN || 0;
+    G.ext.acc.failed.push({ turns: G.ext.cur.turns, wrecks: G.ext.cur.wrecks, gift: gift });
     const S = G.S = JSON.parse(G.snap);
-    S.rs = (S.rs + 7919 * tries) | 0; S.retries = tries; S.tryN = (S.tryN || 0) + 1; S.coins += gift;
-    LR.rollOffers(S); F.resetReelState(G);
+    S.retries = tries; S.tryN = attempt + 1; S.coins += gift;
+    LR.seedShop(S, 100 + attempt); LR.rollOffers(S);
+    F.resetReelState(G);
     F.openShop(G, 'retry');
     return gift;
   };
 
   // ---------- 工房 ----------
+  // mode：'advance'（夜明け、次の夜へ）・'retry'（同じ夜をやり直す前）・'cargo'（積み荷）
   F.openShop = function (G, mode, loaded) {
-    if (mode === 'advance' && !loaded) LR.rollOffers(G.S);
+    if (mode === 'advance' && !loaded) { LR.seedShop(G.S, 0); LR.rollOffers(G.S); }
     G.shop = { mode: mode, held: null, confirm: null, entry: null, rerolls: 0, hist: [], redo: [] };
     G.phase = 'shop';
-    emit(G, 'save', 'shop');
     G.shop.entry = JSON.stringify(G.S);
-  };
-  F.openCargo = function (G, count, adv) {
-    const S = G.S, keep = S.offers;
-    const offers = LR.rollOffers(S, 3).map(o => ({ t: o.t, sold: false }));
-    S.offers = keep;
-    G.shop = { mode: 'cargo', held: null, confirm: null, offers: offers, left: count, adv: adv, hist: [], redo: [] };
-    G.phase = 'shop';
+    G.ext.acc.shop.shops++;
+    save(G, 'shop');
   };
   F.offers = G => G.shop.mode === 'cargo' ? G.shop.offers : G.S.offers;
-  F.offerPrice = (G, t) => G.shop.mode === 'cargo' ? 0 : LR.PRICE[t];
+  // 工房の灯芯の上限：夜明けの工房は次の夜の上限、やり直しの工房はその夜の上限
+  F.shopNight = G => G.S.night + (G.shop && G.shop.mode === 'advance' ? 1 : 0);
+  F.wickCap = G => LR.wickCap(F.shopNight(G));
+  // 置く値段：積み荷は無料。重ね強化は基本の値段×段階、新しく置くときは持っている数で上がる
+  F.cellCost = (G, cell, t) => G.shop.mode === 'cargo' ? 0 : LR.placeCost(G.S, cell, t);
+  F.offerPrice = (G, t) => G.shop.mode === 'cargo' ? 0 : LR.price(G.S, t);
+  // この部品をいま払える置き方（新しく置く・重ねて強化）があるか
+  F.affordable = function (G, t) {
+    if (G.shop.mode === 'cargo') return true;
+    const S = G.S;
+    if (S.coins >= LR.price(S, t)) return true;
+    if (!LR.MAXLV[t]) return false;
+    for (const r of S.reels) for (const c of r.strip) if (c.t === t && c.lv < LR.MAXLV[t] && S.coins >= LR.upgradePrice(t, c.lv)) return true;
+    return false;
+  };
 
-  // 工房を出る。返り値：'cargo-next'（積み荷がまだある）／ afterTurn の結果（'ready'・'dawn'）／ 'night'
+  // 工房を出る。返り値：'cargo-next'（積み荷がまだある）／'cargo-done'（積み荷が終わった。舟が進む）／'night'
   F.leaveShop = function (G) {
     const sh = G.shop;
     if (!sh || sh.busy) return { r: 'ignore' };
     if (sh.mode === 'cargo') {
+      G.ext.cargoN++;
       if (--sh.left > 0) {
-        const keep = G.S.offers;
-        sh.offers = LR.rollOffers(G.S, 3).map(o => ({ t: o.t, sold: false }));
-        G.S.offers = keep; sh.held = null;
+        G.pend = { cargo: sh.left };
+        save(G, 'fired');
+        F.openCargo(G, sh.left);
         return { r: 'cargo-next' };
       }
-      G.shop = null; F.resetReelState(G);
-      return { r: F.afterTurn(G, sh.adv) };
+      G.shop = null; G.pend = { cargo: 0 }; F.resetReelState(G);
+      G.phase = 'advance';
+      save(G, 'fired');
+      return { r: 'cargo-done' };
     }
     if (sh.mode === 'advance') { G.S.night++; G.S.tryN = 0; }
     return { r: 'night', news: F.beginNight(G) };
   };
-  // 積み荷を組みこんだあと（原版は 0.5 秒おいてから工房を出る）
+  // 積み荷を組みこんだあと（0.5 秒おいてから工房を出る）
   F.cargoDone = function (G) {
     if (!G.shop || !G.shop.busy) return { r: 'ignore' };
     G.shop.busy = false;
@@ -211,7 +302,7 @@
   F.selectOffer = function (G, k) {
     const sh = G.shop, o = F.offers(G)[k];
     if (!o || o.sold) return 'ignore';
-    if (G.S.coins < F.offerPrice(G, o.t)) return 'deny-coins';
+    if (!F.affordable(G, o.t)) return 'deny-coins';
     const sel = sh.held && sh.held.kind === 'offer' && sh.held.k === k;
     sh.held = sel ? null : { kind: 'offer', k: k }; sh.confirm = null;
     return sel ? 'off' : 'on';
@@ -225,17 +316,19 @@
   F.dropHeld = function (G) { if (G.shop) { G.shop.held = null; G.shop.confirm = null; } };
 
   // ---------- 無料の入れ替えと、その取り消し ----------
-  // 夜の途中（積み荷）では、全体の組み替えはできない
   F.canMove = G => !!(G.shop && F.RULES.tapToMove && G.shop.mode !== 'cargo');
   function clearHistory(sh) { if (sh) { sh.hist = []; sh.redo = []; } }
   F.clearHistory = G => clearHistory(G.shop);
   function pushMove(sh, a, b) { if (!F.RULES.moveHistory) return; sh.hist.push({ a: a, b: b }); sh.redo = []; }
+  // 取り消し・やり直しも、入れ替えたあとの状態が上限を守るときだけ行う（入れ替えは対称なので、いつも守られる）
   F.undoMove = function (G) {
     const sh = G.shop;
     if (!sh || !sh.hist || !sh.hist.length) return { r: 'empty' };
     const m = sh.hist.pop();
     LR.swap(G.S, m.a.c, m.a.i, m.b.c, m.b.i);
     sh.redo.push(m); sh.held = null; sh.confirm = null;
+    G.ext.acc.shop.moves = Math.max(0, G.ext.acc.shop.moves - 1);
+    save(G, 'shop');
     return { r: 'undone', a: m.a, b: m.b };
   };
   F.redoMove = function (G) {
@@ -244,25 +337,42 @@
     const m = sh.redo.pop();
     LR.swap(G.S, m.a.c, m.a.i, m.b.c, m.b.i);
     sh.hist.push(m); sh.held = null; sh.confirm = null;
+    G.ext.acc.shop.moves++;
+    save(G, 'shop');
     return { r: 'redone', a: m.a, b: m.b };
   };
 
   // 持っている部品・道具で、リールのコマを押したときの結果を、実際には変えずに調べる
+  //   r：'upgrade'・'blank'・'replace'・'max'（強化の上限）・'cap'（そのリールに同じ部品が上限まである）・'coins'（足りない）・'move'・'cap-move' など
   F.cellPreview = function (G, c, i) {
     const sh = G.shop, held = sh && sh.held;
     if (!held) return null;
-    const cell = G.S.reels[c].strip[i];
+    const S = G.S, cell = S.reels[c].strip[i];
     if (held.kind === 'offer') {
       const t = F.offers(G)[held.k].t, res = LR.placeResult(cell, t);
       if (!res) return { r: 'max' };
-      if (res === 'upgrade') return { r: 'upgrade', from: cell.lv, to: cell.lv + 1 };
-      return { r: cell.t === 'blank' ? 'blank' : 'replace', t: t, old: cell.t };
+      if (!LR.capOk(S, c, i, t)) return { r: 'cap', t: t, cap: LR.RULES.capPerReel };
+      const cost = F.cellCost(G, cell, t);
+      if (S.coins < cost) return { r: 'coins', cost: cost };
+      if (res === 'upgrade') return { r: 'upgrade', from: cell.lv, to: cell.lv + 1, cost: cost };
+      return { r: cell.t === 'blank' ? 'blank' : 'replace', t: t, old: cell.t, cost: cost };
     }
-    if (held.kind === 'remove') return { r: LR.canRemove(G.S, c) ? 'remove' : 'min' };
-    if (held.kind === 'swap') return { r: 'swap' };
-    if (held.kind === 'move') return { r: held.a.c === c && held.a.i === i ? 'picked' : 'move' };
+    if (held.kind === 'remove') return { r: LR.canRemove(S, c) ? 'remove' : 'min' };
+    if (held.kind === 'swap') return { r: held.a && !LR.swapOk(S, held.a.c, held.a.i, c, i) ? 'cap-move' : 'swap' };
+    if (held.kind === 'move') {
+      if (held.a.c === c && held.a.i === i) return { r: 'picked' };
+      return { r: LR.swapOk(S, held.a.c, held.a.i, c, i) ? 'move' : 'cap-move', t: capType(S, held.a, { c: c, i: i }) };
+    }
     return null;
   };
+  // 入れ替えが上限に当たるとき、どの部品が上限か
+  function capType(S, a, b) {
+    const ta = S.reels[a.c].strip[a.i].t, tb = S.reels[b.c].strip[b.i].t, cap = LR.RULES.capPerReel;
+    if (!cap || a.c === b.c) return null;
+    if (tb !== 'blank' && tb !== ta && LR.reelCount(S, a.c, tb) >= cap) return tb;
+    if (ta !== 'blank' && ta !== tb && LR.reelCount(S, b.c, ta) >= cap) return ta;
+    return null;
+  }
   F.cellAction = function (G, c, i) {
     const sh = G.shop, held = sh.held, S = G.S;
     if (sh.busy) return { r: 'ignore' };
@@ -273,34 +383,44 @@
     }
     const cell = S.reels[c].strip[i];
     if (held.kind === 'move') {
-      // 無料の入れ替え：部品も強化の段階も種火の数字も、そのまま場所だけが入れ替わる
+      // 無料の入れ替え：部品も強化の段階も種火の数字も、そのまま場所だけが入れ替わる（同じ部品の上限は守る）
       if (held.a.c === c && held.a.i === i) { sh.held = null; return { r: 'move-cancel' }; }
       const a = held.a, b = { c: c, i: i };
+      if (!LR.swapOk(S, a.c, a.i, b.c, b.i)) return { r: 'deny-cap', t: capType(S, a, b) };
       LR.swap(S, a.c, a.i, b.c, b.i);
       sh.held = null; pushMove(sh, a, b);
+      shopRec(G).moves++;
+      save(G, 'shop');
       return { r: 'moved', a: a, b: b };
     }
     if (held.kind === 'offer') {
-      const o = F.offers(G)[held.k], free = sh.mode === 'cargo', price = free ? 0 : LR.PRICE[o.t];
+      const o = F.offers(G)[held.k], free = sh.mode === 'cargo';
       const res = LR.placeResult(cell, o.t);
       if (!res) return { r: 'deny-max' };
+      if (!LR.capOk(S, c, i, o.t)) return { r: 'deny-cap', t: o.t };
+      const price = F.cellCost(G, cell, o.t);
+      if (S.coins < price) return { r: 'deny-coins' };
       if (res === 'replace' && cell.t !== 'blank' && !(sh.confirm && sh.confirm.c === c && sh.confirm.i === i)) {
         sh.confirm = { c: c, i: i };
         return { r: 'confirm', old: cell.t };
       }
       S.coins -= price; LR.place(S, c, i, o.t); o.sold = true; sh.held = null; sh.confirm = null;
       clearHistory(sh);
-      if (free) sh.busy = true;
-      return { r: res === 'upgrade' ? 'upgraded' : 'placed', t: o.t, free: free };
+      const sr = shopRec(G);
+      if (free) { sr.cargo++; sh.busy = true; } else { if (res === 'upgrade') sr.upgrades++; else sr.buys++; sr.spent += price; save(G, 'shop'); }
+      return { r: res === 'upgrade' ? 'upgraded' : 'placed', t: o.t, free: free, price: price };
     }
     if (held.kind === 'swap') {
       if (!held.a) { held.a = { c: c, i: i }; return { r: 'swap-first' }; }
       if (held.a.c === c && held.a.i === i) { held.a = null; return { r: 'swap-cancel' }; }
+      if (!LR.swapOk(S, held.a.c, held.a.i, c, i)) return { r: 'deny-cap', t: capType(S, held.a, { c: c, i: i }) };
       const price = F.RULES.swapPrice;
       if (S.coins < price) return { r: 'deny-coins' };
       S.coins -= price; LR.swap(S, held.a.c, held.a.i, c, i);
       const a = held.a; held.a = null;
       pushMove(sh, a, { c: c, i: i });
+      shopRec(G).moves++; shopRec(G).spent += price;
+      save(G, 'shop');
       return { r: 'swapped', a: a };
     }
     if (held.kind === 'remove') {
@@ -308,16 +428,20 @@
       if (S.coins < LR.REMOVE_PRICE) return { r: 'deny-coins' };
       S.coins -= LR.REMOVE_PRICE; LR.remove(S, c, i); sh.held = null; F.resetReelState(G);
       clearHistory(sh);
+      shopRec(G).removes++; shopRec(G).spent += LR.REMOVE_PRICE;
+      save(G, 'shop');
       return { r: 'removed' };
     }
     return { r: 'ignore' };
   };
   F.buyWick = function (G) {
     const S = G.S;
-    if (S.src >= LR.MAX_SRC) return 'disabled';
+    if (S.src >= F.wickCap(G)) return 'disabled';
     const wp = LR.wickPrice(S);
     if (S.coins < wp) return 'deny-coins';
     S.coins -= wp; S.src++; S.wickLv++;
+    shopRec(G).wick++; shopRec(G).spent += wp;
+    save(G, 'shop');
     return 'ok';
   };
   F.buyZen = function (G) {
@@ -326,6 +450,8 @@
     const zp = LR.zenPrice(S);
     if (S.coins < zp) return 'deny-coins';
     S.coins -= zp; S.maxTokens++; S.zenLv++;
+    shopRec(G).zen++; shopRec(G).spent += zp;
+    save(G, 'shop');
     return 'ok';
   };
   F.rerollPrice = G => LR.REROLL_PRICE + G.shop.rerolls;
@@ -333,25 +459,92 @@
     const S = G.S, sh = G.shop, rp = F.rerollPrice(G);
     if (S.coins < rp) return 'deny-coins';
     S.coins -= rp; sh.rerolls++; LR.rollOffers(S); sh.held = null;
+    shopRec(G).rerolls++; shopRec(G).spent += rp;
+    save(G, 'shop');
     return 'ok';
   };
+  // 工房に入った時点へ戻す（その工房での操作をすべて取り消す）
   F.resetShop = function (G) {
     const sh = G.shop;
     G.S = JSON.parse(sh.entry); sh.held = null; sh.confirm = null; sh.rerolls = 0; clearHistory(sh);
+    G.ext.acc.shop = Object.assign(newShopRec(), { shops: G.ext.acc.shop.shops });
     F.resetReelState(G);
+    save(G, 'shop');
+  };
+
+  // ---------- 保存の形式 v2（手番ごと） ----------
+  //   mode：'turn'（手番のはじめ）・'aim'（回したあと。止まり方は決まっている）・'fired'（光を放ったあと。積み荷か前進が残る）
+  //         'fail'（灯がすべて消えた）・'dawn'（夜明けの報酬を受け取った）・'shop'（工房）
+  //   どの時点でも、乱数の状態は S.st にあり、結果は保存より前に確定している（再読み込みで引き直せない・二重に受け取れない）
+  F.serialize = function (G, mode) {
+    const d = { v: F.SAVE_V, mode: mode, S: G.S, snap: G.snap, ext: G.ext, pend: G.pend, dawnBonus: G.dawnBonus };
+    if (mode === 'shop' && G.shop) d.shop = { mode: G.shop.mode, rerolls: G.shop.rerolls, entry: G.shop.entry };
+    return JSON.stringify(d);
+  };
+  // 返り値：{ mode: 'night'|'aim'|'cargo'|'advance'|'fail'|'dawn'|'shop', news, migrated }
+  F.restore = function (G, str) {
+    const d = JSON.parse(str);
+    if (!d.v || d.v < 2) return F.restoreV1(G, d);
+    G.S = d.S; G.snap = d.snap; G.ext = Object.assign(F.newExt(), d.ext || {}); G.pend = d.pend || null; G.dawnBonus = d.dawnBonus || 0;
+    G.shop = null; F.resetReelState(G);
+    switch (d.mode) {
+      case 'turn': G.phase = G.S.turn === 0 && !d.started ? 'intro' : 'ready'; return { mode: 'night', news: [] };
+      case 'aim': G.phase = 'aim'; return { mode: 'aim', news: [] };
+      case 'fired':
+        if (G.pend && G.pend.cargo > 0) { F.openCargo(G, G.pend.cargo); return { mode: 'cargo', news: [] }; }
+        G.phase = 'advance'; return { mode: 'advance', news: [] };
+      case 'fail': G.phase = 'fail'; return { mode: 'fail', news: [] };
+      case 'dawn': G.phase = 'dawn'; return { mode: 'dawn', news: [] };
+      case 'shop': {
+        const s = d.shop || { mode: 'advance', rerolls: 0 };
+        G.shop = { mode: s.mode, held: null, confirm: null, entry: s.entry || JSON.stringify(G.S), rerolls: s.rerolls || 0, hist: [], redo: [] };
+        G.phase = 'shop';
+        return { mode: 'shop', news: [] };
+      }
+    }
+    throw new Error('保存の形式が分からない：' + d.mode);
+  };
+  // 旧版（v0.1・v0.2 の 5 夜版、形式 v1）の保存を読む。部品・リール・貨幣はそのまま（取り上げない）
+  //   夜のはじめの保存はその夜番号の 20 夜版の夜として、工房の保存はその工房から再開する
+  F.migrateState = function (S) {
+    if (S.seed == null) S.seed = S.rs | 0;
+    S.st = S.st || { lane: 0, spin: 0, shop: 0, gull: 0 };
+    if (S.guidedBoats == null) S.guidedBoats = S.guided || 0;
+    if (S.removes == null) S.removes = 0;
+    if (!S.offers) S.offers = [];
+    S.night = Math.max(1, Math.min(S.night || 1, LR.NIGHTS.length));
+    return S;
+  };
+  F.restoreV1 = function (G, d) {
+    G.S = F.migrateState(JSON.parse(d.s));
+    G.ext = F.newExt(); G.ext.migrated = { from: 1, night: G.S.night, mode: d.mode };
+    if (d.mode === 'shop') {
+      F.resetReelState(G);
+      if (!G.S.offers.length) { LR.seedShop(G.S, 0); LR.rollOffers(G.S); }
+      F.openShop(G, d.shopMode || 'advance', true);
+      return { mode: 'shop', news: [], migrated: true };
+    }
+    return { mode: 'night', news: F.beginNight(G), migrated: true };
   };
 
   // ---------- 記録 ----------
-  // 記録の更新（難破が少ないほど、同じなら星明かりが多いほど良い）
+  // 全 20 夜の記録の更新（難破が少ないほど、同じなら星明かりが多いほど良い）
   F.updateBest = function (best, S) {
     const k = S.hard ? 'h' : 'n', b = best[k];
     const better = !b || S.wrecks < b.wrecks || (S.wrecks === b.wrecks && S.stars > b.stars);
-    if (better) best[k] = { wrecks: S.wrecks, stars: S.stars, shot: S.bestShot };
+    const clears = (b && b.clears || 0) + 1;
+    if (better) best[k] = { wrecks: S.wrecks, stars: S.stars, shot: S.bestShot, boats: S.guidedBoats, retries: S.retries, clears: clears };
+    else b.clears = clears;
     return better;
   };
-  // 称号のキー（sim.js の LR.rank が返す日本語の称号を、翻訳用のキーへ写すだけ）
   F.rankKey = function (S) {
     return { '伝説の灯台守': 'legend', '名うての灯台守': 'renowned', '頼れる灯台守': 'trusted', '見習い灯台守': 'apprentice' }[LR.rank(S)] || 'apprentice';
+  };
+  // プレイテスト用の記録を書き出す（画面には出さない。設定の「検証ログを保存」と、検証用フックの LRB.exportLog から）
+  F.exportLog = function (G) {
+    const S = G.S;
+    return { game: 'LUMEN REEL Beyond', format: 1, seed: S && S.seed, hard: S && S.hard, night: S && S.night, retries: S && S.retries, wrecks: S && S.wrecks,
+      guided: S && S.guided, boats: S && S.guidedBoats, bestShot: S && S.bestShot, zoros: S && S.zoros, nights: G.ext.hist, totals: G.ext.rec, build: S ? buildOf(S) : null };
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = F;

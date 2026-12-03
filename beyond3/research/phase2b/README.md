@@ -51,6 +51,7 @@
 | `analyze_final.js` | 最終検証の分析（方策ごとの成績・夜の種類ごとの得意不得意・船の種類ごとの難破率・構築の完成時期・実績の目安）。ゲームごとの記録（`raw/`）を使う |
 | `campaign_table.js` | 全 20 夜の設計表（CAMPAIGN_DESIGN.md の表の元） |
 | `a4b5.js` | 4 本案と 5 本案の比較表 |
+| `compare_plan.js` | 2 つの最終検証（同じ種）を夜ごとに比べる表（recA4 と recPlan の比較 `data/final_plan/COMPARE_recA4.md`） |
 | `playtime.js` | プレイ時間の見積もり（推定） |
 | `charts.js`・`svgchart.js`・`charts.json` | 比較用のグラフ（SVG）を `charts/` に作る |
 | `jobs/` | 実行したバッチの設定（再現用）と、次に回す候補（`next_*.json`） |
@@ -70,7 +71,8 @@
 | `calib/` | 夜ごとの U の較正結果（`try1`＝初案、`recA4`＝推奨案 4 本、`recB5`＝5 本案） | 1000＋7919g | 6 方策 × 12〜16 の集団 | すべて（`rulesets.js` が読む） |
 | `econ/`・`zoro/`・`mono/` | 設計の途中の比較（初案の夜。**推奨案の数値ではない**） | 1000＋ | 6 方策 × 24 | `SUMMARY.md`・`nightly.csv` |
 | `rec/` | 推奨の経済での比較（新部品・ゾロ目・ゼンマイ・5 本目・荒海） | 1000＋ | 4〜6 方策 × 20 | `SUMMARY.md`・`nightly.csv` |
-| `final/` | **最終検証**（推奨案 4 本と 5 本案）と分析 | **500000＋7919g（設計に使っていない種）** | 7 方策 × 100（最適化型 30）、荒海 7 方策 × 50 | 夜ごとの集計（各 `*.json`）・`nightly.csv`・`SUMMARY.md`・分析の表（`analysis_*.md`・`a4b5.md`・`campaign_*.md`・`t_*.md`）・`playtime_*.json` |
+| `final_plan/` | **推奨案どおりの通しの検証**（`recPlan`）と、`recA4` との比較（`COMPARE_recA4.md`） | **500000＋7919g（final と同じ）** | 7 方策 × 100（最適化型 30）、荒海 7 方策 × 50 | 夜ごとの集計（各 `*.json`）・`nightly.csv`・`SUMMARY.md`・比較と分析の表・`playtime_*.json` |
+| `final/` | **最終検証**（推奨案の土台 `recA4` と 5 本案 `recB5`）と分析 | **500000＋7919g（設計に使っていない種）** | 7 方策 × 100（最適化型 30）、荒海 7 方策 × 50 | 夜ごとの集計（各 `*.json`）・`nightly.csv`・`SUMMARY.md`・分析の表（`analysis_*.md`・`a4b5.md`・`campaign_*.md`・`t_*.md`）・`playtime_*.json` |
 | `exp_table1.md`・`rec_table.md`・`ui_measure.md` | 資料に載せた比較表 | | | すべて |
 
 - 各条件の `*.json` は `{ rules, variant, hard, policy, n, seed0, seedStep, meta, agg }`。`agg.nights` が夜ごとの集計、`meta` が実行のコマンド・日時・コミット・使った U。
@@ -98,6 +100,12 @@
 - 場所：`C:\DevelopmentEnvironment\ONE_PROMPT_WORLDS_ARCHIVE\LUMEN_REEL_BEYOND_PHASE2B_RESEARCH_FULL.zip`（リポジトリと同じ階層の別フォルダ。GitHub には入れない）
 - 大きさ：10,270,818 バイト（9.8 MB。展開すると 639 ファイル・37.2 MB）、SHA-256：`2821ab95f46dcd7bc7367a332f23e093258e9b076293896e7ae2c3f3ba1cfd8d`
 - 中身：設計資料・研究用コード・最終検証の生データ（ゲームごとの記録）・各実験の詳しい結果・全プレイログ・グラフ・検証画像 22 枚。ZIP の中の `ARCHIVE_README.md` に、古い条件の結果と最終結果の区別と、全ファイルの一覧（SHA-256）があります。
+
+推奨案どおりの通しの検証（`final_plan`、2026-12-02）で増えた生データは、**完全版とは別の ZIP** に保管しています（完全版は整理前の状態で、このデータは入っていない）。
+
+- 場所：`C:\DevelopmentEnvironment\ONE_PROMPT_WORLDS_ARCHIVE\LUMEN_REEL_BEYOND_PHASE2B_RECPLAN_RAW.zip`
+- 大きさ：598,898 バイト（0.6 MB。展開すると 70 ファイル・4.2 MB）、SHA-256：`6cb11f60b79492c80afdce263107304a9f875cb8efa642156b98a16b220e6e21`
+- 中身：`data/final_plan/` のゲームごとの記録（`raw/`）・プレイログ（`logs/`）・55 列の CSV・実行記録と、要約・比較の表。ZIP の中の `ARCHIVE_README.md` に条件と使い方。
 
 ## 再現の手順
 
@@ -183,16 +191,30 @@ node export_params.js
 
 ### 最終結果を生成した条件
 
-| 項目 | 推奨案 4 本（`recA4`） | 5 本案（`recB5`） |
-|---|---|---|
-| ルールセット | `rulesets.js` の `RS.recA4` | `RS.recB5`（第 13 夜に 5 本目、部品 6 つ入り） |
-| U（夜ごとの光の単位） | `data/calib/recA4.json` | `data/calib/recB5.json` |
-| 新部品 | 工房に **集光器（第 9 夜、集めるだけ＝1 倍）と蓄光石（第 11 夜）** が並ぶ | 同じ |
-| 種・試行数 | 500000＋7919g。単純・基本・A・B・C・D・混成は各 100、最適化型 30。荒海は最適化型を除く 7 方策 × 50 | 同じ |
-| 実行の設定 | `jobs/final3.json`（単純型は `jobs/final.json` で終わっていた分） | `jobs/final2.json` |
-| 結果 | `data/final/`（`SUMMARY.md`・`analysis_recA4_*.md`） | `data/final/`（`analysis_recB5_*.md`・`a4b5.md`） |
+最終検証は 3 つ。**推奨案どおりの設定は `recPlan`（`data/final_plan/`）** です。`recA4` はその土台（部品と第 4・8 夜だけが違う）、`recB5` は 5 本案。
 
-**推奨案との違い**：推奨は「集光器だけ（1.5 倍）・蓄光石なし」と「第 4 夜の U 16 → 13・第 8 夜 50 → 40」ですが、最終検証はその前の設定で行いました。新部品はボットにほとんど使われず（1 ゲームあたり 0.2 個以下）、新部品なしとも同等、第 4・8 夜の調整は `night_sweep.js` で別に確かめたので、結論への影響は小さいと見ています。推奨どおりの組み合わせ（`params/recPlan.json`）での通しの検証は、`jobs/next_recplan.json` に用意してあり **未実行** です。
+| 項目 | **推奨案どおり（`recPlan`）** | 推奨案の土台（`recA4`） | 5 本案（`recB5`） |
+|---|---|---|---|
+| ルールセット | `RS.recA4` ＋ 変更案 `colOnly+col15+ease48`（設定値は `params/recPlan.json`） | `rulesets.js` の `RS.recA4` | `RS.recB5`（第 13 夜に 5 本目、部品 6 つ入り） |
+| U（夜ごとの光の単位） | `data/calib/recA4.json`、ただし第 4 夜 13・第 8 夜 40 | `data/calib/recA4.json`（第 4 夜 16・第 8 夜 50） | `data/calib/recB5.json` |
+| 新部品 | **集光器だけ**（第 9 夜のあとの工房から、集めて 1.5 倍）。蓄光石なし | 集光器（集めるだけ＝1 倍）と蓄光石（第 11 夜のあと） | `recA4` と同じ |
+| 種・試行数 | 500000＋7919g。単純・基本・A・B・C・D・混成は各 100、最適化型 30。荒海は最適化型を除く 7 方策 × 50 | 同じ | 同じ |
+| 実行の設定 | `jobs/next_recplan.json`（`--parallel 15`） | `jobs/final3.json`（単純型は `jobs/final.json` で終わっていた分） | `jobs/final2.json` |
+| 結果 | `data/final_plan/`（`SUMMARY.md`・`COMPARE_recA4.md`・`analysis_recPlan_*.md`・`campaign_recPlan.md`） | `data/final/`（`SUMMARY.md`・`analysis_recA4_*.md`） | `data/final/`（`analysis_recB5_*.md`・`a4b5.md`） |
+
+**recA4 と recPlan の違い**：研究中の最終検証（`recA4`）は、工房に「集めるだけ」の集光器と蓄光石が並び、第 4・8 夜が較正値のままでした。推奨どおりの組み合わせを、同じ種・同じ試行数で通しで確かめたのが `recPlan` です（比較は `data/final_plan/COMPARE_recA4.md`、要点は `BALANCE_SIMULATION.md` 13.5）。
+
+recPlan を作り直すとき：
+
+```powershell
+node batch.js jobs/next_recplan.json --tag final_plan_repro --parallel 15
+```
+
+```powershell
+node compare_plan.js --a final:recA4 --b final_plan:recA4-colOnly+col15+ease48 --la recA4 --lb recPlan > data/final_plan/COMPARE_recA4.md
+```
+
+比較表のうち「集光器を最後まで持っていたゲーム」の列だけはゲームごとの記録（`data/final_plan/raw/`、GitHub には入れていない。別の ZIP にある）を使う。ないときは「（ゲームごとの記録なし）」と出る。
 
 ## 今後の実験の進め方（上書きしない・増やしすぎない）
 

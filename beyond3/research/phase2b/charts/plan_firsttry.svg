@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" role="img" aria-label="推奨案どおり（recPlan）：初回突破率（通常・別の種で各 100 ゲーム）">
+<style>:root{--s:#fcfcfb;--t1:#0b0b0b;--t2:#52514e;--g:#e4e2dd;--b:#c9c6bf;--c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;--c3:#eda100;--c4:#e87ba4;--c5:#008300;--c6:#6250d6;--c7:#e34948}@media (prefers-color-scheme: dark){:root{--s:#1a1a19;--t1:#f0efec;--t2:#c3c2b7;--g:#33322f;--b:#4a4945;--c0:#3987e5;--c1:#d95926;--c2:#199e70;--c3:#c98500;--c4:#d55181;--c5:#0ca30c;--c6:#9085e9;--c7:#e66767}}text{fill:var(--t2);font-size:12px}.t{fill:var(--t1);font-size:16px;font-weight:700}.st{font-size:12px}.ax{stroke:var(--b);stroke-width:1}.gr{stroke:var(--g);stroke-width:1}.lb{fill:var(--t1);font-size:12px;font-weight:600}.hit{fill:transparent}.hit:hover{fill:var(--t2);fill-opacity:.25}</style>
+<rect width="760" height="380" fill="var(--s)"/>
+<text class="t" x="64" y="24">推奨案どおり（recPlan）：初回突破率（通常・別の種で各 100 ゲーム）</text>
+<text class="st" x="64" y="42">集光器だけ（1.5 倍）・蓄光石なし・第 4 夜 U13・第 8 夜 U40</text>
+<rect x="64.0" y="70" width="123.8" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="125.9" y="66" text-anchor="middle" style="font-size:11px">第1章</text>
+<rect x="187.8" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0.45"/>
+<text x="258.5" y="66" text-anchor="middle" style="font-size:11px">第2章</text>
+<rect x="329.3" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="400.0" y="66" text-anchor="middle" style="font-size:11px">第3章</text>
+<rect x="470.7" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0.45"/>
+<text x="541.5" y="66" text-anchor="middle" style="font-size:11px">第4章</text>
+<rect x="612.2" y="70" width="123.8" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="674.1" y="66" text-anchor="middle" style="font-size:11px">第5章</text>
+<line class="gr" x1="64" x2="736" y1="310.0" y2="310.0"/><text x="56" y="314.0" text-anchor="end">0%</text>
+<line class="gr" x1="64" x2="736" y1="262.0" y2="262.0"/><text x="56" y="266.0" text-anchor="end">20%</text>
+<line class="gr" x1="64" x2="736" y1="214.0" y2="214.0"/><text x="56" y="218.0" text-anchor="end">40%</text>
+<line class="gr" x1="64" x2="736" y1="166.0" y2="166.0"/><text x="56" y="170.0" text-anchor="end">60%</text>
+<line class="gr" x1="64" x2="736" y1="118.0" y2="118.0"/><text x="56" y="122.0" text-anchor="end">80%</text>
+<line class="gr" x1="64" x2="736" y1="70.0" y2="70.0"/><text x="56" y="74.0" text-anchor="end">100%</text>
+<line class="ax" x1="64" x2="736" y1="310" y2="310"/>
+<text x="64.0" y="328" text-anchor="middle">1</text>
+<text x="99.4" y="328" text-anchor="middle">2</text>
+<text x="134.7" y="328" text-anchor="middle">3</text>
+<text x="170.1" y="328" text-anchor="middle">4</text>
+<text x="205.5" y="328" text-anchor="middle">5</text>
+<text x="240.8" y="328" text-anchor="middle">6</text>
+<text x="276.2" y="328" text-anchor="middle">7</text>
+<text x="311.6" y="328" text-anchor="middle">8</text>
+<text x="346.9" y="328" text-anchor="middle">9</text>
+<text x="382.3" y="328" text-anchor="middle">10</text>
+<text x="417.7" y="328" text-anchor="middle">11</text>
+<text x="453.1" y="328" text-anchor="middle">12</text>
+<text x="488.4" y="328" text-anchor="middle">13</text>
+<text x="523.8" y="328" text-anchor="middle">14</text>
+<text x="559.2" y="328" text-anchor="middle">15</text>
+<text x="594.5" y="328" text-anchor="middle">16</text>
+<text x="629.9" y="328" text-anchor="middle">17</text>
+<text x="665.3" y="328" text-anchor="middle">18</text>
+<text x="700.6" y="328" text-anchor="middle">19</text>
+<text x="736.0" y="328" text-anchor="middle">20</text>
+<text x="740" y="328" text-anchor="start">夜</text>
+<path d="M64.0 70.0L99.4 74.8L134.7 79.6L170.1 166.0L205.5 130.0L240.8 132.4L276.2 161.2L311.6 139.6L346.9 110.8L382.3 137.2L417.7 125.2L453.1 142.0L488.4 77.2L523.8 149.2L559.2 122.8L594.5 72.4L629.9 137.2L665.3 91.6L700.6 175.6L736.0 154.0" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="70.0" r="7"><title>基本型・1：100%</title></circle>
+<circle class="hit" cx="99.4" cy="74.8" r="7"><title>基本型・2：98%</title></circle>
+<circle class="hit" cx="134.7" cy="79.6" r="7"><title>基本型・3：96%</title></circle>
+<circle class="hit" cx="170.1" cy="166.0" r="7"><title>基本型・4：60%</title></circle>
+<circle class="hit" cx="205.5" cy="130.0" r="7"><title>基本型・5：75%</title></circle>
+<circle class="hit" cx="240.8" cy="132.4" r="7"><title>基本型・6：74%</title></circle>
+<circle class="hit" cx="276.2" cy="161.2" r="7"><title>基本型・7：62%</title></circle>
+<circle class="hit" cx="311.6" cy="139.6" r="7"><title>基本型・8：71%</title></circle>
+<circle class="hit" cx="346.9" cy="110.8" r="7"><title>基本型・9：83%</title></circle>
+<circle class="hit" cx="382.3" cy="137.2" r="7"><title>基本型・10：72%</title></circle>
+<circle class="hit" cx="417.7" cy="125.2" r="7"><title>基本型・11：77%</title></circle>
+<circle class="hit" cx="453.1" cy="142.0" r="7"><title>基本型・12：70%</title></circle>
+<circle class="hit" cx="488.4" cy="77.2" r="7"><title>基本型・13：97%</title></circle>
+<circle class="hit" cx="523.8" cy="149.2" r="7"><title>基本型・14：67%</title></circle>
+<circle class="hit" cx="559.2" cy="122.8" r="7"><title>基本型・15：78%</title></circle>
+<circle class="hit" cx="594.5" cy="72.4" r="7"><title>基本型・16：99%</title></circle>
+<circle class="hit" cx="629.9" cy="137.2" r="7"><title>基本型・17：72%</title></circle>
+<circle class="hit" cx="665.3" cy="91.6" r="7"><title>基本型・18：91%</title></circle>
+<circle class="hit" cx="700.6" cy="175.6" r="7"><title>基本型・19：56%</title></circle>
+<circle class="hit" cx="736.0" cy="154.0" r="7"><title>基本型・20：65%</title></circle>
+<path d="M64.0 70.0L99.4 70.0L134.7 70.0L170.1 70.0L205.5 70.0L240.8 72.4L276.2 74.8L311.6 72.4L346.9 70.0L382.3 77.2L417.7 72.4L453.1 74.8L488.4 70.0L523.8 70.0L559.2 77.2L594.5 70.0L629.9 79.6L665.3 70.0L700.6 89.2L736.0 74.8" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="70.0" r="7"><title>A 光量増幅・1：100%</title></circle>
+<circle class="hit" cx="99.4" cy="70.0" r="7"><title>A 光量増幅・2：100%</title></circle>
+<circle class="hit" cx="134.7" cy="70.0" r="7"><title>A 光量増幅・3：100%</title></circle>
+<circle class="hit" cx="170.1" cy="70.0" r="7"><title>A 光量増幅・4：100%</title></circle>
+<circle class="hit" cx="205.5" cy="70.0" r="7"><title>A 光量増幅・5：100%</title></circle>
+<circle class="hit" cx="240.8" cy="72.4" r="7"><title>A 光量増幅・6：99%</title></circle>
+<circle class="hit" cx="276.2" cy="74.8" r="7"><title>A 光量増幅・7：98%</title></circle>
+<circle class="hit" cx="311.6" cy="72.4" r="7"><title>A 光量増幅・8：99%</title></circle>
+<circle class="hit" cx="346.9" cy="70.0" r="7"><title>A 光量増幅・9：100%</title></circle>
+<circle class="hit" cx="382.3" cy="77.2" r="7"><title>A 光量増幅・10：97%</title></circle>
+<circle class="hit" cx="417.7" cy="72.4" r="7"><title>A 光量増幅・11：99%</title></circle>
+<circle class="hit" cx="453.1" cy="74.8" r="7"><title>A 光量増幅・12：98%</title></circle>
+<circle class="hit" cx="488.4" cy="70.0" r="7"><title>A 光量増幅・13：100%</title></circle>
+<circle class="hit" cx="523.8" cy="70.0" r="7"><title>A 光量増幅・14：100%</title></circle>
+<circle class="hit" cx="559.2" cy="77.2" r="7"><title>A 光量増幅・15：97%</title></circle>
+<circle class="hit" cx="594.5" cy="70.0" r="7"><title>A 光量増幅・16：100%</title></circle>
+<circle class="hit" cx="629.9" cy="79.6" r="7"><title>A 光量増幅・17：96%</title></circle>
+<circle class="hit" cx="665.3" cy="70.0" r="7"><title>A 光量増幅・18：100%</title></circle>
+<circle class="hit" cx="700.6" cy="89.2" r="7"><title>A 光量増幅・19：92%</title></circle>
+<circle class="hit" cx="736.0" cy="74.8" r="7"><title>A 光量増幅・20：98%</title></circle>
+<path d="M64.0 70.0L99.4 70.0L134.7 70.0L170.1 72.4L205.5 72.4L240.8 74.8L276.2 72.4L311.6 72.4L346.9 72.4L382.3 70.0L417.7 70.0L453.1 72.4L488.4 70.0L523.8 70.0L559.2 72.4L594.5 70.0L629.9 72.4L665.3 74.8L700.6 77.2L736.0 70.0" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="70.0" r="7"><title>B 光路制御・1：100%</title></circle>
+<circle class="hit" cx="99.4" cy="70.0" r="7"><title>B 光路制御・2：100%</title></circle>
+<circle class="hit" cx="134.7" cy="70.0" r="7"><title>B 光路制御・3：100%</title></circle>
+<circle class="hit" cx="170.1" cy="72.4" r="7"><title>B 光路制御・4：99%</title></circle>
+<circle class="hit" cx="205.5" cy="72.4" r="7"><title>B 光路制御・5：99%</title></circle>
+<circle class="hit" cx="240.8" cy="74.8" r="7"><title>B 光路制御・6：98%</title></circle>
+<circle class="hit" cx="276.2" cy="72.4" r="7"><title>B 光路制御・7：99%</title></circle>
+<circle class="hit" cx="311.6" cy="72.4" r="7"><title>B 光路制御・8：99%</title></circle>
+<circle class="hit" cx="346.9" cy="72.4" r="7"><title>B 光路制御・9：99%</title></circle>
+<circle class="hit" cx="382.3" cy="70.0" r="7"><title>B 光路制御・10：100%</title></circle>
+<circle class="hit" cx="417.7" cy="70.0" r="7"><title>B 光路制御・11：100%</title></circle>
+<circle class="hit" cx="453.1" cy="72.4" r="7"><title>B 光路制御・12：99%</title></circle>
+<circle class="hit" cx="488.4" cy="70.0" r="7"><title>B 光路制御・13：100%</title></circle>
+<circle class="hit" cx="523.8" cy="70.0" r="7"><title>B 光路制御・14：100%</title></circle>
+<circle class="hit" cx="559.2" cy="72.4" r="7"><title>B 光路制御・15：99%</title></circle>
+<circle class="hit" cx="594.5" cy="70.0" r="7"><title>B 光路制御・16：100%</title></circle>
+<circle class="hit" cx="629.9" cy="72.4" r="7"><title>B 光路制御・17：99%</title></circle>
+<circle class="hit" cx="665.3" cy="74.8" r="7"><title>B 光路制御・18：98%</title></circle>
+<circle class="hit" cx="700.6" cy="77.2" r="7"><title>B 光路制御・19：97%</title></circle>
+<circle class="hit" cx="736.0" cy="70.0" r="7"><title>B 光路制御・20：100%</title></circle>
+<path d="M64.0 70.0L99.4 70.0L134.7 74.8L170.1 84.4L205.5 149.2L240.8 86.8L276.2 101.2L311.6 74.8L346.9 79.6L382.3 89.2L417.7 110.8L453.1 110.8L488.4 70.0L523.8 106.0L559.2 146.8L594.5 70.0L629.9 118.0L665.3 89.2L700.6 146.8L736.0 146.8" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="70.0" r="7"><title>C ゾロ目・1：100%</title></circle>
+<circle class="hit" cx="99.4" cy="70.0" r="7"><title>C ゾロ目・2：100%</title></circle>
+<circle class="hit" cx="134.7" cy="74.8" r="7"><title>C ゾロ目・3：98%</title></circle>
+<circle class="hit" cx="170.1" cy="84.4" r="7"><title>C ゾロ目・4：94%</title></circle>
+<circle class="hit" cx="205.5" cy="149.2" r="7"><title>C ゾロ目・5：67%</title></circle>
+<circle class="hit" cx="240.8" cy="86.8" r="7"><title>C ゾロ目・6：93%</title></circle>
+<circle class="hit" cx="276.2" cy="101.2" r="7"><title>C ゾロ目・7：87%</title></circle>
+<circle class="hit" cx="311.6" cy="74.8" r="7"><title>C ゾロ目・8：98%</title></circle>
+<circle class="hit" cx="346.9" cy="79.6" r="7"><title>C ゾロ目・9：96%</title></circle>
+<circle class="hit" cx="382.3" cy="89.2" r="7"><title>C ゾロ目・10：92%</title></circle>
+<circle class="hit" cx="417.7" cy="110.8" r="7"><title>C ゾロ目・11：83%</title></circle>
+<circle class="hit" cx="453.1" cy="110.8" r="7"><title>C ゾロ目・12：83%</title></circle>
+<circle class="hit" cx="488.4" cy="70.0" r="7"><title>C ゾロ目・13：100%</title></circle>
+<circle class="hit" cx="523.8" cy="106.0" r="7"><title>C ゾロ目・14：85%</title></circle>
+<circle class="hit" cx="559.2" cy="146.8" r="7"><title>C ゾロ目・15：68%</title></circle>
+<circle class="hit" cx="594.5" cy="70.0" r="7"><title>C ゾロ目・16：100%</title></circle>
+<circle class="hit" cx="629.9" cy="118.0" r="7"><title>C ゾロ目・17：80%</title></circle>
+<circle class="hit" cx="665.3" cy="89.2" r="7"><title>C ゾロ目・18：92%</title></circle>
+<circle class="hit" cx="700.6" cy="146.8" r="7"><title>C ゾロ目・19：68%</title></circle>
+<circle class="hit" cx="736.0" cy="146.8" r="7"><title>C ゾロ目・20：68%</title></circle>
+<path d="M64.0 70.0L99.4 70.0L134.7 70.0L170.1 70.0L205.5 74.8L240.8 72.4L276.2 70.0L311.6 72.4L346.9 70.0L382.3 70.0L417.7 70.0L453.1 70.0L488.4 70.0L523.8 82.0L559.2 82.0L594.5 70.0L629.9 89.2L665.3 79.6L700.6 98.8L736.0 110.8" fill="none" stroke="var(--c4)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="70.0" r="7"><title>D 種火・1：100%</title></circle>
+<circle class="hit" cx="99.4" cy="70.0" r="7"><title>D 種火・2：100%</title></circle>
+<circle class="hit" cx="134.7" cy="70.0" r="7"><title>D 種火・3：100%</title></circle>
+<circle class="hit" cx="170.1" cy="70.0" r="7"><title>D 種火・4：100%</title></circle>
+<circle class="hit" cx="205.5" cy="74.8" r="7"><title>D 種火・5：98%</title></circle>
+<circle class="hit" cx="240.8" cy="72.4" r="7"><title>D 種火・6：99%</title></circle>
+<circle class="hit" cx="276.2" cy="70.0" r="7"><title>D 種火・7：100%</title></circle>
+<circle class="hit" cx="311.6" cy="72.4" r="7"><title>D 種火・8：99%</title></circle>
+<circle class="hit" cx="346.9" cy="70.0" r="7"><title>D 種火・9：100%</title></circle>
+<circle class="hit" cx="382.3" cy="70.0" r="7"><title>D 種火・10：100%</title></circle>
+<circle class="hit" cx="417.7" cy="70.0" r="7"><title>D 種火・11：100%</title></circle>
+<circle class="hit" cx="453.1" cy="70.0" r="7"><title>D 種火・12：100%</title></circle>
+<circle class="hit" cx="488.4" cy="70.0" r="7"><title>D 種火・13：100%</title></circle>
+<circle class="hit" cx="523.8" cy="82.0" r="7"><title>D 種火・14：95%</title></circle>
+<circle class="hit" cx="559.2" cy="82.0" r="7"><title>D 種火・15：95%</title></circle>
+<circle class="hit" cx="594.5" cy="70.0" r="7"><title>D 種火・16：100%</title></circle>
+<circle class="hit" cx="629.9" cy="89.2" r="7"><title>D 種火・17：92%</title></circle>
+<circle class="hit" cx="665.3" cy="79.6" r="7"><title>D 種火・18：96%</title></circle>
+<circle class="hit" cx="700.6" cy="98.8" r="7"><title>D 種火・19：88%</title></circle>
+<circle class="hit" cx="736.0" cy="110.8" r="7"><title>D 種火・20：83%</title></circle>
+<path d="M64.0 70.0L99.4 70.0L134.7 70.0L170.1 70.0L205.5 72.4L240.8 74.8L276.2 74.8L311.6 72.4L346.9 70.0L382.3 72.4L417.7 70.0L453.1 72.4L488.4 70.0L523.8 70.0L559.2 79.6L594.5 70.0L629.9 77.2L665.3 74.8L700.6 79.6L736.0 74.8" fill="none" stroke="var(--c5)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="70.0" r="7"><title>混成・1：100%</title></circle>
+<circle class="hit" cx="99.4" cy="70.0" r="7"><title>混成・2：100%</title></circle>
+<circle class="hit" cx="134.7" cy="70.0" r="7"><title>混成・3：100%</title></circle>
+<circle class="hit" cx="170.1" cy="70.0" r="7"><title>混成・4：100%</title></circle>
+<circle class="hit" cx="205.5" cy="72.4" r="7"><title>混成・5：99%</title></circle>
+<circle class="hit" cx="240.8" cy="74.8" r="7"><title>混成・6：98%</title></circle>
+<circle class="hit" cx="276.2" cy="74.8" r="7"><title>混成・7：98%</title></circle>
+<circle class="hit" cx="311.6" cy="72.4" r="7"><title>混成・8：99%</title></circle>
+<circle class="hit" cx="346.9" cy="70.0" r="7"><title>混成・9：100%</title></circle>
+<circle class="hit" cx="382.3" cy="72.4" r="7"><title>混成・10：99%</title></circle>
+<circle class="hit" cx="417.7" cy="70.0" r="7"><title>混成・11：100%</title></circle>
+<circle class="hit" cx="453.1" cy="72.4" r="7"><title>混成・12：99%</title></circle>
+<circle class="hit" cx="488.4" cy="70.0" r="7"><title>混成・13：100%</title></circle>
+<circle class="hit" cx="523.8" cy="70.0" r="7"><title>混成・14：100%</title></circle>
+<circle class="hit" cx="559.2" cy="79.6" r="7"><title>混成・15：96%</title></circle>
+<circle class="hit" cx="594.5" cy="70.0" r="7"><title>混成・16：100%</title></circle>
+<circle class="hit" cx="629.9" cy="77.2" r="7"><title>混成・17：97%</title></circle>
+<circle class="hit" cx="665.3" cy="74.8" r="7"><title>混成・18：98%</title></circle>
+<circle class="hit" cx="700.6" cy="79.6" r="7"><title>混成・19：96%</title></circle>
+<circle class="hit" cx="736.0" cy="74.8" r="7"><title>混成・20：98%</title></circle>
+<line x1="64" x2="80" y1="348" y2="348" stroke="var(--c0)" stroke-width="3"/><text x="86" y="352">基本型</text>
+<line x1="126" x2="142" y1="348" y2="348" stroke="var(--c1)" stroke-width="3"/><text x="148" y="352">A 光量増幅</text>
+<line x1="224" x2="240" y1="348" y2="348" stroke="var(--c2)" stroke-width="3"/><text x="246" y="352">B 光路制御</text>
+<line x1="322" x2="338" y1="348" y2="348" stroke="var(--c3)" stroke-width="3"/><text x="344" y="352">C ゾロ目</text>
+<line x1="408" x2="424" y1="348" y2="348" stroke="var(--c4)" stroke-width="3"/><text x="430" y="352">D 種火</text>
+<line x1="482" x2="498" y1="348" y2="348" stroke="var(--c5)" stroke-width="3"/><text x="504" y="352">混成</text>
+</svg>
