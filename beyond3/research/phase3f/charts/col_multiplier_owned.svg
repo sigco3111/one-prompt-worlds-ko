@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" role="img" aria-label="集光器の倍率と、最後の構築に残る集光器の数（通常）">
+<style>:root{--s:#fcfcfb;--t1:#0b0b0b;--t2:#52514e;--g:#e4e2dd;--b:#c9c6bf;--c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;--c3:#eda100;--c4:#e87ba4;--c5:#008300;--c6:#6250d6;--c7:#e34948}@media (prefers-color-scheme: dark){:root{--s:#1a1a19;--t1:#f0efec;--t2:#c3c2b7;--g:#33322f;--b:#4a4945;--c0:#3987e5;--c1:#d95926;--c2:#199e70;--c3:#c98500;--c4:#d55181;--c5:#0ca30c;--c6:#9085e9;--c7:#e66767}}text{fill:var(--t2);font-size:12px}.t{fill:var(--t1);font-size:16px;font-weight:700}.st{font-size:12px}.ax{stroke:var(--b);stroke-width:1}.gr{stroke:var(--g);stroke-width:1}.lb{fill:var(--t1);font-size:12px;font-weight:600}.hit{fill:transparent}.hit:hover{fill:var(--t2);fill-opacity:.25}</style>
+<rect width="760" height="380" fill="var(--s)"/>
+<text class="t" x="64" y="24">集光器の倍率と、最後の構築に残る集光器の数（通常）</text>
+<text class="st" x="64" y="42">第 20 夜を越えたときの所持数の平均。同じ種 24 ゲーム</text>
+<line class="gr" x1="64" x2="736" y1="310.0" y2="310.0"/><text x="56" y="314.0" text-anchor="end">0</text>
+<line class="gr" x1="64" x2="736" y1="247.0" y2="247.0"/><text x="56" y="251.0" text-anchor="end">2</text>
+<line class="gr" x1="64" x2="736" y1="184.0" y2="184.0"/><text x="56" y="188.0" text-anchor="end">4</text>
+<line class="gr" x1="64" x2="736" y1="121.0" y2="121.0"/><text x="56" y="125.0" text-anchor="end">6</text>
+<line class="gr" x1="64" x2="736" y1="58.0" y2="58.0"/><text x="56" y="62.0" text-anchor="end">8</text>
+<line class="ax" x1="64" x2="736" y1="310" y2="310"/>
+<text x="64.0" y="328" text-anchor="middle">1.5 倍（現行）</text>
+<text x="288.0" y="328" text-anchor="middle">2 倍</text>
+<text x="512.0" y="328" text-anchor="middle">2.5 倍</text>
+<text x="736.0" y="328" text-anchor="middle">3 倍</text>
+<text transform="translate(16 184) rotate(-90)" text-anchor="middle">集光器（個）</text>
+<path d="M64.0 300.8L288.0 237.8L512.0 126.3L736.0 84.3" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="300.8" r="7"><title>基本・1.5 倍（現行）：0.3</title></circle>
+<circle class="hit" cx="288.0" cy="237.8" r="7"><title>基本・2 倍：2.3</title></circle>
+<circle class="hit" cx="512.0" cy="126.3" r="7"><title>基本・2.5 倍：5.8</title></circle>
+<circle class="hit" cx="736.0" cy="84.3" r="7"><title>基本・3 倍：7.2</title></circle>
+<path d="M64.0 310.0L288.0 294.3L512.0 243.1L736.0 161.7" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="310.0" r="7"><title>レンズ寄り（少操作）・1.5 倍（現行）：0</title></circle>
+<circle class="hit" cx="288.0" cy="294.3" r="7"><title>レンズ寄り（少操作）・2 倍：0.5</title></circle>
+<circle class="hit" cx="512.0" cy="243.1" r="7"><title>レンズ寄り（少操作）・2.5 倍：2.1</title></circle>
+<circle class="hit" cx="736.0" cy="161.7" r="7"><title>レンズ寄り（少操作）・3 倍：4.7</title></circle>
+<path d="M64.0 310.0L288.0 292.9L512.0 215.5L736.0 144.6" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="310.0" r="7"><title>レンズ寄り・1.5 倍（現行）：0</title></circle>
+<circle class="hit" cx="288.0" cy="292.9" r="7"><title>レンズ寄り・2 倍：0.5</title></circle>
+<circle class="hit" cx="512.0" cy="215.5" r="7"><title>レンズ寄り・2.5 倍：3</title></circle>
+<circle class="hit" cx="736.0" cy="144.6" r="7"><title>レンズ寄り・3 倍：5.3</title></circle>
+<path d="M64.0 203.7L288.0 136.8L512.0 93.4L736.0 80.3" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="203.7" r="7"><title>集光器を軸・1.5 倍（現行）：3.4</title></circle>
+<circle class="hit" cx="288.0" cy="136.8" r="7"><title>集光器を軸・2 倍：5.5</title></circle>
+<circle class="hit" cx="512.0" cy="93.4" r="7"><title>集光器を軸・2.5 倍：6.9</title></circle>
+<circle class="hit" cx="736.0" cy="80.3" r="7"><title>集光器を軸・3 倍：7.3</title></circle>
+<path d="M64.0 299.5L288.0 262.8L512.0 193.2L736.0 156.4" fill="none" stroke="var(--c4)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="299.5" r="7"><title>好みなし・1.5 倍（現行）：0.3</title></circle>
+<circle class="hit" cx="288.0" cy="262.8" r="7"><title>好みなし・2 倍：1.5</title></circle>
+<circle class="hit" cx="512.0" cy="193.2" r="7"><title>好みなし・2.5 倍：3.7</title></circle>
+<circle class="hit" cx="736.0" cy="156.4" r="7"><title>好みなし・3 倍：4.9</title></circle>
+<line x1="64" x2="80" y1="348" y2="348" stroke="var(--c0)" stroke-width="3"/><text x="86" y="352">基本</text>
+<line x1="114" x2="130" y1="348" y2="348" stroke="var(--c1)" stroke-width="3"/><text x="136" y="352">レンズ寄り（少操作）</text>
+<line x1="260" x2="276" y1="348" y2="348" stroke="var(--c2)" stroke-width="3"/><text x="282" y="352">レンズ寄り</text>
+<line x1="346" x2="362" y1="348" y2="348" stroke="var(--c3)" stroke-width="3"/><text x="368" y="352">集光器を軸</text>
+<line x1="432" x2="448" y1="348" y2="348" stroke="var(--c4)" stroke-width="3"/><text x="454" y="352">好みなし</text>
+</svg>

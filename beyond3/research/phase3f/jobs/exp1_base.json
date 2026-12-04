@@ -1,0 +1,4 @@
+{ "_note": "実験 1：現行版（v0.3）の基準値。Phase 2B の 6 方策（そのまま）と、Phase 3F の新しい方策。種 1000＋7919g、各 24 ゲーム、通常",
+  "tag": "exp1_base", "n": 24, "seed0": 1000, "parallel": 15, "log": true, "jobs": [
+  { "variant": "", "policies": ["basic", "A", "B", "C", "D", "mixed", "H", "Hc", "Dt", "M", "Mh", "Mc", "K", "X", "Xo", "Ho", "Xh", "Kh"] }
+] }

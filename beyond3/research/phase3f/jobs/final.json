@@ -1,0 +1,12 @@
+{ "_note": "実験 6：推奨案（鏡の回転 A1・ゼンマイ 1 ＋ 集光器 2 倍）の最終検証。調整に使っていない種（700000＋7919g）。final＝推奨案、final_base＝同じ種での現行 v0.3、final_rot＝回転だけ、final_col＝集光器 2 倍だけ、final_alt＝参考（制作者の第一候補：回転 ＋ 集光器 3 倍）。通常 60 ゲーム・荒海 50 ゲーム。final_strict＝推奨案で、ボットが回転を「導ける船が増える／難破を防げる」ときだけ使う場合（botStrict。ルールは同じ）",
+  "seed0": 700000, "parallel": 15, "jobs": [
+  {"tag": "final_base", "variant": "", "n": 60, "policies": ["basic", "Hc", "A", "B", "mixed", "H", "Dt", "M", "Mh", "Mc", "K", "Kh", "X", "Xh"]},
+  {"tag": "final", "variant": "rot1+col20", "n": 60, "log": true, "policies": ["basic", "Hc", "A", "B", "mixed", "H", "Dt", "M", "Mh", "Mc", "K", "Kh", "X", "Xh"]},
+  {"tag": "final_rot", "variant": "rot1", "n": 60, "policies": ["basic", "Hc", "H", "Dt", "M", "Mh", "Mc", "X", "Xh"]},
+  {"tag": "final_col", "variant": "col20", "n": 60, "policies": ["basic", "Hc", "A", "H", "Dt", "K", "Kh", "X"]},
+  {"tag": "final_strict", "variant": "rot1+col20+botStrict", "n": 60, "policies": ["A", "B", "mixed", "H", "Dt", "M", "Mh", "K", "X", "Xh"]},
+  {"tag": "final_alt", "variant": "rot1+col30", "n": 60, "policies": ["basic", "Hc", "H", "M", "Mh", "K", "X"]},
+  {"tag": "final_base", "variant": "", "hard": true, "n": 50, "policies": ["basic", "Hc", "A", "mixed", "H", "Dt", "M", "Mh", "K", "X"]},
+  {"tag": "final", "variant": "rot1+col20", "hard": true, "n": 50, "log": true, "policies": ["basic", "Hc", "A", "mixed", "H", "Dt", "M", "Mh", "K", "X"]},
+  {"tag": "final_alt", "variant": "rot1+col30", "hard": true, "n": 50, "policies": ["basic", "Hc", "H", "M", "K", "X"]}
+] }

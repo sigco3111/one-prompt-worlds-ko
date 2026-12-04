@@ -1,0 +1,8 @@
+{ "_note": "実験 6 の切り分け：鏡を軸にして集光器は足さない方策（Mn・Mhn）。集光器 2 倍の条件で、鏡を軸にするボットがプリズムを集光器に置きかえて弱くなる分を、回転の効果と分ける。種は最終検証と同じ",
+  "seed0": 700000, "parallel": 4, "jobs": [
+  { "tag": "final_base", "variant": "", "n": 60, "policies": ["Mn", "Mhn"] },
+  { "tag": "final_free", "variant": "rotF+col20", "n": 60, "policies": ["Mn", "Mhn"] },
+  { "tag": "final", "variant": "rot1+col20", "n": 60, "policies": ["Mhn"] },
+  { "tag": "final_base", "variant": "", "hard": true, "n": 50, "policies": ["Mhn"] },
+  { "tag": "final_free", "variant": "rotF+col20", "hard": true, "n": 50, "policies": ["Mhn"] }
+] }

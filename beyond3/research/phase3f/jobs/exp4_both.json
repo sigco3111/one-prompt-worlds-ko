@@ -1,0 +1,6 @@
+{ "_note": "実験 4：鏡の回転（A1・ゼンマイ 1）と集光器の倍率を両方入れる。rot1+col20・rot1+col30 は全方策、rot1+col25 は主な方策",
+  "tag": "exp4_both", "n": 24, "seed0": 1000, "parallel": 15, "jobs": [
+  { "variant": "rot1+col20", "log": true, "policies": ["basic", "A", "B", "mixed", "H", "Hc", "Dt", "M", "Mh", "Mc", "K", "Kh", "X", "Xh", "Xo"] },
+  { "variant": "rot1+col30", "log": true, "policies": ["basic", "A", "B", "mixed", "H", "Hc", "Dt", "M", "Mh", "Mc", "K", "Kh", "X", "Xh", "Xo"] },
+  { "variant": "rot1+col25", "policies": ["basic", "H", "Hc", "Dt", "M", "Mh", "K", "Kh", "X", "Xh"] }
+] }

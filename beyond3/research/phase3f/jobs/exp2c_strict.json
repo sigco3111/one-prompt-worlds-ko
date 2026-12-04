@@ -1,0 +1,5 @@
+{ "_note": "切り分け：回転を「導ける船が増える／難破を防げる」ときだけ使うボット（botStrict）。光が少し増えるだけの回転をやめると、強いボットの難破の増加が消えるかを見る",
+  "tag": "exp2c_strict", "n": 24, "seed0": 1000, "parallel": 6, "jobs": [
+  { "variant": "rot1+botStrict", "policies": ["X", "Xh", "Xo", "M", "Mh", "H", "Dt", "B"] },
+  { "variant": "rot1+col20+botStrict", "policies": ["X", "Xh", "M", "Mh"] }
+] }

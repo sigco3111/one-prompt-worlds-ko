@@ -1,0 +1,7 @@
+{ "_note": "実験 6 の追加：回転の費用を「1 手番に 1 個めは無料」（rotF）にした場合の通し検証。調整に使っていない種（700000〜）。final.json と同じ種・同じゲーム数なので、現行（final_base）・ゼンマイ 1 の案（final）と、同じ種どうしで比べられる",
+  "seed0": 700000, "parallel": 8, "jobs": [
+  { "tag": "final_free", "variant": "rotF+col20", "n": 60, "log": true, "policies": ["basic", "Hc", "A", "B", "mixed", "H", "Dt", "M", "Mh", "Mc", "K", "Kh", "X", "Xh"] },
+  { "tag": "final_free", "variant": "rotF+col20", "hard": true, "n": 50, "log": true, "policies": ["basic", "Hc", "A", "mixed", "H", "Dt", "M", "Mh", "K", "X"] },
+  { "tag": "final_freerot", "variant": "rotF", "n": 60, "policies": ["basic", "Hc", "H", "Dt", "M", "Mh", "Mc", "X", "Xh"] },
+  { "tag": "final_freerot", "variant": "rotF", "hard": true, "n": 50, "policies": ["Hc", "H", "M", "Mh", "X"] }
+] }

@@ -1,0 +1,9 @@
+{ "_note": "荒海での比較：現行・鏡の回転だけ・集光器 2 倍／3 倍だけ・回転＋集光器 2 倍／3 倍",
+  "tag": "exp_hard", "n": 24, "seed0": 1000, "parallel": 15, "jobs": [
+  { "variant": "", "hard": true, "policies": ["basic", "Hc", "A", "B", "mixed", "H", "Dt", "M", "Mh", "K", "Kh", "X", "Xh"] },
+  { "variant": "rot1+col20", "hard": true, "policies": ["basic", "Hc", "A", "B", "mixed", "H", "Dt", "M", "Mh", "K", "Kh", "X", "Xh"] },
+  { "variant": "rot1+col30", "hard": true, "policies": ["basic", "Hc", "A", "B", "mixed", "H", "Dt", "M", "Mh", "K", "Kh", "X", "Xh"] },
+  { "variant": "rot1", "hard": true, "policies": ["basic", "Hc", "H", "Dt", "M", "Mh", "X"] },
+  { "variant": "col20", "hard": true, "policies": ["basic", "Hc", "H", "Dt", "K", "Kh", "X"] },
+  { "variant": "col30", "hard": true, "policies": ["basic", "Hc", "H", "Dt", "K", "Kh", "X"] }
+] }

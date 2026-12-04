@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="'Hiragino Sans','Yu Gothic',sans-serif" font-size="13">
+<rect width="760" height="330" fill="#0f1620"/>
+<text x="16" y="26" fill="#f2e3b3" font-size="15">c1：レンズ中心の直線増幅</text>
+<text x="16" y="46" fill="#9fb0c3" font-size="12">現行・ずらしだけの最善（灯芯 7）</text>
+<text x="20" y="114" fill="#9fb0c3">上</text>
+<line x1="44" y1="110" x2="96" y2="110" stroke="#e8c468" stroke-width="3.186797971382276" stroke-linecap="round" opacity="0.9"/>
+<text x="52" y="102" fill="#e8c468" font-size="11">7</text>
+<text x="20" y="186" fill="#9fb0c3">中</text>
+<line x1="44" y1="182" x2="96" y2="182" stroke="#e8c468" stroke-width="3.186797971382276" stroke-linecap="round" opacity="0.9"/>
+<text x="52" y="174" fill="#e8c468" font-size="11">7</text>
+<text x="20" y="258" fill="#9fb0c3">下</text>
+<line x1="44" y1="254" x2="96" y2="254" stroke="#e8c468" stroke-width="3.186797971382276" stroke-linecap="round" opacity="0.9"/>
+<text x="52" y="246" fill="#e8c468" font-size="11">7</text>
+<rect x="118" y="88" width="74" height="44" rx="6" fill="#22344a" stroke="#f2e3b3" stroke-width="2"/>
+<text x="155" y="115" fill="#e6edf5" text-anchor="middle" font-size="12.5">レンズ×4</text>
+<line x1="192" y1="110" x2="218" y2="110" stroke="#e8c468" stroke-width="4.417275595377704" stroke-linecap="round" opacity="0.9"/>
+<rect x="118" y="160" width="74" height="44" rx="6" fill="#22344a" stroke="#3b5270" stroke-width="1"/>
+<text x="155" y="187" fill="#e6edf5" text-anchor="middle" font-size="12.5">種火+9</text>
+<line x1="192" y1="182" x2="218" y2="182" stroke="#e8c468" stroke-width="3.906987627032203" stroke-linecap="round" opacity="0.9"/>
+<rect x="118" y="232" width="74" height="44" rx="6" fill="#22344a" stroke="#3b5270" stroke-width="1"/>
+<text x="155" y="259" fill="#e6edf5" text-anchor="middle" font-size="12.5">炎+3</text>
+<line x1="192" y1="254" x2="218" y2="254" stroke="#e8c468" stroke-width="3.491063907348095" stroke-linecap="round" opacity="0.9"/>
+<text x="212" y="84" fill="#e8c468" font-size="11" text-anchor="middle">28</text>
+<text x="212" y="156" fill="#e8c468" font-size="11" text-anchor="middle">16</text>
+<text x="212" y="228" fill="#e8c468" font-size="11" text-anchor="middle">10</text>
+<rect x="236" y="88" width="74" height="44" rx="6" fill="#22344a" stroke="#f2e3b3" stroke-width="2"/>
+<text x="273" y="115" fill="#e6edf5" text-anchor="middle" font-size="12.5">レンズ×4</text>
+<line x1="310" y1="110" x2="336" y2="110" stroke="#e8c468" stroke-width="5.716772575663524" stroke-linecap="round" opacity="0.9"/>
+<rect x="236" y="160" width="74" height="44" rx="6" fill="#22344a" stroke="#3b5270" stroke-width="1"/>
+<text x="273" y="187" fill="#e6edf5" text-anchor="middle" font-size="12.5">レンズ×4</text>
+<line x1="310" y1="182" x2="336" y2="182" stroke="#e8c468" stroke-width="5.188409384614283" stroke-linecap="round" opacity="0.9"/>
+<rect x="236" y="232" width="74" height="44" rx="6" fill="#22344a" stroke="#3b5270" stroke-width="1"/>
+<text x="273" y="259" fill="#e6edf5" text-anchor="middle" font-size="12.5">プリズム</text>
+<line x1="310" y1="254" x2="336" y2="182" stroke="#e8c468" stroke-width="3.491063907348095" stroke-linecap="round" opacity="0.9"/>
+<line x1="310" y1="254" x2="336" y2="254" stroke="#e8c468" stroke-width="3.491063907348095" stroke-linecap="round" opacity="0.9"/>
+<text x="330" y="84" fill="#e8c468" font-size="11" text-anchor="middle">112</text>
+<text x="330" y="156" fill="#e8c468" font-size="11" text-anchor="middle">74</text>
+<text x="330" y="228" fill="#e8c468" font-size="11" text-anchor="middle">10</text>
+<rect x="354" y="88" width="74" height="44" rx="6" fill="#22344a" stroke="#f2e3b3" stroke-width="2"/>
+<text x="391" y="115" fill="#e6edf5" text-anchor="middle" font-size="12.5">レンズ×4</text>
+<line x1="428" y1="110" x2="454" y2="110" stroke="#e8c468" stroke-width="7.034941950207312" stroke-linecap="round" opacity="0.9"/>
+<rect x="354" y="160" width="74" height="44" rx="6" fill="#22344a" stroke="#3b5270" stroke-width="1"/>
+<text x="391" y="187" fill="#e6edf5" text-anchor="middle" font-size="12.5">プリズム</text>
+<line x1="428" y1="182" x2="454" y2="110" stroke="#e8c468" stroke-width="5.325134779461741" stroke-linecap="round" opacity="0.9"/>
+<line x1="428" y1="182" x2="454" y2="182" stroke="#e8c468" stroke-width="5.325134779461741" stroke-linecap="round" opacity="0.9"/>
+<line x1="428" y1="182" x2="454" y2="254" stroke="#e8c468" stroke-width="5.325134779461741" stroke-linecap="round" opacity="0.9"/>
+<rect x="354" y="232" width="74" height="44" rx="6" fill="#22344a" stroke="#3b5270" stroke-width="1"/>
+<text x="391" y="259" fill="#e6edf5" text-anchor="middle" font-size="12.5">レンズ×4</text>
+<line x1="428" y1="254" x2="454" y2="254" stroke="#e8c468" stroke-width="4.7481244847834185" stroke-linecap="round" opacity="0.9"/>
+<text x="448" y="84" fill="#e8c468" font-size="11" text-anchor="middle">522</text>
+<text x="448" y="156" fill="#e8c468" font-size="11" text-anchor="middle">74</text>
+<text x="448" y="228" fill="#e8c468" font-size="11" text-anchor="middle">114</text>
+<rect x="472" y="88" width="74" height="44" rx="6" fill="#22344a" stroke="#f2e3b3" stroke-width="2"/>
+<text x="509" y="115" fill="#e6edf5" text-anchor="middle" font-size="12.5">レンズ×3</text>
+<line x1="546" y1="110" x2="568" y2="110" stroke="#e8c468" stroke-width="8.2291517922309" stroke-linecap="round" opacity="0.9"/>
+<rect x="472" y="160" width="74" height="44" rx="6" fill="#22344a" stroke="#3b5270" stroke-width="1"/>
+<text x="509" y="187" fill="#e6edf5" text-anchor="middle" font-size="12.5">レンズ×4</text>
+<line x1="546" y1="182" x2="568" y2="182" stroke="#e8c468" stroke-width="6.640064188497868" stroke-linecap="round" opacity="0.9"/>
+<rect x="472" y="232" width="74" height="44" rx="6" fill="#22344a" stroke="#3b5270" stroke-width="1"/>
+<text x="509" y="259" fill="#e6edf5" text-anchor="middle" font-size="12.5">レンズ×4</text>
+<line x1="546" y1="254" x2="568" y2="254" stroke="#e8c468" stroke-width="7.051815640153672" stroke-linecap="round" opacity="0.9"/>
+<text x="566" y="84" fill="#e8c468" font-size="11" text-anchor="middle">1566</text>
+<text x="566" y="156" fill="#e8c468" font-size="11" text-anchor="middle">296</text>
+<text x="566" y="228" fill="#e8c468" font-size="11" text-anchor="middle">456</text>
+<text x="580" y="115" fill="#fff3c9" font-size="15" font-weight="bold">4698</text>
+<text x="646" y="115" fill="#9fb0c3" font-size="11.5">小舟 510</text>
+<text x="580" y="187" fill="#fff3c9" font-size="15" font-weight="bold">888</text>
+<text x="646" y="187" fill="#9fb0c3" font-size="11.5">霧の船 355</text>
+<text x="580" y="259" fill="#fff3c9" font-size="15" font-weight="bold">1368</text>
+<text x="646" y="259" fill="#9fb0c3" font-size="11.5">船団 155×8</text>
+<text x="16" y="296" fill="#9fb0c3" font-size="12">海路への光：4698 ／ 888 ／ 1368（合計 6954）　ゾロ目 1 列 ×3</text>
+<text x="16" y="316" fill="#9fb0c3" font-size="12">導ける船：小舟・霧の船・船団（船団 8 隻）　船に届く光 2105</text>
+</svg>

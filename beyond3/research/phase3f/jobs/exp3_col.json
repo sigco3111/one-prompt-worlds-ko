@@ -1,0 +1,6 @@
+{ "_note": "実験 3：集光器の倍率だけ（鏡の回転なし）。1.5（現行）は exp1_base。col20＝2 倍、col25＝2.5 倍、col30＝3 倍",
+  "tag": "exp3_col", "n": 24, "seed0": 1000, "parallel": 15, "jobs": [
+  { "variant": "col20", "policies": ["basic", "A", "B", "D", "mixed", "H", "Hc", "Dt", "K", "Kh", "X", "Xo"] },
+  { "variant": "col25", "policies": ["basic", "A", "B", "D", "mixed", "H", "Hc", "Dt", "K", "Kh", "X", "Xo"] },
+  { "variant": "col30", "log": true, "policies": ["basic", "A", "B", "C", "D", "mixed", "H", "Hc", "Dt", "K", "Kh", "X", "Xo", "Xh"] }
+] }

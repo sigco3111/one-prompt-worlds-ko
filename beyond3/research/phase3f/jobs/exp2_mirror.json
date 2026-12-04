@@ -1,0 +1,10 @@
+{ "_note": "実験 2：鏡の回転だけ（集光器は 1.5 倍のまま）。rot1＝A1・ゼンマイ 1、rot2＝ゼンマイ 2、mzAny／mzEff＝鏡のゾロ目の数え方、mMerge＝鏡を 1 種類として数える、rotP＝A2（反転が残る）、rot0＝ゼンマイなし（上限の目安）",
+  "tag": "exp2_mirror", "n": 24, "seed0": 1000, "parallel": 15, "jobs": [
+  { "variant": "rot1", "log": true, "policies": ["basic", "A", "B", "C", "D", "mixed", "H", "Hc", "Dt", "M", "Mh", "Mc", "K", "X", "Xo", "Xh"] },
+  { "variant": "rot2", "policies": ["basic", "A", "B", "mixed", "H", "Hc", "Dt", "M", "Mh", "Mc", "X"] },
+  { "variant": "rot1+mzAny", "policies": ["basic", "A", "B", "mixed", "H", "Hc", "Dt", "M", "Mh", "Mc", "X", "Xo"] },
+  { "variant": "rot1+mzEff", "policies": ["basic", "A", "B", "mixed", "H", "Hc", "Dt", "M", "Mh", "Mc", "X", "Xo"] },
+  { "variant": "rot1+mMerge", "policies": ["H", "Dt", "M", "Mh", "Mc", "X"] },
+  { "variant": "rotP", "policies": ["basic", "A", "B", "mixed", "H", "Hc", "Dt", "M", "Mh", "Mc", "X"] },
+  { "variant": "rot0", "policies": ["H", "Dt", "M", "Mh", "X"] }
+] }

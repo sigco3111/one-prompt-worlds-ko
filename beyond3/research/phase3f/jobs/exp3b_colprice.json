@@ -1,0 +1,5 @@
+{ "_note": "実験 3 の補足：集光器 3 倍のまま値段を上げる（8 → 12・16）。倍率以外の調整で 3 倍を成り立たせられるかの参考",
+  "tag": "exp3b_colprice", "n": 24, "seed0": 1000, "parallel": 15, "jobs": [
+  { "variant": "col30+colP12", "policies": ["basic", "Hc", "H", "A", "K", "X"] },
+  { "variant": "col30+colP16", "policies": ["basic", "Hc", "H", "A", "K", "X"] }
+] }

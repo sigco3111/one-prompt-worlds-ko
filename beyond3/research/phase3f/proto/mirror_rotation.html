@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鏡の回転：操作の試作（LUMEN REEL Beyond Phase 3F-1）</title>
+<!-- ゲーム本体とは別の、研究用の試作。本体のファイル・セーブデータは読み書きしない。 -->
+<style>
+  :root { --bg:#0e141c; --panel:#162231; --cell:#22344a; --line:#3b5270; --ink:#e6edf5; --dim:#8fa2b8; --brass:#d9b25f; --beam:#f1cf78; --hot:#ff9f6b; --ok:#7fd8a6; --bad:#ff8080; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Sans","Yu Gothic UI","Yu Gothic",sans-serif; font-size:14px; line-height:1.5; }
+  main { max-width:380px; margin:0 auto; padding:10px 10px 28px; }
+  h1 { font-size:15px; margin:4px 0 2px; color:#f2e3b3; font-weight:600; }
+  .note { color:var(--dim); font-size:11.5px; margin:0 0 6px; }
+  .sea { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 8px; margin-bottom:8px; }
+  .lane { display:flex; flex-wrap:wrap; align-items:center; gap:3px 6px; min-height:26px; padding:1px 0; border-bottom:1px dashed #2a3c53; }
+  .lane:last-child { border-bottom:none; }
+  .lane > b { width:20px; color:var(--dim); font-weight:normal; }
+  .lane .light { width:64px; text-align:right; color:var(--beam); font-variant-numeric:tabular-nums; font-weight:600; }
+  .ship { font-size:12px; padding:2px 6px; border-radius:10px; border:1px solid var(--line); background:#1b2a3c; white-space:nowrap; }
+  .ship.ok { border-color:var(--ok); color:var(--ok); }
+  .ship.urgent { border-color:var(--bad); }
+  .ship.urgent.ok { border-color:var(--ok); }
+  .machine { position:relative; display:grid; grid-template-columns:26px repeat(4, 1fr) 8px; gap:4px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 4px; user-select:none; }
+  .machine button.nudge { height:clamp(38px, 6.2vh, 44px); border:1px solid var(--line); border-radius:6px; background:#1b2a3c; color:var(--brass); font-size:16px; }
+  .machine button.nudge:active { background:#2a3f59; }
+  .off { text-align:center; font-size:11px; color:var(--hot); height:14px; }
+  .rowlab { display:flex; align-items:center; justify-content:center; color:var(--dim); font-size:12px; }
+  .cell { position:relative; min-width:0; height:clamp(46px, 7.4vh, 54px); border:1px solid var(--line); border-radius:6px; background:var(--cell); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:11px; color:var(--ink); overflow:hidden; }
+  .cell.blank { background:#17232f; color:#55687f; }
+  .cell .g { font-size:17px; line-height:20px; height:22px; }
+  .cell.zoro { border-color:#f2e3b3; box-shadow:0 0 0 1px #f2e3b3 inset; }
+  .cell.mir.can { cursor:pointer; border-color:var(--brass); }
+  .cell.mir.flip { border-color:var(--hot); box-shadow:0 0 0 2px var(--hot) inset; }
+  .cell.sel { box-shadow:0 0 0 2px #9cc7ff inset; }
+  .cell .knob { position:absolute; right:2px; top:1px; font-size:10px; color:var(--brass); }
+  .cell.mir.flip .knob { color:var(--hot); }
+  .mirsvg { width:30px; height:26px; transition:transform .24s cubic-bezier(.3,1.5,.5,1); }
+  .cell.mir.down .mirsvg { transform:rotate(90deg); }
+  .cell.shake { animation:shake .25s; }
+  @keyframes shake { 25% { transform:translateX(-3px); } 75% { transform:translateX(3px); } }
+  svg.beams { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; }
+  .tokens { display:flex; align-items:center; gap:5px; margin:8px 2px 2px; }
+  .pip { width:18px; height:18px; border-radius:50%; border:2px solid #5d6b7c; }
+  .pip.have { background:var(--brass); border-color:var(--brass); }
+  .pip.plan { background:transparent; border-color:var(--hot); box-shadow:0 0 0 2px rgba(255,159,107,.25); }
+  .tokens span { margin-left:6px; font-size:12px; color:var(--dim); }
+  .hint { min-height:36px; font-size:12.5px; color:#cfe0f2; margin:4px 2px; }
+  .card { background:#1b2a3c; border:1px solid var(--line); border-radius:8px; padding:8px; margin:4px 0; font-size:12.5px; display:none; }
+  .card.on { display:block; }
+  .card button { margin-top:6px; }
+  .row { display:flex; gap:8px; margin-top:6px; }
+  button.act { flex:1; height:46px; border-radius:8px; border:1px solid var(--brass); background:#3a2f17; color:#f6e4b0; font-size:15px; font-family:inherit; }
+  button.act.sub { flex:0 0 108px; border-color:var(--line); background:#1b2a3c; color:var(--ink); font-size:13px; }
+  button.act:disabled { opacity:.45; }
+  details { margin-top:12px; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 10px; font-size:12.5px; }
+  details label { display:block; margin:6px 0; }
+  select { background:#1b2a3c; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:4px; font-family:inherit; font-size:12.5px; max-width:100%; }
+  .stat { color:var(--dim); font-size:12px; margin-top:8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>鏡の回転：操作の試作</h1>
+  <p class="note">Phase 3F-1 の研究用の試作。ゲーム本体・セーブデータとは別です。</p>
+  <div class="sea" id="sea"></div>
+  <div class="machine" id="machine"></div>
+  <div class="tokens" id="tokens"></div>
+  <div class="hint" id="hint"></div>
+  <div class="card" id="card"></div>
+  <div class="row">
+    <button class="act sub" id="undo">もとに戻す</button>
+    <button class="act" id="fire">照射</button>
+  </div>
+  <div class="stat" id="stat"></div>
+  <details>
+    <summary>試す条件を変える</summary>
+    <label>操作のしかた
+      <select id="optMode">
+        <option value="tap">A：鏡を直接タップして回す（もう一度タップで戻す）</option>
+        <option value="card">B：鏡をタップ → 説明カードの「回す」ボタン</option>
+      </select></label>
+    <label>回転 1 回のゼンマイ
+      <select id="optCost"><option value="1">1</option><option value="2">2</option><option value="f">1 個めは無料（2 個めから 1）</option></select></label>
+    <label>回した向きの持続
+      <select id="optKeep"><option value="0">その照射だけ（撃ったあと元の向きに戻る）</option><option value="1">残る（リールの部品が反対向きの鏡に変わる）</option></select></label>
+    <label>集光器の倍率
+      <select id="optCol"><option value="1.5">1.5 倍（現行）</option><option value="2">2 倍</option><option value="3">3 倍</option></select></label>
+    <label>リールの構成
+      <select id="optBuild">
+        <option value="mirror">鏡を軸にした構成（中盤）</option>
+        <option value="circuit">鏡・集光器・プリズムの回路</option>
+        <option value="lens">レンズ中心（鏡は 2 つだけ）</option>
+      </select></label>
+  </details>
+</main>
+<script src="optics.js"></script>
+<script>
+'use strict';
+// ---------- 構成（帯）。書き方は builds.js と同じ：F2＝炎+2、L3＝レンズ×4、U／D＝鏡、P＝プリズム、E6＝種火+6、C＝集光器、_＝素通し ----------
+const BUILDS = {
+  mirror: { src: 5, strips: ['F3 F3 U L2 L2 E6 P D', 'L2 L2 F3 U E6 P D L', 'L2 U L D E6 P P F2', 'L2 L U D E6 P L2 F'] },
+  circuit: { src: 5, strips: ['F3 E6 F2 L2 P F3 L2 E6', 'C U _ L2 E6 C D L', 'D P L3 U E6 F2 L2 P', 'L3 P D L2 U E6 L P'] },
+  lens: { src: 5, strips: ['F3 F3 F2 L2 L2 E6 P F2', 'L2 L2 F3 U E6 P P L', 'L2 L2 L D E6 P P F2', 'L2 L F2 F E6 P L2 F'] },
+};
+const LET = { F: 'flame', L: 'lens', U: 'up', D: 'down', P: 'prism', E: 'ember', C: 'col', _: 'blank' };
+const parse = s => s.split(/\s+/).map(tok => { const t = LET[tok[0]], n = +tok.slice(1) || 1; return t === 'ember' ? { t: t, n: n } : { t: t, lv: n }; });
+const NAME = { flame: '炎', lens: 'レンズ', up: '上向きの鏡', down: '下向きの鏡', prism: 'プリズム', ember: '種火', col: '集光器', blank: '素通しガラス' };
+const DESC = { flame: '光を足す。', lens: '光を掛ける。', up: '光をひとつ上の海路へ曲げる。上の端ではまっすぐ通す。', down: '光をひとつ下の海路へ曲げる。下の端ではまっすぐ通す。', prism: '光を上下の海路にも写す。', ember: '光を足す。', col: '上下の海路の光を集めて、強める。', blank: '光をそのまま通す。' };
+const LANE = ['上', '中', '下'], MAXTOK = 6, NUDGE_MAX = 3;
+const $ = id => document.getElementById(id);
+const G = { strips: [], src: 5, pos: [0, 0, 0, 0], offs: [0, 0, 0, 0], flips: {}, tokens: 4, turn: 0, ships: [], phase: 'aim', sel: null, taps: 0, shipId: 1, log: { turns: 0, guided: 0, wrecks: 0, flips: 0, nudges: 0, taps: 0 } };
+const opt = () => ({ mode: $('optMode').value, cost: $('optCost').value === 'f' ? 1 : +$('optCost').value, free: $('optCost').value === 'f' ? 1 : 0, keep: $('optKeep').value === '1', colMul: +$('optCol').value });
+// 窓：リール c・段 r のコマの、帯の中の番号（下へずらすと部品が下へ動く）
+const idxOf = (c, r) => { const n = G.strips[c].length; return (((G.pos[c] + r - G.offs[c]) % n) + n) % n; };
+const cellAt = (c, r) => G.strips[c][idxOf(c, r)];
+const windowNow = () => G.strips.map((s, c) => [0, 1, 2].map(r => cellAt(c, r)));
+const flipKey = (c, r) => c + ':' + idxOf(c, r);
+const flipBits = () => { let b = 0; for (let c = 0; c < 4; c++) for (let r = 0; r < 3; r++) if (G.flips[flipKey(c, r)]) b |= OPT.bit(c, r); return b; };
+const flipCount = () => Object.keys(G.flips).length;
+const nudgeCost = () => G.offs.reduce((a, o) => a + Math.abs(o), 0);
+const flipTok = n => Math.max(0, n - opt().free) * opt().cost;   // 鏡を n 個回すのに使うゼンマイ（「1 個めは無料」なら n−1）
+const planCost = () => nudgeCost() + flipTok(flipCount());
+const preview = () => OPT.compute(windowNow(), G.src, { colMul: opt().colMul, flips: flipBits(), zmode: 'home' });
+
+// ---------- 船（試作用のかんたんな海。必要な光は、いまの構成で届きうる光から決める） ----------
+function newShip() {
+  const lane = Math.floor(Math.random() * 3), fog = Math.random() < 0.35;
+  const base = Math.max(20, Math.round(G.ref * (0.35 + Math.random() * 0.9) / 5) * 5);
+  return { id: G.shipId++, lane: lane, type: fog ? 'fog' : 'boat', need: base, dist: 2 + Math.floor(Math.random() * 3) };
+}
+function calibrate() {   // 何もしないときに 1 つの海路へ届く光の中央値を、必要な光の目安にする
+  const v = [];
+  for (let i = 0; i < 200; i++) { const win = G.strips.map(s => { const p = Math.floor(Math.random() * s.length); return [0, 1, 2].map(r => s[(p + r) % s.length]); }); v.push.apply(v, OPT.compute(win, G.src, { colMul: opt().colMul }).exits); }
+  v.sort((a, b) => a - b);
+  G.ref = v[Math.floor(v.length * 0.6)] || 40;
+}
+function spin() {
+  G.pos = G.strips.map(s => Math.floor(Math.random() * s.length)); G.offs = [0, 0, 0, 0]; G.flips = {}; G.sel = null; G.taps = 0; G.phase = 'aim';
+  while (G.ships.length < 3) G.ships.push(newShip());
+  setHint('止まった。鏡（金色のふちのコマ）を' + (opt().mode === 'tap' ? 'タップすると向きが変わる。' : 'タップして、説明カードの「回す」を押すと向きが変わる。') + '▲▼ はリールのずらし。');
+  render();
+}
+function reset() {
+  const b = BUILDS[$('optBuild').value];
+  G.strips = b.strips.map(parse); G.src = b.src; G.tokens = 4; G.turn = 0; G.ships = []; G.log = { turns: 0, guided: 0, wrecks: 0, flips: 0, nudges: 0, taps: 0 };
+  calibrate(); spin();
+}
+
+// ---------- 操作 ----------
+function setHint(t) { $('hint').textContent = t; }
+function shake(c, r) { const el = document.querySelector(`.cell[data-c="${c}"][data-r="${r}"]`); if (el) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); } }
+function toggleFlip(c, r) {
+  const cell = cellAt(c, r), k = flipKey(c, r), o = opt();
+  if (!OPT.isMirror(cell.t) || G.phase !== 'aim') return;
+  if (G.flips[k]) { delete G.flips[k]; setHint(`${c + 1} 本目・${LANE[r]}の鏡を元の向きに戻した（ゼンマイは使わない）。`); }
+  else if (nudgeCost() + flipTok(flipCount() + 1) > G.tokens) { shake(c, r); setHint(`ゼンマイが足りない（回転には ${o.cost} つ要る。いまの予定で ${planCost()}／${G.tokens}）。`); return; }
+  else {
+    G.flips[k] = 1;
+    const to = cell.t === 'up' ? 'down' : 'up', edge = (to === 'up' && r === 0) || (to === 'down' && r === 2);
+    setHint(`${c + 1} 本目・${LANE[r]}の鏡を${to === 'up' ? '上' : '下'}向きに回した（${flipTok(flipCount()) - flipTok(flipCount() - 1) ? "照射するとゼンマイ " + o.cost : "この 1 個は無料"}）。${edge ? '端なので、光はまっすぐ通る。' : ''}もう一度タップで戻せる。`);
+  }
+  render();
+}
+function nudge(c, d) {
+  if (G.phase !== 'aim') return;
+  const o = G.offs[c] + d;
+  if (Math.abs(o) > NUDGE_MAX) return;
+  const before = flipCount();
+  const keep = {}, n = G.strips[c].length;
+  G.offs[c] = o;
+  // 回した鏡が窓の外へ出たら、その回転は取り消す（ゼンマイは使わない）
+  const vis = {}; for (let cc = 0; cc < 4; cc++) for (let r = 0; r < 3; r++) vis[flipKey(cc, r)] = 1;
+  for (const k in G.flips) if (vis[k]) keep[k] = 1;
+  G.flips = keep;
+  if (planCost() > G.tokens) { G.offs[c] -= d; G.flips = {}; for (const k in keep) G.flips[k] = 1; setHint('ゼンマイが足りない。'); render(); return; }
+  setHint(before > flipCount() ? '回した鏡が窓の外へ出たので、その回転を取り消した。' : `${c + 1} 本目を${d < 0 ? '上' : '下'}へずらした（予定のゼンマイ ${planCost()}）。`);
+  G.sel = null; render();
+}
+function tapCell(c, r) {
+  if (G.phase !== 'aim') return;
+  G.taps++; G.log.taps++;
+  const cell = cellAt(c, r), o = opt();
+  if (OPT.isMirror(cell.t) && o.mode === 'tap') { G.sel = null; toggleFlip(c, r); return; }
+  G.sel = (G.sel && G.sel.c === c && G.sel.r === r) ? null : { c: c, r: r };
+  render();
+}
+function fire() {
+  if (G.phase === 'done') { spin(); return; }
+  const o = opt(), pv = preview(), cost = planCost(), nf = flipCount();
+  G.tokens -= cost; G.log.flips += nf; G.log.nudges += nudgeCost(); G.log.turns++;
+  let guided = 0, wrecks = 0; const left = [];
+  const light = pv.exits.slice();
+  for (const s of G.ships.slice().sort((a, b) => a.dist - b.dist)) {
+    if (s.type === 'fog') { if (light[s.lane] >= s.need) { light[s.lane] -= s.need; guided++; continue; } }
+    else { const take = Math.min(light[s.lane], s.need); light[s.lane] -= take; s.need -= take; if (s.need <= 0) { guided++; continue; } }
+    s.dist--; if (s.dist <= 0) wrecks++; else left.push(s);
+  }
+  G.ships = left; G.log.guided += guided; G.log.wrecks += wrecks;
+  if (o.keep) for (const k in G.flips) { const p = k.split(':'), cell = G.strips[+p[0]][+p[1]]; cell.t = cell.t === 'up' ? 'down' : 'up'; }
+  // 撃ったあとは、ずらしを確定して位置にする（回転は「その照射だけ」なら元の向きに戻る）
+  G.pos = G.pos.map((p, c) => { const n = G.strips[c].length; return (((p - G.offs[c]) % n) + n) % n; }); G.offs = [0, 0, 0, 0]; G.flips = {};
+  G.turn++;
+  let gain = 0; if (G.turn % 2 === 0) gain++; if (guided >= 2) gain++; if (pv.zoro.length) gain++;
+  G.tokens = Math.min(MAXTOK, G.tokens + gain);
+  G.phase = 'done'; G.sel = null;
+  setHint(`照射：${guided} 隻を導いた${wrecks ? '、' + wrecks + ' 隻が難破' : ''}。ゼンマイ −${cost}${gain ? '、+' + gain : ''}。${nf && !o.keep ? '回した鏡は元の向きに戻った。' : nf ? '回した鏡はその向きのまま残る。' : ''}`);
+  render(pv);
+}
+
+// ---------- 描画 ----------
+const GLY = { flame: '🔥', lens: '◎', prism: '◇', ember: '✦', col: '⊕', blank: '' };
+function cellLabel(cell) { return cell.t === 'flame' ? '+' + cell.lv : cell.t === 'lens' ? '×' + (cell.lv + 1) : cell.t === 'ember' ? '+' + cell.n : cell.t === 'col' ? '×' + opt().colMul : cell.t === 'prism' ? '写す' : ''; }
+const MIRSVG = '<svg class="mirsvg" viewBox="0 0 30 26"><line x1="6" y1="22" x2="24" y2="4" stroke="#cfe6ff" stroke-width="3.2" stroke-linecap="round"/><line x1="8" y1="23.5" x2="26" y2="5.5" stroke="#6f8aa8" stroke-width="1.4" stroke-linecap="round"/><circle cx="15" cy="13" r="3.4" fill="#d9b25f" stroke="#7a5d22" stroke-width="1"/></svg>';
+function render(fired) {
+  const o = opt(), pv = fired || preview(), bits = flipBits(), m = $('machine');
+  let h = '<div></div>';
+  for (let c = 0; c < 4; c++) h += `<button class="nudge" data-n="${c},-1" aria-label="${c + 1} 本目を上へ">▲</button>`;
+  h += '<div></div>';
+  for (let r = 0; r < 3; r++) {
+    h += `<div class="rowlab">${LANE[r]}</div>`;
+    for (let c = 0; c < 4; c++) {
+      const cell = cellAt(c, r), mir = OPT.isMirror(cell.t), fl = !!(bits & OPT.bit(c, r)), eff = mir && fl ? (cell.t === 'up' ? 'down' : 'up') : cell.t;
+      const cls = ['cell', cell.t === 'blank' ? 'blank' : '', mir ? 'mir ' + eff : '', mir && G.phase === 'aim' ? 'can' : '', fl ? 'flip' : '', pv.zoro.indexOf(r) >= 0 ? 'zoro' : '', G.sel && G.sel.c === c && G.sel.r === r ? 'sel' : ''].join(' ');
+      h += `<div class="${cls}" data-c="${c}" data-r="${r}">` + (mir ? `${MIRSVG}<span>${eff === 'up' ? '↑' : '↓'}${fl ? ' 回転' : ''}</span>${G.phase === 'aim' ? '<span class="knob">↻</span>' : ''}` : `<span class="g">${GLY[cell.t]}</span><span>${cellLabel(cell)}</span>`) + '</div>';
+    }
+    h += '<div></div>';
+  }
+  h += '<div></div>';
+  for (let c = 0; c < 4; c++) h += `<button class="nudge" data-n="${c},1" aria-label="${c + 1} 本目を下へ">▼</button>`;
+  h += '<div></div><div></div>';
+  for (let c = 0; c < 4; c++) h += `<div class="off">${G.offs[c] ? (G.offs[c] < 0 ? '上へ ' : '下へ ') + Math.abs(G.offs[c]) : ''}</div>`;
+  h += '<div></div><svg class="beams" id="beams"></svg>';
+  m.innerHTML = h;
+  drawBeams(pv);
+  // 海
+  const light = pv.exits.slice(); let sea = '';
+  const order = G.ships.slice().sort((a, b) => a.dist - b.dist), ok = {};
+  for (const s of order) { if (s.type === 'fog') { if (light[s.lane] >= s.need) { light[s.lane] -= s.need; ok[s.id] = 1; } } else { const t = Math.min(light[s.lane], s.need); light[s.lane] -= t; if (t >= s.need) ok[s.id] = 1; } }
+  for (let r = 0; r < 3; r++) sea += `<div class="lane"><b>${LANE[r]}</b><span class="light">${pv.exits[r]}</span>` + G.ships.filter(s => s.lane === r).map(s => `<span class="ship ${ok[s.id] && G.phase === 'aim' ? 'ok' : ''} ${s.dist <= 1 ? 'urgent' : ''}">${s.type === 'fog' ? '霧の船' : '小舟'} ${s.need}${s.type === 'fog' ? '（一度に）' : ''}・あと ${s.dist} 手${ok[s.id] && G.phase === 'aim' ? ' ✓' : ''}</span>`).join('') + '</div>';
+  $('sea').innerHTML = sea;
+  // ゼンマイ
+  const plan = G.phase === 'aim' ? planCost() : 0; let tk = '';
+  for (let i = 0; i < MAXTOK; i++) tk += `<div class="pip ${i < G.tokens - plan ? 'have' : i < G.tokens ? 'plan' : ''}"></div>`;
+  const nc = nudgeCost(), fc = flipTok(flipCount());
+  $('tokens').innerHTML = tk + `<span>ゼンマイ ${G.tokens}${plan ? ' → ' + (G.tokens - plan) + '（' + [nc ? 'ずらし ' + nc : '', fc ? '回転 ' + fc : ''].filter(Boolean).join('・') + '）' : ''}${pv.zoro.length ? '　ゾロ目 ×' + pv.zmul : ''}</span>`;
+  // 説明カード
+  const card = $('card');
+  if (G.sel && G.phase === 'aim') {
+    const cell = cellAt(G.sel.c, G.sel.r), mir = OPT.isMirror(cell.t), fl = !!G.flips[flipKey(G.sel.c, G.sel.r)];
+    card.className = 'card on';
+    const et = mir && fl ? (cell.t === 'up' ? 'down' : 'up') : cell.t;
+    card.innerHTML = `<b>${NAME[et]}${mir && fl ? '（回した向き）' : ''}</b>　${DESC[et]}` + (mir ? `<div><button class="act sub" id="cardFlip">${fl ? '元の向きに戻す' : (flipTok(flipCount() + 1) - flipTok(flipCount()) ? '回す（ゼンマイ ' + o.cost + '）' : '回す（無料）')}</button></div>` : '');
+    if (mir) $('cardFlip').onclick = () => { G.taps++; G.log.taps++; toggleFlip(G.sel.c, G.sel.r); };
+  } else card.className = 'card';
+  $('fire').textContent = G.phase === 'done' ? 'リールを回す' : plan ? `照射（ゼンマイ −${plan}）` : '照射';
+  $('undo').disabled = G.phase !== 'aim' || (!plan && !flipCount());
+  const L = G.log;
+  $('stat').textContent = `この手番のタップ ${G.taps} 回　｜　通算：${L.turns} 手番、導いた船 ${L.guided}、難破 ${L.wrecks}、回転 ${L.flips} 回、ずらし ${L.nudges} コマ、タップ ${L.taps} 回`;
+}
+function drawBeams(pv) {
+  const m = $('machine'), svg = $('beams'), mb = m.getBoundingClientRect();
+  const ctr = {}; m.querySelectorAll('.cell').forEach(el => { const b = el.getBoundingClientRect(); ctr[el.dataset.c + ',' + el.dataset.r] = { x: b.left - mb.left + b.width / 2, y: b.top - mb.top + b.height / 2, w: b.width }; });
+  const lw = v => v <= 0 ? 0 : Math.min(8, 1 + Math.log10(v + 1) * 2);
+  let s = '';
+  const line = (x1, y1, x2, y2, v, col) => { if (v > 0) s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${lw(v).toFixed(1)}" stroke-linecap="round" opacity="0.55"/>`; };
+  for (let r = 0; r < 3; r++) { const a = ctr['0,' + r]; line(a.x - a.w / 2 - 8, a.y, a.x - a.w / 2 + 6, a.y, G.src, '#f1cf78'); }
+  pv.cols.forEach((col, c) => {
+    for (const mg of col.merges) { const a = ctr[c + ',' + mg.from], b = ctr[c + ',' + mg.to]; line(a.x - a.w / 2 + 4, a.y, b.x - 8, b.y, mg.p, '#6fd3c1'); }
+    col.links.forEach((L, r) => { const a = ctr[c + ',' + r]; for (const t of L.to) { const b = c < 3 ? ctr[(c + 1) + ',' + t] : { x: a.x + a.w, y: ctr[c + ',' + t].y, w: a.w }; line(a.x + 10, a.y, b.x - (c < 3 ? b.w / 2 - 6 : a.w / 2 - 6), b.y, L.o, '#f1cf78'); } });
+  });
+  svg.setAttribute('viewBox', `0 0 ${mb.width} ${mb.height}`); svg.innerHTML = s;
+}
+// ---------- 入力 ----------
+$('machine').addEventListener('click', e => {
+  const b = e.target.closest('button.nudge'); if (b) { const p = b.dataset.n.split(','); nudge(+p[0], +p[1]); return; }
+  const c = e.target.closest('.cell'); if (c) tapCell(+c.dataset.c, +c.dataset.r);
+});
+$('fire').onclick = fire;
+$('undo').onclick = () => { if (G.phase !== 'aim') return; G.offs = [0, 0, 0, 0]; G.flips = {}; G.sel = null; setHint('ずらしと回転を取り消した（ゼンマイは使っていない）。'); render(); };
+for (const id of ['optMode', 'optCost', 'optKeep', 'optCol']) $(id).onchange = () => { G.flips = {}; if (id === 'optCol') calibrate(); render(); };
+$('optBuild').onchange = reset;
+window.addEventListener('resize', () => render());
+window.__proto = { G: G, reset: reset, spin: spin, tapCell: tapCell, nudge: nudge, fire: fire, preview: preview, planCost: planCost, cellAt: cellAt, render: render };
+reset();
+</script>
+</body>
+</html>

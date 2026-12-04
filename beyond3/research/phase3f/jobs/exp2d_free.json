@@ -1,0 +1,7 @@
+{ "_note": "回転の費用の中間の案：1 手番に 1 個めは無料、2 個めからゼンマイ 1（rotF）。ゼンマイ 1（rot1）では効果が数字に出ず、無料（rot0）では鏡の構築がはっきり良くなったため、その間を調べる",
+  "tag": "exp2d_free", "n": 24, "seed0": 1000, "parallel": 5, "jobs": [
+  { "variant": "rotF", "policies": ["M", "Mh", "Mc", "X", "Xh", "H", "Dt", "B", "basic", "Hc"] },
+  { "variant": "rotF+col20", "policies": ["M", "Mh", "X", "H", "K", "basic", "Hc"] },
+  { "variant": "rotF", "hard": true, "policies": ["M", "Mh", "H", "X", "Dt"] },
+  { "variant": "rotF+col20", "hard": true, "policies": ["M", "Mh", "H", "X", "basic", "Hc"] }
+] }

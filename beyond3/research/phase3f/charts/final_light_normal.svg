@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="'Segoe UI','Hiragino Sans','Yu Gothic UI','Noto Sans JP',sans-serif" role="img" aria-label="最終の検証（通常）：1 手番の光の中央値">
+<style>:root{--s:#fcfcfb;--t1:#0b0b0b;--t2:#52514e;--g:#e4e2dd;--b:#c9c6bf;--c0:#2a78d6;--c1:#eb6834;--c2:#1baf7a;--c3:#eda100;--c4:#e87ba4;--c5:#008300;--c6:#6250d6;--c7:#e34948}@media (prefers-color-scheme: dark){:root{--s:#1a1a19;--t1:#f0efec;--t2:#c3c2b7;--g:#33322f;--b:#4a4945;--c0:#3987e5;--c1:#d95926;--c2:#199e70;--c3:#c98500;--c4:#d55181;--c5:#0ca30c;--c6:#9085e9;--c7:#e66767}}text{fill:var(--t2);font-size:12px}.t{fill:var(--t1);font-size:16px;font-weight:700}.st{font-size:12px}.ax{stroke:var(--b);stroke-width:1}.gr{stroke:var(--g);stroke-width:1}.lb{fill:var(--t1);font-size:12px;font-weight:600}.hit{fill:transparent}.hit:hover{fill:var(--t2);fill-opacity:.25}</style>
+<rect width="760" height="400" fill="var(--s)"/>
+<text class="t" x="64" y="24">最終の検証（通常）：1 手番の光の中央値</text>
+<text class="st" x="64" y="42">ゾロ目の倍率を含む。点線＝現行 v0.3、実線＝推奨案。縦軸は対数</text>
+<rect x="64.0" y="70" width="123.8" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="125.9" y="66" text-anchor="middle" style="font-size:11px">第1章</text>
+<rect x="187.8" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0.45"/>
+<text x="258.5" y="66" text-anchor="middle" style="font-size:11px">第2章</text>
+<rect x="329.3" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="400.0" y="66" text-anchor="middle" style="font-size:11px">第3章</text>
+<rect x="470.7" y="70" width="141.5" height="240" fill="var(--g)" fill-opacity="0.45"/>
+<text x="541.5" y="66" text-anchor="middle" style="font-size:11px">第4章</text>
+<rect x="612.2" y="70" width="123.8" height="240" fill="var(--g)" fill-opacity="0"/>
+<text x="674.1" y="66" text-anchor="middle" style="font-size:11px">第5章</text>
+<line class="gr" x1="64" x2="736" y1="310.0" y2="310.0"/><text x="56" y="314.0" text-anchor="end">1</text>
+<line class="gr" x1="64" x2="736" y1="250.0" y2="250.0"/><text x="56" y="254.0" text-anchor="end">10</text>
+<line class="gr" x1="64" x2="736" y1="190.0" y2="190.0"/><text x="56" y="194.0" text-anchor="end">100</text>
+<line class="gr" x1="64" x2="736" y1="130.0" y2="130.0"/><text x="56" y="134.0" text-anchor="end">1.0k</text>
+<line class="gr" x1="64" x2="736" y1="70.0" y2="70.0"/><text x="56" y="74.0" text-anchor="end">10k</text>
+<line class="ax" x1="64" x2="736" y1="310" y2="310"/>
+<text x="64.0" y="328" text-anchor="middle">1</text>
+<text x="99.4" y="328" text-anchor="middle">2</text>
+<text x="134.7" y="328" text-anchor="middle">3</text>
+<text x="170.1" y="328" text-anchor="middle">4</text>
+<text x="205.5" y="328" text-anchor="middle">5</text>
+<text x="240.8" y="328" text-anchor="middle">6</text>
+<text x="276.2" y="328" text-anchor="middle">7</text>
+<text x="311.6" y="328" text-anchor="middle">8</text>
+<text x="346.9" y="328" text-anchor="middle">9</text>
+<text x="382.3" y="328" text-anchor="middle">10</text>
+<text x="417.7" y="328" text-anchor="middle">11</text>
+<text x="453.1" y="328" text-anchor="middle">12</text>
+<text x="488.4" y="328" text-anchor="middle">13</text>
+<text x="523.8" y="328" text-anchor="middle">14</text>
+<text x="559.2" y="328" text-anchor="middle">15</text>
+<text x="594.5" y="328" text-anchor="middle">16</text>
+<text x="629.9" y="328" text-anchor="middle">17</text>
+<text x="665.3" y="328" text-anchor="middle">18</text>
+<text x="700.6" y="328" text-anchor="middle">19</text>
+<text x="736.0" y="328" text-anchor="middle">20</text>
+<text transform="translate(16 190) rotate(-90)" text-anchor="middle">光（中央値）</text>
+<path d="M64.0 263.3L99.4 247.5L134.7 234.7L170.1 222.3L205.5 208.1L240.8 197.5L276.2 188.7L311.6 183.2L346.9 173.8L382.3 165.2L417.7 158.4L453.1 154.5L488.4 147.5L523.8 142.0L559.2 139.4L594.5 132.6L629.9 127.0L665.3 122.7L700.6 122.1L736.0 119.7" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>レンズ寄り（少操作）：現行・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="247.5" r="7"><title>レンズ寄り（少操作）：現行・2：11</title></circle>
+<circle class="hit" cx="134.7" cy="234.7" r="7"><title>レンズ寄り（少操作）：現行・3：18</title></circle>
+<circle class="hit" cx="170.1" cy="222.3" r="7"><title>レンズ寄り（少操作）：現行・4：29</title></circle>
+<circle class="hit" cx="205.5" cy="208.1" r="7"><title>レンズ寄り（少操作）：現行・5：50</title></circle>
+<circle class="hit" cx="240.8" cy="197.5" r="7"><title>レンズ寄り（少操作）：現行・6：75</title></circle>
+<circle class="hit" cx="276.2" cy="188.7" r="7"><title>レンズ寄り（少操作）：現行・7：105</title></circle>
+<circle class="hit" cx="311.6" cy="183.2" r="7"><title>レンズ寄り（少操作）：現行・8：130</title></circle>
+<circle class="hit" cx="346.9" cy="173.8" r="7"><title>レンズ寄り（少操作）：現行・9：186</title></circle>
+<circle class="hit" cx="382.3" cy="165.2" r="7"><title>レンズ寄り（少操作）：現行・10：259</title></circle>
+<circle class="hit" cx="417.7" cy="158.4" r="7"><title>レンズ寄り（少操作）：現行・11：336</title></circle>
+<circle class="hit" cx="453.1" cy="154.5" r="7"><title>レンズ寄り（少操作）：現行・12：390</title></circle>
+<circle class="hit" cx="488.4" cy="147.5" r="7"><title>レンズ寄り（少操作）：現行・13：511</title></circle>
+<circle class="hit" cx="523.8" cy="142.0" r="7"><title>レンズ寄り（少操作）：現行・14：632</title></circle>
+<circle class="hit" cx="559.2" cy="139.4" r="7"><title>レンズ寄り（少操作）：現行・15：697</title></circle>
+<circle class="hit" cx="594.5" cy="132.6" r="7"><title>レンズ寄り（少操作）：現行・16：906</title></circle>
+<circle class="hit" cx="629.9" cy="127.0" r="7"><title>レンズ寄り（少操作）：現行・17：1.1k</title></circle>
+<circle class="hit" cx="665.3" cy="122.7" r="7"><title>レンズ寄り（少操作）：現行・18：1.3k</title></circle>
+<circle class="hit" cx="700.6" cy="122.1" r="7"><title>レンズ寄り（少操作）：現行・19：1.4k</title></circle>
+<circle class="hit" cx="736.0" cy="119.7" r="7"><title>レンズ寄り（少操作）：現行・20：1.5k</title></circle>
+<path d="M64.0 263.3L99.4 247.5L134.7 234.7L170.1 222.3L205.5 208.1L240.8 197.8L276.2 189.0L311.6 183.4L346.9 173.1L382.3 163.6L417.7 156.1L453.1 151.1L488.4 142.8L523.8 138.2L559.2 137.7L594.5 131.1L629.9 126.7L665.3 122.2L700.6 121.8L736.0 120.2" fill="none" stroke="var(--c0)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>レンズ寄り（少操作）：推奨案・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="247.5" r="7"><title>レンズ寄り（少操作）：推奨案・2：11</title></circle>
+<circle class="hit" cx="134.7" cy="234.7" r="7"><title>レンズ寄り（少操作）：推奨案・3：18</title></circle>
+<circle class="hit" cx="170.1" cy="222.3" r="7"><title>レンズ寄り（少操作）：推奨案・4：29</title></circle>
+<circle class="hit" cx="205.5" cy="208.1" r="7"><title>レンズ寄り（少操作）：推奨案・5：50</title></circle>
+<circle class="hit" cx="240.8" cy="197.8" r="7"><title>レンズ寄り（少操作）：推奨案・6：74</title></circle>
+<circle class="hit" cx="276.2" cy="189.0" r="7"><title>レンズ寄り（少操作）：推奨案・7：104</title></circle>
+<circle class="hit" cx="311.6" cy="183.4" r="7"><title>レンズ寄り（少操作）：推奨案・8：129</title></circle>
+<circle class="hit" cx="346.9" cy="173.1" r="7"><title>レンズ寄り（少操作）：推奨案・9：191</title></circle>
+<circle class="hit" cx="382.3" cy="163.6" r="7"><title>レンズ寄り（少操作）：推奨案・10：275</title></circle>
+<circle class="hit" cx="417.7" cy="156.1" r="7"><title>レンズ寄り（少操作）：推奨案・11：367</title></circle>
+<circle class="hit" cx="453.1" cy="151.1" r="7"><title>レンズ寄り（少操作）：推奨案・12：445</title></circle>
+<circle class="hit" cx="488.4" cy="142.8" r="7"><title>レンズ寄り（少操作）：推奨案・13：612</title></circle>
+<circle class="hit" cx="523.8" cy="138.2" r="7"><title>レンズ寄り（少操作）：推奨案・14：729</title></circle>
+<circle class="hit" cx="559.2" cy="137.7" r="7"><title>レンズ寄り（少操作）：推奨案・15：744</title></circle>
+<circle class="hit" cx="594.5" cy="131.1" r="7"><title>レンズ寄り（少操作）：推奨案・16：960</title></circle>
+<circle class="hit" cx="629.9" cy="126.7" r="7"><title>レンズ寄り（少操作）：推奨案・17：1.1k</title></circle>
+<circle class="hit" cx="665.3" cy="122.2" r="7"><title>レンズ寄り（少操作）：推奨案・18：1.4k</title></circle>
+<circle class="hit" cx="700.6" cy="121.8" r="7"><title>レンズ寄り（少操作）：推奨案・19：1.4k</title></circle>
+<circle class="hit" cx="736.0" cy="120.2" r="7"><title>レンズ寄り（少操作）：推奨案・20：1.5k</title></circle>
+<path d="M64.0 263.3L99.4 243.2L134.7 229.5L170.1 214.5L205.5 197.8L240.8 189.2L276.2 178.4L311.6 173.7L346.9 163.0L382.3 155.4L417.7 148.8L453.1 147.0L488.4 136.1L523.8 126.8L559.2 128.8L594.5 115.2L629.9 102.0L665.3 96.9L700.6 101.8L736.0 102.3" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>レンズ寄り：現行・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="243.2" r="7"><title>レンズ寄り：現行・2：13</title></circle>
+<circle class="hit" cx="134.7" cy="229.5" r="7"><title>レンズ寄り：現行・3：22</title></circle>
+<circle class="hit" cx="170.1" cy="214.5" r="7"><title>レンズ寄り：現行・4：39</title></circle>
+<circle class="hit" cx="205.5" cy="197.8" r="7"><title>レンズ寄り：現行・5：74</title></circle>
+<circle class="hit" cx="240.8" cy="189.2" r="7"><title>レンズ寄り：現行・6：103</title></circle>
+<circle class="hit" cx="276.2" cy="178.4" r="7"><title>レンズ寄り：現行・7：156</title></circle>
+<circle class="hit" cx="311.6" cy="173.7" r="7"><title>レンズ寄り：現行・8：187</title></circle>
+<circle class="hit" cx="346.9" cy="163.0" r="7"><title>レンズ寄り：現行・9：282</title></circle>
+<circle class="hit" cx="382.3" cy="155.4" r="7"><title>レンズ寄り：現行・10：377</title></circle>
+<circle class="hit" cx="417.7" cy="148.8" r="7"><title>レンズ寄り：現行・11：486</title></circle>
+<circle class="hit" cx="453.1" cy="147.0" r="7"><title>レンズ寄り：現行・12：521</title></circle>
+<circle class="hit" cx="488.4" cy="136.1" r="7"><title>レンズ寄り：現行・13：792</title></circle>
+<circle class="hit" cx="523.8" cy="126.8" r="7"><title>レンズ寄り：現行・14：1.1k</title></circle>
+<circle class="hit" cx="559.2" cy="128.8" r="7"><title>レンズ寄り：現行・15：1.0k</title></circle>
+<circle class="hit" cx="594.5" cy="115.2" r="7"><title>レンズ寄り：現行・16：1.8k</title></circle>
+<circle class="hit" cx="629.9" cy="102.0" r="7"><title>レンズ寄り：現行・17：2.9k</title></circle>
+<circle class="hit" cx="665.3" cy="96.9" r="7"><title>レンズ寄り：現行・18：3.6k</title></circle>
+<circle class="hit" cx="700.6" cy="101.8" r="7"><title>レンズ寄り：現行・19：3.0k</title></circle>
+<circle class="hit" cx="736.0" cy="102.3" r="7"><title>レンズ寄り：現行・20：2.9k</title></circle>
+<path d="M64.0 263.3L99.4 243.2L134.7 229.5L170.1 213.9L205.5 198.9L240.8 187.3L276.2 178.2L311.6 172.2L346.9 161.8L382.3 153.7L417.7 147.6L453.1 142.5L488.4 134.5L523.8 127.8L559.2 129.9L594.5 118.6L629.9 104.1L665.3 97.7L700.6 104.2L736.0 102.5" fill="none" stroke="var(--c1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>レンズ寄り：推奨案・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="243.2" r="7"><title>レンズ寄り：推奨案・2：13</title></circle>
+<circle class="hit" cx="134.7" cy="229.5" r="7"><title>レンズ寄り：推奨案・3：22</title></circle>
+<circle class="hit" cx="170.1" cy="213.9" r="7"><title>レンズ寄り：推奨案・4：40</title></circle>
+<circle class="hit" cx="205.5" cy="198.9" r="7"><title>レンズ寄り：推奨案・5：71</title></circle>
+<circle class="hit" cx="240.8" cy="187.3" r="7"><title>レンズ寄り：推奨案・6：111</title></circle>
+<circle class="hit" cx="276.2" cy="178.2" r="7"><title>レンズ寄り：推奨案・7：157</title></circle>
+<circle class="hit" cx="311.6" cy="172.2" r="7"><title>レンズ寄り：推奨案・8：198</title></circle>
+<circle class="hit" cx="346.9" cy="161.8" r="7"><title>レンズ寄り：推奨案・9：295</title></circle>
+<circle class="hit" cx="382.3" cy="153.7" r="7"><title>レンズ寄り：推奨案・10：402</title></circle>
+<circle class="hit" cx="417.7" cy="147.6" r="7"><title>レンズ寄り：推奨案・11：508</title></circle>
+<circle class="hit" cx="453.1" cy="142.5" r="7"><title>レンズ寄り：推奨案・12：619</title></circle>
+<circle class="hit" cx="488.4" cy="134.5" r="7"><title>レンズ寄り：推奨案・13：840</title></circle>
+<circle class="hit" cx="523.8" cy="127.8" r="7"><title>レンズ寄り：推奨案・14：1.1k</title></circle>
+<circle class="hit" cx="559.2" cy="129.9" r="7"><title>レンズ寄り：推奨案・15：1.0k</title></circle>
+<circle class="hit" cx="594.5" cy="118.6" r="7"><title>レンズ寄り：推奨案・16：1.5k</title></circle>
+<circle class="hit" cx="629.9" cy="104.1" r="7"><title>レンズ寄り：推奨案・17：2.7k</title></circle>
+<circle class="hit" cx="665.3" cy="97.7" r="7"><title>レンズ寄り：推奨案・18：3.5k</title></circle>
+<circle class="hit" cx="700.6" cy="104.2" r="7"><title>レンズ寄り：推奨案・19：2.7k</title></circle>
+<circle class="hit" cx="736.0" cy="102.5" r="7"><title>レンズ寄り：推奨案・20：2.9k</title></circle>
+<path d="M64.0 263.3L99.4 247.5L134.7 236.2L170.1 220.5L205.5 206.5L240.8 193.9L276.2 185.2L311.6 178.9L346.9 167.7L382.3 162.5L417.7 155.5L453.1 150.3L488.4 139.4L523.8 131.2L559.2 134.4L594.5 129.0L629.9 123.1L665.3 117.4L700.6 121.9L736.0 119.2" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>鏡を軸（現実的）：現行・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="247.5" r="7"><title>鏡を軸（現実的）：現行・2：11</title></circle>
+<circle class="hit" cx="134.7" cy="236.2" r="7"><title>鏡を軸（現実的）：現行・3：17</title></circle>
+<circle class="hit" cx="170.1" cy="220.5" r="7"><title>鏡を軸（現実的）：現行・4：31</title></circle>
+<circle class="hit" cx="205.5" cy="206.5" r="7"><title>鏡を軸（現実的）：現行・5：53</title></circle>
+<circle class="hit" cx="240.8" cy="193.9" r="7"><title>鏡を軸（現実的）：現行・6：86</title></circle>
+<circle class="hit" cx="276.2" cy="185.2" r="7"><title>鏡を軸（現実的）：現行・7：120</title></circle>
+<circle class="hit" cx="311.6" cy="178.9" r="7"><title>鏡を軸（現実的）：現行・8：153</title></circle>
+<circle class="hit" cx="346.9" cy="167.7" r="7"><title>鏡を軸（現実的）：現行・9：235</title></circle>
+<circle class="hit" cx="382.3" cy="162.5" r="7"><title>鏡を軸（現実的）：現行・10：287</title></circle>
+<circle class="hit" cx="417.7" cy="155.5" r="7"><title>鏡を軸（現実的）：現行・11：376</title></circle>
+<circle class="hit" cx="453.1" cy="150.3" r="7"><title>鏡を軸（現実的）：現行・12：458</title></circle>
+<circle class="hit" cx="488.4" cy="139.4" r="7"><title>鏡を軸（現実的）：現行・13：696</title></circle>
+<circle class="hit" cx="523.8" cy="131.2" r="7"><title>鏡を軸（現実的）：現行・14：954</title></circle>
+<circle class="hit" cx="559.2" cy="134.4" r="7"><title>鏡を軸（現実的）：現行・15：846</title></circle>
+<circle class="hit" cx="594.5" cy="129.0" r="7"><title>鏡を軸（現実的）：現行・16：1.0k</title></circle>
+<circle class="hit" cx="629.9" cy="123.1" r="7"><title>鏡を軸（現実的）：現行・17：1.3k</title></circle>
+<circle class="hit" cx="665.3" cy="117.4" r="7"><title>鏡を軸（現実的）：現行・18：1.6k</title></circle>
+<circle class="hit" cx="700.6" cy="121.9" r="7"><title>鏡を軸（現実的）：現行・19：1.4k</title></circle>
+<circle class="hit" cx="736.0" cy="119.2" r="7"><title>鏡を軸（現実的）：現行・20：1.5k</title></circle>
+<path d="M64.0 263.3L99.4 247.5L134.7 237.8L170.1 220.5L205.5 206.1L240.8 193.9L276.2 187.3L311.6 178.9L346.9 167.6L382.3 159.7L417.7 153.2L453.1 149.5L488.4 142.1L523.8 133.8L559.2 139.0L594.5 134.9L629.9 127.4L665.3 123.1L700.6 127.0L736.0 125.8" fill="none" stroke="var(--c2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>鏡を軸（現実的）：推奨案・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="247.5" r="7"><title>鏡を軸（現実的）：推奨案・2：11</title></circle>
+<circle class="hit" cx="134.7" cy="237.8" r="7"><title>鏡を軸（現実的）：推奨案・3：16</title></circle>
+<circle class="hit" cx="170.1" cy="220.5" r="7"><title>鏡を軸（現実的）：推奨案・4：31</title></circle>
+<circle class="hit" cx="205.5" cy="206.1" r="7"><title>鏡を軸（現実的）：推奨案・5：54</title></circle>
+<circle class="hit" cx="240.8" cy="193.9" r="7"><title>鏡を軸（現実的）：推奨案・6：86</title></circle>
+<circle class="hit" cx="276.2" cy="187.3" r="7"><title>鏡を軸（現実的）：推奨案・7：111</title></circle>
+<circle class="hit" cx="311.6" cy="178.9" r="7"><title>鏡を軸（現実的）：推奨案・8：153</title></circle>
+<circle class="hit" cx="346.9" cy="167.6" r="7"><title>鏡を軸（現実的）：推奨案・9：236</title></circle>
+<circle class="hit" cx="382.3" cy="159.7" r="7"><title>鏡を軸（現実的）：推奨案・10：320</title></circle>
+<circle class="hit" cx="417.7" cy="153.2" r="7"><title>鏡を軸（現実的）：推奨案・11：411</title></circle>
+<circle class="hit" cx="453.1" cy="149.5" r="7"><title>鏡を軸（現実的）：推奨案・12：473</title></circle>
+<circle class="hit" cx="488.4" cy="142.1" r="7"><title>鏡を軸（現実的）：推奨案・13：628</title></circle>
+<circle class="hit" cx="523.8" cy="133.8" r="7"><title>鏡を軸（現実的）：推奨案・14：864</title></circle>
+<circle class="hit" cx="559.2" cy="139.0" r="7"><title>鏡を軸（現実的）：推奨案・15：708</title></circle>
+<circle class="hit" cx="594.5" cy="134.9" r="7"><title>鏡を軸（現実的）：推奨案・16：828</title></circle>
+<circle class="hit" cx="629.9" cy="127.4" r="7"><title>鏡を軸（現実的）：推奨案・17：1.1k</title></circle>
+<circle class="hit" cx="665.3" cy="123.1" r="7"><title>鏡を軸（現実的）：推奨案・18：1.3k</title></circle>
+<circle class="hit" cx="700.6" cy="127.0" r="7"><title>鏡を軸（現実的）：推奨案・19：1.1k</title></circle>
+<circle class="hit" cx="736.0" cy="125.8" r="7"><title>鏡を軸（現実的）：推奨案・20：1.2k</title></circle>
+<path d="M64.0 263.3L99.4 243.2L134.7 231.9L170.1 215.2L205.5 200.8L240.8 187.0L276.2 178.2L311.6 173.1L346.9 158.7L382.3 152.2L417.7 146.2L453.1 139.0L488.4 120.7L523.8 113.6L559.2 120.0L594.5 111.3L629.9 106.0L665.3 99.9L700.6 108.4L736.0 108.9" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>集光器を軸：現行・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="243.2" r="7"><title>集光器を軸：現行・2：13</title></circle>
+<circle class="hit" cx="134.7" cy="231.9" r="7"><title>集光器を軸：現行・3：20</title></circle>
+<circle class="hit" cx="170.1" cy="215.2" r="7"><title>集光器を軸：現行・4：38</title></circle>
+<circle class="hit" cx="205.5" cy="200.8" r="7"><title>集光器を軸：現行・5：66</title></circle>
+<circle class="hit" cx="240.8" cy="187.0" r="7"><title>集光器を軸：現行・6：112</title></circle>
+<circle class="hit" cx="276.2" cy="178.2" r="7"><title>集光器を軸：現行・7：157</title></circle>
+<circle class="hit" cx="311.6" cy="173.1" r="7"><title>集光器を軸：現行・8：191</title></circle>
+<circle class="hit" cx="346.9" cy="158.7" r="7"><title>集光器を軸：現行・9：333</title></circle>
+<circle class="hit" cx="382.3" cy="152.2" r="7"><title>集光器を軸：現行・10：426</title></circle>
+<circle class="hit" cx="417.7" cy="146.2" r="7"><title>集光器を軸：現行・11：538</title></circle>
+<circle class="hit" cx="453.1" cy="139.0" r="7"><title>集光器を軸：現行・12：707</title></circle>
+<circle class="hit" cx="488.4" cy="120.7" r="7"><title>集光器を軸：現行・13：1.4k</title></circle>
+<circle class="hit" cx="523.8" cy="113.6" r="7"><title>集光器を軸：現行・14：1.9k</title></circle>
+<circle class="hit" cx="559.2" cy="120.0" r="7"><title>集光器を軸：現行・15：1.5k</title></circle>
+<circle class="hit" cx="594.5" cy="111.3" r="7"><title>集光器を軸：現行・16：2.1k</title></circle>
+<circle class="hit" cx="629.9" cy="106.0" r="7"><title>集光器を軸：現行・17：2.5k</title></circle>
+<circle class="hit" cx="665.3" cy="99.9" r="7"><title>集光器を軸：現行・18：3.2k</title></circle>
+<circle class="hit" cx="700.6" cy="108.4" r="7"><title>集光器を軸：現行・19：2.3k</title></circle>
+<circle class="hit" cx="736.0" cy="108.9" r="7"><title>集光器を軸：現行・20：2.2k</title></circle>
+<path d="M64.0 263.3L99.4 243.2L134.7 233.3L170.1 217.4L205.5 200.8L240.8 189.2L276.2 180.0L311.6 175.0L346.9 162.9L382.3 154.4L417.7 148.2L453.1 144.2L488.4 127.4L523.8 122.5L559.2 128.0L594.5 115.7L629.9 112.2L665.3 105.7L700.6 115.2L736.0 115.2" fill="none" stroke="var(--c3)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle class="hit" cx="64.0" cy="263.3" r="7"><title>集光器を軸：推奨案・1：6</title></circle>
+<circle class="hit" cx="99.4" cy="243.2" r="7"><title>集光器を軸：推奨案・2：13</title></circle>
+<circle class="hit" cx="134.7" cy="233.3" r="7"><title>集光器を軸：推奨案・3：19</title></circle>
+<circle class="hit" cx="170.1" cy="217.4" r="7"><title>集光器を軸：推奨案・4：35</title></circle>
+<circle class="hit" cx="205.5" cy="200.8" r="7"><title>集光器を軸：推奨案・5：66</title></circle>
+<circle class="hit" cx="240.8" cy="189.2" r="7"><title>集光器を軸：推奨案・6：103</title></circle>
+<circle class="hit" cx="276.2" cy="180.0" r="7"><title>集光器を軸：推奨案・7：147</title></circle>
+<circle class="hit" cx="311.6" cy="175.0" r="7"><title>集光器を軸：推奨案・8：178</title></circle>
+<circle class="hit" cx="346.9" cy="162.9" r="7"><title>集光器を軸：推奨案・9：283</title></circle>
+<circle class="hit" cx="382.3" cy="154.4" r="7"><title>集光器を軸：推奨案・10：392</title></circle>
+<circle class="hit" cx="417.7" cy="148.2" r="7"><title>集光器を軸：推奨案・11：497</title></circle>
+<circle class="hit" cx="453.1" cy="144.2" r="7"><title>集光器を軸：推奨案・12：580</title></circle>
+<circle class="hit" cx="488.4" cy="127.4" r="7"><title>集光器を軸：推奨案・13：1.1k</title></circle>
+<circle class="hit" cx="523.8" cy="122.5" r="7"><title>集光器を軸：推奨案・14：1.3k</title></circle>
+<circle class="hit" cx="559.2" cy="128.0" r="7"><title>集光器を軸：推奨案・15：1.1k</title></circle>
+<circle class="hit" cx="594.5" cy="115.7" r="7"><title>集光器を軸：推奨案・16：1.7k</title></circle>
+<circle class="hit" cx="629.9" cy="112.2" r="7"><title>集光器を軸：推奨案・17：2.0k</title></circle>
+<circle class="hit" cx="665.3" cy="105.7" r="7"><title>集光器を軸：推奨案・18：2.5k</title></circle>
+<circle class="hit" cx="700.6" cy="115.2" r="7"><title>集光器を軸：推奨案・19：1.8k</title></circle>
+<circle class="hit" cx="736.0" cy="115.2" r="7"><title>集光器を軸：推奨案・20：1.8k</title></circle>
+<line x1="64" x2="80" y1="348" y2="348" stroke="var(--c0)" stroke-width="3" stroke-dasharray="5 3"/><text x="86" y="352">レンズ寄り（少操作）：現行</text>
+<line x1="246" x2="262" y1="348" y2="348" stroke="var(--c0)" stroke-width="3"/><text x="268" y="352">レンズ寄り（少操作）：推奨案</text>
+<line x1="440" x2="456" y1="348" y2="348" stroke="var(--c1)" stroke-width="3" stroke-dasharray="5 3"/><text x="462" y="352">レンズ寄り：現行</text>
+<line x1="562" x2="578" y1="348" y2="348" stroke="var(--c1)" stroke-width="3"/><text x="584" y="352">レンズ寄り：推奨案</text>
+<line x1="64" x2="80" y1="368" y2="368" stroke="var(--c2)" stroke-width="3" stroke-dasharray="5 3"/><text x="86" y="372">鏡を軸（現実的）：現行</text>
+<line x1="222" x2="238" y1="368" y2="368" stroke="var(--c2)" stroke-width="3"/><text x="244" y="372">鏡を軸（現実的）：推奨案</text>
+<line x1="392" x2="408" y1="368" y2="368" stroke="var(--c3)" stroke-width="3" stroke-dasharray="5 3"/><text x="414" y="372">集光器を軸：現行</text>
+<line x1="514" x2="530" y1="368" y2="368" stroke="var(--c3)" stroke-width="3"/><text x="536" y="372">集光器を軸：推奨案</text>
+</svg>

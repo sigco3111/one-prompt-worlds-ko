@@ -1,0 +1,5 @@
+{ "_note": "切り分け：回転があるとき、ボットの買い物・並べ替えの評価（cover）で回転を数えない設定（botNC）。夜の操作では回転を使う。強いボットの難破が増えるのが、評価の癖なのか回転そのものなのかを見る",
+  "tag": "exp2b_botnc", "n": 24, "seed0": 1000, "parallel": 8, "jobs": [
+  { "variant": "rot1+botNC", "policies": ["X", "Xh", "Xo", "M", "Mh", "H", "Dt", "B"] },
+  { "variant": "rot1+col20+botNC", "policies": ["X", "Xh", "M", "Mh", "K", "Kh", "B", "Dt"] }
+] }
