@@ -1,5 +1,7 @@
-// 進行（js/flow.js）と研究用の通しプレイ（research/phase2b/runner.js）の一致、手番ごとの保存からの再開（Phase 3A・3C）
-//   node beyond3/tools/flow_match.js [ゲーム数=2] [--policies basic,A,B,C,D,mixed] [--seed0 500000] [--hard] [--saveload]
+// 進行（js/flow.js）と研究用の通しプレイ（research/phase2b/runner.js）の一致、手番ごとの保存からの再開（Phase 3A・3C。Phase 3F-2 で --3f を追加）
+//   node beyond3/tools/flow_match.js [ゲーム数=2] [--policies basic,A,B,C,D,mixed] [--seed0 500000] [--hard] [--saveload] [--3f]
+// ルールセットは、ゲームと同じ recPlan ＋ Phase 3F の上書き（tools/ruleplan.js）。
+// --3f：Phase 3F の通しプレイ（research/phase3f/runner3f.js と bots3f.js。既定の方策 M,Mh,X,H,Dt,K）。鏡の回転は F.toggleFlip で行う。
 // ① 研究用エンジンで、研究用の方策（bots.js）が全 20 夜を遊ぶ（runner.js そのまま）
 // ② 同じ方策の判断を、画面と同じ進行の操作（F.toggleHold・F.spin・F.nudge・F.fire・F.openCargo・F.cellAction・F.buyWick・F.retry・F.leaveShop …）で
 //    ゲーム本体に行わせる。工房では、方策が写しの上で行った操作を記録して、同じ順に F の操作として行う
@@ -9,9 +11,11 @@
 const path = require('path'), Module = require('module');
 const ARG = process.argv.slice(2);
 const opt = (k, d) => { const i = ARG.indexOf(k); return i >= 0 ? ARG[i + 1] : d; };
-const N = +(ARG.find(a => /^\d+$/.test(a)) || 2), POLS = opt('--policies', 'basic,A,B,C,D,mixed').split(','), SEED0 = +opt('--seed0', 500000);
+const MODE3F = ARG.includes('--3f');
+const N = +(ARG.find(a => /^\d+$/.test(a)) || 2), POLS = opt('--policies', MODE3F ? 'M,Mh,X,H,Dt,K' : 'basic,A,B,C,D,mixed').split(','), SEED0 = +opt('--seed0', 500000);
 const HARD = ARG.includes('--hard'), SAVELOAD = ARG.includes('--saveload');
-const RDIR = path.join(__dirname, '..', 'research', 'phase2b'), ENGINE = path.join(RDIR, 'engine.js');
+const PLAN = require('./ruleplan.js');
+const RDIR = path.join(__dirname, '..', 'research', 'phase2b'), R3DIR = path.join(__dirname, '..', 'research', 'phase3f'), ENGINE = path.join(RDIR, 'engine.js');
 const LR = require('../js/sim.js'), F = require('../js/flow.js');
 
 // ---- ゲーム本体の sim.js を engine.js の形にする（engine_match.js と同じ）。方策の工房の操作をここで記録する
@@ -44,10 +48,30 @@ function gameEngine() {
   E.remove = (S, c, i) => { if (REC.on) REC.ops.push({ op: 'remove', c: c, i: i }); return LR.remove(S, c, i); };
   return E;
 }
+// engine3f.js が差しかえた関数を、ゲーム本体のものへ戻す（engine_match.js と同じ）
+function gameOver3f(E) {
+  E.compute = (win, src, R, flips) => Object.assign(LR.compute(win, src, flips | 0), { glow: [] });
+  E.fire = (S, R, offs, flips) => { const ev = LR.fire(S, offs, flips | 0); ev.res.glow = []; if (!ev.win) ev.win = LR.windowOf(S); if (ev.flipN == null) { ev.flips = 0; ev.flipN = 0; ev.flipCost = 0; } return ev; };
+  E.price = (R, t, S) => S ? LR.price(S, t) : LR.PRICE[t];
+  E.placeOk = (R, S, c, i, t) => LR.capOk(S, c, i, t);
+  E.swapOk = (R, S, a, b, c, d) => LR.swapOk(S, a, b, c, d);
+  if (LR.flipCost) { E.flipCost = (R, k) => LR.flipCost(k); E.flippable = (win, R) => LR.flippable(win); }
+  E.zoroMult = (R, n) => LR.zoroMult(n);
+  E.zoroTotal = (R, n, k) => k ? Math.pow(LR.zoroMult(n), k) : 1;
+}
 function loadResearch(useGame) {
-  for (const k of Object.keys(require.cache)) if (k.startsWith(RDIR)) delete require.cache[k];
+  for (const k of Object.keys(require.cache)) if (k.startsWith(RDIR) || k.startsWith(R3DIR)) delete require.cache[k];
   if (useGame) { const m = new Module(ENGINE); m.filename = ENGINE; m.loaded = true; m.exports = gameEngine(); require.cache[ENGINE] = m; }
-  return { RS: require(path.join(RDIR, 'rulesets.js')), RN: require(path.join(RDIR, 'runner.js')), B: require(path.join(RDIR, 'bots.js')) };
+  const RS = require(PLAN.RULES3F);
+  if (MODE3F) {
+    const E = require(path.join(R3DIR, 'engine3f.js'));
+    if (useGame) gameOver3f(E);
+    // 工房の記録の入れ物は、runner3f.js の newRec と同じ（Phase 2B の入れ物に、外した・置き換えた部品の種類を足したもの）
+    const RN2 = require(path.join(RDIR, 'runner.js'));
+    return { RS: RS, RN: require(path.join(R3DIR, 'runner3f.js')), B: require(path.join(R3DIR, 'bots3f.js')), newRec: () => Object.assign(RN2.newRec(), { removedT: {}, replacedT: {} }) };
+  }
+  const RN = require(path.join(RDIR, 'runner.js'));
+  return { RS: RS, RN: RN, B: require(path.join(RDIR, 'bots.js')), newRec: RN.newRec };
 }
 // 研究用 runner.js の buildOf と同じ
 function buildOf(S) {
@@ -59,12 +83,14 @@ function buildOf(S) {
     if (c.lv > 1) lv[c.t] = (lv[c.t] || 0) + (c.lv - 1);
     if (c.t === 'ember') { embers++; emberSum += c.n; if (c.n > emberMax) emberMax = c.n; }
   }
-  return { reels: S.reels.length, lens: S.reels.map(r => r.strip.length), cells: cells, blanks: blanks, parts: parts, lvUps: lv, src: S.src, maxTokens: S.maxTokens, emberMax: emberMax, emberAvg: embers ? emberSum / embers : 0 };
+  const out = { reels: S.reels.length, lens: S.reels.map(r => r.strip.length), cells: cells, blanks: blanks, parts: parts, lvUps: lv, src: S.src, maxTokens: S.maxTokens, emberMax: emberMax, emberAvg: embers ? emberSum / embers : 0 };
+  if (MODE3F) out.strips = S.reels.map(A.RN.stripStr);   // runner3f.js の buildOf は、帯の並びも残す
+  return out;
 }
 
 // ---- ① 研究用
 const A = loadResearch(false);
-const R = A.RS.get('recA4', 'colOnly+col15+ease48');
+const R = PLAN.rules();
 const sumA = g => JSON.stringify({ cleared: g.cleared, stuck: g.stuck, retries: g.retries, wrecks: g.wrecks, bestShot: g.bestShot, zoros: g.zoros, guided: g.guided, final: g.final,
   nights: g.nights.map(x => ({ n: x.night, ok: !!x.ok, att: x.attempts, wr: x.wrecks || 0, tu: x.turns || 0, c0: x.coinsStart, c1: x.coinsAfterShop, end: x.end || null })) });
 const resA = {};
@@ -72,7 +98,7 @@ for (const pk of POLS) for (let g = 0; g < N; g++) resA[pk + ':' + g] = sumA(A.R
 
 // ---- ② ゲーム本体の進行で
 const Bm = loadResearch(true), B = Bm.B;
-let fails = [], saves = 0, restores = 0;
+let fails = [], saves = 0, restores = 0, flipsDone = 0;
 function playF(seed, pk) {
   let pendingSave = null;
   const hooks = { save: mode => { saves++; if (SAVELOAD) pendingSave = F.serialize(G, mode); } };
@@ -87,7 +113,7 @@ function playF(seed, pk) {
     const marks = [];
     const P = new Proxy(T, { set(o, k, v) { if ((k === 'wickLv' || k === 'zenLv') && REC.on) REC.ops.push({ op: k === 'wickLv' ? 'wick' : 'zen' }); if (k === 'removes' && REC.on && v < o[k]) { const i = REC.ops.map(x => x.op).lastIndexOf('remove'); if (i >= 0) REC.ops.splice(i, 1); } o[k] = v; return true; } });
     REC.on = true; REC.ops = [];
-    B.shop(P, R, pk, { rnd: rnd, rec: Bm.RN.newRec(), upcoming: upcoming });
+    B.shop(P, R, pk, { rnd: rnd, rec: Bm.newRec(), upcoming: upcoming });
     REC.on = false;
     const ops = REC.ops.slice(), used = new Set();
     for (const o of ops) {
@@ -140,8 +166,10 @@ function playF(seed, pk) {
         const holds = B.holds(G.S, R, pk, ctx);
         holds.forEach((h, c) => { if (h) must(F.toggleHold(G, c), 'on', 'hold'); });
         F.spin(G); reopen(); F.stopped(G);
-        const choice = B.offs(G.S, R, pk);
+        const choice = MODE3F ? B.act(G.S, R, pk) : B.offs(G.S, R, pk);
         choice.offs.forEach((o, c) => { for (let k = 0; k < Math.abs(o); k++) must(F.nudge(G, c, Math.sign(o)), 'ok', 'nudge'); });
+        // 鏡の回転：flips は、ずらしたあとの窓の位置（列 c・段 r なら 1 << (c * 3 + r)）。画面と同じく、コマを 1 つずつ押す
+        if (choice.flips) for (let b = 0; b < 15; b++) if (choice.flips & (1 << b)) { must(F.toggleFlip(G, Math.floor(b / 3), b % 3), 'on', 'flip'); flipsDone++; reopen(); }
         const ev = F.fire(G); reopen();
         if (ev.cargo > 0) {
           if (!(G.shop && G.shop.mode === 'cargo')) F.openCargo(G, ev.cargo);
@@ -192,5 +220,5 @@ for (const pk of POLS) for (let g = 0; g < N; g++) {
     console.log(`  不一致：方策 ${pk} ゲーム ${g} 第 ${n + 1} 夜`, JSON.stringify(a.nights[n]).slice(0, 300), '\n          ', JSON.stringify(b.nights[n]).slice(0, 300));
   }
 }
-console.log(`研究用の通しプレイ（runner.js）とゲーム本体の進行（flow.js）：${same}/${POLS.length * N} ゲーム一致（${HARD ? '荒海' : '通常'}${SAVELOAD ? '、保存のたびに開き直し ' + restores + ' 回' : ''}、保存 ${saves} 回、${((Date.now() - t0) / 1000).toFixed(0)} 秒）`);
+console.log(`研究用の通しプレイ（${MODE3F ? 'runner3f.js' : 'runner.js'}、recPlan＋${PLAN.OVERRIDE || '上書きなし'}）とゲーム本体の進行（flow.js）：${same}/${POLS.length * N} ゲーム一致（方策 ${POLS.join(',')}、${HARD ? '荒海' : '通常'}${SAVELOAD ? '、保存のたびに開き直し ' + restores + ' 回' : ''}、保存 ${saves} 回${MODE3F ? '、鏡を回した操作 ' + flipsDone + ' 回' : ''}、${((Date.now() - t0) / 1000).toFixed(0)} 秒）`);
 process.exit(fails.length ? 1 : 0);

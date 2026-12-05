@@ -1,8 +1,11 @@
 // LUMEN REEL Beyond — 全 20 夜のキャンペーンの設定（Phase 3）
-// 数値は Phase 2B の推奨案 recPlan（research/phase2b/params/recPlan.json）と同じ。tools/gen_campaign.js が作った。
+// 数値は Phase 2B の推奨案 recPlan（research/phase2b/params/recPlan.json）に、Phase 3F の上書き（rotF+col20）を重ねたもの。
+// tools/gen_campaign.js が作った（上書きは tools/ruleplan.js）。
 // プレイテストで調整するときは、ゲームのコードではなく、このファイル（または gen_campaign.js）を直す。
 //   RULES.capPerReel：1 本のリールに置ける同じ部品の数（null で制限なし）
 //   RULES.ownScale：同じ部品を 1 つ持つごとの新規購入の値上がり（0 で値上がりなし）
+//   RULES.colMul：集光器が集めた光にかける倍率（説明文と刻印も、この値から作る）
+//   RULES.rot：鏡の回転（{ cost, free }：1 回の照射で free 個までは無料、それより多いと 1 個ごとにゼンマイ cost）。無ければ回転なし
 //   NIGHTS[n].ships：[出現の手番, 種類, 必要光量（船団は 1 隻ぶん）, 船団の隻数]。U は必要光量の物差し（記録用）
 // ブラウザでは window.LRC、node では module.exports として使う。
 (function (root) {
@@ -79,7 +82,11 @@
     "twin": 0.5,
     "flot": 1
    },
-   "colMul": 1.5,
+   "colMul": 2,
+   "rot": {
+    "cost": 1,
+    "free": 1
+   },
    "zoroMult": {
     "3": 2,
     "4": 3,

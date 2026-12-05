@@ -139,10 +139,30 @@
     });
   };
 
+  // ---------- 鏡の回転（Phase 3F-2） ----------
+  // RULES.rot = { cost, free }：狙いの段階で、窓に見えている鏡（上向き・下向き）の向きを、その照射だけ逆にできる。
+  //   rot が無ければ回転なし。1 回の照射で free 個までは無料、それより多いぶんは 1 個ごとにゼンマイ cost。
+  //   帯のデータ（部品の向き）は書き換えない。ゾロ目は工房で決めた向き（刻印）で数える（回してもゾロ目は変わらない）。
+  // flips：ずらしを確定したあとの窓での、回す鏡のビットの集まり。列 c・段 r なら 1 << (c * 3 + r)
+  //   （研究用エンジン research/phase3f/engine3f.js と同じ表し方）。
+  LR.isMirror = t => t === 'up' || t === 'down';
+  LR.flipBit = (c, r) => 1 << (c * 3 + r);
+  LR.canFlip = cell => !!RU.rot && !!cell && LR.isMirror(cell.t) && !cell.gull;   // カモメがとまった鏡は回せない
+  LR.flippable = function (win) {
+    const out = [];
+    if (!RU.rot) return out;
+    for (let c = 0; c < win.length; c++) for (let r = 0; r < 3; r++) if (LR.canFlip(win[c][r])) out.push(c * 3 + r);
+    return out;
+  };
+  // 鏡を k 個回すのに使うゼンマイ（研究用エンジンの E.flipCost と同じ）
+  LR.flipCost = k => RU.rot ? Math.max(0, k - (RU.rot.free || 0)) * RU.rot.cost : 0;
+
   // ---------- 光の計算 ----------
   // 返り値：exits（各海路へ出る光）、cols（各列の入力・行き先・集光器が集めた光）、grow / shoo（照射時に起きる変化）、zoro
+  //   flips（省略可）：回す鏡（上の説明）。鏡でないコマ・カモメのいるコマのビットは無視する。回した鏡の links には flipped: true
   LR.zoroMult = n => RU.zoroMult[n] || RU.zoroMult[4] || 3;
-  LR.compute = function (win, src) {
+  LR.compute = function (win, src, flips) {
+    flips = flips | 0;
     let inp = [src, src, src];
     const cols = [], grow = [], shoo = [];
     for (let c = 0; c < win.length; c++) {
@@ -157,11 +177,12 @@
       const out = [0, 0, 0], links = [];
       for (let r = 0; r < 3; r++) {
         const p = inp[r], cell = win[c][r];
-        let o = 0, to = [r], op = '';
+        let o = 0, to = [r], op = '', t = cell.t, flipped = false;
+        if (flips && LR.isMirror(t) && (flips & (1 << (c * 3 + r)))) { t = t === 'up' ? 'down' : 'up'; flipped = true; }
         if (cell.gull) {
           if (p >= LR.GULL_SHOO) shoo.push({ c: c, r: r });
-          to = []; op = p > 0 ? 'x' : '';
-        } else switch (cell.t) {
+          to = []; op = p > 0 ? 'x' : ''; flipped = false;
+        } else switch (t) {
           case 'flame': o = p + cell.lv; op = '+' + cell.lv; break;
           case 'ember': o = p + cell.n; op = '+' + cell.n; if (p >= cell.n && cell.n < LR.EMBER_MAX) grow.push({ c: c, r: r }); break;
           case 'lens': o = p * (cell.lv + 1); op = p > 0 ? '×' + (cell.lv + 1) : ''; break;
@@ -171,8 +192,10 @@
           case 'col': o = Math.floor(p * RU.colMul); op = p > 0 ? '×' + RU.colMul : ''; break;
           default: o = p;
         }
-        if (o > 0) for (const t of to) out[t] += o;
-        links.push({ p: p, o: o, to: o > 0 ? to : [], op: op });
+        if (o > 0) for (const q of to) out[q] += o;
+        const lk = { p: p, o: o, to: o > 0 ? to : [], op: op };
+        if (flipped) lk.flipped = true;
+        links.push(lk);
       }
       cols.push({ inp: inp, links: links, merges: merges });
       inp = out;
@@ -234,19 +257,24 @@
     return { lanes: lanes, guided: guided, stars: stars, used: used, flotBoats: boats };
   };
 
-  // 照射：ずらしを確定し、光を放つ。演出用のイベントを返す。
+  // 照射：ずらしと鏡の回転を確定し、光を放つ。演出用のイベントを返す。
   //   guided：導いた船（船団は全隻が帰ったときに 1 隻。ゼンマイの回復もこの数で決まる）
   //   boats：港へ帰った隻数（船団の小舟を 1 隻ずつ数える。演出と、将来の実績用）
-  LR.fire = function (s, offs) {
+  //   flips：回す鏡（ずらしたあとの窓のビット）。回せないコマのビットは無視する。ゼンマイは ずらし＋回転 の合計
+  LR.fire = function (s, offs, flips) {
     let cost = 0;
     if (offs) s.reels.forEach((r, c) => {
       const n = r.strip.length;
       cost += Math.abs(offs[c] || 0);
       r.pos = (((r.pos + (offs[c] || 0)) % n) + n) % n;
     });
-    s.tokens -= cost;
     const win = LR.windowOf(s);
-    const res = LR.compute(win, s.src);
+    let fl = 0, flipN = 0;
+    if (flips && RU.rot) for (const b of LR.flippable(win)) if (flips & (1 << b)) { fl |= 1 << b; flipN++; }
+    const flipCost = LR.flipCost(flipN);
+    cost += flipCost;
+    s.tokens -= cost;
+    const res = LR.compute(win, s.src, fl);
     for (const g of res.grow) win[g.c][g.r].n++;
     for (const g of res.shoo) delete win[g.c][g.r].gull;
     const hit = LR.hitLanes(s, res.exits, true);
@@ -268,7 +296,8 @@
     if (res.zoro.length) { tok += RU.tokens.zoro; s.zoros++; }
     tok = Math.min(tok, s.maxTokens - s.tokens);
     s.tokens += tok;
-    return { res: res, lanes: hit.lanes, guided: hit.guided, coins: coins, stars: hit.stars, used: hit.used, cargo: cargo, tokens: tok, total: total, boats: boats, cost: cost };
+    return { res: res, lanes: hit.lanes, guided: hit.guided, coins: coins, stars: hit.stars, used: hit.used, cargo: cargo, tokens: tok, total: total, boats: boats, cost: cost,
+      flips: fl, flipN: flipN, flipCost: flipCost, win: win };
   };
 
   // 船が進み、新しい船が現れる。

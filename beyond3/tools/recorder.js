@@ -7,7 +7,7 @@
   let depth = 0;
   const MUT = ['newGame', 'beginNight', 'dismissIntro', 'toggleHold', 'spin', 'stopped', 'nudge', 'fire', 'advance', 'afterAdvance',
     'openDawn', 'dawnNext', 'retry', 'openShop', 'openCargo', 'leaveShop', 'cargoDone', 'selectOffer', 'selectTool',
-    'dropHeld', 'cellAction', 'buyWick', 'buyZen', 'reroll', 'resetShop', 'restore', 'undoMove', 'redoMove'];
+    'dropHeld', 'cellAction', 'buyWick', 'buyZen', 'reroll', 'resetShop', 'restore', 'undoMove', 'redoMove', 'toggleFlip'];
   function wrap(F) {
     for (const k of MUT) {
       const orig = F[k];
@@ -24,7 +24,7 @@
         if (top) {
           window.__flog.push({
             f: k, a: k === 'afterAdvance' || k === 'restore' ? [] : args, pre: pre,
-            s: JSON.stringify(G.S), ph: G.phase, held: G.shop ? JSON.stringify(G.shop.held) : null,
+            s: JSON.stringify(G.S), ph: G.phase, held: G.shop ? JSON.stringify(G.shop.held) : null, fl: JSON.stringify(G.flips || []),
             r: typeof r === 'string' ? r : (r && r.r) || null,
           });
         }

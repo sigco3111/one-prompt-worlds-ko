@@ -31,6 +31,10 @@ for (const e of log) {
     console.log('再生    : ' + G.phase + ' ' + s.slice(0, 400));
     process.exit(1);
   }
+  // 鏡の回転の予約（Phase 3F-2。古い記録には fl が無い）
+  if (e.fl != null && JSON.stringify(G.flips || []) !== e.fl) {
+    console.log(`NG: ${n} 番目 ${e.f} の鏡の回転の予約が一致しない ${JSON.stringify(G.flips)} / ${e.fl}`); process.exit(1);
+  }
   if (e.held != null && JSON.stringify(G.shop ? G.shop.held : null) !== e.held) {
     console.log(`NG: ${n} 番目 ${e.f} の工房の持ち物が一致しない`); process.exit(1);
   }

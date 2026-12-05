@@ -71,6 +71,11 @@
   A.reach = () => { for (let i = 0; i < 6; i++) tone(note(5 + i), 0.13, 'square', 0.03, i * 0.11); };
   A.nudge = () => { tone(520, 0.06, 'triangle', 0.12); noise(0.04, 0.08, 2400, 0, 3); };
   A.hold = (on) => tone(on ? 660 : 440, 0.09, 'square', 0.05);
+  // 鏡を回す：真鍮の軸が回る短い機械の音（ずらしより高い）。戻すときは低く
+  A.flip = (on) => {
+    if (on) { noise(0.03, 0.09, 3200, 0, 4); tone(780, 0.05, 'triangle', 0.1); tone(1170, 0.06, 'triangle', 0.06, 0.045); }
+    else { noise(0.03, 0.07, 2000, 0, 4); tone(470, 0.05, 'triangle', 0.09); tone(350, 0.07, 'triangle', 0.05, 0.045); }
+  };
   A.deny = () => { tone(150, 0.12, 'sawtooth', 0.06); tone(120, 0.14, 'sawtooth', 0.06, 0.08); };
   A.click = () => tone(700, 0.05, 'triangle', 0.08);
   A.beam = (power, step) => {

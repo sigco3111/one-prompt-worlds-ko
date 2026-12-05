@@ -3,16 +3,19 @@
 // ルールの判定には sim.js（LR）の計算だけを使い、進行の状態は読むだけ（flow.js の関数は呼ばない）。
 // Phase 3：全 20 夜を越えられるよう、工房では「見本の止まり方」で光の伸びを見積もって、
 //   部品の購入・重ね強化・灯芯・ゼンマイ・無料の入れ替えを選ぶ（研究用の方策 mixed を簡単にしたもの）。
+// Phase 3F-2：__bot.rot = true のときだけ、鏡の回転も使う（窓の鏡のコマを実際に押す）。
+//   __bot.optics = true のときは、工房の見積もりに「1 個めは無料の回転」を入れ、鏡と集光器を少し好む。
+//   どちらも既定は false（回転を使わない通しプレイは、段階 2 と同じ遊び方になる）。
 (function () {
   'use strict';
   const LR = window.LR, F = window.LRF;
-  const B = window.__bot = { shopKey: null, plan: null, step: 0, steps: 0, planTurn: null, offs: null, weak: false, log: [] };
+  const B = window.__bot = { shopKey: null, plan: null, step: 0, steps: 0, planTurn: null, offs: null, flips: null, weak: false, rot: false, optics: false, log: [], rotUsed: 0 };
   const urgent = sh => sh.dist - LR.SHIP[sh.type].speed <= 0.01;
   const clone = o => JSON.parse(JSON.stringify(o));
 
   // ---------- 夜：ずらし ----------
-  function value(S, offs) {
-    const res = LR.compute(LR.windowOf(S, offs), S.src), hit = LR.hitLanes(S, res.exits, false);
+  function value(S, offs, flips) {
+    const res = LR.compute(LR.windowOf(S, offs), S.src, flips | 0), hit = LR.hitLanes(S, res.exits, false);
     let v = hit.guided.length * 10 + res.zoro.length * 3 + hit.flotBoats * 2;
     for (const sh of S.ships) if (urgent(sh) && hit.guided.indexOf(sh) < 0) v -= sh.type === 'liner' ? 300 : 30;
     for (const l of hit.lanes) for (const h of l.hits) v += Math.min(h.take, 400) * 0.02 + (h.take > 0 ? 0.5 : 0);
@@ -36,6 +39,21 @@
     return bo;
   };
 
+  // 鏡の回転（rot のときだけ）：ずらしを決めたあとの窓で、回すと良くなる鏡を 1〜2 個選ぶ。返り値は [列, 段] の並び
+  B.bestFlips = function (G, offs) {
+    const S = G.S;
+    if (!B.rot || B.weak || !LR.RULES.rot) return [];
+    const left = S.tokens - offs.reduce((a, b) => a + Math.abs(b), 0);
+    const bits = LR.flippable(LR.windowOf(S, offs));
+    if (!bits.length) return [];
+    let best = value(S, offs, 0) + 0.5, pick = [];
+    for (let a = 0; a < bits.length; a++) {
+      if (LR.flipCost(1) <= left) { const v = value(S, offs, 1 << bits[a]) - LR.flipCost(1) * 1.6; if (v > best) { best = v; pick = [bits[a]]; } }
+      if (LR.flipCost(2) <= left) for (let b = a + 1; b < bits.length; b++) { const v = value(S, offs, (1 << bits[a]) | (1 << bits[b])) - LR.flipCost(2) * 1.6; if (v > best + 0.5) { best = v; pick = [bits[a], bits[b]]; } }
+    }
+    return pick.map(b => [Math.floor(b / 3), b % 3]);
+  };
+
   // ---------- 工房：見本の止まり方で、組み立ての強さを見積もる ----------
   function samples(S, k) {
     let seed = (S.night * 7919 + (S.retries | 0) * 31 + 17) | 0 || 1;
@@ -52,10 +70,13 @@
   }
   function obj(S, smp, cap) {
     let tot = 0;
+    const sc = ex => Math.min(ex[0], cap) + Math.min(ex[1], cap) + Math.min(ex[2], cap) + 0.1 * Math.min(ex[0] + ex[1] + ex[2], cap * 6) + 0.25 * Math.min(ex[0], ex[1], ex[2], cap);
     for (const p of smp) {
       const win = S.reels.map((r, c) => [0, 1, 2].map(row => r.strip[(p[c] + row) % r.strip.length]));
-      const ex = LR.compute(win, S.src).exits;
-      tot += Math.min(ex[0], cap) + Math.min(ex[1], cap) + Math.min(ex[2], cap) + 0.1 * Math.min(ex[0] + ex[1] + ex[2], cap * 6) + 0.25 * Math.min(ex[0], ex[1], ex[2], cap);
+      let v = sc(LR.compute(win, S.src).exits);
+      // optics：無料で 1 個回せるなら、回したほうが良い止まり方は、その値で数える
+      if (B.optics && LR.RULES.rot && LR.flipCost(1) === 0) for (const b of LR.flippable(win)) v = Math.max(v, sc(LR.compute(win, S.src, 1 << b).exits));
+      tot += v;
     }
     return tot / smp.length;
   }
@@ -104,8 +125,9 @@
           if (p > S.coins) return;
           const old = r.strip[i];
           r.strip[i] = kind === 'upgrade' ? Object.assign({}, old, { lv: old.lv + 1 }) : LR.cell(o.t);
-          const g = obj(S, smp, cap) - base;
+          let g = obj(S, smp, cap) - base;
           r.strip[i] = old;
+          if (B.optics && g > 0 && (o.t === 'up' || o.t === 'down' || o.t === 'col')) g *= 1.3;
           if (g <= 0.02 * Math.max(1, base) && !(cargo && g > 0)) return;
           const v = cargo ? g : g / Math.max(1, p);
           if (!best || v > best.v) best = { v: v, type: 'buy', k: k, c: c, i: i, t: o.t, p: p, kind: kind };
@@ -157,10 +179,15 @@
     if (G.phase === 'aim') {
       if (V.reels.some(r => r.tw)) return { wait: 50 };
       const key = S.night + ':' + S.turn + ':' + S.retries;
-      if (B.planTurn !== key) { B.planTurn = key; B.offs = B.weak ? new Array(S.reels.length).fill(0) : B.bestOffs(G); }
+      if (B.planTurn !== key) { B.planTurn = key; B.offs = B.weak ? new Array(S.reels.length).fill(0) : B.bestOffs(G); B.flips = B.bestFlips(G, B.offs); }
       for (let c = 0; c < B.offs.length; c++) {
         if (G.offs[c] < B.offs[c]) return { btn: 'up:' + c };
         if (G.offs[c] > B.offs[c]) return { btn: 'dn:' + c };
+      }
+      // 鏡の回転：まだ回していない鏡のコマを押す（押すのは画面のコマ。flow.js の関数は呼ばない）
+      for (const [c, r] of B.flips || []) {
+        const reel = S.reels[c], i = (((reel.pos + G.offs[c] + r) % reel.strip.length) + reel.strip.length) % reel.strip.length;
+        if (!(G.flips || []).some(f => f.c === c && f.i === i)) { B.rotUsed++; return { btn: 'cell:' + c + ':' + r }; }
       }
       return { btn: 'main' };
     }

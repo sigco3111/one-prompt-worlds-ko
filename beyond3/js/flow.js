@@ -24,24 +24,29 @@
 
   // G：進行の状態。S は sim.js の状態。ext は保存される付属の記録（積み荷の順番・プレイテスト用の記録）
   F.create = function (hooks) {
-    return { S: null, snap: null, phase: 'idle', offs: [], holds: [], heldSpin: [], shop: null, dawnBonus: 0, pend: null, hooks: hooks || {}, ext: F.newExt() };
+    return { S: null, snap: null, phase: 'idle', offs: [], holds: [], heldSpin: [], flips: [], shop: null, dawnBonus: 0, pend: null, hooks: hooks || {}, ext: F.newExt() };
   };
   F.newExt = () => ({ cargoN: 0, cur: newAttempt(), acc: newAcc(), hist: [], rec: newRec() });
   function emit(G, name, a) { const h = G.hooks[name]; if (h) h(a); }
   const save = (G, mode) => emit(G, 'save', mode);
 
+  // G.flips：鏡の回転の予約（Phase 3F-2）。{ c: リールの番号, i: 帯の中の位置 }。窓の段ではなく部品を覚えるので、ずらしについていく。
+  //   保存しない（再読み込みや夜のやり直しで消える。ゼンマイは光を放つときにだけ払う）
   F.resetReelState = function (G) {
     const n = G.S.reels.length;
-    G.offs = new Array(n).fill(0); G.holds = new Array(n).fill(false); G.heldSpin = new Array(n).fill(false);
+    G.offs = new Array(n).fill(0); G.holds = new Array(n).fill(false); G.heldSpin = new Array(n).fill(false); G.flips = [];
   };
 
   // ---------- プレイテスト用の記録 ----------
   // cur：いまの挑戦、acc：いまの夜（失敗した挑戦と、その夜の前の工房を含む）、hist：越えた夜ごとの記録、rec：全体（将来の実績用）
-  function newAttempt() { return { turns: 0, guided: 0, boats: 0, wrecks: 0, shots: 0, best: 0, zoros: 0, maxBoats: 0, maxGuided: 0, tokSpent: 0, tokGain: 0, holds: 0, nudges: 0, coinsShips: 0 }; }
+  // flips 以下は Phase 3F-2 で足した（鏡を回した数・回した手番・無料／ゼンマイを使った回転・回転に使ったゼンマイ・集光器が光を集めた照射）
+  function newAttempt() { return { turns: 0, guided: 0, boats: 0, wrecks: 0, shots: 0, best: 0, zoros: 0, maxBoats: 0, maxGuided: 0, tokSpent: 0, tokGain: 0, holds: 0, nudges: 0, coinsShips: 0,
+    flips: 0, flipTurns: 0, flipFree: 0, flipPaid: 0, flipTok: 0, colShots: 0 }; }
   function newAcc() { return { failed: [], shop: newShopRec(), coinsStart: null }; }
   function newShopRec() { return { buys: 0, upgrades: 0, moves: 0, removes: 0, wick: 0, zen: 0, rerolls: 0, cargo: 0, spent: 0, shops: 0 }; }
   function newRec() {
-    return { shots: 0, boats: 0, guided: 0, maxBoats: 0, zoroRows: [0, 0, 0, 0], multi: 0, flotWhole: 0, liner: 0, prismSplit: 0, colMerge: 0, emberGrow: 0, gullShoo: 0, bestShot: 0, wrecks: 0, retries: 0, shipTypes: {} };
+    return { shots: 0, boats: 0, guided: 0, maxBoats: 0, zoroRows: [0, 0, 0, 0], multi: 0, flotWhole: 0, liner: 0, prismSplit: 0, colMerge: 0, emberGrow: 0, gullShoo: 0, bestShot: 0, wrecks: 0, retries: 0, shipTypes: {},
+      flips: 0, flipTurns: 0, flipFree: 0, flipPaid: 0, flipTok: 0, colShots: 0 };
   }
   function buildOf(S) {
     const parts = {}, lv = {};
@@ -56,7 +61,20 @@
     return { reels: S.reels.length, cells: cells, blanks: blanks, parts: parts, lvUps: lv, src: S.src, maxTokens: S.maxTokens, emberMax: emberMax };
   }
   F.buildOf = buildOf;
+  // 帯の並び（試遊の振り返り用）。部品の頭文字＋強化の段（2 以上）＋種火の数。素通しガラスは _
+  const CODE = { flame: 'F', lens: 'L', up: 'U', down: 'D', prism: 'P', ember: 'E', col: 'C' };
+  F.stripsOf = S => S.reels.map(r => r.strip.map(c => c.t === 'blank' ? '_' : CODE[c.t] + (c.lv > 1 ? c.lv : '') + (c.t === 'ember' ? c.n : '')).join(' '));
+  // 鏡の回転と集光器の記録（Phase 3F-2）
+  function rotOf(c) { return { flips: c.flips || 0, turns: c.flipTurns || 0, free: c.flipFree || 0, paid: c.flipPaid || 0, tokens: c.flipTok || 0, colShots: c.colShots || 0 }; }
   function shopRec(G) { return G.ext.acc.shop; }
+  // やり直した挑戦の記録（U6）。越えた挑戦の記録（hist の turns・guided など）とは混ぜず、その夜の failed に挑戦ごとに積む。
+  // 先頭の 3 項目（turns・wrecks・gift）は v0.3 と同じ。古いセーブの failed には残りの項目が無い（無いものとして読む）
+  function failedOf(G, attempt, gift) {
+    const c = G.ext.cur;
+    return { turns: c.turns, wrecks: c.wrecks, gift: gift, attempt: attempt + 1, shots: c.shots, guided: c.guided, boats: c.boats,
+      tokens: { spent: c.tokSpent, gained: c.tokGain, holds: c.holds, nudges: c.nudges }, bestShot: c.best, zoros: c.zoros, coinsShips: c.coinsShips,
+      build: G.ext.acc.build || null, rot: rotOf(c) };
+  }
 
   // ---------- 開始・夜のはじめ ----------
   F.newGame = function (G, seed, hard) {
@@ -113,31 +131,73 @@
     LR.spin(S, holds);
     const nh = holds.filter(Boolean).length;
     G.ext.cur.holds += nh; G.ext.cur.tokSpent += nh;
-    G.heldSpin = holds; G.holds = S.reels.map(() => false);
+    G.heldSpin = holds; G.holds = S.reels.map(() => false); G.flips = [];
     G.phase = 'spin';
     save(G, 'aim');
     return { holds: holds, old: old };
   };
   F.stopped = function (G) { if (G.phase === 'spin') G.phase = 'aim'; };
 
-  // ---------- ずらす ----------
-  F.usedTokens = G => G.offs.reduce((a, b) => a + Math.abs(b), 0);
+  // ---------- ずらす・鏡を回す ----------
+  // 予定のゼンマイ：ずらしの合計 ＋ 回す鏡のぶん（1 回の照射で RULES.rot.free 個までは無料）
+  const nudgeSum = offs => offs.reduce((a, b) => a + Math.abs(b), 0);
+  F.usedTokens = G => nudgeSum(G.offs) + LR.flipCost((G.flips || []).length);
+  const rowOf = (G, f, offs) => { const r = G.S.reels[f.c]; return ((f.i - r.pos - (offs || G.offs)[f.c]) % r.strip.length + r.strip.length) % r.strip.length; };
+  // ずらしたあとも窓（0〜2 段）に残る予約
+  const flipsIn = (G, offs) => (G.flips || []).filter(f => rowOf(G, f, offs) < 3);
   F.nudgeCheck = function (G, c, d) {
     const S = G.S;
     if (G.phase !== 'aim' || c >= S.reels.length) return 'ignore';
-    const n = G.offs[c] + d, cost = F.usedTokens(G) - Math.abs(G.offs[c]) + Math.abs(n);
+    const n = G.offs[c] + d, offs = G.offs.slice(); offs[c] = n;
+    // 回した鏡が窓の外へ出るなら、その予約は外れる（払わない）。残る予約のぶんと合わせて、ゼンマイが足りるか
+    const cost = nudgeSum(offs) + LR.flipCost(flipsIn(G, offs).length);
     if (Math.abs(n) > 3) return 'deny-limit';
     if (cost > S.tokens) return 'deny-tokens';
     return 'ok';
   };
   F.nudge = function (G, c, d) {
     const r = F.nudgeCheck(G, c, d);
-    if (r === 'ok') G.offs[c] += d;
+    if (r === 'ok') { G.offs[c] += d; G.flips = flipsIn(G, G.offs); }
     return r;
   };
+  // 次に回す鏡 1 個の値段（ゼンマイ）。画面の「無料」「ゼンマイ 1」の表示に使う
+  F.flipPrice = G => LR.flipCost((G.flips || []).length + 1) - LR.flipCost((G.flips || []).length);
+  // 窓の段 row（0〜2）の鏡を回せるか。'on'（回せる）・'off'（回してある。押すと戻る）・'ignore'・'deny-off'（回転なしのルール）・
+  //   'deny-gull'（カモメ）・'deny-kind'（鏡でない）・'deny-tokens'（ゼンマイが足りない。2 個め以降）
+  F.flipCheck = function (G, c, row) {
+    const S = G.S;
+    if (G.phase !== 'aim' || c >= S.reels.length || row < 0 || row > 2) return 'ignore';
+    if (!LR.RULES.rot) return 'deny-off';
+    const reel = S.reels[c], cell = LR.cellAt(reel, row, G.offs[c]);
+    if (cell.gull && LR.isMirror(cell.t)) return 'deny-gull';
+    if (!LR.canFlip(cell)) return 'deny-kind';
+    const i = ((reel.pos + G.offs[c] + row) % reel.strip.length + reel.strip.length) % reel.strip.length;
+    if (G.flips.some(f => f.c === c && f.i === i)) return 'off';
+    if (F.usedTokens(G) + F.flipPrice(G) > S.tokens) return 'deny-tokens';
+    return 'on';
+  };
+  // 鏡を回す（予約する）・戻す。返り値は F.flipCheck と同じ（'on'・'off' のときだけ変わる）
+  F.toggleFlip = function (G, c, row) {
+    const r = F.flipCheck(G, c, row);
+    if (r !== 'on' && r !== 'off') return r;
+    const reel = G.S.reels[c], i = ((reel.pos + G.offs[c] + row) % reel.strip.length + reel.strip.length) % reel.strip.length;
+    if (r === 'off') G.flips = G.flips.filter(f => !(f.c === c && f.i === i));
+    else G.flips.push({ c: c, i: i });
+    return r;
+  };
+  // 予約を、いまのずらしでの窓のビットに直す（列 c・段 r なら 1 << (c * 3 + r)）
+  F.flipBits = function (G) {
+    let bits = 0;
+    for (const f of G.flips || []) { const r = rowOf(G, f); if (r < 3) bits |= LR.flipBit(f.c, r); }
+    return bits;
+  };
+  // 救える舟の数（画面の予報「救える n 隻」）。舟を 1 隻ずつ数える：船団は港へ帰る小舟の数（flotBoats）で数え、
+  // 全隻が帰る船団が guided にも入っている分は除く（二重に数えない）。LR.fire が返す boats と同じ数え方。
+  // 表示の単位だけで、救助・報酬・ゼンマイの回復（guided の件数で判定）には使わない
+  F.saveCount = hit => hit.guided.filter(s => s.type !== 'flot').length + hit.flotBoats;
   // 光の見こみ（状態・乱数・種火・ゼンマイを一切変えない）
   F.preview = function (G) {
-    const res = LR.compute(LR.windowOf(G.S, G.offs), G.S.src);
+    const res = LR.compute(LR.windowOf(G.S, G.offs), G.S.src, F.flipBits(G));
     const hit = LR.hitLanes(G.S, res.exits, false);
     return { res: res, hit: hit };
   };
@@ -147,9 +207,9 @@
   F.fire = function (G) {
     if (G.phase !== 'aim') return null;
     G.phase = 'fire';
-    const offs = G.offs.slice();
-    const ev = LR.fire(G.S, offs);
-    G.offs = G.S.reels.map(() => 0); G.heldSpin = G.S.reels.map(() => false);
+    const offs = G.offs.slice(), flips = F.flipBits(G);
+    const ev = LR.fire(G.S, offs, flips);
+    G.offs = G.S.reels.map(() => 0); G.heldSpin = G.S.reels.map(() => false); G.flips = [];   // 回した鏡は、この照射のあと元の向きに戻る
     tally(G, ev);
     G.pend = { cargo: ev.cargo };
     save(G, 'fired');
@@ -159,8 +219,15 @@
     const c = G.ext.cur, rec = G.ext.rec;
     c.shots++; c.guided += ev.guided.length; c.boats += ev.boats; c.coinsShips += ev.coins;
     c.best = Math.max(c.best, ev.total); c.maxBoats = Math.max(c.maxBoats, ev.boats); c.maxGuided = Math.max(c.maxGuided, ev.guided.length);
-    c.nudges += ev.cost; c.tokSpent += ev.cost; c.tokGain += ev.tokens;
+    c.nudges += ev.cost - (ev.flipCost || 0); c.tokSpent += ev.cost; c.tokGain += ev.tokens;
     if (ev.res.zoro.length) c.zoros++;
+    // 古いセーブの挑戦の記録には、下の項目が無い（0 から数える）
+    if (ev.flipN) {
+      const free = LR.RULES.rot ? Math.min(ev.flipN, LR.RULES.rot.free || 0) : 0;
+      c.flips = (c.flips || 0) + ev.flipN; c.flipTurns = (c.flipTurns || 0) + 1; c.flipFree = (c.flipFree || 0) + free;
+      c.flipPaid = (c.flipPaid || 0) + ev.flipN - free; c.flipTok = (c.flipTok || 0) + ev.flipCost;
+    }
+    if (ev.res.cols.some(col => col.merges.length)) c.colShots = (c.colShots || 0) + 1;
     // 光学現象（将来の図鑑・実績のための集計。成功した夜のぶんだけを rec に足す）
     c.ph = c.ph || { zoroRows: [0, 0, 0, 0], multi: 0, flotWhole: 0, liner: 0, prismSplit: 0, colMerge: 0, emberGrow: 0, gullShoo: 0, types: {} };
     c.ph.zoroRows[ev.res.zoro.length]++;
@@ -219,9 +286,14 @@
       coinsStart: a.coinsStart, coinsShips: c.coinsShips, dawn: bonus, coinsEnd: S.coins,
       shop: a.shop, build: a.build, bestShot: c.best, zoros: c.zoros, maxBoats: c.maxBoats, maxGuided: c.maxGuided,
       tokens: { spent: c.tokSpent, gained: c.tokGain, holds: c.holds, nudges: c.nudges, max: S.maxTokens }, src: S.src,
+      failed: a.failed,   // やり直した挑戦（挑戦ごと。上の数字には入っていない）
+      rot: rotOf(c),       // 鏡の回転と集光器（Phase 3F-2）
+      strips: F.stripsOf(S),   // 夜明けの帯の並び（工房の前）
     });
     rec.shots += c.shots; rec.boats += c.boats; rec.guided += c.guided; rec.maxBoats = Math.max(rec.maxBoats, c.maxBoats); rec.bestShot = Math.max(rec.bestShot, c.best);
     rec.wrecks += c.wrecks; rec.retries += S.tryN || 0;
+    rec.flips = (rec.flips || 0) + (c.flips || 0); rec.flipTurns = (rec.flipTurns || 0) + (c.flipTurns || 0); rec.flipFree = (rec.flipFree || 0) + (c.flipFree || 0);
+    rec.flipPaid = (rec.flipPaid || 0) + (c.flipPaid || 0); rec.flipTok = (rec.flipTok || 0) + (c.flipTok || 0); rec.colShots = (rec.colShots || 0) + (c.colShots || 0);
     if (ph.zoroRows) { for (let k = 0; k < 4; k++) rec.zoroRows[k] += ph.zoroRows[k]; rec.multi += ph.multi; rec.flotWhole += ph.flotWhole; rec.liner += ph.liner; rec.prismSplit += ph.prismSplit; rec.colMerge += ph.colMerge; rec.emberGrow += ph.emberGrow; rec.gullShoo += ph.gullShoo; for (const k in ph.types) rec.shipTypes[k] = (rec.shipTypes[k] || 0) + ph.types[k]; }
     G.ext.acc = newAcc();
   }
@@ -236,7 +308,7 @@
   F.retryGift = G => LR.retryGift(G.S.tryN || 0);
   F.retry = function (G) {
     const old = G.S, tries = old.retries + 1, gift = F.retryGift(G), attempt = old.tryN || 0;
-    G.ext.acc.failed.push({ turns: G.ext.cur.turns, wrecks: G.ext.cur.wrecks, gift: gift });
+    G.ext.acc.failed.push(failedOf(G, attempt, gift));
     const S = G.S = JSON.parse(G.snap);
     S.retries = tries; S.tryN = attempt + 1; S.coins += gift;
     LR.seedShop(S, 100 + attempt); LR.rollOffers(S);
@@ -541,10 +613,18 @@
     return { '伝説の灯台守': 'legend', '名うての灯台守': 'renowned', '頼れる灯台守': 'trusted', '見習い灯台守': 'apprentice' }[LR.rank(S)] || 'apprentice';
   };
   // プレイテスト用の記録を書き出す（画面には出さない。設定の「検証ログを保存」と、検証用フックの LRB.exportLog から）
+  //   format は 1 のまま（項目を足しただけ。古い記録との比較では、無い項目を 0・空として読む）。rev 2 で足したもの：
+  //   nights[].failed（やり直した挑戦ごとの記録）、current（まだ越えていない夜の、ここまでの挑戦）
+  //   rev 3（Phase 3F-2）：nights[].rot・failed[].rot（鏡の回転と集光器）、nights[].strips（夜明けの帯の並び）、totals.flips など、
+  //   rules（ルールの設定：集光器の倍率・回転の値段）、strips（いまの帯の並び）
   F.exportLog = function (G) {
     const S = G.S;
-    return { game: 'LUMEN REEL Beyond', format: 1, seed: S && S.seed, hard: S && S.hard, night: S && S.night, retries: S && S.retries, wrecks: S && S.wrecks,
-      guided: S && S.guided, boats: S && S.guidedBoats, bestShot: S && S.bestShot, zoros: S && S.zoros, nights: G.ext.hist, totals: G.ext.rec, build: S ? buildOf(S) : null };
+    const out = { game: 'LUMEN REEL Beyond', format: 1, rev: 3, seed: S && S.seed, hard: S && S.hard, night: S && S.night, retries: S && S.retries, wrecks: S && S.wrecks,
+      guided: S && S.guided, boats: S && S.guidedBoats, bestShot: S && S.bestShot, zoros: S && S.zoros, nights: G.ext.hist, totals: G.ext.rec, build: S ? buildOf(S) : null,
+      strips: S ? F.stripsOf(S) : null, rules: { colMul: LR.RULES.colMul, rot: LR.RULES.rot || null } };
+    const a = G.ext.acc;
+    if (S && G.phase !== 'ending' && a && (a.failed.length || (G.ext.cur && G.ext.cur.shots))) out.current = { night: S.night, attempt: (S.tryN || 0) + 1, failed: a.failed, turns: G.ext.cur.turns, shots: G.ext.cur.shots, rot: rotOf(G.ext.cur) };
+    return out;
   };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = F;

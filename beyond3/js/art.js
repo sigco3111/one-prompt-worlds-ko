@@ -518,21 +518,45 @@
       g.restore();
       badge(g, s, '×' + (cell.lv + 1), '#bdf0ff', s * 0.5, s * 0.5);
     },
-    mirror(g, s, up, edge) {
+    mirror(g, s, up, edge, o) {
+      o = o || {};
       const d = up ? -1 : 1;
+      // 回す動き（Phase 3F-2）：板だけが、前の向きから今の向きへ真鍮の軸ごと回る（少し行き過ぎて戻る）。光の道すじは回り終わってから出る
+      const p = o.rotP != null ? Math.max(0, Math.min(1, o.rotP)) : 1;
+      const e = p >= 1 ? 1 : 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2);
+      const a1 = d * -Math.PI / 4, a0 = -a1, ang = a0 + (a1 - a0) * e;
       g.save();
       // 台座
       g.fillStyle = C.brassD; g.fillRect(-s * 0.03, s * 0.08 * -d, s * 0.06, s * 0.24 * -d);
+      // 回した鏡：工房で決めた向き（刻印）を、左上に小さく残す
+      if (o.flipped) {
+        const k = s * 0.13, x = -s * 0.36, y = -s * 0.36;
+        g.fillStyle = 'rgba(6,10,24,0.85)'; A.rr(g, x - k * 0.75, y - k * 0.75, k * 1.5, k * 1.5, k * 0.35); g.fill();
+        g.lineWidth = 1; g.strokeStyle = 'rgba(214,170,90,0.7)'; g.stroke();
+        const hd = o.home === 'up' ? -1 : 1;
+        g.fillStyle = 'rgba(230,200,140,0.9)'; g.beginPath(); g.moveTo(x, y + hd * k * 0.5); g.lineTo(x - k * 0.42, y - hd * k * 0.25); g.lineTo(x + k * 0.42, y - hd * k * 0.25); g.closePath(); g.fill();
+      }
       // 鏡板（/ または \）
-      g.save(); g.rotate(d * -Math.PI / 4);
+      g.save(); g.rotate(ang);
       g.fillStyle = '#3e4a62'; A.rr(g, -s * 0.3, -s * 0.05, s * 0.6, s * 0.1, s * 0.03); g.fill();
       const gr = g.createLinearGradient(-s * 0.3, 0, s * 0.3, 0); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.45, '#b9d0ea'); gr.addColorStop(0.55, '#e8f4ff'); gr.addColorStop(1, '#9ab4d6');
       g.fillStyle = gr; A.rr(g, -s * 0.29, -s * 0.05, s * 0.58, s * 0.055, s * 0.02); g.fill();
       g.fillStyle = A.brassGrad(g, -s * 0.33, -s * 0.07, s * 0.66, s * 0.14);
       g.fillRect(-s * 0.33, -s * 0.07, s * 0.05, s * 0.13); g.fillRect(s * 0.28, -s * 0.07, s * 0.05, s * 0.13);
       g.restore();
-      A.rivet(g, 0, 0, Math.max(1.5, s * 0.035));
+      if (o.knob || o.flipped) {
+        // 回せる鏡の軸のつまみ（ぎざぎざの真鍮）。回した鏡は橙に灯る
+        const kr = Math.max(3, s * 0.075);
+        if (o.flipped) { g.fillStyle = 'rgba(255,154,60,0.35)'; g.beginPath(); g.arc(0, 0, kr * 1.9, 0, TAU); g.fill(); }
+        g.fillStyle = o.flipped ? '#ffb15c' : C.brassL;
+        g.beginPath();
+        for (let i = 0; i < 16; i++) { const aa = ang + i * TAU / 16, rr = i % 2 ? kr : kr * 1.18; g.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); }
+        g.closePath(); g.fill();
+        g.lineWidth = 1; g.strokeStyle = '#3a2206'; g.stroke();
+        g.strokeStyle = '#3a2206'; g.lineWidth = Math.max(1, kr * 0.3); g.beginPath(); g.moveTo(-Math.cos(ang) * kr * 0.7, -Math.sin(ang) * kr * 0.7); g.lineTo(Math.cos(ang) * kr * 0.7, Math.sin(ang) * kr * 0.7); g.stroke();
+      } else A.rivet(g, 0, 0, Math.max(1.5, s * 0.035));
       g.lineCap = 'round'; g.lineJoin = 'round';
+      if (p < 1) { g.restore(); return; }
       if (edge) {
         // いちばん端の段では曲げる先がないので、光はまっすぐ通る
         g.globalAlpha = 0.28;
@@ -556,8 +580,8 @@
       g.beginPath(); g.moveTo(0, d * s * 0.43); g.lineTo(-s * 0.1, d * s * 0.26); g.lineTo(s * 0.1, d * s * 0.26); g.closePath(); g.fill();
       g.restore();
     },
-    up(g, s, cell) { PART.mirror(g, s, true, cell.edge); },
-    down(g, s, cell) { PART.mirror(g, s, false, cell.edge); },
+    up(g, s, cell) { PART.mirror(g, s, true, cell.edge, cell); },
+    down(g, s, cell) { PART.mirror(g, s, false, cell.edge, cell); },
     prism(g, s) {
       g.save(); g.translate(-s * 0.06, s * 0.02);
       g.lineCap = 'round';
@@ -608,7 +632,7 @@
       g.strokeStyle = '#fff1c4'; g.lineWidth = s * 0.075; g.beginPath(); g.moveTo(s * 0.12, 0); g.lineTo(s * 0.36, 0); g.stroke();
       g.fillStyle = '#fff1c4'; g.beginPath(); g.moveTo(s * 0.46, 0); g.lineTo(s * 0.33, -s * 0.08); g.lineTo(s * 0.33, s * 0.08); g.closePath(); g.fill();
       g.restore();
-      badge(g, s, '×1.5', '#ffe6a6', s * 0.5, s * 0.5);
+      badge(g, s, '×' + (root.LR ? root.LR.RULES.colMul : ''), '#ffe6a6', s * 0.5, s * 0.5);   // 倍率は設定（RULES.colMul）から
     },
   };
   A.gull = function (g, s, t) {

@@ -12,25 +12,40 @@ const cell = (t, lv, n) => { const c = LR.cell(t, lv); if (n) c.n = n; return c;
 const win3 = cols => cols.concat([['blank', 'blank', 'blank'], ['blank', 'blank', 'blank']]).map(col => col.map(t => typeof t === 'string' ? cell(t) : t));
 const winZ = cols => cols.map(col => col.map(t => typeof t === 'string' ? cell(t) : t));
 
-section('A. 集光器（上下の段の光を集めて 1.5 倍）');
+section('A. 集光器（上下の段の光を集めて RULES.colMul 倍。Phase 3F-2 から 2 倍）');
 {
-  // 1 列目の中段に集光器：上・中・下の光源 1 を集めて 3 → ×1.5 で 4（切り捨て）
+  ok('倍率は設定どおり 2（tools/ruleplan.js の上書き col20）', LR.RULES.colMul === 2 && C.RULES.colMul === 2, LR.RULES.colMul);
+  // 1 列目の中段に集光器：上・中・下の光源 1 を集めて 3 → ×2 で 6
   let r = LR.compute(win3([['blank', 'col', 'blank']]), 1);
-  ok('中段の集光器は三段ぶんを集めて 1.5 倍（切り捨て）', JSON.stringify(r.exits) === JSON.stringify([0, 4, 0]), JSON.stringify(r.exits));
+  ok('中段の集光器は三段ぶんを集めて 2 倍', JSON.stringify(r.exits) === JSON.stringify([0, 6, 0]), JSON.stringify(r.exits));
+  ok('刻印は設定の倍率（×2）', r.cols[0].links[1].op === '×2', r.cols[0].links[1].op);
   ok('集めた記録（merges）が残る', r.cols[0].merges.length === 2);
   r = LR.compute(win3([['col', 'blank', 'blank']]), 2);
-  ok('上の段の集光器は中段だけを集める', JSON.stringify(r.exits) === JSON.stringify([6, 0, 2]), JSON.stringify(r.exits));
+  ok('上の段の集光器は中段だけを集める', JSON.stringify(r.exits) === JSON.stringify([8, 0, 2]), JSON.stringify(r.exits));
   // 同じ列に二つ：上の段の集光器から順に集める
   r = LR.compute(win3([['col', 'blank', 'col']]), 2);
-  ok('同じ列に二つあるときは上から順に集める', JSON.stringify(r.exits) === JSON.stringify([6, 0, 3]), JSON.stringify(r.exits));
-  // レンズと組む：集めて 1.5 倍、そのあとレンズで 2 倍
+  ok('同じ列に二つあるときは上から順に集める', JSON.stringify(r.exits) === JSON.stringify([8, 0, 4]), JSON.stringify(r.exits));
+  // レンズと組む：集めて 2 倍、そのあとレンズで 2 倍
   r = LR.compute(win3([['blank', 'col', 'blank'], ['blank', 'lens', 'blank']]), 2);
-  ok('集光器→レンズ', r.exits[1] === 18, JSON.stringify(r.exits));
+  ok('集光器→レンズ', r.exits[1] === 24, JSON.stringify(r.exits));
   // カモメのいる集光器は働かない
   const gc = cell('col'); gc.gull = true;
   r = LR.compute([[cell('blank'), gc, cell('blank')], [cell('blank'), cell('blank'), cell('blank')], [cell('blank'), cell('blank'), cell('blank')]], 3);
   ok('カモメのいる集光器は集めない（その段は止まる）', JSON.stringify(r.exits) === JSON.stringify([3, 0, 3]), JSON.stringify(r.exits));
   ok('値段は 8、強化はない', LR.PRICE.col === 8 && !LR.MAXLV.col);
+  // 見こみ（F.preview）と結果（F.fire）が同じ。保存（v0.3 と同じ形式 v2）から読んだ集光器も、いまの倍率で働く
+  const G = F.create({});
+  F.newGame(G, 31, false); F.dismissIntro(G);
+  const st = ts => ({ strip: ts.map(t => cell(t)), pos: 0 });
+  G.S.reels = [st(['blank', 'col', 'blank', 'flame']), st(['col', 'lens', 'blank', 'blank']), st(['blank', 'blank', 'col', 'blank'])];
+  G.S.src = 3; F.resetReelState(G); G.phase = 'aim';
+  const pv = F.preview(G);
+  const Gs = F.create({}); F.restore(Gs, F.serialize(G, 'aim'));
+  const pv2 = F.preview(Gs), ev = F.fire(Gs);
+  // 1 列目：中段に 9 → ×2 で 18。2 列目：上段の集光器が中段 18 を集めて ×2 で 36、中段のレンズは光なし。3 列目：下段の集光器が中段（0）を集める
+  ok('集光器の見こみの光（[36, 0, 0]）', JSON.stringify(pv.res.exits) === JSON.stringify([36, 0, 0]), JSON.stringify(pv.res.exits));
+  ok('保存から読んでも見こみは同じ', JSON.stringify(pv2.res.exits) === JSON.stringify(pv.res.exits));
+  ok('見こみと照射の結果が同じ（集光器）', ev && JSON.stringify(ev.res.exits) === JSON.stringify(pv.res.exits), ev && JSON.stringify(ev.res.exits));
 }
 
 section('B. ゾロ目の倍率');
@@ -190,6 +205,273 @@ section('H. プレイテスト用の記録');
   }
   const log = F.exportLog(G);
   ok('夜を越えると、夜ごとの記録が残る', log.nights.length === 1 && log.nights[0].night === 1 && log.nights[0].turns > 0 && log.nights[0].build && log.nights[0].tokens);
+}
+
+// ---------- Phase 3F（v0.4） ----------
+section('I. 予報の「救える n 隻」（U1：舟を 1 隻ずつ数える。ルールは変えない）');
+{
+  const RU = LR.RULES;
+  const flot = (id, lane, k, per, left) => ({ id: id, type: 'flot', lane: lane, k: k, per: per, need: left != null ? left : k * per, max: k * per, dist: 4 });
+  const boat = (id, lane, need) => ({ id: id, type: 'boat', lane: lane, need: need, max: need, dist: 4 });
+  // 照射の光を固定するため、この検査の間だけ LR.compute を差しかえる（LR.fire は LR.compute を呼ぶ）
+  const fireWith = (S, exits) => {
+    const keep = LR.compute;
+    LR.compute = () => ({ exits: exits.slice(), raw: exits.slice(), cols: [], grow: [], shoo: [], zoro: [], zmul: 1 });
+    try { return LR.fire(S, S.reels.map(() => 0)); } finally { LR.compute = keep; }
+  };
+  const cases = [
+    { name: '1 船団（9 隻）の一部だけ（3 隻ぶん）', ships: () => [flot(1, 1, 9, 10)], exits: [0, 30, 0], guided: [], flotBoats: 3, save: 3, fk: { 1: 3 } },
+    { name: '2 船団（9 隻）をすべて', ships: () => [flot(1, 1, 9, 10)], exits: [0, 90, 0], guided: ['flot'], flotBoats: 9, save: 9, fk: { 1: 9 } },
+    { name: '3 通常の船 1 隻＋船団の一部（3 隻）', ships: () => [boat(1, 0, 5), flot(2, 1, 9, 10)], exits: [5, 30, 0], guided: ['boat'], flotBoats: 3, save: 4, fk: { 2: 3 } },
+    { name: '4 通常の船 1 隻＋船団の全体（9 隻）', ships: () => [boat(1, 0, 5), flot(2, 1, 9, 10)], exits: [5, 90, 0], guided: ['boat', 'flot'], flotBoats: 9, save: 10, fk: { 2: 9 } },
+    { name: '5 複数の船団（5 隻すべて＋9 隻のうち 2 隻）', ships: () => [flot(1, 0, 5, 10), flot(2, 2, 9, 10)], exits: [50, 0, 20], guided: ['flot'], flotBoats: 7, save: 7, fk: { 1: 5, 2: 2 } },
+  ];
+  for (const cs of cases) {
+    const S = LR.newGame(31, false);
+    S.ships = cs.ships(); S.tokens = 1; S.maxTokens = 5;
+    const hit = LR.hitLanes(S, cs.exits, false);
+    const types = hit.guided.map(s => s.type).sort().join();
+    ok('U1 ' + cs.name + '：guided と flotBoats', types === cs.guided.slice().sort().join() && hit.flotBoats === cs.flotBoats, types + ' / ' + hit.flotBoats);
+    ok('U1 ' + cs.name + '：予報は ' + cs.save + ' 隻', F.saveCount(hit) === cs.save, F.saveCount(hit));
+    const fk = {};
+    for (const ln of hit.lanes) for (const h of ln.hits) if (h.boats) fk[h.id] = (fk[h.id] || 0) + h.boats;
+    ok('U1 ' + cs.name + '：船団の札の「k 隻帰る」＝ hits[].boats', JSON.stringify(fk) === JSON.stringify(cs.fk), JSON.stringify(fk));
+    // 同じ手番を照射：boats は予報と同じ。貨・ゼンマイの回復・記録は v0.3 のルールのまま
+    const g0 = S.guided, b0 = S.guidedBoats, c0 = S.coins, t0 = S.tokens;
+    const ev = fireWith(S, cs.exits);
+    const coins = hit.guided.reduce((a, s) => a + RU.coin[s.type], 0) + hit.flotBoats * RU.coin.flotBoat;
+    const tok = Math.min(hit.guided.length >= 2 ? RU.tokens.multi : 0, S.maxTokens - t0);
+    ok('U1 ' + cs.name + '：照射の boats が予報と同じ', ev.boats === cs.save, ev.boats);
+    ok('U1 ' + cs.name + '：貨・ゼンマイの回復・S.guided・S.guidedBoats は変わらない', ev.coins === coins && S.coins === c0 + coins && ev.tokens === tok && S.guided === g0 + cs.guided.length && S.guidedBoats === b0 + cs.save,
+      JSON.stringify({ coins: ev.coins, want: coins, tok: ev.tokens, wantTok: tok, guided: S.guided - g0, boats: S.guidedBoats - b0 }));
+  }
+}
+
+section('J. やり直した挑戦の記録（U6）');
+{
+  const G = F.create({});
+  F.newGame(G, 41, false); F.dismissIntro(G);
+  // 1 回目の挑戦：届かない舟を置いて、わざと灯を失う
+  G.S.hearts = 1; G.S.ships = [{ id: 900, type: 'boat', lane: 0, need: 9999, max: 9999, dist: 1 }]; G.S.sched = [];
+  F.spin(G); F.stopped(G); F.nudge(G, 0, 1); F.fire(G);
+  let adv = F.advance(G);
+  ok('失敗する', F.afterAdvance(G, adv) === 'fail');
+  const cur = F.exportLog(G).current;
+  ok('越えていない夜の挑戦も書き出せる（current）', cur && cur.night === 1 && cur.attempt === 1 && cur.shots === 1);
+  F.retry(G);
+  const f0 = G.ext.acc.failed[0];
+  ok('失敗した挑戦：v0.3 と同じ項目（turns・wrecks・gift）', f0.turns === 1 && f0.wrecks === 1 && f0.gift === LR.retryGift(0));
+  ok('失敗した挑戦：挑戦の番号・照射・ゼンマイ・最大の光・組み立て', f0.attempt === 1 && f0.shots === 1 && f0.tokens && f0.tokens.nudges === 1 && f0.tokens.spent >= 1 && f0.bestShot >= 0 && f0.build && f0.build.reels === 3, JSON.stringify(f0));
+  F.leaveShop(G); F.dismissIntro(G);
+  for (let i = 0; i < 60 && G.phase !== 'dawn'; i++) {
+    F.spin(G); F.stopped(G); const ev = F.fire(G);
+    if (ev.cargo) { F.openCargo(G, ev.cargo); while (G.shop) { const r = F.leaveShop(G); if (r.r === 'cargo-done') break; } }
+    adv = F.advance(G); const r = F.afterAdvance(G, adv);
+    if (r === 'fail') { F.retry(G); F.leaveShop(G); F.dismissIntro(G); }
+  }
+  const n1 = F.exportLog(G).nights[0];
+  ok('越えた夜の記録に、やり直した挑戦が挑戦ごとに残る', n1 && Array.isArray(n1.failed) && n1.failed.length === n1.attempts - 1 && n1.failed[0].attempt === 1, n1 && JSON.stringify({ a: n1.attempts, f: n1.failed.length }));
+  ok('越えた挑戦の数字（turns）に、失敗した挑戦は混ざらない', n1.turnsFailed === n1.failed.reduce((a, f) => a + f.turns, 0) && n1.turns >= 1);
+  // 古いセーブ（失敗の記録が 3 項目だけ）を読んでも、夜を閉じられる
+  const G2 = F.create({}); F.newGame(G2, 43, false); F.dismissIntro(G2);
+  G2.ext.acc.failed = [{ turns: 2, wrecks: 3, gift: 4 }];
+  const G3 = F.create({}); F.restore(G3, F.serialize(G2, 'turn'));
+  ok('古い形の失敗の記録を読める', G3.ext.acc.failed.length === 1 && G3.ext.acc.failed[0].attempt == null);
+  F.openDawn(G3);
+  const h3 = G3.ext.hist[0];
+  ok('古い形の失敗の記録のまま夜を閉じられる', h3.turnsFailed === 2 && h3.wrecksFailed === 3 && h3.failed.length === 1);
+  ok('保存の形式は 2 のまま', F.SAVE_V === 2 && JSON.parse(F.serialize(G3, 'dawn')).v === 2);
+}
+
+section('K. 鏡の回転（Phase 3F-2。research/phase3f/IMPROVEMENT_PLAN.md 5 節「回転の検査」1〜12）');
+{
+  const RU = LR.RULES;
+  ok('回転の設定は 1 個めが無料・2 個めからゼンマイ 1（tools/ruleplan.js の上書き rotF）', RU.rot && RU.rot.free === 1 && RU.rot.cost === 1 && C.RULES.rot.free === 1, JSON.stringify(RU.rot));
+  // 研究用エンジン（Phase 2B の計算そのもの＝v0.3・段階 2 と同じ計算、と Phase 3F の回転つきの計算）
+  const PLAN = require('./ruleplan.js');
+  const E = require(require('path').join(__dirname, '..', 'research', 'phase3f', 'engine3f.js'));
+  const R = PLAN.rules(), R0 = require(PLAN.RULES3F).get3f('col20');
+  let seed = 20261205;
+  const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x80000000; };
+  const KINDS = ['flame', 'lens', 'up', 'down', 'prism', 'ember', 'col', 'blank', 'up', 'down'];
+  const rndCell = () => { const t = KINDS[Math.floor(rnd() * KINDS.length)]; const c = { t: t, lv: (t === 'flame' || t === 'lens') ? 1 + Math.floor(rnd() * 3) : 1 }; if (t === 'ember') c.n = 1 + Math.floor(rnd() * 9); if (rnd() < 0.07) c.gull = true; return c; };
+  const clone = w => JSON.parse(JSON.stringify(w));
+  const sameRes = (a, b) => a.exits.join() === b.exits.join() && a.raw.join() === b.raw.join() && a.zoro.join() === b.zoro.join() && a.zmul === b.zmul &&
+    JSON.stringify(a.grow) === JSON.stringify(b.grow) && JSON.stringify(a.shoo) === JSON.stringify(b.shoo);
+  // 1・2・5：乱数の窓 10 万通りで、ゲーム本体（LR.compute）と研究用エンジン（E.compute）を突き合わせる
+  let n = 0, bad1 = 0, bad2 = 0, bad5 = 0, badF = 0;
+  for (let k = 0; k < 100000; k++) {
+    const nc = rnd() < 0.3 ? 3 : 4, win = [];
+    for (let c = 0; c < nc; c++) win.push([rndCell(), rndCell(), rndCell()]);
+    const src = 1 + Math.floor(rnd() * 7);
+    let flips = 0;
+    for (let c = 0; c < nc; c++) for (let r = 0; r < 3; r++) if (rnd() < 0.35) flips |= 1 << (c * 3 + r);   // 鏡でない・カモメのコマのビットも混ぜる
+    n++;
+    // 1：回転なしは、引数を足す前の計算（Phase 2B の E.compute。engine_match で v0.3・段階 2 と一致を確かめている）と同じ
+    const g0 = LR.compute(clone(win), src), g00 = LR.compute(clone(win), src, 0), e0 = E.base3f.compute(clone(win), src, R0);
+    if (!sameRes(g0, e0) || !sameRes(g00, e0)) bad1++;
+    // 回転つき：研究用の変更案 rotF+col20 の E.compute と同じ
+    const g1 = LR.compute(clone(win), src, flips), e1 = E.compute(clone(win), src, R, flips);
+    if (!sameRes(g1, e1)) bad2++;
+    // 5：鏡でないコマ・カモメのコマのビットは無視される（回せるビットだけに絞っても同じ）
+    let fl = 0; for (const b of LR.flippable(win)) if (flips & (1 << b)) fl |= 1 << b;
+    if (!sameRes(LR.compute(clone(win), src, fl), g1)) bad5++;
+    if (LR.flippable(win).join() !== E.flippable(win, R).join()) badF++;
+  }
+  ok('1 回転なしの光が、引数を足す前の計算と同じ（乱数の窓 ' + n + ' 通り）', bad1 === 0, bad1 + ' 件ちがう');
+  ok('回転つきの光が、研究用エンジン（rotF+col20）と同じ（乱数の窓 ' + n + ' 通り）', bad2 === 0, bad2 + ' 件ちがう');
+  ok('5 鏡でない・カモメのいるコマのビットは無視される', bad5 === 0, bad5 + ' 件ちがう');
+  ok('回せる鏡の一覧が研究用エンジンと同じ', badF === 0, badF + ' 件ちがう');
+  let fc = true; for (let k = 0; k <= 9; k++) if (LR.flipCost(k) !== E.flipCost(R, k)) fc = false;
+  ok('回転のゼンマイ（0〜9 個）が研究用エンジンと同じ（0・0・1・2…）', fc && LR.flipCost(0) === 0 && LR.flipCost(1) === 0 && LR.flipCost(2) === 1 && LR.flipCost(3) === 2);
+
+  // 2：上向きを回すと、下向きと同じ行き先（逆も同じ）。ゾロ目が出ない窓で比べる
+  let r1 = LR.compute(win3([['blank', 'up', 'blank']]), 2, LR.flipBit(0, 1)), r2 = LR.compute(win3([['blank', 'down', 'blank']]), 2);
+  ok('2 中段の上向きを回すと、下向きと同じ', r1.exits.join() === r2.exits.join() && r1.exits.join() === '2,0,4', r1.exits.join());
+  r1 = LR.compute(win3([['blank', 'down', 'blank']]), 2, LR.flipBit(0, 1)); r2 = LR.compute(win3([['blank', 'up', 'blank']]), 2);
+  ok('2 中段の下向きを回すと、上向きと同じ', r1.exits.join() === r2.exits.join() && r1.exits.join() === '4,0,2', r1.exits.join());
+  ok('2 回した鏡の記録に flipped が付く', r1.cols[0].links[1].flipped === true && !r2.cols[0].links[1].flipped);
+  // 3：端。上の段の上向き・下の段の下向きは素通し。回すと中の段へ曲げる
+  r1 = LR.compute(win3([['up', 'blank', 'blank']]), 1);
+  ok('3 上の段の上向きは素通し', r1.exits.join() === '1,1,1', r1.exits.join());
+  r1 = LR.compute(win3([['up', 'blank', 'blank']]), 1, LR.flipBit(0, 0));
+  ok('3 上の段の上向きを回すと、中の段へ曲げる', r1.exits.join() === '0,2,1', r1.exits.join());
+  r1 = LR.compute(win3([['blank', 'blank', 'down']]), 1, LR.flipBit(0, 2));
+  ok('3 下の段の下向きを回すと、中の段へ曲げる', r1.exits.join() === '1,2,0', r1.exits.join());
+  r1 = LR.compute(win3([['down', 'blank', 'blank']]), 1, LR.flipBit(0, 0));
+  ok('3 上の段の下向きを回すと素通し（働く鏡を、まっすぐ通す向きにもできる）', r1.exits.join() === '1,1,1', r1.exits.join());
+  // 4：回してもゾロ目は変わらない（刻印の向きで数える）
+  const z4 = winZ([['flame', 'up', 'lens'], ['flame', 'up', 'lens'], ['flame', 'up', 'prism'], ['flame', 'up', 'lens']]);
+  const za = LR.compute(z4, 1), zb = LR.compute(z4, 1, LR.flipBit(2, 1));
+  ok('4 上向きが 4 つ並んだ段の 1 つを回しても、ゾロ目のまま', za.zoro.join() === '0,1' && zb.zoro.join() === '0,1' && za.zmul === zb.zmul, za.zoro.join() + ' / ' + zb.zoro.join());
+  const z5 = winZ([['flame', 'up', 'lens'], ['flame', 'up', 'lens'], ['flame', 'up', 'prism'], ['flame', 'down', 'lens']]);
+  ok('4 上・上・上・下の下を回しても、ゾロ目にならない', LR.compute(z5, 1, LR.flipBit(3, 1)).zoro.join() === '0' && LR.compute(z5, 1).zoro.join() === '0');
+  // 5：カモメのいる鏡は回せない
+  const gm = cell('up'); gm.gull = true;
+  ok('5 カモメのいる鏡は回せない（canFlip）', !LR.canFlip(gm) && LR.canFlip(cell('up')) && LR.canFlip(cell('down')) && !LR.canFlip(cell('lens')));
+
+  // 6：LR.fire のゼンマイ。帯のデータは変わらない
+  const reelOf = ts => ({ strip: ts.map(t => cell(t)), pos: 0 });
+  const mkS = () => {
+    const S = LR.newGame(51, false);
+    S.reels = [reelOf(['up', 'down', 'up', 'blank', 'blank']), reelOf(['down', 'blank', 'up', 'blank', 'blank']), reelOf(['blank', 'blank', 'blank', 'blank', 'blank'])];
+    S.ships = []; S.sched = []; S.tokens = 5; S.maxTokens = 5; S.src = 2;
+    return S;
+  };
+  const strips = S => S.reels.map(r => r.strip.map(c => c.t).join()).join('|');
+  for (const [name, offs, bits, want] of [
+    ['1 個だけ回すと 0', [0, 0, 0], LR.flipBit(0, 0), 0],
+    ['2 個で 1', [0, 0, 0], LR.flipBit(0, 0) | LR.flipBit(0, 1), 1],
+    ['3 個で 2', [0, 0, 0], LR.flipBit(0, 0) | LR.flipBit(0, 1) | LR.flipBit(1, 0), 2],
+    ['ずらし 1 ＋ 回転 1 は 1', [0, 0, 1], LR.flipBit(0, 0), 1],
+    ['回せないコマのビット（素通しガラス・窓の外）は数えない', [0, 0, 0], LR.flipBit(2, 0) | LR.flipBit(0, 0) | (1 << 14), 0],
+  ]) {
+    const S = mkS(), st0 = strips(S), t0 = S.tokens;
+    const ev = LR.fire(S, offs, bits);
+    ok('6 ' + name, ev.cost === want && S.tokens === t0 - want + ev.tokens && ev.flipCost === LR.flipCost(ev.flipN), JSON.stringify({ cost: ev.cost, flipN: ev.flipN }));
+    ok('6 ' + name + '：帯のデータは変わらない', strips(S) === st0);
+  }
+
+  // 7〜12：進行（flow.js）
+  const mkG = (tokens) => {
+    const G = F.create({});
+    F.newGame(G, 61, false); F.dismissIntro(G);
+    G.S.reels = [reelOf(['up', 'down', 'up', 'blank', 'flame']), reelOf(['down', 'lens', 'up', 'blank', 'blank']), reelOf(['blank', 'blank', 'blank', 'blank', 'blank']), reelOf(['flame', 'up', 'blank', 'blank', 'blank'])];
+    G.S.ships = [{ id: 900, type: 'boat', lane: 1, need: 4, max: 4, dist: 3 }, { id: 901, type: 'boat', lane: 2, need: 3, max: 3, dist: 3 }]; G.S.sched = [];
+    G.S.src = 2; G.S.tokens = tokens; G.S.maxTokens = 5; F.resetReelState(G); G.phase = 'aim';
+    return G;
+  };
+  // 7：見こみと結果
+  {
+    const G = mkG(3);
+    F.nudge(G, 1, 1); F.toggleFlip(G, 0, 0); F.toggleFlip(G, 0, 2); F.toggleFlip(G, 3, 1);
+    const pv = F.preview(G), used = F.usedTokens(G), t0 = G.S.tokens, ev = F.fire(G);
+    ok('7 見こみ（F.preview）と結果（F.fire）の光が同じ（ずらし＋回転 3 個）', ev && ev.res.exits.join() === pv.res.exits.join() && ev.flipN === 3, pv.res.exits.join() + ' / ' + (ev && ev.res.exits.join()));
+    ok('7 予定のゼンマイ（ずらし 1 ＋ 回転 3 個で 3）どおりに払う', used === 3 && ev.cost === 3 && G.S.tokens === t0 - 3 + ev.tokens, used + ' / ' + ev.cost);
+    ok('10 光を放ったあと G.flips は空（次の手番は元の向き）', G.flips.length === 0 && F.flipBits(G) === 0);
+    ok('記録：回転 3 個・回した手番 1・無料 1・ゼンマイを使った回転 2・回転のゼンマイ 2・ずらし 1', G.ext.cur.flips === 3 && G.ext.cur.flipTurns === 1 && G.ext.cur.flipFree === 1 && G.ext.cur.flipPaid === 2 && G.ext.cur.flipTok === 2 && G.ext.cur.nudges === 1,
+      JSON.stringify(G.ext.cur));
+  }
+  // 8：ずらしについていく。窓の外へ出たら取り消す
+  {
+    const G = mkG(3);
+    ok('8 窓の下の段の鏡を回す', F.toggleFlip(G, 0, 2) === 'on' && G.flips.length === 1 && G.flips[0].i === 2);
+    F.nudge(G, 0, 1);
+    ok('8 窓の中でずれたときは、回したまま（部品についていく）', G.flips.length === 1 && F.flipBits(G) === LR.flipBit(0, 1), F.flipBits(G));
+    F.nudge(G, 0, -1); F.nudge(G, 0, -1);
+    ok('8 窓の外へ出すと予約が消える', G.flips.length === 0 && F.usedTokens(G) === 1);
+    F.nudge(G, 0, 1);
+    ok('8 窓の中へ戻しても、予約は戻らない（払わない）', G.flips.length === 0 && F.usedTokens(G) === 0);
+    // ゼンマイ 1：回転 2 個（1 個ぶん払う）。ずらしで 1 個が外へ出るなら、そのずらしは受け付ける
+    const G2 = mkG(1);
+    F.toggleFlip(G2, 0, 2); F.toggleFlip(G2, 3, 1);
+    ok('8 ゼンマイ 1 で 2 個回す（予定 1）', G2.flips.length === 2 && F.usedTokens(G2) === 1);
+    ok('8 外へ出ない向きのずらしは、ゼンマイが足りない', F.nudgeCheck(G2, 0, 1) === 'deny-tokens');
+    ok('8 回した鏡を外へ出すずらしは、払いが減るので受け付ける', F.nudge(G2, 0, -1) === 'ok' && G2.flips.length === 1 && F.usedTokens(G2) === 1);
+  }
+  // 9：ゼンマイの上限
+  {
+    const G = mkG(3);
+    F.nudge(G, 2, 1); F.nudge(G, 2, 1);
+    ok('9 ゼンマイ 3：ずらし 2 ＋ 回転 1 個め（無料）', F.toggleFlip(G, 0, 0) === 'on' && F.usedTokens(G) === 2);
+    ok('9 ゼンマイ 3：回転 2 個め（ゼンマイ 1）まで受け付ける', F.toggleFlip(G, 0, 1) === 'on' && F.usedTokens(G) === 3);
+    ok('9 ゼンマイ 3：回転 3 個めは断る', F.flipCheck(G, 0, 2) === 'deny-tokens' && F.toggleFlip(G, 0, 2) === 'deny-tokens' && G.flips.length === 2);
+    ok('9 ゼンマイを超えるずらしも断る', F.nudgeCheck(G, 2, 1) === 'deny-tokens');
+    ok('9 2 個回してから 1 個戻すと、予定のゼンマイが 1 減る', F.toggleFlip(G, 0, 1) === 'off' && F.usedTokens(G) === 2 && G.flips.length === 1);
+    const G0 = mkG(0);
+    ok('9 ゼンマイ 0 でも 1 個は回せる', F.toggleFlip(G0, 0, 0) === 'on' && F.usedTokens(G0) === 0);
+    ok('9 ゼンマイ 0 で 2 個めは断る', F.toggleFlip(G0, 0, 1) === 'deny-tokens');
+    const t0 = G0.S.tokens, ev = F.fire(G0);
+    ok('9 ゼンマイ 0 で 1 個回して光を放つと、ゼンマイは減らない', ev.cost === 0 && ev.flipN === 1 && G0.S.tokens === t0 + ev.tokens && G0.S.tokens >= 0);
+    const Gg = mkG(3); Gg.S.reels[0].strip[0].gull = true;
+    ok('9 カモメのいる鏡は断る（deny-gull）・鏡でないコマは deny-kind', F.toggleFlip(Gg, 0, 0) === 'deny-gull' && F.toggleFlip(Gg, 2, 0) === 'deny-kind' && F.toggleFlip(Gg, 1, 1) === 'deny-kind' && Gg.flips.length === 0);
+  }
+  // 10：aim のときだけ
+  {
+    const G = mkG(3); G.phase = 'ready';
+    ok('10 狙いの段階でなければ回せない', F.toggleFlip(G, 0, 0) === 'ignore' && G.flips.length === 0);
+    const G2 = mkG(3); F.toggleFlip(G2, 0, 0); F.fire(G2); F.advance(G2);
+    ok('10 照射のあと（次の手番の前）は回せない', G2.phase !== 'aim' && F.toggleFlip(G2, 0, 0) === 'ignore');
+  }
+  // 11：保存は予約を含まない（再開すると消えていて、ゼンマイは減っていない）
+  {
+    const saves = [];
+    const G = F.create({ save: m => saves.push(F.serialize(G, m)) });
+    F.newGame(G, 71, false); F.dismissIntro(G);
+    G.S.reels[0] = reelOf(['up', 'down', 'up', 'blank', 'flame']); G.S.tokens = 3; F.resetReelState(G);
+    F.spin(G); F.stopped(G);
+    const last = saves[saves.length - 1];
+    const k = G.S.reels.map((r, c) => [0, 1, 2].filter(row => LR.canFlip(LR.cellAt(r, row)))).findIndex(a => a.length);
+    let rowK = -1; if (k >= 0) rowK = [0, 1, 2].find(row => LR.canFlip(LR.cellAt(G.S.reels[k], row)));
+    const on = k >= 0 && F.toggleFlip(G, k, rowK) === 'on';
+    const G2 = F.create({}); F.restore(G2, F.serialize(G, 'aim'));
+    const G3 = F.create({}); F.restore(G3, last);
+    ok('11 回した直後に保存して開き直すと、予約は消えている（保存の形式 2 のまま）', on && G2.flips.length === 0 && G3.flips.length === 0 && JSON.parse(F.serialize(G, 'aim')).v === 2 && !('flips' in JSON.parse(F.serialize(G, 'aim'))));
+    ok('11 開き直してもゼンマイは減っていない・出目は同じ', G2.S.tokens === G.S.tokens && G3.S.tokens === G.S.tokens && G2.S.reels.map(r => r.pos).join() === G.S.reels.map(r => r.pos).join() && F.usedTokens(G2) === 0);
+  }
+  // 12：同じ操作をくり返すと、同じ結果（記録の再生 replay_check.js が回転を含めて一致することは、ブラウザの通しプレイで確かめる）
+  {
+    const run = () => {
+      const G = F.create({});
+      F.newGame(G, 81, false); F.dismissIntro(G);
+      G.S.reels[0] = reelOf(['up', 'down', 'up', 'down', 'flame', 'lens']); G.S.reels[1] = reelOf(['down', 'up', 'lens', 'up', 'down']); F.resetReelState(G);
+      const out = [];
+      for (let t = 0; t < 30 && G.phase !== 'dawn'; t++) {
+        if (G.phase !== 'ready') break;
+        F.spin(G); F.stopped(G);
+        for (let c = 0; c < G.S.reels.length; c++) for (let r = 0; r < 3; r++) if ((t + c + r) % 3 === 0) F.toggleFlip(G, c, r);
+        if (t % 2) F.nudge(G, t % G.S.reels.length, 1);
+        const ev = F.fire(G);
+        out.push(ev.res.exits.join() + ':' + ev.cost + ':' + ev.flipN);
+        if (ev.cargo) { F.openCargo(G, ev.cargo); while (G.shop) { const x = F.leaveShop(G); if (x.r === 'cargo-done') break; } }
+        const r = F.afterAdvance(G, F.advance(G));
+        if (r === 'fail') break;
+      }
+      return out.join('|') + '#' + F.serialize(G, 'turn');
+    };
+    const a = run(), b = run();
+    ok('12 回転を含む同じ操作をくり返すと、照射も保存も同じ', a === b && a.indexOf(':') > 0);
+  }
 }
 
 console.log(`\n確認 ${pass + fail} 件、NG ${fail} 件`);

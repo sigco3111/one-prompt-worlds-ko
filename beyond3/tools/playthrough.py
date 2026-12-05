@@ -32,6 +32,8 @@ ap.add_argument('--until-retries', type=int, default=0, help='やり直しがこ
 ap.add_argument('--keys', action='store_true', help='キーボードでの操作を確かめる（PC）')
 ap.add_argument('--reloads', action='store_true', help='いろいろな場面で読みこみ直して「つづきから」を確かめる')
 ap.add_argument('--botlog', default=None, help='夜ごとの記録（F.exportLog）を書き出す')
+ap.add_argument('--rot', action='store_true', help='Phase 3F-2：鏡の回転も使う（窓の鏡のコマを実際にタップ／クリックする）。回転の確認も行う')
+ap.add_argument('--optics', action='store_true', help='Phase 3F-2：工房で、無料の回転を見積もりに入れ、鏡と集光器を少し好む')
 a = ap.parse_args()
 vw = a.vw or (390 if a.mobile else 1280)
 vh = a.vh or (844 if a.mobile else 720)
@@ -55,8 +57,12 @@ with sync_playwright() as p:
     q = '?seed=%d' % a.seed + ('&fast=1' if a.fast else '')
     page.goto(URL + q)
     page.wait_for_timeout(400)
+    def botflags():
+        if a.weak: page.evaluate('__bot.weak = true')
+        if a.rot: page.evaluate('__bot.rot = true')
+        if a.optics: page.evaluate('__bot.optics = true')
     page.evaluate(BOT)
-    if a.weak: page.evaluate('__bot.weak = true')
+    botflags()
 
     def buttons():
         return page.evaluate('LRB.buttons()')
@@ -196,7 +202,9 @@ with sync_playwright() as p:
             before = S()
             collect()
             page.reload(); page.wait_for_timeout(500)
-            page.evaluate(BOT)
+            try: page.wait_for_function("window.LRB && LRB.buttons().some(b => b.key === 'continue')", timeout=15000)
+            except Exception: pass
+            page.evaluate(BOT); botflags()
             ok('再読みこみ後も英語のまま（言語が保存されている）', st()['lang'] == 'en'); shot('title_en_after_reload')
             ok('再読みこみ後のタイトルに「つづきから」がある', press('continue'))
             page.wait_for_timeout(200)
@@ -343,8 +351,11 @@ with sync_playwright() as p:
                                     "return { same: JSON.stringify(G2.S) === JSON.stringify(LRB.G.S), coins: LRB.G.S.coins, stars: LRB.G.S.stars, guided: LRB.G.S.guided, night: LRB.G.S.night, turn: LRB.G.S.turn, mode: r.mode }; })()")
                 collect()
                 page.reload(); page.wait_for_timeout(500)
+                # 重い処理と並べて動かすと、読みこみに 0.5 秒より長くかかることがある。タイトルの「つづきから」が出るまで待つ
+                try: page.wait_for_function("window.LRB && LRB.buttons().some(b => b.key === 'continue')", timeout=15000)
+                except Exception: pass
                 page.evaluate(BOT)  # 読みこみ直すと自動操作の台本が消えるので入れ直す（記録係は init script なので残る）
-                if a.weak: page.evaluate('__bot.weak = true')
+                botflags()
                 ok('読みこみ直し（%s）：つづきからが出る' % kind, press('continue'))
                 page.wait_for_timeout(300)
                 post = page.evaluate("({ coins: LRB.G.S.coins, stars: LRB.G.S.stars, guided: LRB.G.S.guided, night: LRB.G.S.night, turn: LRB.G.S.turn, scene: LRB.V.scene, phase: LRB.G.phase })")
@@ -352,6 +363,35 @@ with sync_playwright() as p:
                 ok('読みこみ直し（%s）：貨幣・星・救助が増えも減りもしない' % kind, (post['coins'], post['stars'], post['guided'], post['night']) == (pre['coins'], pre['stars'], pre['guided'], pre['night']), json.dumps([pre, post], ensure_ascii=False))
                 print('reload', kind, pre['mode'], '->', post['scene'], post['phase'], flush=True)
                 shot('reload_' + kind)
+                continue
+        # ---- Phase 3F-2：鏡の回転（実際のタップ／クリック）----
+        if a.rot and s['scene'] == 'play' and not s['overlay'] and s['phase'] == 'aim' and 'rot1' not in done and not page.evaluate('LRB.V.reels.some(r => r.tw)'):
+            fl = page.evaluate('(() => { const G = LRB.G; return LRB.LR.flippable(LRB.LR.windowOf(G.S, G.offs)).filter(b => !G.flips.length); })()')
+            if len(fl) >= 2 and page.evaluate('LRB.G.offs.every(o => o === 0) && LRB.G.S.tokens >= 1'):
+                done.add('rot1')
+                k1, k2 = 'cell:%d:%d' % (fl[0] // 3, fl[0] % 3), 'cell:%d:%d' % (fl[1] // 3, fl[1] % 3)
+                U = 'LRB.F.usedTokens(LRB.G)'; P = 'JSON.stringify(LRB.V.pv.res.exits)'
+                u0 = page.evaluate(U); p0 = page.evaluate(P); shot('rot_before_n%d' % s['night'])
+                ok('鏡のコマは、狙いの段階で押せる（回せる）', find(k1) is not None)
+                press(k1); page.wait_for_timeout(120); page.evaluate('LRB.hold && LRB.step(1, 0.05)'); shot('rot_one_n%d' % s['night'])
+                ok('1 個めの回転は無料（予定のゼンマイが増えない）', page.evaluate('LRB.G.flips.length') == 1 and page.evaluate(U) == u0)
+                ok('回した鏡で、見こみの光がすぐ変わる（またはそのまま）', isinstance(page.evaluate(P), str))
+                page.wait_for_timeout(350)
+                press(k2); page.wait_for_timeout(120); shot('rot_two_n%d' % s['night'])
+                ok('2 個めの回転でゼンマイ 1 の予定', page.evaluate('LRB.G.flips.length') == 2 and page.evaluate(U) == u0 + 1, 'used=%s' % page.evaluate(U))
+                page.wait_for_timeout(350)
+                press(k1); page.wait_for_timeout(120)
+                ok('もう一度押すと取り消し（予定のゼンマイが 1 減る）', page.evaluate('LRB.G.flips.length') == 1 and page.evaluate(U) == u0)
+                # すぐの二度押しは一回ぶん（誤操作の防止）
+                b = find(k2); press_at(b['x'], b['y']); page.wait_for_timeout(40); press_at(b['x'], b['y']); page.wait_for_timeout(120)
+                ok('同じ鏡のすばやい二度押しは一回ぶん', page.evaluate('LRB.G.flips.length') == 0)
+                if a.mobile:
+                    # 鏡のコマを縦になぞると、回らずにずれる
+                    bb = find(k1, need_enabled=False); o0 = page.evaluate('JSON.stringify(LRB.G.offs)')
+                    swipe(bb['x'], bb['y'] + 8, -max(60, bb['h'] * 0.75)); page.wait_for_timeout(200)
+                    ok('鏡のコマを縦になぞると、回らずにずれる', page.evaluate('LRB.G.flips.length') == 0 and page.evaluate('JSON.stringify(LRB.G.offs)') != o0)
+                ok('最後は予約なし・見こみは元どおり', page.evaluate('LRB.G.flips.length') == 0 and (page.evaluate(P) == p0 or not page.evaluate('LRB.G.offs.every(o => o === 0)')))
+                page.evaluate('__bot.planTurn = null')   # ずらしが変わったので、台本を立て直す
                 continue
         # ---- ふつうの進行 ----
         act = page.evaluate('__bot.act()')
@@ -379,6 +419,9 @@ with sync_playwright() as p:
         ok('結末で途中の保存が消えた', res['save'] is None)
     ok('原版の保存データには触れていない', res['orig'] is None)
     print('結果: 第 %d 夜・難破 %d・導いた舟 %d（港へ帰した舟 %d）・星明かり %d・やり直し %d・ゾロ目 %d・最大の光 %d・経過 %.0f 秒' % (S_['night'], S_['wrecks'], S_['guided'], S_['guidedBoats'], S_['stars'], S_['retries'], S_['zoros'], S_['bestShot'], time.time() - t0))
+    if a.rot or a.optics:
+        tt = (res['log'] or {}).get('totals') or {}
+        print('回転: 鏡を回した %s 個（回した手番 %s・無料 %s・ゼンマイを使った %s 個・使ったゼンマイ %s）・集光器が光を集めた %s 回' % (tt.get('flips'), tt.get('flipTurns'), tt.get('flipFree'), tt.get('flipPaid'), tt.get('flipTok'), tt.get('colMerge')))
     browser.close()
 
 uniq = list(dict.fromkeys(errors))

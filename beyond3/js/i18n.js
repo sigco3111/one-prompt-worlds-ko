@@ -4,6 +4,8 @@
 (function (root) {
   'use strict';
   const I = root.I18N = { lang: 'ko', langs: ['ko', 'ja', 'en'] };
+  // 集光器の倍率は、文に直書きせず設定（js/campaign.js の RULES.colMul）から読む
+  I.colMul = () => { const R = (root.LR && root.LR.RULES) || (root.LRC && root.LRC.RULES); return R ? R.colMul : '?'; };
   const KANJI = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
 
   const ja = {
@@ -966,7 +968,7 @@
     'night.18': '灯台守の宴', 'night.18.d': '祝いの夜。港へ向かう船団がひっきりなしに来る。',
     'night.19': '大嵐の前夜', 'night.19.d': '最後の嵐の前の夜。',
     'night.20': 'ひかり丸の帰還', 'night.20.d': '大嵐の中、ひかり丸が帰ってくる。最後の夜。',
-    'comp.col': '集光器', 'comp.col.d': '同じ列の上と下の段の光を自分の段へ集め、合わせた光を 1.5 倍にして次の列へ渡す。',
+    'comp.col': '集光器', 'comp.col.d': () => '同じ列の上と下の段の光を自分の段へ集め、合わせた光を ' + I.colMul() + ' 倍にして次の列へ渡す。',
     'ship.twin': '双胴船', 'ship.twin.d': '隣り合う二つの海路にまたがる船。両方の海路に光を届けきれば帰れる。ゆっくり進む。',
     'ship.flot': '船団', 'ship.flot.d': '小舟が一列に並んで来る。一隻ぶんの光がたまるごとに、先頭から一隻ずつ港へ帰る。強い光なら、まとめて帰せる。',
     'ship.twinNeed': p => p.a + 'にあと ' + p.n + '、' + p.b + 'にあと ' + p.m + ' の光が要る。',
@@ -1039,7 +1041,7 @@
     'night.18': 'Keepers’ Feast', 'night.18.d': 'A night of celebration. Convoys head for the harbor one after another.',
     'night.19': 'Eve of the Tempest', 'night.19.d': 'The night before the last storm.',
     'night.20': 'Return of the Hikari Maru', 'night.20.d': 'Through the tempest, the Hikari Maru comes home. The final night.',
-    'comp.col': 'Condenser', 'comp.col.d': 'Gathers the light from the rows above and below into its own row, then passes the combined light on ×1.5.',
+    'comp.col': 'Condenser', 'comp.col.d': () => 'Gathers the light from the rows above and below into its own row, then passes the combined light on ×' + I.colMul() + '.',
     'ship.twin': 'Twin-Hull', 'ship.twin.d': 'A boat spanning two neighboring lanes. Fill both lanes with light to bring it home. It moves slowly.',
     'ship.flot': 'Convoy', 'ship.flot.d': 'Skiffs in a line. Each time one skiff’s worth of light arrives, the lead skiff heads home. A strong beam brings many home at once.',
     'ship.twinNeed': p => 'Needs ' + p.n + ' more in the ' + p.a + ' and ' + p.m + ' more in the ' + p.b + '.',
@@ -1086,6 +1088,106 @@
     'shop.mark.cap': p => 'MAX' + p.n,
     'short.col': 'Cond.',
   });
+  // ---------- Phase 3F（v0.4）で足した文言 ----------
+  Object.assign(ja, {
+    // 予報の「救える」は舟を 1 隻ずつ数える（船団は帰る小舟の数）
+    'fc.save': p => '救える ' + p.n + ' 隻',
+    'flot.back': p => '×' + p.n + ' 隻・' + p.k + ' 隻帰る',
+    // 同じ海路に舟が並んだときの、光の配られ方（見こみ）
+    'share.take': p => '−' + p.n,
+    'share.part': p => '−' + p.n + '・あと ' + p.m,
+    'share.none': '光が届かない',
+    'share.fog': 'ここで光が止まる',
+    // 双胴船・ひかり丸：ほかの海路は満ちて、残りがこの海路だけ
+    'multi.last': 'のこり この海路',
+    'ship.twinHalf': p => p.a + 'は満ちた。あとは' + p.b + 'に ' + p.n + ' の光が要る。',
+    // 工房：次の夜からリールが増える
+    'shop.newReel': p => '次の夜から ' + p.n + ' 本目のリール（' + p.len + ' コマ）が動く',
+    'shop.newReel.s': p => '✦ ' + p.n + ' 本目のリールが加わる',
+    'shop.newReel.d': '新しいリールは右の端に加わり、窓が 1 列ふえる。いまのリールの組み立ては、そのまま残る。',
+  });
+  Object.assign(en, {
+    'fc.save': p => 'Saves ' + p.n,
+    'flot.back': p => '×' + p.n + ' · ' + p.k + ' home',
+    'share.take': p => '−' + p.n,
+    'share.part': p => '−' + p.n + ' · ' + p.m + ' left',
+    'share.none': 'no light',
+    'share.fog': 'light stops here',
+    'multi.last': 'last lane',
+    'ship.twinHalf': p => 'The ' + p.a + ' is full. Needs ' + p.n + ' more in the ' + p.b + '.',
+    'shop.newReel': p => 'Reel ' + p.n + ' (' + p.len + ' slots) starts turning next night',
+    'shop.newReel.s': p => '✦ Reel ' + p.n + ' joins',
+    'shop.newReel.d': 'The new reel joins on the right and adds a column to the window. Your current reels stay as they are.',
+  });
+  // ---------- 鏡の回転（Phase 3F-2）。値段の数字は文に直書きせず、設定（RULES.rot）から作る ----------
+  I.rot = () => { const R = (root.LR && root.LR.RULES) || (root.LRC && root.LRC.RULES); return R ? R.rot || null : null; };
+  I.rotNote = () => { const r = I.rot(); return r ? ' ' + I.t('rot.note') + I.t(r.free ? 'rot.price.free' : 'rot.price.paid', { k: r.free, n: r.cost }) : ''; };
+  Object.assign(ja, {
+    'comp.up.d': () => '光をひとつ上の海路へ曲げる。' + I.rotNote(),
+    'comp.down.d': () => '光をひとつ下の海路へ曲げる。' + I.rotNote(),
+    'rot.note': '狙いを定めるときに押すと、その照射だけ逆向きになる。',
+    'rot.price.free': p => '1 回の照射で ' + p.k + ' 個までは無料、それより多いと 1 個ごとにゼンマイ ' + p.n + '。',
+    'rot.price.paid': p => '1 個ごとにゼンマイ ' + p.n + '。',
+    'rot.tap': '押すと回る',
+    'rot.noSpring': p => 'ゼンマイが足りない（この鏡を回すにはゼンマイ ' + p.n + '）',
+    'rot.gull': 'カモメがとまった鏡は回せない。',
+    'rot.on.t': '鏡を回した',
+    'rot.on': 'この照射だけ、逆の向きへ光を曲げる。もう一度押すと戻る。',
+    'rot.free': '無料。',
+    'rot.paid': p => 'ゼンマイ ' + p.n + '。',
+    'rot.lab': '実験室では無料。',
+    'rot.off.t': '鏡を戻した',
+    'rot.off': '工房で決めた向きに戻した。',
+    'rot.cancel.t': '回転を取り消した',
+    'rot.cancel': p => '回した鏡' + (p.n > 1 ? ' ' + p.n + ' 個' : '') + 'が窓の外へ出たので、元の向きに戻した（ゼンマイは使わない）。',
+    'rot.now.t': p => '回した鏡 ' + p.n + ' 個',
+    'rot.now': '光を放つと、元の向きに戻る。回した鏡をもう一度押すと取り消せる。',
+    'tip.rot.t': '鏡を回せる',
+    'tip.rot': p => '光っている鏡を押すと、この照射だけ向きが逆になり、導ける舟が増える。' + p.free,
+    'rot.freeMark': p => '無料' + (p.n !== '' && p.n != null ? '×' + p.n : ''),
+    'rot.freeT': '無料の回転',
+    'rot.freeD': p => '狙いを定めるときに窓の鏡を押すと、その照射だけ向きが逆になる。' + p.free,
+    'rot.freeOn': 'この照射では、まだ無料で回せる。',
+    'rot.freeOff': 'この照射の無料の回転は使った。ほかの鏡も回すと、ゼンマイを使う。',
+    'help.rot.t': '鏡を回す',
+    'help.rot.d': p => '狙いを定めるとき（回したあと、光を放つ前）に窓の鏡を押すと、その照射だけ向きが逆になる。もう一度押すと戻る。' + p.free + '光を放つと、鏡は元の向きに戻る。ゾロ目は、工房で決めた向きで数える。',
+    'help.keys.rot.t': '鏡を押す',
+    'help.keys.rot.d': '狙いを定めるとき、窓の鏡を押すと回る（もう一度押すと戻る）。上下になぞると、回さずにずらせる。',
+    'lab.rotNoCmp': '鏡を回しているあいだは、変更前との比べを出さない（比べるときは、回転なしで比べる）。',
+  });
+  Object.assign(en, {
+    'comp.up.d': () => 'Bends the light up into the lane above.' + I.rotNote(),
+    'comp.down.d': () => 'Bends the light down into the lane below.' + I.rotNote(),
+    'rot.note': 'Tap it while aiming to turn it the other way for that shot only.',
+    'rot.price.free': p => ' The first ' + (p.k > 1 ? p.k + ' turns' : 'turn') + ' in a shot ' + (p.k > 1 ? 'are' : 'is') + ' free; each one after that uses ' + p.n + ' spring' + (p.n > 1 ? 's' : '') + '.',
+    'rot.price.paid': p => ' Each turn uses ' + p.n + ' spring' + (p.n > 1 ? 's' : '') + '.',
+    'rot.tap': 'tap to turn',
+    'rot.noSpring': p => 'Not enough springs (turning this mirror needs ' + p.n + ')',
+    'rot.gull': 'A mirror with a gull on it can\'t be turned.',
+    'rot.on.t': 'Mirror turned',
+    'rot.on': 'It bends the light the other way for this shot only. Tap again to undo.',
+    'rot.free': 'Free.',
+    'rot.paid': p => p.n + ' spring' + (p.n > 1 ? 's' : '') + '.',
+    'rot.lab': 'Free in the lab.',
+    'rot.off.t': 'Mirror reset',
+    'rot.off': 'Back to the way it was set in the workshop.',
+    'rot.cancel.t': 'Turn cancelled',
+    'rot.cancel': p => 'The turned mirror' + (p.n > 1 ? 's' : '') + ' left the window, so ' + (p.n > 1 ? 'they are' : 'it is') + ' back to normal (no springs used).',
+    'rot.now.t': p => p.n + ' mirror' + (p.n > 1 ? 's' : '') + ' turned',
+    'rot.now': 'They go back after the shot. Tap a turned mirror again to undo.',
+    'tip.rot.t': 'You can turn a mirror',
+    'tip.rot': p => 'Tap the glowing mirror to flip it for this shot — it guides more ships.' + p.free,
+    'rot.freeMark': p => 'Free' + (p.n !== '' && p.n != null ? ' ×' + p.n : ''),
+    'rot.freeT': 'Free turn',
+    'rot.freeD': p => 'Tap a mirror in the window while aiming to flip it for that shot only.' + p.free,
+    'rot.freeOn': 'You still have a free turn this shot.',
+    'rot.freeOff': 'This shot\'s free turn is used. Turning more mirrors uses springs.',
+    'help.rot.t': 'Turning mirrors',
+    'help.rot.d': p => 'While aiming (after the reels stop, before you shine), tap a mirror in the window to flip it for that shot only. Tap again to undo.' + p.free + ' After the shot, mirrors go back. Matching rows count the way mirrors were set in the workshop.',
+    'help.keys.rot.t': 'Tap a mirror',
+    'help.keys.rot.d': 'While aiming, tap a mirror in the window to turn it (tap again to undo). Swipe up or down to nudge instead.',
+    'lab.rotNoCmp': 'While a mirror is turned, the before/after comparison is hidden (comparisons are made without turns).',
+  });
   // 大きな数を短く（札などで。正確な値は説明のカードに出す）
   I.big = function (n) {
     n = Math.round(n);
@@ -1094,6 +1196,49 @@
     if (I.lang === 'ko') { const v = n / 10000; return (v < 10 ? v.toFixed(1).replace(/\.0$/, '') : String(Math.round(v))) + '만'; }
     const v = n / 1000; return (v < 100 ? v.toFixed(1).replace(/\.0$/, '') : String(Math.round(v))) + 'k';
   };
+  Object.assign(ko, {
+    'comp.col.d': () => '같은 열의 위와 아래 단의 빛을 자신의 단으로 모아 합친 빛을 ' + I.colMul() + '배로 해 다음 열로 넘긴다.',
+    'flot.back': p => '×' + p.n + '척·' + p.k + '척 돌아간다',
+    'share.take': p => '−' + p.n,
+    'share.part': p => '−' + p.n + '·남은 ' + p.m,
+    'share.none': '빛이 닿지 않는다',
+    'share.fog': '여기에서 빛이 멈춘다',
+    'multi.last': '남은 것은 이 바닷길',
+    'ship.twinHalf': p => p.a + '은(는) 찼다. 이제 ' + p.b + '에 ' + p.n + '의 빛이 필요하다.',
+    'shop.newReel': p => '다음 밤부터 ' + p.n + '번째 릴(' + p.len + '칸)이 움직인다',
+    'shop.newReel.s': p => '✦ ' + p.n + '번째 릴이 더해진다',
+    'shop.newReel.d': '새 릴은 오른쪽 끝에 더해지고 창이 1열 늘어난다. 지금 릴의 조립은 그대로 남는다.',
+    'rot.note': '조준할 때 누르면 그 조사만 반대 방향이 된다.',
+    'rot.price.free': p => '한 번의 조사에서 ' + p.k + '개까지는 무료, 그보다 많으면 1개마다 태엽 ' + p.n + '.',
+    'rot.price.paid': p => '1개마다 태엽 ' + p.n + '.',
+    'rot.tap': '누르면 돌아간다',
+    'rot.noSpring': p => '태엽이 부족하다(이 거울을 돌리려면 태엽 ' + p.n + ')',
+    'rot.gull': '갈매기가 앉은 거울은 돌릴 수 없다.',
+    'rot.on.t': '거울을 돌렸다',
+    'rot.on': '이번 조사만 반대 방향으로 빛을 꺾는다. 한 번 더 누르면 돌아온다.',
+    'rot.free': '무료.',
+    'rot.paid': p => '태엽 ' + p.n + '.',
+    'rot.lab': '실험실에서는 무료.',
+    'rot.off.t': '거울을 되돌렸다',
+    'rot.off': '공방에서 정한 방향으로 되돌렸다.',
+    'rot.cancel.t': '회전을 취소했다',
+    'rot.cancel': p => '돌린 거울' + (p.n > 1 ? ' ' + p.n + '개' : '') + '이(가) 창 밖으로 나갔으므로 원래 방향으로 되돌렸다(태엽은 쓰지 않는다).',
+    'rot.now.t': p => '돌린 거울 ' + p.n + '개',
+    'rot.now': '빛을 쏘면 원래 방향으로 돌아간다. 돌린 거울을 한 번 더 누르면 취소할 수 있다.',
+    'tip.rot.t': '거울을 돌릴 수 있다',
+    'tip.rot': p => '빛나는 거울을 누르면 이번 조사만 방향이 반대가 되어 이끌 수 있는 배가 늘어난다. ' + p.free,
+    'rot.freeMark': p => '무료' + (p.n !== '' && p.n != null ? '×' + p.n : ''),
+    'rot.freeT': '무료 회전',
+    'rot.freeD': p => '조준할 때 창의 거울을 누르면 그 조사만 방향이 반대가 된다. ' + p.free,
+    'rot.freeOn': '이번 조사에서는 아직 무료로 돌릴 수 있다.',
+    'rot.freeOff': '이번 조사의 무료 회전은 썼다. 다른 거울도 돌리면 태엽을 쓴다.',
+    'help.rot.t': '거울 돌리기',
+    'help.rot.d': p => '조준할 때(돌린 뒤, 빛을 쏘기 전) 창의 거울을 누르면 그 조사만 방향이 반대가 된다. 한 번 더 누르면 돌아온다. ' + p.free + '빛을 쏘면 거울은 원래 방향으로 돌아간다. 같은 눈은 공방에서 정한 방향으로 센다.',
+    'help.keys.rot.t': '거울 누르기',
+    'help.keys.rot.d': '조준할 때 창의 거울을 누르면 돌아간다(한 번 더 누르면 돌아온다). 위아래로 쓸면 돌리지 않고 밀 수 있다.',
+    'lab.rotNoCmp': '거울을 돌리는 동안에는 변경 전과의 비교를 표시하지 않는다(비교할 때는 회전 없이 비교한다).',
+  });
+
   I.dict = { ko: ko, ja: ja, en: en };
   I.t = function (key, p) {
     let s = I.dict[I.lang][key];

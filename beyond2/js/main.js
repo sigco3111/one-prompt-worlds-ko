@@ -92,9 +92,12 @@
       if (evaluating !== !!s.prof.evaluation) return null;
       const save = C.migrate(s);
       if (save && save.play) {
-        const model = evaluating ? save.prof.evaluation.model : 'R';
+        const model = evaluating ? save.prof.evaluation.model : S.OFFICIAL_MODEL;
         const p = save.play;
-        if ([p.st, p.entry, p.combat, p.phaseStart, ...(p.undo || [])].some(board => board && (board.model || 'R') !== model)) {
+        // 通常の保存（v0.8）：v0.7.2 までに始めた依頼の盤面はモデル R（モデルのない盤面も R）。
+        // その依頼は、始めたときの敵のまま続けて完了できる（戦いの途中で敵を足さない）。次に受けた依頼から正式なモデル
+        const fits = board => { const m = board.model || 'R'; return m === model || (!evaluating && m === 'R'); };
+        if ([p.st, p.entry, p.combat, p.phaseStart, ...(p.undo || [])].some(board => board && !fits(board))) {
           save.play = null;
           save.migratedPlay = true;
         }
@@ -125,7 +128,7 @@
     G.req = reqId; G.sec = def;
     const carry = C.carry(G.prof, party, reqId);
     const condition = evaluating && G.prof.evaluation;
-    carry.model = condition ? condition.model : 'R';
+    carry.model = condition ? condition.model : S.OFFICIAL_MODEL;
     G.st = S.create(def, carry);
     if (condition) G.st.evaluation = { ...condition, rank: C.rankInfo(G.prof).star, up: { ...carry.up }, charms: { ...carry.charms } };
     G.entry = S.clone(G.st);
@@ -202,13 +205,19 @@
     A.sfx('select', { f: 520 });
   }
 
-  // ---------- 吹き出し·字幕 ----------
-  function say(who, text) {
+  // ---------- 吹き出し・字幕 ----------
+  function say(who, text, tactical = false) {
     if (who === 'narr') { if (!G.narr.some(n => n.text === text)) G.narr.push({ text, t: 0, life: 2.6 + text.length * 0.06 }); return; }
     if (G.scene === 'play') { const u = S.unitById(G.st, who); if (!u) return; }
+    if (tactical && !S.canAdvise(U(who))) return;
     if (G.bubbles.some(b => b.text === text)) return;
-    G.bubbles.push({ who, text, t: 0, life: 2.2 + text.length * 0.065 });
+    G.bubbles.push({ who, text, tactical, t: 0, life: 2.2 + text.length * 0.065 });
     if (G.bubbles.length > 5) G.bubbles.splice(1, 1);
+  }
+  function sayMapHintOnce(list, key) {
+    const lines = [];
+    S.sayTactics(G.st, list, lines, key);
+    for (const line of lines) say(line.who, line.text, line.tactical);
   }
   // 大きな見出しが出ている間に次の見出しが来たら、順番に出す
   function setBanner(b) {
@@ -423,6 +432,7 @@
       case 'endure': { const u = U(e.id); if (u) { const d = G.disp[e.id] || u; popup(d.x, d.y, d.z + 3.2, '버텨냈다!(대신 맞는 나무 패)', '#ffe9a0', true); burst(d.x, d.y, d.z + 1.2, 16, '#f4d890', 2); } A.sfx('ding'); break; }
       case 'ko': {
         const u = U(e.id); if (!u) break;
+        if (u.team === 'h') G.bubbles = G.bubbles.filter(b => !b.tactical || b.who !== e.id);
         const d = G.disp[e.id] || u;
         if (e.atCell !== undefined && u.team === 'e') { G.rollCount = (G.rollCount || 0) + 1; popup(d.x, d.y, d.z + 5.2, G.rollCount + '체!', '#ffe680', G.rollCount >= 3); }
         if (['hp', 'enemy', 'push', 'arrow', 'arrowHigh', 'frost', 'bump', 'fall', 'crush', 'rock', 'blast', 'drop'].includes(e.how)) { burst(d.x, d.y, d.z + 1, 16, u.team === 'h' ? '#ffffff' : '#e8e0ff', 2.2); A.sfx('ko'); }
@@ -446,7 +456,10 @@
         break;
       }
       case 'iceblock': A.sfx(e.made ? 'frost' : 'crack'); if (e.golem) burst(e.o.x, e.o.y, e.o.z + 1, 22, '#dff8ff', 2.2); break;
-      case 'say': if (e.queued || G.talkQ.length) { const w = e.who, t = e.text; G.talkQ.push(() => say(w, t)); } else say(e.who, e.text); break;
+      case 'say':
+        if (e.queued || G.talkQ.length) G.talkQ.push(() => say(e.who, e.text, e.tactical));
+        else say(e.who, e.text, e.tactical);
+        break;
       case 'caption':
         G.caption = { who: e.who, text: e.text, combo: e.combo, t: 0 };
         if (e.combo) A.sfx('select', { f: 990 });
@@ -1019,8 +1032,7 @@
     G.intents = st.mode === 'combat' ? S.intents(st) : [];
     // 帯が氷の柱で止まっているのを、はじめて見た(一度だけ。m14 の9章)
     if (G.sec && G.sec.pillarSay && st.said && !st.said.pillarSeen && G.intents.some(it => (it.charge && it.charge.kind === 'pillar') || (it.line && it.line.kind === 'pillar'))) {
-      st.said.pillarSeen = 1;
-      for (const l of G.sec.pillarSay) if (S.unitById(st, l[0])) say(l[0], l[1]);
+      sayMapHintOnce(G.sec.pillarSay, 'pillarSeen');
     }
     G.reachTint = null;
     const u = S.unitById(st, G.sel);
@@ -1212,6 +1224,7 @@
     // 戻した先で、選んでいた人がまだ仲間でない(出会う前のナギ·見つける前のトビ)なら、リコを選ぶ(v0.3.2)
     { const su = S.unitById(G.st, G.sel); if (!su || su.team !== 'h') G.sel = 'riko'; }
     G.talkQ = [];
+    G.bubbles = G.bubbles.filter(b => !b.tactical);
     G.vs = S.clone(G.st);
     G.disp = {}; G.odisp = {}; G.bloom = null; G.poi = [];
     G.cleared = !!G.st.flags.cleared;
@@ -1268,12 +1281,14 @@
     const def = G.sec;
     st.stats.hints++;
     if (st.mode === 'combat') {
-      // トビは、石切り場ではゲスト(tb)、仲間になってからは tobi。どちらで書いたヒントも、いるほうが話す(v0.1 では、仲間のトビのヒントが出なかった)
-      const whoOf = (w) => (w === 'tb' || w === 'tobi') ? (S.unitById(st, 'tobi') ? 'tobi' : S.unitById(st, 'tb') ? 'tb' : null) : (S.unitById(st, w) ? w : null);
-      const ch = (def.combatHint || [['gard', '적을 벼랑이나 물가로 밀어내면 한 방에 끝난다. 붉은 선 끝에 있는 동료를 지키자']]).filter(h => whoOf(h[0]) && S.sayOk(st, h[2]));
-      if (!ch.length) { say('riko', '붉은 선은 적의 다음 움직임. 벼랑이나 물가의 적은 밀어내면 한 방이야'); return; }
-      const k = (G.hintIdx++) % ch.length;
-      say(whoOf(ch[k][0]), ch[k][1]);
+      // トビは、石切り場ではゲスト（tb）、仲間になってからは tobi。どちらで書いたヒントも、いるほうが話す（v0.1 では、仲間のトビのヒントが出なかった）
+      const tobi = S.unitById(st, 'tobi') ? 'tobi' : 'tb';
+      const hints = def.combatHint || [['gard', '적을 벼랑이나 물가로 밀어내면 한 방에 끝난다. 붉은 선 끝에 있는 동료를 지키자']];
+      const ch = [];
+      S.sayTactics(st, hints.map(([who, text, cond]) => [who === 'tobi' || who === 'tb' ? tobi : who, text, cond]), ch);
+      if (!ch.length) { say('riko', '붉은 선은 적의 다음 움직임. 벼랑이나 물가의 적은 밀어내면 한 방이야', true); return; }
+      const line = ch[(G.hintIdx++) % ch.length];
+      say(line.who, line.text, line.tactical);
       return;
     }
     const pr = S.partyReach(st);
@@ -1638,8 +1653,7 @@
   function fastSayOnce() {
     const st = G.st, list = G.sec && G.sec.fastSay;
     if (!list || !st || st.said.fastSay || G.busy) return;
-    st.said.fastSay = 1;
-    for (const s of list) { if (!S.sayOk(st, s[2])) continue; const who = s[0]; if (who === 'narr' || S.unitById(st, who)) say(who, typeof s[1] === 'string' ? s[1] : s[1][who]); }
+    sayMapHintOnce(list, 'fastSay');
   }
   function deriveIntent(hv) {
     const st = G.st, combat = st.mode === 'combat';
@@ -3086,7 +3100,7 @@
   function gearLabel(gear) { return gear === 'first' ? '첫 단계만' : '표준 장비'; }
   function evaluationLabel(c) { return '평가용 | 저장 ' + c.slot + ' | 모델 ' + c.model + '｜' + gearLabel(c.gear); }
   function openEvaluation() {
-    evalChoice = { ...(G.prof && G.prof.evaluation || { slot: 'A', model: 'R', gear: 'standard' }) };
+    evalChoice = { ...(G.prof && G.prof.evaluation || { slot: 'A', model: S.OFFICIAL_MODEL, gear: 'standard' }) };
     G.scene = 'title'; G.confirmNew = 0;
   }
   // 長いUndo履歴は、入口を描くたびに解析せず、保存文字列が変わったときに読み直す。
@@ -3100,7 +3114,7 @@
   }
   function drawEvaluation() {
     const sv = titleSave();
-    if (!evalChoice) evalChoice = { ...(sv ? sv.prof.evaluation : { slot: 'A', model: 'R', gear: 'standard' }) };
+    if (!evalChoice) evalChoice = { ...(sv ? sv.prof.evaluation : { slot: 'A', model: S.OFFICIAL_MODEL, gear: 'standard' }) };
     ctx.fillStyle = '#181524'; ctx.fillRect(0, 0, 1280, 720);
     panel(130, 52, 1020, 614, 0.98, '#a88b5d');
     txt('GUILDWARD 비교 플레이', 185, 123, 36, '#ffe6aa');
@@ -3111,7 +3125,8 @@
         () => { evalChoice[key] = value; G.confirmNew = 0; }, { bg: value === evalChoice[key] ? '#63503a' : '#302b40' }));
     }
     choices('slot', '평가용 세이브', ['A','B','C'], ['A m8 달성 후','B m11 달성 후','C m12 달성 후'], 203);
-    choices('model', '전투 모델', ['R','Rn','R7'], ['R 기본','Rn 적 수 비교','R7 밀기·서리 비교'], 278);
+    // v0.8: Rn 이 일반 플레이의 정식 밸런스. R·R7 은 v0.7 비교를 위해 남김(정의는 바꾸지 않음)
+    choices('model', '전투 모델', ['R','Rn','R7'], ['R 적을 줄인 안','Rn 정식(일반과 동일)','R7 밀기·서리 비교'], 278);
     choices('gear', '구매 장비', ['standard','first'], ['표준 장비','첫 단계만'], 353);
     const reset = () => {
       if (sv && !G.confirmNew) { G.confirmNew = 1; return; }
@@ -3137,7 +3152,7 @@
       txt('기록 중 ' + evaluationLabel(sv.prof.evaluation), 188, 539, 17, '#cec7da');
       if (G.confirmNew) txt('한 번 더 누르면 평가용 기록을 위 조건으로 다시 만들고 길드로 돌아갑니다.', 188, 591, 17, '#ffe09a');
     }
-    txt('v0.7.1', 1095, 637, 15, '#a8a0bc', 'right');
+    txt('v0.8', 1095, 637, 15, '#a8a0bc', 'right');
   }
   function drawTitle() {
     if (evaluating) return drawEvaluation();
@@ -3189,7 +3204,7 @@
     y += sv && sv.revDropped && !(G.confirmNew && G.t - G.confirmNew < 4) ? 148 : 96;
     button('sound', '소리: ' + (G.opt.on ? '켬' : '끔'), bx, y, 180, 44, toggleSound);
     txt('마우스로 플레이. 키보드도 쓸 수 있다(플레이 중 ?로 조작 목록)', 114, 690, 15, '#a8a0c8', 'left', 'normal');
-    txt('BEYOND ONE PROMPT 02　v0.7.1', 1260, 700, 14, '#8a84a8', 'right', 'normal');
+    txt('BEYOND ONE PROMPT 02　v0.8', 1260, 700, 14, '#8a84a8', 'right', 'normal');
   }
   let titleDirty = false;
   function resumeSave(sv) {
