@@ -1290,7 +1290,8 @@
         if (!spinning && LR.isMirror(shown.t)) {
           const fk = M.flashP + c + ':' + idx, at = V.flipAnim[fk];
           if (M.flipSet && M.flipSet.has(c + ':' + idx)) { shown = Object.assign({}, shown, { t: shown.t === 'up' ? 'down' : 'up', flipped: true, home: shown.t }); hl = '#ff9a3c'; }
-          if (at != null && t - at < 0.24) shown = Object.assign({}, shown, { rotP: (t - at) / 0.24 });
+          // 回る前の向きが、端の段で光を通す向き（板が水平）だったか
+          if (at != null && t - at < 0.24) shown = Object.assign({}, shown, { rotP: (t - at) / 0.24, rotFromEdge: (shown.t === 'up' && row === 2) || (shown.t === 'down' && row === 0) });
           if (M.canFlip && row >= 0 && row <= 2 && !cell.gull) shown = Object.assign({}, shown, { knob: true });
           if (M.flipTip && M.flipTip.c === c && M.flipTip.r === row && !shown.flipped) { hl = 'rgba(255,226,140,' + (0.75 + 0.25 * Math.sin(t * 6)) + ')'; tipRing = true; }
         }
@@ -1395,7 +1396,7 @@
   }
   function cellInfo(cell, flip) {
     if (cell.gull) return { title: T('gull'), desc: T('gull.d') + (LR.RULES.rot && LR.isMirror(cell.t) ? ' ' + T('rot.gull') : ''), kind: 'part', cell: cell };
-    if (flip) return { title: I.comp(cell.t) + '　' + T('rot.tap'), desc: T('comp.' + cell.t + '.d'), kind: 'part', cell: cell };
+    if (flip) return { title: I.comp(cell.t) + (I.lang === 'ja' ? '　' : ' — ') + T('rot.tap'), desc: T('comp.' + cell.t + '.d'), kind: 'part', cell: cell };
     let extra = '';
     if (cell.t === 'flame') extra = T('comp.now.add', { n: cell.lv });
     if (cell.t === 'ember') extra = T('comp.now.add', { n: cell.n });
@@ -1552,7 +1553,7 @@
     // 鏡を回した・戻した・取り消した直後の知らせは、はじめて見る船の案内より先に出す（4 秒だけ。押した手ごたえを返す）。
     // マウスで指している部品の説明よりも、押した直後の 2.5 秒は先に出す
     const fresh = G.phase === 'aim' && V.flipNote && V.time - V.flipNote.t0 < 4;
-    const hv = V.ptrType === 'mouse' && V.hover && V.hover.info && !(fresh && V.time - V.flipNote.t0 < 2.5);
+    const hv = V.ptrType === 'mouse' && V.hover && V.hover.info && !(fresh && V.time - V.flipNote.t0 < 2.5) ? V.hover.info : null;
     const nt = fresh ? null : activeNotice();
     if (hv) { title = hv.title; desc = hv.desc; }
     else if (nt) {
@@ -2130,7 +2131,7 @@
     if (fn && fn.lab && V.time - fn.t0 < 4) { const h = flipHint(fn); lines.unshift(h[0] + (I.lang === 'ja' ? '：' : ': ') + h[1]); }
     else if (lab.flips.length && !LV.beam) lines.unshift(T('rot.now.t', { n: lab.flips.length }) + (I.lang === 'ja' ? '：' : ': ') + T('rot.now'));
     lines.push(T('lab.tip'));
-    const hv = V.ptrType === 'mouse' && V.hover && V.hover.info && !(fn && fn.lab && V.time - fn.t0 < 2.5);   // 押した直後は、回した知らせを先に
+    const hv = V.ptrType === 'mouse' && V.hover && V.hover.info && !(fn && fn.lab && V.time - fn.t0 < 2.5) ? V.hover.info : null;   // 押した直後は、回した知らせを先に
     g.save(); g.beginPath(); g.rect(hint.x - 2, hint.y - 2, hint.w + 4, hint.h + 4); g.clip();
     if (L.mode === 'landscape') { A.rr(g, hint.x, hint.y, hint.w, hint.h, 10); g.fillStyle = 'rgba(8,12,28,0.55)'; g.fill(); g.lineWidth = 1; g.strokeStyle = 'rgba(214,170,90,0.4)'; g.stroke(); }
     const pad2 = L.mode === 'landscape' ? 10 : 0;

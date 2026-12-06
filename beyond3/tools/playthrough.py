@@ -40,7 +40,15 @@ vh = a.vh or (844 if a.mobile else 720)
 
 flog = []
 errors = []
+badtext = []
 checks = []
+# 画面に undefined・NaN などが描かれたら知らせる（キャンバスの fillText を見張る。読みこみ直しのあとも有効）
+BADTEXT = r"""(() => { const seen = new Set(), ft = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function (t, x, y, w) {
+    const s = String(t);
+    if (/undefined|NaN|\[object/.test(s) && !seen.has(s) && seen.size < 20) { seen.add(s); console.warn('BADTEXT ' + s.slice(0, 80)); }
+    return ft.call(this, t, x, y, w);
+  }; })();"""
 def ok(name, cond, detail=''):
     checks.append((name, bool(cond), detail))
     print(('  OK ' if cond else '  NG ') + name + (' ' + detail if detail else ''), flush=True)
@@ -51,8 +59,10 @@ with sync_playwright() as p:
                               is_mobile=a.mobile, has_touch=a.mobile, locale='ja-JP')
     ctx.add_init_script("if (!localStorage.getItem('lumenreel_beyond.prefs')) localStorage.setItem('lumenreel_beyond.prefs', JSON.stringify({lang: '%s', muted: true}));" % a.lang)
     ctx.add_init_script(RECORDER)
+    ctx.add_init_script(BADTEXT)
     page = ctx.new_page()
     page.on('console', lambda m: errors.append(m.text) if m.type == 'error' else None)
+    page.on('console', lambda m: badtext.append(m.text[8:]) if m.type == 'warning' and m.text.startswith('BADTEXT ') else None)
     page.on('pageerror', lambda e: errors.append(str(e)))
     q = '?seed=%d' % a.seed + ('&fast=1' if a.fast else '')
     page.goto(URL + q)
@@ -426,6 +436,8 @@ with sync_playwright() as p:
 
 uniq = list(dict.fromkeys(errors))
 ok('コンソールのエラーなし', not uniq, ' / '.join(uniq[:3]))
+bt = list(dict.fromkeys(badtext))
+ok('画面の文字に undefined・NaN が出ない', not bt, ' / '.join(bt[:3]))
 if a.log:
     with open(a.log, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(flog, f, ensure_ascii=False)

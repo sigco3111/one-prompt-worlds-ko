@@ -521,10 +521,14 @@
     mirror(g, s, up, edge, o) {
       o = o || {};
       const d = up ? -1 : 1;
+      // 鏡板の角度：左から来た光を反射して曲げる向きに傾ける（上向きは ／、下向きは ＼）。
+      // いちばん端の段で光をまっすぐ通す鏡は、板を光と平行（水平）にする
       // 回す動き（Phase 3F-2）：板だけが、前の向きから今の向きへ真鍮の軸ごと回る（少し行き過ぎて戻る）。光の道すじは回り終わってから出る
       const p = o.rotP != null ? Math.max(0, Math.min(1, o.rotP)) : 1;
       const e = p >= 1 ? 1 : 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2);
-      const a1 = d * -Math.PI / 4, a0 = -a1, ang = a0 + (a1 - a0) * e;
+      const a1 = edge ? 0 : d * Math.PI / 4, a0 = o.rotFromEdge ? 0 : -d * Math.PI / 4, ang = a0 + (a1 - a0) * e;
+      // 光を通す鏡は、光の線のすぐ脇（台座の側）に寝かせて、光がその横を通るようにする（板を光の線に重ねると、光に隠れて見えない）
+      const off1 = edge ? -d * s * 0.15 : 0, off0 = o.rotFromEdge ? d * s * 0.15 : 0, oy = off0 + (off1 - off0) * e;
       g.save();
       // 台座
       g.fillStyle = C.brassD; g.fillRect(-s * 0.03, s * 0.08 * -d, s * 0.06, s * 0.24 * -d);
@@ -536,14 +540,15 @@
         const hd = o.home === 'up' ? -1 : 1;
         g.fillStyle = 'rgba(230,200,140,0.9)'; g.beginPath(); g.moveTo(x, y + hd * k * 0.5); g.lineTo(x - k * 0.42, y - hd * k * 0.25); g.lineTo(x + k * 0.42, y - hd * k * 0.25); g.closePath(); g.fill();
       }
-      // 鏡板（/ または \）
-      g.save(); g.rotate(ang);
+      // 鏡板（／・＼・水平）
+      g.save(); g.translate(0, oy); g.rotate(ang);
       g.fillStyle = '#3e4a62'; A.rr(g, -s * 0.3, -s * 0.05, s * 0.6, s * 0.1, s * 0.03); g.fill();
       const gr = g.createLinearGradient(-s * 0.3, 0, s * 0.3, 0); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.45, '#b9d0ea'); gr.addColorStop(0.55, '#e8f4ff'); gr.addColorStop(1, '#9ab4d6');
       g.fillStyle = gr; A.rr(g, -s * 0.29, -s * 0.05, s * 0.58, s * 0.055, s * 0.02); g.fill();
       g.fillStyle = A.brassGrad(g, -s * 0.33, -s * 0.07, s * 0.66, s * 0.14);
       g.fillRect(-s * 0.33, -s * 0.07, s * 0.05, s * 0.13); g.fillRect(s * 0.28, -s * 0.07, s * 0.05, s * 0.13);
       g.restore();
+      g.translate(0, oy);
       if (o.knob || o.flipped) {
         // 回せる鏡の軸のつまみ（ぎざぎざの真鍮）。回した鏡は橙に灯る
         const kr = Math.max(3, s * 0.075);
@@ -555,14 +560,11 @@
         g.lineWidth = 1; g.strokeStyle = '#3a2206'; g.stroke();
         g.strokeStyle = '#3a2206'; g.lineWidth = Math.max(1, kr * 0.3); g.beginPath(); g.moveTo(-Math.cos(ang) * kr * 0.7, -Math.sin(ang) * kr * 0.7); g.lineTo(Math.cos(ang) * kr * 0.7, Math.sin(ang) * kr * 0.7); g.stroke();
       } else A.rivet(g, 0, 0, Math.max(1.5, s * 0.035));
+      g.translate(0, -oy);
       g.lineCap = 'round'; g.lineJoin = 'round';
       if (p < 1) { g.restore(); return; }
       if (edge) {
-        // いちばん端の段では曲げる先がないので、光はまっすぐ通る
-        g.globalAlpha = 0.28;
-        g.strokeStyle = C.gold; g.lineWidth = s * 0.04;
-        g.beginPath(); g.moveTo(0, 0); g.lineTo(0, d * s * 0.27); g.stroke();
-        g.globalAlpha = 1;
+        // いちばん端の段では曲げる先がないので、光はまっすぐ通る（鏡板は光と平行に寝ている）
         g.strokeStyle = 'rgba(255,190,80,0.35)'; g.lineWidth = s * 0.11;
         g.beginPath(); g.moveTo(-s * 0.42, 0); g.lineTo(s * 0.36, 0); g.stroke();
         g.strokeStyle = C.gold; g.lineWidth = s * 0.05;

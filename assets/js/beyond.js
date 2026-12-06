@@ -92,7 +92,7 @@ window.OPW_BEYOND = [
     path: 'beyond3/index.html',
     basedOn: ['game4'],
     status: 'dev',
-    version: '0.4',
+    version: '0.4.1',
     updatedDate: '2026-12-05',
     changelog: 'https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/blob/main/beyond3/CHANGELOG.md',
     thumbnail: 'assets/thumbs/beyond3.webp',
