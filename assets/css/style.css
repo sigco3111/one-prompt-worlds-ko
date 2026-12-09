@@ -446,6 +446,9 @@ a { color: inherit; }
   filter: saturate(0.92) brightness(0.94);
 }
 
+.thumb-pending { display: grid; place-items: center; }
+.thumb-pending img { width: 16%; height: auto; opacity: 0.6; }
+
 /* image failed to load: keep the card's shape and show the title instead */
 .thumb-fallback {
   position: absolute;
@@ -668,7 +671,7 @@ a { color: inherit; }
 
 /* hover / focus — only on devices that really hover */
 @media (hover: hover) {
-  .card:hover {
+  .card:has(.play):hover {
     transform: translateY(-6px);
     border-color: color-mix(in srgb, var(--accent) 45%, transparent);
     box-shadow:
@@ -676,15 +679,15 @@ a { color: inherit; }
       0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent),
       0 10px 60px -12px color-mix(in srgb, var(--accent) 38%, transparent);
   }
-  .card:hover .thumb img {
+  .card:has(.play):hover .thumb img {
     transform: scale(1.05);
     filter: saturate(1.08) brightness(1.05);
   }
-  .card:hover .thumb::after {
+  .card:has(.play):hover .thumb::after {
     transform: translateX(110%);
     transition: transform 0.9s var(--ease-out);
   }
-  .card:hover .thumb-frame { opacity: 1; transform: none; }
+  .card:has(.play):hover .thumb-frame { opacity: 1; transform: none; }
   .card:hover .play {
     background: var(--accent);
     border-color: var(--accent);
@@ -701,7 +704,7 @@ a { color: inherit; }
   color: #120e14;
 }
 
-.card:active { transform: translateY(-2px) scale(0.995); }
+.card:has(.play):active { transform: translateY(-2px) scale(0.995); }
 
 /* ---------- BEYOND: status tags, links back to the original ---------- */
 

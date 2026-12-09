@@ -78,16 +78,16 @@
   }
 
   function thumbPart(game, i, label, no) {
-    var thumb = el('div', 'thumb');
+    var thumb = el('div', game.thumbnail ? 'thumb' : 'thumb thumb-pending');
     var img = document.createElement('img');
-    img.src = game.thumbnail;
+    img.src = game.thumbnail || 'assets/favicon.svg';
     if (game.thumbnailSmall) {
       img.srcset = game.thumbnailSmall + ' 640w, ' + game.thumbnail + ' 1280w';
       img.sizes = '(min-width: 1248px) 380px, (min-width: 1024px) 31vw, (min-width: 640px) 47vw, 100vw';
     }
     img.width = 1280;
     img.height = 720;
-    img.alt = game.thumbnailAlt || ('「' + game.title + '」 게임 화면');
+    img.alt = game.thumbnail ? (game.thumbnailAlt || ('「' + game.title + '」 게임 화면')) : '';
     img.decoding = 'async';
     if (i >= 3) img.loading = 'lazy';
     img.addEventListener('error', function () { thumb.classList.add('is-missing'); });
@@ -134,6 +134,7 @@
     }
     foot.appendChild(maker);
 
+    if (!game.path) return foot;
     var play = el('a', 'play');
     play.href = game.path;
     play.setAttribute('aria-label', '「' + fullTitle(game) + '」 플레이');

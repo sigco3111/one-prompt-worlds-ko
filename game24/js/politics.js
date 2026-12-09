@@ -88,7 +88,7 @@ R.complete=(s,path)=>R.work(s,()=>{
  const p=R.charter(s),c=s.cities[0],[g,w,t]=p.cost;
  if(p.req.some(([,a,b])=>a<b)||!R.canPay(c,g,w)||c.stock.tools<t)return R.fail('건설 자재와 사업 조건을 확인하세요.');
  R.charge(c,g,w);R.change(c,'tools',-t);if(s.stage===1)s.path=path;s.stage++;
- const msg=`「${p.name}」 완공. ${s.stage===3?R.paths[s.path].name+'이(가) 열렸다!':'도하령의 풍경이 바뀌었다.'}`;
+ const msg=`「${p.name}」 완공. ${s.stage===3?'개통: '+R.paths[s.path].name+'!':'도하령의 풍경이 바뀌었다.'}`;
  s.won=s.stage===3;if(s.won)s.ending={t:s.turn,pop:c.pop,trade:s.tradeVolume,seals:R.seals(s)};
  s.history.push({t:s.turn,msg});R.log(s,'civic',msg);return R.result(true,msg);
 });

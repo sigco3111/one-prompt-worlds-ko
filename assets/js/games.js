@@ -326,5 +326,18 @@ window.OPW_GAMES = [
     ai: 'Claude Opus 5.5',
     createdDate: '2026-12-01',
     accent: '#e0505a'
+  },
+  {
+    title: 'REALMFORGE II — WORLD',
+    genre: '도시 개발·도시 간 전략',
+    description: '강변 도시 로완에서 이웃 영지의 공사에 도구를 보낸다. 회관이 서면 이번에는 답례 목재가 강을 건너온다. 다섯 영지의 상업적 기회와 세력 관계를 읽고, 내 도시에 「새벽의 대교」를 놓아 보자.',
+    path: 'game24/index.html',
+    thumbnail: 'assets/thumbs/realmforge-ii-world.webp',
+    thumbnailSmall: 'assets/thumbs/realmforge-ii-world-640.webp',
+    thumbnailAlt: '다섯 영지의 광역 지도. 각 도시의 이름과 모집 품목, 가도를 가는 상단, 로완의 영지 대장이 그려져 있다.',
+    controls: '마우스',
+    ai: 'GPT-6.2 Astra',
+    createdDate: '2026-12-08',
+    accent: '#d6b87b'
   }
 ];
