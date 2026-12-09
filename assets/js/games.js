@@ -351,6 +351,18 @@ window.OPW_GAMES = [
     controls: '마우스',
     ai: 'GPT-6.2 Astra',
     createdDate: '2026-12-08',
-    accent: '#d6b87b'
+  },
+  {
+    title: 'REALMFORGE III — GROWTH',
+    genre: '도시 개발·도시 간 전략',
+    description: '골짜기의 작은 마을 하르네를 주변 마을과의 교역으로 키운다. 밀을 내면 광산 마을에서 돌이 도착하고, 시장이 서면 구름이 걷혀 새로운 마을이 보인다. 이웃 마을의 공사를 도우면 그 마을이 새로운 물품을 내기 시작하고, 그것이 다시 우리 마을을 키운다.',
+    path: 'game25/index.html',
+    thumbnail: 'assets/thumbs/realmforge-iii-growth.webp',
+    thumbnailSmall: 'assets/thumbs/realmforge-iii-growth-640.webp',
+    thumbnailAlt: '「REALMFORGE III — GROWTH」 플레이 화면. 비스듬히 위에서 본 강변 마을. 사람이 모이는 광장 주변에 목조 가옥들과 시장, 분수와 화단이 늘어서 있고 거리를 짐마차가 지나간다. 강가에는 밭, 언덕 위에는 성벽에 둘러싸인 성.',
+    controls: '마우스(키보드 병용)',
+    ai: 'Claude Opus 5.5',
+    createdDate: '2026-12-09',
+    accent: '#7cb45a'
   }
 ];

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REALMFORGE III — GROWTH</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="intitle">
+<canvas id="view"></canvas>
+<div id="labels"></div>
+<div id="floaters"></div>
+<div id="hud">
+  <div id="top">
+    <div class="town"><div id="townName">하르네</div><div class="tsub"><span id="rank"></span>　<span id="cal"></span></div></div>
+    <div id="stats"></div>
+    <div id="goods"></div>
+    <div id="ctrl">
+      <button data-c="sp0" title="멈춤(Space)">❚❚</button><button data-c="sp1" title="보통(1)">▶</button><button data-c="sp2" title="빠름(2)">▶▶</button><button data-c="sp3" title="매우 빠름(3)">▶▶▶</button>
+      <span class="gap"></span>
+      <button data-c="home" title="마을로 돌아가기(Home)">⌂</button><button data-c="night" title="밤의 등불(N)">☾</button><button data-c="photo" title="바라보기: 표시를 지우고 마을만 보기(P)">◎</button><button data-c="snd" title="소리(M)">♪</button><button data-c="help" title="플레이 방법(H)">?</button><button data-c="menu" title="메뉴(Esc)">≡</button>
+    </div>
+  </div>
+  <div id="dreams"></div>
+  <div id="panel" class="hidden"></div>
+  <div id="build"></div>
+  <div id="toasts"></div>
+  <div id="compass" title="방위(누르면 북쪽이 위로)"><i>N</i><b></b><span class="cw">W</span><span class="ce">E</span><span class="cs">S</span></div>
+</div>
+<div id="banner"></div>
+<div id="photohint">바라보기 모드 ― 화면을 누르거나 P·Esc로 표시로 돌아가기</div>
+<div id="coach"></div>
+<div id="tip"></div>
+<div id="modal" class="hidden"></div>
+<div id="title"></div>
+<script src="vendor/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/models.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
