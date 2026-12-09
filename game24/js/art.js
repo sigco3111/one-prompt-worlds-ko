@@ -1,0 +1,44 @@
+'use strict';
+(() => {
+const R=RF;
+const strokes={
+ bridge:'M2 19h20M3 17v-6h18v6M5 11V6h2v5m10 0V6h2v5M7 18a5 5 0 0 1 10 0M2 6h6m8 0h6',
+ peak:'m2 19 7-14 5 8 3-6 5 12ZM6 12l3-2 2 2',tree:'m12 2-5 7h3l-6 7h6v5h4v-5h6l-6-7h3Z',wheat:'M7 21 17 3M11 14Q5 14 5 8q6 0 6 6Zm3-5q-5-1-4-6 5 1 4 6Zm-4 8q5 1 8-5-5-1-8 5Z',
+ grain:'M7 21 17 3M11 14Q5 14 5 8q6 0 6 6Zm3-5q-5-1-4-6 5 1 4 6Zm-4 8q5 1 8-5-5-1-8 5Z',
+ ship:'m2 15 4 5h12l4-5ZM12 3v12m-2-11L4 13h6Zm4 2v7h5Z',wood:'m3 15 10-10q3-2 6 1l2 3-10 10M3 15q-2 3 2 6 4 2 6-2 0-5-5-6M9 12l7-7',
+ iron:'m2 18 4-8 6-5 6 2 4 10-6 3Zm4-8 6 2 6-5m-6 5 4 8',tools:'m3 20 10-12M11 4l4-2 7 6-3 3-5-4-2 1Zm-7 0 3 1 2 4-3 1-3-4Zm8 10 6 7 3-3-7-6',cloth:'M4 18 7 4h14l-4 14ZM4 18q-2 4 3 4h9l1-4M9 8h8m-9 4h8',
+ house:'m2 11 10-8 10 8M5 10v11h14V10M10 21v-7h4v7',cart:'M2 5h3l3 11h11l3-8H6M10 20h.1m8 0h.1',flag:'M5 22V3q4-3 8 0t8-1l-2 9q-4 2-7 0t-7-1',coin:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-12 0 3-5 3 5-3 5Z',
+ people:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21q0-8 8-8t8 8',quill:'M4 21 18 6M6 17q-1-10 8-13l7-2-2 8-5 1 2 2-4 4Z',map:'m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15',town:'M2 21h20M4 21V9l4-5 4 5v12m2 0V6l3-4 4 4v15M7 12h2m7-3h2',book:'M12 5Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 0Zm0 0v15',
+ sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',arrow:'M3 12h17m-6-6 6 6-6 6',sound:'M3 9h4l5-5v16l-5-5H3Zm13-2q5 5 0 10m3-13q8 8 0 16',mute:'M3 9h4l5-5v16l-5-5H3Zm13 0 6 6m0-6-6 6',help:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM9 9c0-4 7-4 7 0 0 3-4 3-4 6m0 2v1',menu:'M4 6h16M4 12h16M4 18h16',cross:'M5 5l14 14M19 5 5 19',shield:'M12 2 3 5v7q0 6 9 10 9-4 9-10V5ZM8 12l3 3 5-7',seal:'m12 2 3 3 4 1v4l2 3-3 3-1 4-5-1-5 1-1-4-3-3 2-3V6l4-1Zm-3 9 2 2 4-4',
+ build:'M3 21 15 7M10 5l5-3 7 7-3 3-5-5-2 1Z',scroll:'M6 19V5q0-2 3-2h9q3 0 3 3v2h-5V5m0 3v11q0 3-3 3H5q-3 0-3-4h8q0 4 3 4',chess:'M6 21h12l-1-4H7ZM8 17l2-7-3-2V3h3v2h4V3h3v5l-3 2 2 7',check:'m3 12 6 6L21 5',star:'m12 2 3 6 7 2-5 5 1 7-6-4-6 4 1-7-5-5 7-2Z',leaf:'M4 20 17 6M6 16Q1 3 21 2 21 18 6 16Z',history:'M3 9a9 9 0 1 1 0 6M2 4v6h6m4-4v7l4 2',dots:'M4 12h1m6 0h1m6 0h1',chev:'m9 5 7 7-7 7',trade:'M3 8h17l-4-4M21 16H4l4 4',zoom:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',swords:'m3 3 5 2 11 13-2 2L5 8Zm12 12 5-1m-6 6 1-5M21 3l-5 2-3 4m-4 5-5 5 2 2 5-6m-7 0 5 1 1 5'
+};
+R.icon=(key,size=19)=>`<svg aria-hidden="true" class="ico" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${strokes[key]||strokes.star}"/></svg>`;
+R.crest=(id,size=45)=>`<svg aria-hidden="true" width="${size}" height="${size*1.12}" viewBox="0 0 48 54"><path d="M3 4Q11 6 24 2q12 4 21 2v22Q45 42 24 52 3 42 3 26Z" fill="${R.sites[id].color}" stroke="#d4b77d" stroke-width="2"/><path d="M7 9q8 1 17-2 10 3 17 2v17q0 12-17 21Q7 38 7 26Z" fill="none" stroke="#f3dc9c" opacity=".55"/><path transform="translate(10 12) scale(1.16)" d="${strokes[R.sites[id].mark]}" fill="none" stroke="#f3dfae" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+R.randomArt=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
+R.use=(id,x,y,scale=1,extra='')=>`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${scale.toFixed(3)})" ${extra}><use href="#${id}"/></g>`;
+R.artDefs=p=>{
+ const item=(id,body)=>`<g id="${p}${id}" stroke-linejoin="round" stroke-linecap="round">${body}</g>`;
+ const house=(roof,side='#aa9372')=>`<ellipse cy="0" rx="15" ry="3" fill="#605d40" opacity=".2"/><g stroke="#5c5040" stroke-width=".9"><path d="m-12-13 9-8 14 6v12L3 1l-15-4Z" fill="#d9c59c"/><path d="m3-11 8-4v12L3 1Z" fill="${side}"/><path d="m-15-13 6-12 15 4 8 7-11 4Z" fill="${roof}"/><path d="m-9-25 12 15 10-4-7-7Z" fill="${roof}" opacity=".8"/><path d="M-11-12v8m7-6v8m6-7v9m-13-8 13 4m-1-5-7 6" fill="none"/><path d="m5-6 3-1v5L5-1Z" fill="#574a3d"/><path d="m-5-20 5 2m-9-1 7 2" stroke="#efca99" opacity=".6"/></g>`;
+ const tower=`<g stroke="#554e40" stroke-width="1"><path d="m-7-24 13-1v23L0 1l-7-2Z" fill="#d7c7a3"/><path d="m0-22 6-3v23L0 1Z" fill="#a59c83"/><path d="m-10-23 9-18 10 17-8 4Z" fill="#755e4c"/><path d="m-1-41 1 20 9-3Z" fill="#9f6750"/><path d="M-1-41v-7l10 1-3 3-7-1" fill="#a54632"/><path d="M-3-15v5m6-7v4m-6 7v5" stroke-width="2"/><path d="m-6-8 3 1m4 1 3-1" /></g>`;
+ const pine=(a,b)=>`<path d="m-8 0 13-3 5 2-9 3Z" fill="#64724c" opacity=".23"/><path d="M0 0v-13" stroke="#625a41" stroke-width="2"/><path d="m0-26-5 9h2l-5 8 3-1-4 6 9-2 9 1-5-7 3 1-6-9h2Z" fill="${a}" stroke="#526147" stroke-width=".8"/><path d="m0-24 1 17 7 2-5-7 3 1-6-10Z" fill="${b}"/><path d="m-3-14 2-2m-5 8 4-2" stroke="#bdbe8a" fill="none" stroke-width=".8"/>`;
+ const field=`<path d="m-21-4 18-8 23 6-17 10Z" fill="#b7934d" stroke="#776642"/><path d="m-17-4 17-7m-11 9 17-8m-12 10 17-8m-11 9 17-8" stroke="#e6c986" stroke-width="2"/><path d="m-20-3 23 7 17-10" fill="none" stroke="#665b3c"/>`;
+ return `<defs><pattern id="${p}water" width="29" height="21" patternUnits="userSpaceOnUse"><path d="M1 8q4-2 8 0t8 0m2 9q3-1 6 0" fill="none" stroke="#577e7b" opacity=".39" stroke-width=".75"/></pattern>
+ <pattern id="${p}paper" width="5" height="6" patternUnits="userSpaceOnUse"><path d="m1 2 1 .2m2 3 .5 .1" stroke="#554c32" opacity=".17" stroke-width=".65"/></pattern>
+ <filter id="${p}grain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/></filter>
+ <linearGradient id="${p}sea" x2=".85" y2="1"><stop stop-color="#b2c7b6"/><stop offset="1" stop-color="#739e9d"/></linearGradient>
+ <linearGradient id="${p}land" x2=".65" y2="1"><stop stop-color="#d4c7a1"/><stop offset=".4" stop-color="#e8dbb5"/><stop offset=".74" stop-color="#dcca99"/><stop offset="1" stop-color="#c6bd8f"/></linearGradient>
+ ${item('woodpile','<g fill="#a68456" stroke="#756143"><path d="m-10-3 13-7 10 3L0 1Z"/><path d="m-11-6 13-7 10 3-13 8Z"/><circle cx="-6" cy="-3" r="3"/><circle cx="0" cy="-1" r="3"/><circle cx="-3" cy="-7" r="3"/></g>')}${item('house',house('#ad6a4b'))}${item('mill',house('#747956'))}${item('market',house('#ad8246')+'<path d="m-14-9 12 4 2 5-15-4Z" fill="#d1a157" stroke="#655940"/><path d="m-10-8 1 5m3-4 2 6" stroke="#f1d6a1" stroke-width="2"/>')}
+ ${item('loom',house('#627e7e')+'<path d="M-14 0v-8m0 2 9 3v5Z" fill="#74959b" stroke="#5a6153"/>')}
+ ${item('forge',house('#836647')+'<path d="m5-21 1-13 4 1 1 15" fill="#a59b85" stroke="#554c3f"/><path d="M8-36q-4-4 0-8t-1-8" fill="none" stroke="#8d8270" stroke-width="2" opacity=".65"/>')}
+ ${item('mine','<path d="m-19-1 9-18 10-9 19 26Z" fill="#a9a38d" stroke="#655e50"/><path d="m-8-2 1-12 13 1 2 12Z" fill="#554f43" stroke="#9a7951" stroke-width="3"/>')}
+ ${item('tower',tower)}${item('fort',tower)}
+ ${item('farm',field)}${item('pine',pine('#809168','#536e59'))}${item('fir',pine('#98a275','#708769'))}
+ ${item('oak','<ellipse rx="9" ry="2" fill="#6f7b55" opacity=".3"/><path d="M1 0v-15m0 7-5-5m5 3 4-5" stroke="#615a42" stroke-width="2.3"/><path d="M-9-12q-4-6 1-9 1-7 7-5 5-4 8 2 6 2 4 8 0 6-9 6Z" fill="#8d9c69" stroke="#68764e"/><path d="m-5-20 3-2m2 9 4-2" stroke="#b9ba82" fill="none"/>')}
+ ${item('mount','<path d="m-28 0 10-11 6-5 9-15 4-2 9 14L27-1l-12-4 3 5-13-4-9 4-8-3Z" fill="#b4b099" stroke="#756f60" stroke-width="1.05"/><path d="m1-32-4 15-7 9 9-4L-7-1l12-6 12 7-4-6 14 5-17-19Z" fill="#858d80"/><path d="m-11-16 8-15 4-2 7 12-6-3-3 3-2-4-4 8Z" fill="#eee6ca"/><path d="m4-21 6 12m-5-7 4 9m0-9 9 11m-26-6-9 7" fill="none" stroke="#626f65" stroke-width=".8"/>')}
+ ${item('wind','<path d="m-6-1 3-22 7 1 3 20Z" fill="#dec798" stroke="#625a45"/><path d="m-6-21 6-9 7 9Z" fill="#966749"/><g stroke="#635840" fill="#e8dbb4"><path d="m0-18 9-13 3 3-11 11Zm0 0 11 10-3 3-9-11Zm0 0-10 12-3-3 12-10Zm0 0-11-10 3-3 9 12Z"/></g>')}
+ ${item('boat','<path d="m-12-4 6 6 13-1 7-7-9 3Z" stroke="#554b3a" fill="#876d4f"/><path d="M0-4v-23m1 2q12 5 10 15L1-8Z" fill="#f1deac" stroke="#71644d"/><path d="m-2-21-8 13 8 1Z" fill="#ded5b5" stroke="#71644d"/>')}
+ ${item('cart','<path d="m-9-4 2-7 9 1 2 7Z" fill="#ead7a6" stroke="#67513a"/><path d="m-9-3 13 1 4-2" fill="none" stroke="#654c33" stroke-width="2"/><g fill="#463e31"><circle cx="-6" cy="0" r="2.4"/><circle cx="1" cy="0" r="2.4"/></g>')}
+ </defs>`;
+};
+R.figure=(x,y,color,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})"><ellipse cy="1" rx="3" ry="1" opacity=".18"/><path d="m-1-3-1 4m3-4 1 4" stroke="#564a39" stroke-width="1.3"/><path d="m-1.6-8-1 5h5l-1-5Z" fill="${color}" stroke="#65573f" stroke-width=".6"/><circle cy="-9.3" r="1.8" fill="#c3996b"/><path d="M-2-10h4l-1-2Z" fill="#6e5844"/></g>`;
+})();
