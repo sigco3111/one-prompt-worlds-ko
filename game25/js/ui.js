@@ -398,7 +398,7 @@
       if (p) {
         h += '<div class="sub">' + gi('proj') + '지금의 공사 「' + p.name + '」</div>';
         for (const g in p.need) h += '<div class="row">' + gi(g) + G[g].name + bar(c.pgot[g] || 0, p.need[g], 'gold') + '<b>' + fmt(c.pgot[g] || 0) + '／' + p.need[g] + '</b></div>';
-        h += '<div class="gives">완성하면:' + esc(p.gives) + '</div>';
+        h += '<div class="gives">완성하면: ' + esc(p.gives) + '</div>';
       } else h += '<div class="sub">공사는 모두 끝났다</div>';
       // ほしい・出せる
       const wl = Sim.wantList(S, c);
