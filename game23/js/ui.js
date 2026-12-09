@@ -153,7 +153,7 @@
       h += '<button class="card' + (locked ? ' locked' : '') + (newItems[item] ? ' new' : '') + '" data-item="' + item + '" data-tip="card:' + item + '">' +
         '<span class="thw">' + (it.pix ? '<img class="th pix" src="' + it.img + '" alt="">' : '<img class="th" src="' + thumbUrl(item) + '" alt="">') + '</span>' +
         '<span class="nm">' + (locked && it.tier > S.tier + 1 ? '???' : it.name) + '</span>' +
-        (locked ? '<span class="cost lockt">' + RF.TIERS[it.tier].name + ' 단계에 해금</span>' : '<span class="cost">' + (it.cost ? costHtml(it.cost, false) : '<span class="c free">무료</span>') + '</span>') +
+        (locked ? '<span class="cost lockt">' + RF.TIERS[it.tier].name + ' 해금</span>' : '<span class="cost">' + (it.cost ? costHtml(it.cost, false) : '<span class="c free">무료</span>') + '</span>') +
         '</button>';
     }
     el.cards.innerHTML = h;
@@ -661,7 +661,7 @@
     h += '</div></div><div class="bc"><h3>발견한 궁합 ' + nd + ' / ' + RF.COMBOS.length + '</h3><div class="combos">';
     for (const c of RF.COMBOS) {
       const known = S.disc[c.id], locked = B[c.a].tier > S.tier;
-      h += '<div class="co' + (known ? ' k' : '') + '">' + ic(known ? 'i_star' : 'i_lock') + '<div><b>' + (known ? c.name : '???') + '</b><div>' + (known ? esc(c.text) : locked ? '아직 먼 이야기.' : B[c.a].name + ' 관련된 무언가.') + '</div></div></div>';
+      h += '<div class="co' + (known ? ' k' : '') + '">' + ic(known ? 'i_star' : 'i_lock') + '<div><b>' + (known ? c.name : '???') + '</b><div>' + (known ? esc(c.text) : locked ? '아직 먼 이야기.' : B[c.a].name + ' 관련 무언가.') + '</div></div></div>';
     }
     h += '</div></div></div><div class="mrow"><button class="go" data-m="close">닫기</button></div>';
     openModal(h, true, 'wide');
