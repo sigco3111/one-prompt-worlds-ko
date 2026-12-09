@@ -328,6 +328,19 @@ window.OPW_GAMES = [
     accent: '#e0505a'
   },
   {
+    title: 'REALMFORGE I — TOWN',
+    genre: '도시 만들기 시뮬레이션',
+    description: '모닥불 하나뿐인 취락에서 왕성이 솟은 거리로. 숲 옆에 나무꾼 오두막, 물가에 어부 오두막, 길가에 집. 놓는 장소에 따라 거리의 일이 달라지고, 생활이 충족된 집은 저절로 개축된다. 코드로 쌓아 올린 미니어처 거리를 빙글 돌려 가며 둘러볼 수 있다.',
+    path: 'game23/index.html',
+    thumbnail: 'assets/thumbs/realmforge-i-town.webp',
+    thumbnailSmall: 'assets/thumbs/realmforge-i-town-640.webp',
+    thumbnailAlt: '「REALMFORGE I — TOWN」 플레이 화면. 비스듬히 내려다본 강변의 중세풍 거리. 푸른 지붕의 왕성과 대성당 주변에 집들과 시장, 밭과 풍차, 목장이 펼쳐지고, 위쪽에 자원 표시줄과 아래쪽에 건설 막대가 보인다.',
+    controls: '마우스(키보드 병용)',
+    ai: 'Claude Fable 5.2',
+    createdDate: '2026-12-09',
+    accent: '#e8875a'
+  },
+  {
     title: 'REALMFORGE II — WORLD',
     genre: '도시 개발·도시 간 전략',
     description: '강변 도시 로완에서 이웃 영지의 공사에 도구를 보낸다. 회관이 서면 이번에는 답례 목재가 강을 건너온다. 다섯 영지의 상업적 기회와 세력 관계를 읽고, 내 도시에 「새벽의 대교」를 놓아 보자.',
