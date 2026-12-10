@@ -1,0 +1,32 @@
+# 出陣の行き先えらび・軍勢の札・包囲を確かめる
+import json
+from drv import Drv, OUT
+d = Drv()
+st = (OUT / 'st_war.json').read_text(encoding='utf-8')
+d.js('s => localStorage.setItem("rf4.save", s)', st)
+d.js('location.reload()'); d.wait(1.5)
+d.btn('continue'); d.wait(0.5)
+while d.js('!!RF4.UI.U.card'): d.btn('cardOk'); d.wait(0.2)
+d.js('RF4.dbg.Game.setSpeed(0)')
+d.city('rievel'); d.wait(0.4)
+d.btn('marchPick'); d.wait(0.4)
+print('tgt', d.js('RF4.UI.U.tgt && RF4.UI.U.tgt.list'))
+print('toasts', d.js('[...document.querySelectorAll(".toast")].map(t => t.textContent)'))
+tg = d.js('RF4.UI.U.tgt && RF4.UI.U.tgt.list.find(t => t.kind === "attack")')
+if tg:
+    x, y = d.js('RF4.dbg.cityScreen(%s)' % json.dumps(tg['c']))
+    d.pg.mouse.move(x, y); d.wait(0.3); d.shot('m1_target')
+    d.click(x, y); d.wait(0.3)
+    print('armies', d.js('RF4.dbg.S.armies.filter(a => a.owner==="player").map(a => [a.id, a.mode, a.target, Math.round(a.troops)])'))
+    d.js('RF4.dbg.Game.setSpeed(2)'); d.wait(3); d.js('RF4.dbg.Game.setSpeed(0)')
+    print('cards', d.js('RF4.UI.U.card && RF4.UI.U.card.title'))
+    while d.js('!!RF4.UI.U.card'): d.btn('cardOk'); d.wait(0.2)
+    d.js('RF4.dbg.Game.setSpeed(2)'); d.wait(2); d.js('RF4.dbg.Game.setSpeed(0)')
+    while d.js('!!RF4.UI.U.card'): d.btn('cardOk'); d.wait(0.2)
+    a = d.js('RF4.dbg.S.armies.filter(a => a.owner==="player" && a.mode==="march").map(a => a.id)[0]')
+    if a:
+        xy = d.js('RF4.dbg.armyScreen(%d)' % a); print('army at', xy)
+        print('hit', d.js('RF4.dbg.hit(%d,%d)' % tuple(xy)), d.js('(() => { const u = RF4.View.V.units["a%d"]; return [u.x, u.y, RF4.Map.M.view]; })()' % a))
+        d.click(*xy); d.wait(0.4); d.shot('m2_armypanel')
+        print('panel', d.js('document.querySelector("#panel .pt") && document.querySelector("#panel .pt").textContent'))
+d.report(); d.close()

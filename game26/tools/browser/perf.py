@@ -1,0 +1,15 @@
+# 後半の込み合った地図で、最速のときのフレームの速さとエラーを見る
+from drv import Drv, OUT
+d = Drv()
+st = (OUT / 'st_war.json').read_text(encoding='utf-8')
+d.js('s => localStorage.setItem("rf4.save", s)', st)
+d.js('location.reload()'); d.wait(1.5)
+d.btn('continue'); d.wait(0.5)
+d.js('RF4.UI.blocking = () => false')
+d.js('RF4.dbg.Game.setSpeed(4)')
+d.js('window.__f = 0; (function f(){ window.__f++; requestAnimationFrame(f); })()')
+d.wait(10)
+n = d.js('window.__f')
+print('fps(4x)', n / 10, 'day', d.js('RF4.dbg.S.day'), 'units', d.js('Object.keys(RF4.View.V.units).length'), 'fx', d.js('RF4.View.V.fx.length'))
+d.shot('p1_busy')
+d.report(); d.close()
