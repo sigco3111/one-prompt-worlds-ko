@@ -708,13 +708,13 @@
 
   // ---------------------------------------------------------------- はじめの案内(コーチ)
   const COACH = [
-    { at: { city: 'rievel' }, text: '여기가 당신의 항구 마을 <b>리벨</b>. 밀은 거둘 수 있지만 읍을 키울 <b>목재</b>이(가) 없다.', next: true },
-    { at: { city: 'sylvarie' }, text: '숲의 도시<b>실바리에</b>는 목재가 남고, <b>밀</b>이(가) 부족하다(카드의 빨간 동그라미). 눌러 보자.', wait: 'openCity:sylvarie' },
+    { at: { city: 'rievel' }, text: '여기가 당신의 항구 마을 <b>리벨</b>. 밀은 거둘 수 있지만 읍을 키울 <b>목재</b>이 없다.', next: true },
+    { at: { city: 'sylvarie' }, text: '숲의 도시<b>실바리에</b>는 목재가 남고, <b>밀</b>이 부족하다(카드의 빨간 동그라미). 눌러 보자.', wait: 'openCity:sylvarie' },
     { at: { el: '[data-a=tradeOpen]' }, text: '「<b>교역로 열기</b>」를 누른다.', wait: 'tradeOpen' },
     { at: { el: '[data-a=tradeDo]' }, text: '밀을 팔고 목재를 사서 돌아오는 약속. 값과 왕복 일수를 보고 열자.', wait: 'route', side: 'right' },
     { at: { city: 'rievel' }, text: '상단이 출발했다. 시간은 저절로 흐른다(오른쪽 위에서 속도를 바꿀 수 있다·<b>Space</b>로 멈춤). 상단이 실바리에에 도착하기를 기다리자.', wait: 'sale', auto: 9000 },
-    { at: { city: 'sylvarie' }, text: '밀이 팔려 <b>금</b>이(가) 들어왔다. 상단은 목재를 사서 돌아온다.<br><small>위쪽 띠의 표시에 마우스를 올리면 품목 이름이나 금 내역이 나온다.</small>', wait: 'deliver', auto: 7000 },
-    { at: { el: '#goals' }, text: '목재가 도착했다. 오른쪽의 <b>이정표</b>이(가) 지금 무엇을 하면 무엇을 얻는지 보여 준다. 우선 리벨을 <b>읍</b>(으)로 만들자.', next: true, side: 'left' }
+    { at: { city: 'sylvarie' }, text: '밀이 팔려 <b>금</b>이 들어왔다. 상단은 목재를 사서 돌아온다.<br><small>위쪽 띠의 표시에 마우스를 올리면 품목 이름이나 금 내역이 나온다.</small>', wait: 'deliver', auto: 7000 },
+    { at: { el: '#goals' }, text: '목재가 도착했다. 오른쪽의 <b>이정표</b>가 지금 무엇을 하면 무엇을 얻는지 보여 준다. 우선 리벨을 <b>읍</b>(으)로 만들자.', next: true, side: 'left' }
   ];
   function coachStart(S) { if (S.tut == null) S.tut = 0; renderCoach(); }
   function coachEvent(k, x) {
