@@ -364,5 +364,18 @@ window.OPW_GAMES = [
     ai: 'Claude Opus 5.5',
     createdDate: '2026-12-09',
     accent: '#7cb45a'
+  },
+  {
+    title: 'REALMFORGE IV — REALMS',
+    genre: '교역·외교·전쟁 전략 시뮬레이션',
+    description: '만(灣) 가의 작은 항구 마을의 영주가 되어 연안의 제후를 묶는 맹주를 노린다. 엘프, 드워프, 상인 공화국, 북쪽의 변경백. 나라들은 저절로 거래하고 손을 잡고 다툰다. 전쟁이 나면 물품 값이 뛰고 길이 끊긴다. 상단으로 벌 것인가, 사절로 동료를 늘릴 것인가, 병사를 일으킬 것인가.',
+    path: 'game26/index.html',
+    thumbnail: 'assets/thumbs/realmforge-iv-realms.webp',
+    thumbnailSmall: 'assets/thumbs/realmforge-iv-realms-640.webp',
+    thumbnailAlt: '「REALMFORGE IV — REALMS」의 지도. 양피지풍 연안 지도에 숲·산·황야·만이 그려져 있고 나라별 색으로 칠해져 있다. 가도에는 상단의 짐마차가 오가고 마을 이름표에는 원하는 물품 표시. 한 마을 주위에는 포위하는 군세의 깃발이 모여 있다.',
+    controls: '마우스(키보드 병용)',
+    ai: 'Claude Opus 5.5',
+    createdDate: '2026-12-09',
+    accent: '#7aa7f0'
   }
 ];
