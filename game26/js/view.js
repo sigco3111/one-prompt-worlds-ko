@@ -1,4 +1,4 @@
-// REALMFORGE IV — REALMS ／ 地図の上で動くもの：都市・札・交易路・隊商・船・軍勢・包囲・演出
+// REALMFORGE IV — REALMS ／ 地図の上で動くもの：都市·札·交易路·隊商·船·軍勢·包囲·演出
 (function (G) {
   'use strict';
   const RF4 = G.RF4 = G.RF4 || {};
@@ -52,7 +52,7 @@
     const lkey = [known, c.owner, c.L, wants.map(w => w.g + w.w).join(','), st && st.k, V.sel === id, Math.round(c.gar)].join('|');
     if (lkey === V0.lkey) return;
     V0.lkey = lkey;
-    const name = known ? CITIES[id].name : '？？？';
+    const name = known ? CITIES[id].name : '???';
     const w = name.length * 13.5 + 36 + wants.length * 17;
     const mg = mainGood(id);
     let h = `<path d="M${-w / 2} -9h${w}l-6 9 6 9h${-w}l6-9z" fill="${isP ? '#f6e7b8' : '#f4ead2'}" stroke="${INK}" stroke-width="1.1"/>`;
@@ -81,7 +81,7 @@
     el('circle', { class: 'selring', cx: C.x, cy: C.y - 6, r: 50, fill: 'none', stroke: '#f6e7b8', 'stroke-width': 2.5, 'stroke-dasharray': '6 5' }, L);
   }
 
-  // ---------------------------------------------------------------- 交易路・外交の線
+  // ---------------------------------------------------------------- 交易路·外交の線
   function pathD(path) {
     let d = '';
     for (let i = 0; i < path.length - 1; i++) {
@@ -93,7 +93,7 @@
     return d;
   }
   function renderLines(S) {
-    // プレイヤーの交易路（光る線）、選んだ都市の勢力の交易路、同盟の鎖、辺境伯の狙い
+    // プレイヤーの交易路(光る線)·選んだ都市の勢力の交易路·同盟の鎖·辺境伯の狙い
     const sel = V.sel ? S.c[V.sel].owner : null;
     const mi = S.f.march.ai.intent;
     const key = S.routes.map(r => r.id + (r.path || []).join('') + r.blocked).join(',') + '|' + sel + '|' + Object.keys(S.ally).join(',') + '|' + (mi ? mi.city + mi.target : '') + '|' + Object.keys(S.war).join(',');
@@ -115,7 +115,7 @@
         el('path', { d, class: 'rflow other', stroke: col, 'stroke-width': 2.2, fill: 'none', 'stroke-dasharray': '6 8', opacity: 0.85 }, R);
       }
     });
-    // 同盟（プレイヤーのは常に、ほかは選んだとき）
+    // 同盟(プレイヤーのは常に·ほかは選んだとき)
     for (const k in S.ally) {
       const [a, b] = k.split('|');
       if (!(a === 'player' || b === 'player' || a === sel || b === sel)) continue;
@@ -141,7 +141,7 @@
     }
   }
 
-  // ---------------------------------------------------------------- 隊商・軍勢
+  // ---------------------------------------------------------------- 隊商·軍勢
   function unitEl(key, html, cls) {
     let u = V.units[key];
     if (!u) {
@@ -161,7 +161,7 @@
     u.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(sc || 1) * flip} ${sc || 1})`);
     u.x = x; u.y = y;
   }
-  // 1日ぶんの動きをなめらかにつなぐ（step の前に位置を覚えておく）
+  // 1日ぶんの動きをなめらかにつなぐ(step の前に位置を覚えておく)
   function snap(S) {
     const P = {};
     S.routes.forEach(r => { const p = Sim.routePos(S, r); if (p) P['r' + r.id] = [p.x, p.y]; });
@@ -208,7 +208,7 @@
         list.push(a.id);
         const C = CITIES[a.at];
         const k = list.length - 1;
-        // 包囲は町の上と右、駐留・待機は町の左に2段で並べる（下の名札に重ならず、数の札どうしも重ならない）
+        // 包囲は町の上と右·駐留·待機は町の左に2段で並べる(下の名札に重ならず·数の札どうしも重ならない)
         const shake = a.mode === 'siege' ? Math.sin(now / 90 + a.id) * 1.2 : 0;
         if (a.mode === 'siege') { const ang = -1.9 + k * 0.85; place(u, C.x + Math.cos(ang) * 62 + shake, C.y + Math.sin(ang) * 37 + 14, null, 0.95); }
         else place(u, C.x - 50 - Math.floor(k / 2) * 36, C.y + (k % 2 ? -20 : 16), null, 0.95);
@@ -404,7 +404,7 @@
     renderSieges(S, now);
     stepFx(now);
   }
-  // 行き先えらび（軍勢）
+  // 行き先えらび(軍勢)
   function showTargets(list) {
     const L = Map.M.layers.target;
     L.innerHTML = '';

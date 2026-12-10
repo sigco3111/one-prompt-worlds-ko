@@ -1,12 +1,12 @@
-// REALMFORGE IV — REALMS ／ 世界のルール（画面なし。node でも動く）
-// 状態 S はただの JSON。乱数も S の中に持つので、保存・再現ができる。
+// REALMFORGE IV — REALMS ／ 世界のルール(画面なし.node でも動く)
+// 状態 S はただの JSON.乱数も S の中に持つので·保存·再現ができる.
 (function (G) {
   'use strict';
   const RF4 = G.RF4 = G.RF4 || {};
   const D = RF4.data;
   const { GOODS, GOOD_IDS, LEVELS, UPGRADE, BUILDINGS, WALL_MUL, FACTIONS, FACTION_IDS, CITIES, CITY_IDS, EDGES, ADJ, SPEED, MONTH } = D;
 
-  // ---------------------------------------------------------------- 乱数・小物
+  // ---------------------------------------------------------------- 乱数·小物
   function rnd(S) {
     S.rs = (S.rs + 0x6D2B79F5) | 0;
     let t = S.rs;
@@ -17,14 +17,14 @@
   const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
   const pk = (a, b) => a < b ? a + '|' + b : b + '|' + a;
   const r1 = v => Math.round(v * 10) / 10;
-  const f1 = v => Math.floor(v * 10) / 10;   // 倍率の表示は切り捨て（2.5と出ていれば2.5以上）
+  const f1 = v => Math.floor(v * 10) / 10;   // 倍率の表示は切り捨て(2.5と出ていれば2.5以上)
   const fname = f => FACTIONS[f].short;
   const cname = c => CITIES[c].name;
 
   function news(S, txt, kind, cities, imp) {
     S.news.unshift({ d: S.day, k: kind || 'info', t: txt, c: cities || [], imp: imp || 1 });
     if (S.news.length > 80) S.news.length = 80;
-    // 年代記（結末の画面に出す）
+    // 年代記(結末の画面に出す)
     if ((imp || 1) >= 3) { if (!S.chron) S.chron = []; S.chron.push({ d: S.day, t: txt }); if (S.chron.length > 60) S.chron.splice(0, S.chron.length - 60); }
   }
   function ev(S, o) {
@@ -66,7 +66,7 @@
     R('republic', 'harst', 40); R('republic', 'milden', 10); R('republic', 'celesta', 5);
     R('milden', 'harst', 20); R('milden', 'celesta', 5); R('harst', 'celesta', 0);
     D.START_KNOWN.forEach(c => { S.known[c] = true; });
-    // AI は最初から交易している（世界が動いている姿を見せる）
+    // AI は最初から交易している(世界が動いている姿を見せる)
     if (RF4.AI) FACTION_IDS.forEach(f => { if (f !== 'player') { RF4.AI.planRoutes(S, f, true); RF4.AI.planRoutes(S, f, true); } });
     news(S, '취완 물가, 항구 마을 리벨의 영주가 되었다.', 'start', ['rievel'], 2);
     return S;
@@ -84,7 +84,7 @@
   function isAlly(S, a, b) { return a !== b && !!S.ally[pk(a, b)]; }
   function lordOf(S, f) { return S.f[f].overlord; }
   function isVassal(S, v, lord) { return S.f[v].overlord === lord; }
-  // 同じ側（自分・同盟・主従）
+  // 同じ側(自分·同盟·主従)
   function friendly(S, a, b) {
     if (a === b) return true;
     if (isAlly(S, a, b)) return true;
@@ -104,7 +104,7 @@
   }
   function vassalsOf(S, f) { return FACTION_IDS.filter(v => S.f[v].alive && S.f[v].overlord === f); }
 
-  // 関係の段階（画面の言葉）
+  // 関係の段階(画面の言葉)
   function stage(S, a, b) {
     if (a === b) return { k: 'self', label: '자기 영지' };
     if (isWar(S, a, b)) return { k: 'war', label: '전쟁 중' };
@@ -119,7 +119,7 @@
     return { k: 'hostile', label: '적대' };
   }
 
-  // ---------------------------------------------------------------- 都市・勢力
+  // ---------------------------------------------------------------- 都市·勢力
   function citiesOf(S, f) { return CITY_IDS.filter(c => S.c[c].owner === f); }
   function capitalOf(S, f) {
     const cs = citiesOf(S, f);
@@ -147,7 +147,7 @@
     S.armies.forEach(a => { if (a.owner === f) p += a.troops * a.q; });
     return p;
   }
-  // 同盟・臣従を含めた守りの力（攻める側が見積もる）
+  // 同盟·臣従を含めた守りの力(攻める側が見積もる)
   function blocPower(S, f, exclude) {
     let p = power(S, f);
     alliesOf(S, f).forEach(a => { if (a !== exclude) p += power(S, a) * 0.6; });
@@ -156,7 +156,7 @@
     if (lord && lord !== exclude) p += power(S, lord) * 0.7;
     return p;
   }
-  // 勢力圏（プレイヤー：直轄＋臣従＋同盟。AI：直轄＋臣従）
+  // 勢力圏(プレイヤー：直轄＋臣従＋同盟.AI：直轄＋臣従)
   function sphere(S, f) {
     const set = new Set(citiesOf(S, f));
     vassalsOf(S, f).forEach(v => citiesOf(S, v).forEach(c => set.add(c)));
@@ -168,7 +168,7 @@
     return 6 + c.L * 6 + (c.b.barracks ? 10 : 0) + c.walls * 2;
   }
 
-  // ---------------------------------------------------------------- 生産・暮らし
+  // ---------------------------------------------------------------- 生産·暮らし
   function prodMul(c, cid) { return LEVELS[c.L].prodMul / LEVELS[CITIES[cid].L].prodMul; }
   // 1か月の産出
   function cityProd(S, cid) {
@@ -182,7 +182,7 @@
     if (c.evMul && c.evMul.until > S.day) out[c.evMul.g] = (out[c.evMul.g] || 0) * c.evMul.m;
     return out;
   }
-  // 工房（鉄→武具、羊毛→織物）。返り値 [from, to, n上限]
+  // 工房(鉄→武具·羊毛→織物).返り値 [from, to, n上限]
   function cityConv(S, cid) {
     const c = S.c[cid], C = CITIES[cid];
     const out = [];
@@ -214,7 +214,7 @@
     }
     return n;
   }
-  // 目標の在庫（これより少ないと高く買う）
+  // 目標の在庫(これより少ないと高く買う)
   function targetStock(S, f, g, nd) {
     nd = nd || needs(S, f);
     if (nd[g] <= 0.01) return 0;
@@ -230,9 +230,9 @@
     return Math.max(0.45, 1 / Math.sqrt(r));
   }
   function price(S, f, g, nd) { return GOODS[g].base * priceMult(S, f, g, nd); }
-  // n 個を売り買いしたときの平均の値（在庫が動くと値も動く）
+  // n 個を売り買いしたときの平均の値(在庫が動くと値も動く)
   function priceFor(S, f, g, n, nd) { return GOODS[g].base * priceMult(S, f, g, nd, n / 2); }
-  // 欲しさ（画面の★）: 3=とても 2=かなり 1=少し 0=ふつう -1=余っている
+  // 欲しさ(画面の★): 3=とても 2=かなり 1=少し 0=ふつう -1=余っている
   function want(S, f, g, nd) {
     const m = priceMult(S, f, g, nd);
     if (m >= 2.2) return 3;
@@ -241,22 +241,22 @@
     if (m <= 0.7) return -1;
     return 0;
   }
-  // 売りに出せる量（AI は暮らしの分を残す）
+  // 売りに出せる量(AI は暮らしの分を残す)
   function avail(S, f, g, nd) {
     const st = S.f[f].stock[g];
     if (f === 'player') {
-      // 麦は暮らしの2か月ぶん、工房の材料（羊毛・鉄）は1か月ぶんを残して運ぶ
+      // 麦は暮らしの2か月ぶん·工房の材料(羊毛·鉄)は1か月ぶんを残して運ぶ
       const keep = S.f.player.keep && S.f.player.keep[g] != null ? S.f.player.keep[g] : (g === 'grain' ? Math.ceil((nd || needs(S, f)).grain * 2) : g === 'wool' || g === 'iron' ? Math.ceil((nd || needs(S, f))[g]) : 0);
       return Math.max(0, Math.floor(st - keep));
     }
     nd = nd || needs(S, f);
-    // 暮らしに使う品は、ふだんの蔵の6割5分を残す（1度の隊商で「とても欲しい」にならないように）
+    // 暮らしに使う品は·ふだんの蔵の6割5分を残す(1度の隊商で「とても欲しい」にならないように)
     return Math.max(0, Math.floor(st - Math.max(nd[g] * 1.5, targetStock(S, f, g, nd) * 0.65)));
   }
   function sieged(S, cid) { return S.armies.some(a => a.mode === 'siege' && a.at === cid); }
 
   // ---------------------------------------------------------------- 道さがし
-  // mode 'caravan' | 'army'。途中の都市が owner と戦争中なら通れない。
+  // mode 'caravan' | 'army'.途中の都市が owner と戦争中なら通れない.
   function findPath(S, from, to, owner, mode) {
     if (from === to) return [from];
     const dist = {}, prev = {}, done = {};
@@ -272,7 +272,7 @@
         const o = S.c[u].owner;
         if (isWar(S, owner, o)) continue;               // 敵の都市は通り抜けられない
         if (mode === 'caravan' && sieged(S, u)) continue;
-        if (mode === 'army' && !friendly(S, owner, o) && rel(S, owner, o) < 30) continue; // 軍勢は自分・味方・親しい国の都市だけを通る
+        if (mode === 'army' && !friendly(S, owner, o) && rel(S, owner, o) < 30) continue; // 軍勢は自分·味方·親しい国の都市だけを通る
       }
       for (const e of ADJ[u]) {
         const v = e.a === u ? e.b : e.a;
@@ -326,7 +326,7 @@
     if (rel(S, a, b) < -40) return { ok: false, why: '적대하고 있어 거래해 주지 않습니다' };
     return { ok: true };
   }
-  // 関係による値の上下（sell: 相手に売るときの倍率、buy: 相手から買うときの倍率）
+  // 関係による値の上下(sell: 相手に売るときの倍率·buy: 相手から買うときの倍率)
   function relMod(S, a, b) {
     if (friendly(S, a, b)) return { sell: 1.15, buy: 0.85 };
     const r = rel(S, a, b);
@@ -334,7 +334,7 @@
     if (r < -10) return { sell: 0.9, buy: 1.1 };
     return { sell: 1, buy: 1 };
   }
-  // 自分の都市のうち、相手にいちばん近いもの
+  // 自分の都市のうち·相手にいちばん近いもの
   function bestHome(S, f, to) {
     let best = null, bd = Infinity;
     citiesOf(S, f).forEach(h => {
@@ -343,7 +343,7 @@
     });
     return best;
   }
-  // 1往復の見積もり（画面の予想に使う）
+  // 1往復の見積もり(画面の予想に使う)
   function routePreview(S, owner, home, to, sell, buy) {
     const partner = S.c[to].owner;
     const path = findPath(S, home, to, owner, 'caravan');
@@ -390,7 +390,7 @@
     if (r.cargo && r.dir === 1 && S.f[r.owner].alive) S.f[r.owner].stock[r.cargo.g] += r.cargo.n;
     S.routes.splice(i, 1);
     if (why && (r.owner === 'player' || S.c[r.to].owner === 'player')) {
-      news(S, cname(r.home) + '〜' + cname(r.to) + '의 교역로가 닫혔다(' + why + ')', 'route_cut', [r.home, r.to], 2);
+      news(S, cname(r.home) + '~' + cname(r.to) + '의 교역로가 닫혔다(' + why + ')', 'route_cut', [r.home, r.to], 2);
       ev(S, { t: 'routecut', home: r.home, to: r.to, why, owner: r.owner });
     }
   }
@@ -429,7 +429,7 @@
       // 売れ残りは持ち帰る
       if (r.cargo.n > 0) O.stock[g] += r.cargo.n;
       r.cargo = null;
-      // 戦争中の相手の敵は、こちらを恨む
+      // 戦争中の相手の敵は·こちらを恨む
       if (n > 0) enemiesOf(S, partner).forEach(e => { if (e !== owner) addRel(S, owner, e, g === 'arms' ? -4 : -1.5); });
     }
     if (r.buy) {
@@ -498,7 +498,7 @@
           if (r.dir === 1) {
             arriveTrade(S, r);
             r.dir = -1; r.ei = 0; r.d = 0;
-            // 帰り道（通れるか）
+            // 帰り道(通れるか)
             const back = findPath(S, r.to, r.home, owner, 'caravan');
             if (!back) { // 帰れない：荷は相手の国で売れたことにする
               if (r.cargo) { S.f[owner].stock[r.cargo.g] += r.cargo.n; r.cargo = null; }
@@ -526,7 +526,7 @@
       }
     }
   }
-  // 隊商の今の位置（描画用）
+  // 隊商の今の位置(描画用)
   function routePos(S, r) {
     if (r.phase === 'wait') return null;
     const nodes = r.dir === 1 ? r.path : r.path.slice().reverse();
@@ -543,7 +543,7 @@
   function declareWar(S, a, b, why, depth) {
     depth = depth || 0;
     if (a === b || isWar(S, a, b) || !S.f[a].alive || !S.f[b].alive) return false;
-    // 主従・同盟を切る
+    // 主従·同盟を切る
     if (isAlly(S, a, b)) delete S.ally[pk(a, b)];
     S.war[pk(a, b)] = { since: S.day, by: a, lost: {}, why: why || '' };
     S.rel[pk(a, b)] = Math.min(rel(S, a, b), -50);
@@ -559,7 +559,7 @@
     vassalsOf(S, a).forEach(v => { if (v !== b && !isWar(S, v, b)) declareWar(S, v, b, '', depth + 1); });
     vassalsOf(S, b).forEach(v => { if (v !== a && !isWar(S, a, v)) declareWar(S, a, v, '', depth + 1); });
     if (depth === 0) {
-      // 守る側の同盟国が加わる（プレイヤーには尋ねる）
+      // 守る側の同盟国が加わる(プレイヤーには尋ねる)
       alliesOf(S, b).forEach(x => {
         if (x === a || isWar(S, x, a) || isAlly(S, x, a)) return;
         if (x === 'player') {
@@ -575,7 +575,7 @@
       });
       // 攻められたプレイヤーには同盟国がつく
       if (b === 'player') {
-        // （上の allies ループで扱い済み）
+        // (上の allies ループで扱い済み)
       }
     }
     // 交易を止める
@@ -639,11 +639,11 @@
   function makeVassal(S, lord, v, quiet) {
     const V = S.f[v];
     if (V.overlord === lord) return false;
-    // 互いの戦をやめ、臣従する側の同盟はほどく
+    // 互いの戦をやめ·臣従する側の同盟はほどく
     if (isWar(S, lord, v)) { delete S.war[pk(lord, v)]; }
     alliesOf(S, v).forEach(x => { delete S.ally[pk(v, x)]; });
     if (isAlly(S, lord, v)) delete S.ally[pk(lord, v)];
-    // 臣従する側の戦は、主の敵でなければ和睦
+    // 臣従する側の戦は·主の敵でなければ和睦
     enemiesOf(S, v).forEach(e => { if (!isWar(S, lord, e)) { delete S.war[pk(v, e)]; S.truce[pk(v, e)] = S.day + 200; } });
     // 主の敵は臣従者の敵
     enemiesOf(S, lord).forEach(e => { if (e !== v && !isWar(S, v, e)) S.war[pk(v, e)] = { since: S.day, by: e, lost: {}, why: '' }; });
@@ -657,7 +657,7 @@
     return true;
   }
 
-  // 兵を集める（その都市の守りに入る）
+  // 兵を集める(その都市の守りに入る)
   function recruit(S, f, cid, n, free, merc) {
     const c = S.c[cid];
     if (c.owner !== f) return { ok: false, why: '자신의 도시가 아닙니다' };
@@ -700,7 +700,7 @@
     return { ok: true, army: a };
   }
   function sendHome(S, a) {
-    // いちばん近い自分（または味方）の都市へ
+    // いちばん近い自分(または味方)の都市へ
     const here = a.at || a.path[Math.min(a.ei + (a.d > 0 ? 1 : 0), a.path.length - 1)];
     let best = null, bd = Infinity, bp = null;
     citiesOf(S, a.owner).forEach(h => {
@@ -733,7 +733,7 @@
     if (path.length === 1) arriveArmy(S, a, target);
     return { ok: true };
   }
-  // 同じ都市で同じ構えの自軍があれば、ひとつにまとめる（地図が旗だらけにならないように）
+  // 同じ都市で同じ構えの自軍があれば·ひとつにまとめる(地図が旗だらけにならないように)
   function mergeInto(S, a, cid, mode) {
     const m = S.armies.find(x => x !== a && x.owner === a.owner && x.at === cid && x.mode === mode && !x.aid);
     if (!m) return false;
@@ -767,7 +767,7 @@
       a.n0 = Math.max(a.n0, a.troops);
       if (!S.c[cid].siegeStart || !sieged(S, cid)) { S.c[cid].siegeStart = S.day; S.c[cid].siegeD0 = S.c[cid].gar; }
       ev(S, { t: 'siege', f: a.owner, city: cid, owner: o });
-      // 会議のあいだの攻防を覚えておく（結末で語る）
+      // 会議のあいだの攻防を覚えておく(結末で語る)
       if (S.council && !S.council.done && a.owner === 'march') {
         if (cid === 'rievel') S.council.rievel = true;
         else if (o === 'player' || friendly(S, 'player', o)) { S.council.shields = S.council.shields || []; if (!S.council.shields.includes(cid)) { S.council.shields.push(cid); ev(S, { t: 'shield', city: cid }); } }
@@ -798,7 +798,7 @@
           return;
         }
         if (a.ei >= a.path.length - 1) { a.d = 0; arriveArmy(S, a, node); return; }
-        // 途中の都市が敵になった（押し通る本隊は止まらない）
+        // 途中の都市が敵になった(押し通る本隊は止まらない)
         if (!a.force && isWar(S, a.owner, S.c[node].owner)) {
           const p = findPath(S, node, a.target, a.owner, 'army');
           if (!p) { a.d = 0; a.at = node; sendHome(S, a); return; }
@@ -816,7 +816,7 @@
     const p = D.edgePoint(e, a.path[a.ei], a.d);
     return { x: p[0], y: p[1], ang: p[2], sea: e.type === 'sea' };
   }
-  // 包囲戦の見込み（画面の予想）
+  // 包囲戦の見込み(画面の予想)
   function siegeForecast(S, attackerF, troops, q, cid) {
     const c = S.c[cid], o = c.owner;
     let D0 = c.gar * quality(S, o, cid);
@@ -872,7 +872,7 @@
         def.forEach(a => { const share = (a.troops * a.q) / Dd; a.troops = Math.max(0, a.troops - ld * share / a.q); });
       }
       def.forEach(a => { if (a.troops < 0.3) removeArmy(S, a, a.owner === 'player' ? '「' + cname(cid) + '」을 지키다 전멸했다' : null); });
-      // 攻め手の退却・全滅
+      // 攻め手の退却·全滅
       att.forEach(a => {
         if (a.troops < 0.3) {
           removeArmy(S, a, a.owner === 'player' ? '「' + cname(cid) + '」 앞에서 전멸했다' : null);
@@ -895,7 +895,7 @@
           sendHome(S, a);
         });
       }
-      // 戦いの火花（描画用）
+      // 戦いの火花(描画用)
       if (S.day % 2 === 0) ev(S, { t: 'clash', city: cid, a: Math.round(Al), d: Math.round(Dleft) });
     }
   }
@@ -958,7 +958,7 @@
     }
   }
 
-  // ---------------------------------------------------------------- 依頼（使者）
+  // ---------------------------------------------------------------- 依頼(使者)
   function addReq(S, q) {
     if (S.reqs.some(x => x.kind === q.kind && x.from === q.from)) return null;
     q.id = S.nextId++;
@@ -1089,8 +1089,8 @@
       const cs = citiesOf(S, f);
       let income = 0;
       const nd0 = needs(S, f);
-      // 生産と工房は毎日（dailyProd）。ここでは暮らしの消費から
-      // 暮らし（麦）
+      // 生産と工房は毎日(dailyProd).ここでは暮らしの消費から
+      // 暮らし(麦)
       const nd = needs(S, f);
       const fed = F.stock.grain >= nd.grain;
       F.stock.grain = Math.max(0, F.stock.grain - nd.grain);
@@ -1175,9 +1175,9 @@
           }
         });
       }
-      // 貯めこみすぎた金は宮廷や神殿に消える（AI）
+      // 貯めこみすぎた金は宮廷や神殿に消える(AI)
       if (f !== 'player' && F.gold > 500) F.gold -= (F.gold - 500) * 0.08;
-      // 在庫の上限（傷む）
+      // 在庫の上限(傷む)
       GOOD_IDS.forEach(g => { const cap = f === 'player' ? 999 : 400; if (F.stock[g] > cap) F.stock[g] = cap; });
       // 贈り物の効きめは戻る
       F.gifts = Math.max(0, F.gifts - 0.34);
@@ -1197,10 +1197,10 @@
         // 共通の敵
         const ea = enemiesOf(S, a), eb = enemiesOf(S, b);
         if (ea.some(x => eb.includes(x))) r += 1.5;
-        // 相手の敵と戦っている（味方の味方）
+        // 相手の敵と戦っている(味方の味方)
         // 同盟
         if (isAlly(S, a, b)) r += 0.8;
-        // ゆるやかに戻る（友好は少しずつ冷める）
+        // ゆるやかに戻る(友好は少しずつ冷める)
         if (r > 30 && !isAlly(S, a, b) && !friendly(S, a, b)) r -= 0.35;
         if (r < -20) r += 0.3;
       }
@@ -1209,7 +1209,7 @@
   }
 
   // ---------------------------------------------------------------- 1日すすめる
-  // 産物と工房は毎日少しずつ（月に一度まとめて入ると、相場がのこぎりの歯のように揺れる）
+  // 産物と工房は毎日少しずつ(月に一度まとめて入ると·相場がのこぎりの歯のように揺れる)
   function dailyProd(S) {
     FACTION_IDS.forEach(f => {
       const F = S.f[f];
@@ -1267,7 +1267,7 @@
     if (!U.crown && U.ally) { U.crown = true; ev(S, { t: 'unlock', k: 'crown' }); }
   }
 
-  // ---------------------------------------------------------------- 諸侯会議・結末
+  // ---------------------------------------------------------------- 諸侯会議·結末
   function checkCouncil(S) {
     const n = sphere(S, 'player').length;
     const marchThreat = S.f.march.alive && S.f.march.overlord !== 'player' && !isAlly(S, 'player', 'march');
@@ -1287,7 +1287,7 @@
       }
     }
   }
-  // 諸侯会議を開く（プレイヤーが決める）
+  // 諸侯会議を開く(プレイヤーが決める)
   function councilCheck(S) {
     if (S.council) return { ok: false, why: '이미 열리기로 되어 있습니다' };
     const n = sphere(S, 'player').length;
@@ -1305,7 +1305,7 @@
     if (c.marchThreat) {
       const ai = S.f.march.ai;
       if (!isWar(S, 'march', 'player')) ai.intent = { target: 'player', city: 'rievel', since: S.day, declare: S.day + 20, why: '대관을 막기 위해' };
-      // 戴冠を阻むため、辺境伯は傭兵を雇い集める
+      // 戴冠を阻むため·辺境伯は傭兵を雇い集める
       const extra = 6 + Math.floor(S.day / MONTH / 6);
       const cs = citiesOf(S, 'march');
       cs.forEach(cid => { S.c[cid].gar += extra / cs.length * 1.0; });
@@ -1415,7 +1415,7 @@
     ev(S, { t: 'gift', f, gold, v, city: capitalOf(S, f) });
     return { ok: true, v };
   }
-  // 脅かされているか（同盟・臣従を受けやすくなる）
+  // 脅かされているか(同盟·臣従を受けやすくなる)
   function threatened(S, f) {
     if (enemiesOf(S, f).length) return true;
     const mi = S.f.march.ai.intent;
@@ -1490,21 +1490,21 @@
   function playerDeclareWar(S, f) {
     const c = warCheck(S, f);
     if (!c.ok) return c;
-    // 宣戦された側の同盟国は加わる（declareWar の中）。こちらの同盟国のうち相手を嫌う国も加わる
+    // 宣戦された側の同盟国は加わる(declareWar の中).こちらの同盟国のうち相手を嫌う国も加わる
     declareWar(S, 'player', f, '');
     alliesOf(S, 'player').forEach(x => { if (!isWar(S, x, f) && rel(S, x, f) < -20 && !isAlly(S, x, f)) { declareWar(S, x, f, '리벨과 함께', 1); news(S, FACTIONS[x].name + '도 리벨과 함께 싸운다', 'war', [], 2); } });
     // 世界の目
     FACTION_IDS.forEach(o => { if (o !== 'player' && o !== f && S.f[o].alive && !friendly(S, o, 'player') && rel(S, o, f) > 0) addRel(S, 'player', o, -4); });
     return { ok: true };
   }
-  // 和睦を持ちかける（AI が判断する）
+  // 和睦を持ちかける(AI が判断する)
   function peaceCheck(S, f) {
     if (!isWar(S, 'player', f)) return { ok: false, why: '전쟁하고 있지 않습니다' };
     const w = S.war[pk('player', f)];
     const months = (S.day - w.since) / MONTH;
     const myP = blocPower(S, 'player'), theirP = blocPower(S, f);
     const ratio = myP / Math.max(1, theirP);
-    // 相手が攻めた側で、まだ強いなら断る
+    // 相手が攻めた側で·まだ強いなら断る
     if (w.by === f && ratio < 0.9 && months < 10) return { ok: false, why: '상대는 아직 싸울 생각입니다(이쪽이 밀어내거나 시간이 지나면 응함)' };
     if (ratio < 0.6 && months < 14) return { ok: false, why: '상대가 우세해 들으려 하지 않습니다' };
     // こちらが強ければ金をとれる
@@ -1518,7 +1518,7 @@
     return { ok: true, terms: c.terms };
   }
   function playerRecruit(S, cid, n, merc) { if (!S.unlock.war) return { ok: false, why: '아직 할 수 없습니다' }; return recruit(S, 'player', cid, n, false, merc); }
-  // 自警団：プレイヤーの都市は、町の人が少しずつ守りにつく（包囲されていなければ月に1隊、格+2まで）
+  // 自警団：プレイヤーの都市は·町の人が少しずつ守りにつく(包囲されていなければ月に1隊·格+2まで)
   function militia(S, cid) { return 2 + S.c[cid].L; }
   function playerMarch(S, from, n, target) { if (!S.unlock.war) return { ok: false, why: '아직 할 수 없습니다' }; return marchArmy(S, 'player', from, n, target); }
   function playerRetreat(S, id) {

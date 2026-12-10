@@ -1,5 +1,5 @@
-// REALMFORGE IV — REALMS ／ 道しるべ（いま何をすると、何が得られるか）
-// 画面の右上に出す。自動プレイ（tools/bot.js の guide 方針）もこれだけを見て動く。
+// REALMFORGE IV — REALMS ／ 道しるべ(いま何をすると·何が得られるか)
+// 画面の右上に出す.自動プレイ(tools/bot.js の guide 方針)もこれだけを見て動く.
 (function (G) {
   'use strict';
   const RF4 = G.RF4 = G.RF4 || {};
@@ -16,7 +16,7 @@
     }
     return out;
   }
-  // 品を売ってくれる相手（余っていて、道があり、取り引きできる）
+  // 品を売ってくれる相手(余っていて·道があり·取り引きできる)
   function sellerOf(S, g) {
     let best = null;
     CITY_IDS.forEach(c => {
@@ -62,7 +62,7 @@
     const mi = S.f.march.ai.intent;
     const nd = Sim.needs(S, 'player');
 
-    // ---- 危機・世界の動き ----
+    // ---- 危機·世界の動き ----
     // 会議を阻む辺境伯の本隊
     const strike = S.council && !S.council.done && S.council.strikeId && S.armies.find(a => a.id === S.council.strikeId);
     if (strike && (strike.target === 'rievel' || strike.at === 'rievel')) {
@@ -70,7 +70,7 @@
       const look = fc.win ? '이대로면 함락될 전망.' : fc.ratio > 0.8 ? '아슬아슬하게 버틸 전망. 병사를 늘리면 안심.' : '지금의 방어라면 버틸 전망.';
       const eta = Sim.armyEta(S, strike);
       out.push({ id: 'strike', pri: 99, bad: true, title: strike.mode === 'siege' ? '변경백의 본대가 리벨을 포위하고 있다!' : '변경백의 본대가 리벨로·' + eta + '일 후',
-        why: '본대 병사 ' + Math.round(strike.troops) + '대/리벨의 방어: 병사 ' + Math.round(S.c.rievel.gar) + '·성벽 ' + S.c.rievel.walls + '。' + look,
+        why: '본대 병사 ' + Math.round(strike.troops) + '대/리벨의 방어: 병사 ' + Math.round(S.c.rievel.gar) + '·성벽 ' + S.c.rievel.walls + '.' + look,
         how: '용병 고용·성벽 쌓기·동맹국의 원군을 기다리기. 회의 날까지 버티면 승리.', city: 'rievel' });
     }
     if (S.council && !S.council.done && S.phase === 'play') {
@@ -79,7 +79,7 @@
       out.push({ id: 'council', pri: 100, title: '제후 회의까지 ' + left, why: '세력권을 ' + CROWN_NEED + ' 이상 유지하고 리벨을 지켜내면, 당신이 맹주로 뽑힌다.',
         how: Sim.isWar(S, 'player', 'march') ? '변경백이 대관을 막으려 공격해 온다. 동맹국과 힘을 합쳐 도시를 지키자.' : '세력권을 줄이지 않도록.', city: 'rievel', prog: [sph, CROWN_NEED] });
     }
-    // 会議のあいだ、辺境伯が味方の町を囲んでいる（そこが盾になっている）
+    // 会議のあいだ·辺境伯が味方の町を囲んでいる(そこが盾になっている)
     if (S.council && !S.council.done) {
       S.armies.filter(a => a.owner === 'march' && a.mode === 'siege' && a.at !== 'rievel').forEach(a => {
         const o = S.c[a.at].owner;
@@ -99,7 +99,7 @@
       const sieged = Sim.citiesOf(S, 'player').find(c => Sim.sieged(S, c));
       out.push({ id: 'threat', pri: 95, title: sieged ? '「' + CITIES[sieged].name + '」이 포위되었다!' : (Sim.isWar(S, 'player', 'march') ? '변경백과 전쟁 중' : '변경백이 이쪽을 노리고 있다'),
         why: '리벨이 함락되면 모든 것을 잃는다.',
-        how: '병사 모으기(무구와 금)·성벽 쌓기·동맹국에 도움받기' + (S.reqs.some(q => q.kind === 'ultimatum') ? '·사절에게 금을 내고 평화를 사기' : '') + '。',
+        how: '병사 모으기(무구와 금)·성벽 쌓기·동맹국에 도움받기' + (S.reqs.some(q => q.kind === 'ultimatum') ? '·사절에게 금을 내고 평화를 사기' : '') + '.',
         city: sieged || (mi && mi.city) || 'rievel' });
     }
     if (P.hungry || P.stock.grain < nd.grain) {
@@ -155,7 +155,7 @@
       const ls = lacks(S, UPGRADE[rv.L]);
       const next = LEVELS[rv.L + 1].name;
       out.push({ id: 'up' + rv.L, pri: ls.length ? 35 : 72, title: '리벨을 ' + next + '(으)로 만들자', why: D.UPGRADE_GAIN[rv.L] + '.',
-        how: ls.length ? '남은 것: ' + ls.map(x => x.name + (x.need - x.have)).join('·') + '。' + (ls.find(x => x.k !== 'gold') ? (() => { const g = ls.find(x => x.k !== 'gold').k; const s = sellerOf(S, g); return s ? nm(g) + '은 「' + CITIES[s.c].name + '」에서 살 수 있다.' : ''; })() : '') : '리벨을 눌러 승격.', city: 'rievel', ready: !ls.length });
+        how: ls.length ? '남은 것: ' + ls.map(x => x.name + (x.need - x.have)).join('·') + '.' + (ls.find(x => x.k !== 'gold') ? (() => { const g = ls.find(x => x.k !== 'gold').k; const s = sellerOf(S, g); return s ? nm(g) + '은 「' + CITIES[s.c].name + '」에서 살 수 있다.' : ''; })() : '') : '리벨을 눌러 승격.', city: 'rievel', ready: !ls.length });
     }
     // 兵
     const danger = Sim.isWar(S, 'player', 'march') || (mi && mi.target === 'player') || (S.council && !S.council.done) || S.councilReady;
@@ -175,7 +175,7 @@
       out.push({ id: 'crown', pri: 40, title: '맹주를 노리자: 세력권 ' + sph + '/' + CROWN_NEED, why: '자기 영지·신하·동맹의 도시가 합쳐 ' + CROWN_NEED + '이 되면 제후 회의가 열리고, 당신이 맹주로 뽑힌다.',
         how: nextSphere(S), city: null, prog: [sph, CROWN_NEED] });
     }
-    // 商機（相場の読み）
+    // 商機(相場の読み)
     if (rv.L >= 2) {
       let best = null;
       ['grain', 'arms', 'cloth', 'timber', 'iron', 'wool', 'crystal'].forEach(g => {
@@ -216,7 +216,7 @@
       if (c.ok) tips.push('「' + FACTIONS[f].short + '」에 신하를 요구할 수 있다(+1)');
     });
     if (!tips.length) tips.push('교역으로 우호를 키워 동맹하기·작은 읍을 신하로 삼기·공격해 빼앗기');
-    return tips.slice(0, 2).join('。') + '。';
+    return tips.slice(0, 2).join('.') + '.';
   }
 
   RF4.Goals = { list, sellerOf, buyerOf, lacks, nextSphere };
