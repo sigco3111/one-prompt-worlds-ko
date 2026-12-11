@@ -18,7 +18,7 @@
   const fname = f => Sim.fname(null, f);
   const chipF = f => '<span class="fchip" style="--c:' + colOf(f) + '">' + esc(fname(f)) + '</span>';
   UI.chipF = chipF;
-  const goodChip = (g, extra) => { const G0 = Sim.GOOD[g]; return G0 ? '<span class="good' + (extra || '') + '" style="--c:' + G0.c + '" data-tip="' + esc(G0.n + '：' + G0.d) + '"><i>' + G0.n[0] + '</i>' + G0.n + '</span>' : ''; };
+  const goodChip = (g, extra) => { const G0 = Sim.GOOD[g]; return G0 ? '<span class="good' + (extra || '') + '" style="--c:' + G0.c + '" data-tip="' + esc(G0.n + ': ' + G0.d) + '"><i>' + G0.n[0] + '</i>' + G0.n + '</span>' : ''; };
   UI.goodChip = goodChip;
   const spChip = sp => { const s = Sim.SPH[sp]; return '<span class="sp" style="--c:' + s.c + '">' + s.n + '</span>'; };
 
@@ -122,13 +122,13 @@
     const nextT = tier < 3 ? D.TIERS[tier] : D.TIERS[2], prevT = tier > 0 ? D.TIERS[tier - 1] : 0;
     const pct = tier >= 3 ? 100 : MM.clamp((p - prevT) / (nextT - prevT) * 100, 0, 100);
     const lux = [...M.goods.keys()].filter(g => Sim.GOOD[g].k === 'lux').length;
-    const goodsTip = '손에 넣은 물품 ' + M.goods.size + '종(사치품 ' + lux + '）\n' + [...M.goods.keys()].map(g => Sim.GOOD[g].n).join('·') + '\n사치품은 세금과 민심을 올린다. 병사와 시설에 필요한 물품도 있다';
+    const goodsTip = '손에 넣은 물품 ' + M.goods.size + '종(사치품 ' + lux + ')\n' + [...M.goods.keys()].map(g => Sim.GOOD[g].n).join('·') + '\n사치품은 세금과 민심을 올린다. 병사와 시설에 필요한 물품도 있다';
     const goldTip = '금 ' + MM.fmt(F.gold) + '\n세금 +' + f1(inc.tax) + '\n교역 +' + f1(inc.trade) + (inc.tribIn ? '\n조공 +' + f1(inc.tribIn) : '') + (inc.tribOut ? '\n종주에게 바치는 조공 −' + f1(inc.tribOut) : '') + '\n병사 유지비 −' + f1(inc.upG) + '\n= 매 계절 ' + sgn(inc.gold);
     const foodTip = '병량 ' + MM.fmt(F.food) + '\n생산 +' + f1(inc.foodIn) + '\n병사가 먹는 몫 −' + f1(inc.upF) + '\n= 매 계절 ' + sgn(inc.food) + '\n다 떨어지면 병사가 달아난다';
     const learnTip = '학문 매 계절 +' + f1(inc.learn) + '\n지금 배우는 문화: ' + spd.n + '(' + Math.floor(p) + (tier < 3 ? '/' + nextT : '') + ')\n학문소·문화가 높은 도시·학식 있는 인물로 늘어난다';
     $('top').innerHTML =
       '<div class="crest" style="--c:' + fd.col + '" data-act="sheet" data-s="realm" data-tip="나라의 책을 연다">' + esc(fd.n[0]) + '</div>' +
-      '<div class="tname" data-act="sheet" data-s="realm"><b>' + esc(fd.full) + '<span class="title t' + F.title + '">' + D.titles[F.title].n + '</span></b><small>군주 ' + esc(ruler ? ruler.n : '') + '（' + age + '세)</small></div>' +
+      '<div class="tname" data-act="sheet" data-s="realm"><b>' + esc(fd.full) + '<span class="title t' + F.title + '">' + D.titles[F.title].n + '</span></b><small>군주 ' + esc(ruler ? ruler.n : '') + '(' + age + '세)</small></div>' +
       '<div class="tdate"><b>' + MM.dateStr(S.turn) + '</b><small>' + (S.endless ? '끝없는 세상' : left > 0 ? '한 매듭까지 ' + left + '계절' : '한 매듭') + '</small></div>' +
       '<div class="res" data-tip="' + esc(goldTip) + '"><i class="ic gold">금</i><b>' + MM.fmt(F.gold) + '</b><small class="' + (inc.gold < 0 ? 'neg' : 'pos') + '">' + sgnI(inc.gold) + '</small></div>' +
       '<div class="res" data-tip="' + esc(foodTip) + '"><i class="ic food">량</i><b>' + MM.fmt(F.food) + '</b><small class="' + (inc.food < 0 ? 'neg' : 'pos') + '">' + sgnI(inc.food) + '</small></div>' +
@@ -330,7 +330,7 @@
     const M = Sim.mods(S, a.f);
     let h = '<div class="ph" style="--c:' + colOf(a.f) + '"><button class="x" data-act="deselect">×</button><h2>' + esc(L ? L.n : '장수 없음') + '의 군세</h2><div class="sub">' + chipF(a.f) + '<span class="tchip">' + tstr(k) + '</span></div></div>';
     if (L) h += '<div class="person"><span>통솔 <b>' + L.lead + '</b></span>' + (L.trait ? '<span class="trait" data-tip="' + esc(D.TRAITS[L.trait].d) + '">' + D.TRAITS[L.trait].n + '</span>' : '') + '</div>';
-    h += '<div class="comp">' + Object.keys(a.u).filter(u => a.u[u] > 0.05).map(u => '<span class="uchip" data-tip="' + esc(Sim.U[u].n + '：' + Sim.U[u].d) + '">' + Sim.U[u].n + ' <b>' + tstr(a.u[u]) + '</b></span>').join('') + '</div>';
+    h += '<div class="comp">' + Object.keys(a.u).filter(u => a.u[u] > 0.05).map(u => '<span class="uchip" data-tip="' + esc(Sim.U[u].n + ': ' + Sim.U[u].d) + '">' + Sim.U[u].n + ' <b>' + tstr(a.u[u]) + '</b></span>').join('') + '</div>';
     const where = D.cities[a.at].n;
     let status;
     if (a.att != null) status = '⚔ ' + esc(D.cities[a.att].n) + '을(를) 공격하는 중';
@@ -348,7 +348,7 @@
       // 将
       const idle = Sim.idleOfficers(S, f).filter(id => id !== a.lead);
       if (idle.length) {
-        h += '<h3>장수 바꾸기</h3><div class="plist">' + idle.slice(0, 8).map(id => { const p = Sim.pdef(S, id); return '<button class="sm" data-act="leader" data-id="' + a.id + '" data-p="' + id + '" data-tip="' + esc(p.n + '\n통솔' + p.lead + ' 정치' + p.pol + ' 매력' + p.cha + (p.trait ? '\n' + D.TRAITS[p.trait].n + '：' + D.TRAITS[p.trait].d : '')) + '">' + esc(p.n) + ' <small>' + p.lead + '</small></button>'; }).join('') + '</div>';
+        h += '<h3>장수 바꾸기</h3><div class="plist">' + idle.slice(0, 8).map(id => { const p = Sim.pdef(S, id); return '<button class="sm" data-act="leader" data-id="' + a.id + '" data-p="' + id + '" data-tip="' + esc(p.n + '\n통솔' + p.lead + ' 정치' + p.pol + ' 매력' + p.cha + (p.trait ? '\n' + D.TRAITS[p.trait].n + ': ' + D.TRAITS[p.trait].d : '')) + '">' + esc(p.n) + ' <small>' + p.lead + '</small></button>'; }).join('') + '</div>';
       }
       if (S.cities[a.at].o === f) h += '<button class="wide" data-act="selCity" data-tab="army" data-ci="' + a.at + '">' + esc(where) + '에서 병사 모집</button>';
     }
@@ -533,7 +533,7 @@
       '<p><b>지도</b>: 드래그로 움직이고 휠로 확대·축소한다. 확대하면 도시 주변의 시설과 밭, 군세의 모습이 보인다.</p>' +
       '<p><b>도시</b>: 내 도시를 클릭하면 시설 짓기·병사 모집·교역로 열기 판이 나온다(군세가 겹쳐 있을 때는 도시 이름을 클릭). 시설은 도시 주변의 구획에 서고, 인구가 늘면 구획이 늘어난다. 공사는 하나씩.</p>' +
       '<p><b>물품과 교역</b>: 도시는 각각 명산 물품을 가진다. 시장이나 항구가 있으면 교역로를 열 수 있고, 상대의 물품을 얻고 금도 들어온다. 사치품은 세금과 민심을 올리고, 말·철·코끼리는 병사와 시설에 필요하다.</p>' +
-      '<p><b>군세</b>: 군세를 클릭하고 행선지의 도시를 클릭한다(우클릭도 가능). 적의 도시를 고르면 공격하러 가고, 도착한 계절에 싸운다. 전망(압도〜무모)을 보고 정하자. 성벽은 견고하다. 공격해 내지 못하면 포위가 이어지고 계절마다 수비가 약해진다. 산·숲·초원에서 병종의 강함이 바뀐다.</p>' +
+      '<p><b>군세</b>: 군세를 클릭하고 행선지의 도시를 클릭한다(우클릭도 가능). 적의 도시를 고르면 공격하러 가고, 도착한 계절에 싸운다. 전망(압도~무모)을 보고 정하자. 성벽은 견고하다. 공격해 내지 못하면 포위가 이어지고 계절마다 수비가 약해진다. 산·숲·초원에서 병종의 강함이 바뀐다.</p>' +
       '<p><b>문화</b>: 학문을 쌓으면 문화의 「은혜」가 열린다. 다스리는 도시나 교역 상대의 문화도 배워, 그 문화의 병종(기마궁병·무사·전상·기사…)을 쓸 수 있게 된다.</p>' +
       '<p><b>외교</b>: 사절을 보내 선물·동맹·화목·신종을 요구한다. 독립 세력의 도시는 설득으로 동료로 만들 수 있다. 선전하면 상대의 동맹국도 적으로 돌아선다.</p>' +
       '<p><b>계절 진행</b>: 오른쪽 아래 버튼(Enter 키). 모든 나라가 동시에 움직인다.</p>' +

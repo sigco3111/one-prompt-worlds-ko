@@ -208,7 +208,7 @@
     const used = new Set(Object.values(S.ppl).filter(p => p.def).map(p => p.def.n));
     let n = pool[MM.randInt(S, pool.length)];
     for (let q = 0; q < 12 && used.has(n); q++) n = pool[MM.randInt(S, pool.length)];
-    if (used.has(n)) n = n + '（' + (Object.keys(S.ppl).length % 9 + 2) + '）';
+    if (used.has(n)) n = n + '(' + (Object.keys(S.ppl).length % 9 + 2) + ')';
     const id = 'g' + (S.nid++);
     const traits = Object.keys(D.TRAITS);
     const def = {
@@ -565,7 +565,7 @@
     const cost = 120 + 30 * (F.patN || 0), gain = 20;
     if (p >= D.TIERS[2]) return { ok: false, why: '지금 배우는 문화는 모든 은혜를 얻었다', cost, gain };
     if (F.patT === S.turn) return { ok: false, why: '이 계절은 이미 초빙했다', cost, gain };
-    if (F.gold < cost) return { ok: false, why: '금이 부족하다(' + cost + '）', cost, gain };
+    if (F.gold < cost) return { ok: false, why: '금이 부족하다(' + cost + ')', cost, gain };
     return { ok: true, cost, gain };
   };
   Sim.patron = function (S, f) {
@@ -588,7 +588,7 @@
     const r = pdef(S, F.ruler);
     let ch = 0.3 + (r.cha - 50) / 200 + (D.cities[ci].sp === FD[f].sp ? 0.15 : 0) + Math.min(0.2, Sim.cityCount(S, f) * 0.012) - c.wall * 0.05;
     ch = MM.clamp(ch * mods(S, f).diplo, 0.1, 0.9);
-    if (F.gold < cost) return { ok: false, why: '금이 부족하다(' + cost + '）', cost, chance: ch };
+    if (F.gold < cost) return { ok: false, why: '금이 부족하다(' + cost + ')', cost, chance: ch };
     return { ok: true, cost, chance: ch };
   };
   Sim.persuade = function (S, f, ci) {
@@ -644,7 +644,7 @@
     const res = { lv, cost, turns };
     if (c.job) return Object.assign(res, { ok: false, why: '다른 공사를 하고 있다' });
     if (c.sg) return Object.assign(res, { ok: false, why: '포위되어 있다' });
-    if (t !== 'monument' && c.cul < CUL_NEED[lv - 1]) return Object.assign(res, { ok: false, why: '도시 문화 ' + CUL_NEED[lv - 1] + '이(가) 필요하다(지금 ' + Math.floor(c.cul) + '）' });
+    if (t !== 'monument' && c.cul < CUL_NEED[lv - 1]) return Object.assign(res, { ok: false, why: '도시 문화 ' + CUL_NEED[lv - 1] + '이(가) 필요하다(지금 ' + Math.floor(c.cul) + ')' });
     const miss = needMet(S, f, M, need);
     if (miss) return Object.assign(res, { ok: false, why: miss + '이(가) 필요하다', miss });
     if (S.fac[f].gold < cost) return Object.assign(res, { ok: false, why: '금이 부족하다' });
