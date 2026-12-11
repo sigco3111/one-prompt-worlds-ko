@@ -6,7 +6,17 @@
 
 이 저장소는 그렇게 만들어진 브라우저 게임 30작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
 
-### ▶ [갤러리에서 플레이](https://sigco3111.github.io/one-prompt-worlds-ko/) / [BEYOND ONE PROMPT](https://sigco3111.github.io/one-prompt-worlds-ko/beyond.html)
+### 목차
+
+- [원작과 크레딧](#원작과-크레딧)
+- [한글판에서 바뀐 것](#한글판에서-바뀐-것)
+- [WORLDS 작품 목록](#worlds-작품-목록)
+- [BEYOND ONE PROMPT](#beyond-one-prompt)
+- [LUMEN REEL의 빛 전파 예시](#lumen-reel의-빛-전파-예시)
+- [검증 범위와 한계](#검증-범위와-한계)
+- [스크린샷](#스크린샷)
+
+## ▶ [갤러리에서 플레이](https://sigco3111.github.io/one-prompt-worlds-ko/) / [BEYOND ONE PROMPT](https://sigco3111.github.io/one-prompt-worlds-ko/beyond.html)
 
 ## 원작과 크레딧
 
@@ -19,7 +29,7 @@
 - 게임 30작(WORLDS 27 + BEYOND 3)의 모든 사용자 노출 텍스트를 한국어로 번역
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
-- 썸네일 28종을 한국어 플레이 화면으로 재캡처(BEYOND 3과 REALMFORGE IV, MAPPA MUNDI는 원본 화면)
+- 갤러리에 한국어 플레이 캡처를 사용합니다. BEYOND 3작과 REALMFORGE IV, MAPPA MUNDI는 원본 화면을 유지했습니다.
 - 일본 고유 표기(関東·水·凧·凧揚祭·初売·大安·寿)는 한국어·한국 한자형으로 옮김. 한국 한자와 같은 장식 캘리그래피 글자(福·春·夢·祭·千·初·涼·酒·虎·龍·鷹·連·本部)는 원래 디자인을 살려 유지
 - 게임 규칙·수치·난이도는 원작 그대로
 
@@ -65,6 +75,15 @@
 
 WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거듭해 완성품을 지향하는 코너입니다.
 
+## LUMEN REEL의 빛 전파 예시
+
+갤러리의 작품마다 규칙은 다릅니다. 그중 [LUMEN REEL의 시뮬레이션](game4/js/sim.js)은 세 바닷길의 빛을 열마다 계산합니다. 불꽃은 입력에 자기 레벨을 더하고, 렌즈는 입력에 `레벨 + 1`을 곱합니다. 예를 들어 입력 1이 1레벨 불꽃과 1레벨 렌즈를 연달아 지나면 `1 + 1 = 2`, `2 × 2 = 4`입니다. 가운데 줄 프리즘은 입력을 세 방향에 각각 같은 밝기로 보내며 3등분하지 않습니다. 배 충돌과 같은 부품 줄 보너스는 별도 규칙입니다.
+
+## 검증 범위와 한계
+
+- README 보강 시 LUMEN REEL 함수로 불꽃·렌즈 연쇄와 프리즘 분기 예시를 확인했습니다. 현재 README의 각 이미지 경로와 게임 경로가 저장소에 있는지도 확인했습니다.
+- 이는 30개 작품 전체의 완주나 입력 기기 테스트가 아닙니다. 스크린샷은 기존 갤러리 캡처이며 BEYOND 3작, REALMFORGE IV, MAPPA MUNDI는 원본 화면입니다.
+
 ## 스크린샷
 
 클릭하면 해당 게임의 플레이 페이지로 이동합니다.
@@ -82,4 +101,3 @@ WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거�
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game26/index.html"><img src="assets/thumbs/realmforge-iv-realms-640.webp" alt="REALMFORGE IV — REALMS" width="100%"></a><br>26. REALMFORGE IV — REALMS</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game27/index.html"><img src="assets/thumbs/mappa-mundi-1206-640.webp" alt="MAPPA MUNDI ― 1206 유라시아 제왕기" width="100%"></a><br>27. MAPPA MUNDI ― 1206 유라시아 제왕기</td></tr>
 </table>
-
