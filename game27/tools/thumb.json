@@ -1,0 +1,7 @@
+[
+ {"js": "__mm.start('song', 3); var S=__mm.G.S; for (var t=0;t<36;t++){ __mm.MM.AI.turn(S, S.player); __mm.Sim.endTurn(S); } __mm.G.refresh(); 1"},
+ {"js": "var ci=__mm.city('臨安'); var p=__mm.MM.World.cityPos[ci]; __mm.jump(p.x+0.9, p.y+0.1, 120); __mm.G.select({type:'city', id:ci}); __mm.pumpAll(); 1", "wait": 1200, "shot": "shot_1_play"},
+ {"key": "Escape", "wait": 200},
+ {"js": "__mm.G.select(null); __mm.jump(80, -40, 9.5); __mm.pumpAll(); 1", "wait": 1200, "shot": "shot_2_world"},
+ {"js": "['hud','dlg','toast','tip','sheet','pickbar'].forEach(function(id){ document.getElementById(id).style.display='none'; }); var ci=__mm.city('臨安'); var p=__mm.MM.World.cityPos[ci]; __mm.jump(p.x+0.3, p.y+0.1, 260); __mm.pumpAll(); 1", "wait": 1200, "shot": "mappa-mundi-1206"}
+]

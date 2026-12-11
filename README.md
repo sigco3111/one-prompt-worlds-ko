@@ -4,7 +4,7 @@
 
 "자꾸 하게 되는 게임"의 재미란 무엇인가. 그 구조를 언어화한 게임 디자인 자료를 바탕으로, Claude가 게임의 기획·구현·테스트·개선까지를 자율적으로 진행한 프로젝트입니다. 사람의 지시는 기본적으로 처음의 1프롬프트뿐입니다.
 
-이 저장소는 그렇게 만들어진 브라우저 게임 29작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
+이 저장소는 그렇게 만들어진 브라우저 게임 30작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
 
 ### ▶ [갤러리에서 플레이](https://sigco3111.github.io/one-prompt-worlds-ko/) / [BEYOND ONE PROMPT](https://sigco3111.github.io/one-prompt-worlds-ko/beyond.html)
 
@@ -16,10 +16,10 @@
 
 ## 한글판에서 바뀐 것
 
-- 게임 29작(WORLDS 26 + BEYOND 3)의 모든 사용자 노출 텍스트를 한국어로 번역
+- 게임 30작(WORLDS 27 + BEYOND 3)의 모든 사용자 노출 텍스트를 한국어로 번역
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
-- 썸네일 27종을 한국어 플레이 화면으로 재캡처(BEYOND 3과 REALMFORGE IV는 원본 화면)
+- 썸네일 28종을 한국어 플레이 화면으로 재캡처(BEYOND 3과 REALMFORGE IV, MAPPA MUNDI는 원본 화면)
 - 일본 고유 표기(関東·水·凧·凧揚祭·初売·大安·寿)는 한국어·한국 한자형으로 옮김. 한국 한자와 같은 장식 캘리그래피 글자(福·春·夢·祭·千·初·涼·酒·虎·龍·鷹·連·本部)는 원래 디자인을 살려 유지
 - 게임 규칙·수치·난이도는 원작 그대로
 
@@ -53,6 +53,7 @@
 | 24 | [REALMFORGE II — WORLD](https://sigco3111.github.io/one-prompt-worlds-ko/game24/index.html) | 도시 개발·도시 간 전략 | 마우스 | GPT-6.2 Astra |
 | 25 | [REALMFORGE III — GROWTH](https://sigco3111.github.io/one-prompt-worlds-ko/game25/index.html) | 도시 개발·도시 간 전략 | 마우스(키보드 병용) | Claude Opus 5.5 |
 | 26 | [REALMFORGE IV — REALMS](https://sigco3111.github.io/one-prompt-worlds-ko/game26/index.html) | 교역·외교·전쟁 전략 시뮬레이션 | 마우스(키보드 병용) | Claude Opus 5.5 |
+| 27 | [MAPPA MUNDI ― 1206 유라시아 제왕기](https://sigco3111.github.io/one-prompt-worlds-ko/game27/index.html) | 역사 전략 시뮬레이션 | 마우스(키보드 병용) | Claude Opus 5.5 |
 
 ## BEYOND ONE PROMPT
 
@@ -79,5 +80,6 @@ WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거�
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game22/index.html"><img src="assets/thumbs/hanari-640.webp" alt="칼날 울림 — 종봉의 결투" width="100%"></a><br>22. 칼날 울림 — 종봉의 결투</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/beyond1/index.html"><img src="assets/thumbs/beyond1-640.webp" alt="주사위 질주 천하 — 전국 주사위판 전국판" width="100%"></a><br>BEYOND 1. 주사위 질주 천하 — 전국 주사위판 전국판</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/beyond2/index.html"><img src="assets/thumbs/beyond2-640.webp" alt="GUILDWARD" width="100%"></a><br>BEYOND 2. GUILDWARD</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/beyond3/index.html"><img src="assets/thumbs/beyond3-640.webp" alt="LUMEN REEL Beyond" width="100%"></a><br>BEYOND 3. LUMEN REEL Beyond</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game23/index.html"><img src="assets/thumbs/realmforge-i-town-640.webp" alt="REALMFORGE I — TOWN" width="100%"></a><br>23. REALMFORGE I — TOWN</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game24/index.html"><img src="assets/thumbs/realmforge-ii-world-640.webp" alt="REALMFORGE II — WORLD" width="100%"></a><br>24. REALMFORGE II — WORLD</td><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game25/index.html"><img src="assets/thumbs/realmforge-iii-growth-640.webp" alt="REALMFORGE III — GROWTH" width="100%"></a><br>25. REALMFORGE III — GROWTH</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game26/index.html"><img src="assets/thumbs/realmforge-iv-realms-640.webp" alt="REALMFORGE IV — REALMS" width="100%"></a><br>26. REALMFORGE IV — REALMS</td></tr>
+  <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game27/index.html"><img src="assets/thumbs/mappa-mundi-1206-640.webp" alt="MAPPA MUNDI ― 1206 유라시아 제왕기" width="100%"></a><br>27. MAPPA MUNDI ― 1206 유라시아 제왕기</td></tr>
 </table>
 

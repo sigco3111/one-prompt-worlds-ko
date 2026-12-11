@@ -377,5 +377,18 @@ window.OPW_GAMES = [
     ai: 'Claude Opus 5.5',
     createdDate: '2026-12-09',
     accent: '#7aa7f0'
+  },
+  {
+    title: 'MAPPA MUNDI ― 1206 유라시아 제왕기',
+    genre: '역사 전략 시뮬레이션',
+    description: '1206년, 초원에 한 왕이 섰다. 가마쿠라의 무가, 남송, 호라즘, 델리, 베네치아. 유라시아 여러 나라 중 하나를 골라 20년의 세상을 이끈다. 도시에 시설을 짓고, 교역로로 먼 나라의 물품을 모으고, 문화를 배우고, 병사를 일으킨다. 확대하면 마을의 건물과 밭, 길을 가는 상단과 군세가 보인다.',
+    path: 'game27/index.html',
+    thumbnail: 'assets/thumbs/mappa-mundi-1206.webp',
+    thumbnailSmall: 'assets/thumbs/mappa-mundi-1206-640.webp',
+    thumbnailAlt: '「MAPPA MUNDI ― 1206 유라시아 제왕기」의 지도. 남송의 도읍 임안 주변에 시설과 밭, 아홉 겹의 탑이 늘어서 있다. 도읍과 도읍을 잇는 길에는 상단의 짐수레가 오가고, 항구에서 바다로 뻗은 항로에는 배가 줄지어 있다. 숲과 호수가 있는 푸른 평야를 국경선이 가로지른다.',
+    controls: '마우스(키보드 병용)',
+    ai: 'Claude Opus 5.5',
+    createdDate: '2026-12-11',
+    accent: '#5fc0a8'
   }
 ];

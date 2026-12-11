@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAPPA MUNDI ― 1206 유라시아 제왕기</title>
+<meta name="description" content="1206년의 유라시아에서 하나의 나라를 이끄는 역사 전략 시뮬레이션. 도시를 키우고, 교역하고, 군세를 움직이며 칭호를 올려 간다.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="map"></canvas>
+<div id="vignette"></div>
+
+<div id="hud" class="hidden">
+  <header id="top"></header>
+  <aside id="side" class="hidden"></aside>
+  <div id="hints"></div>
+  <div id="modebar">
+    <button data-act="mode" data-m="nation" data-tip="나라별 색">나라</button>
+    <button data-act="mode" data-m="diplo" data-tip="자국과의 사이로 색 구분(동맹·전쟁·신하…)">사이</button>
+    <button data-act="mode" data-m="goods" data-tip="도시별 명산 물품 표시">물품</button>
+    <span class="sep"></span>
+    <button data-act="zoom" data-k="0.6" data-tip="축소(−)">－</button>
+    <button data-act="zoom" data-k="1.6" data-tip="확대(＋)">＋</button>
+    <button data-act="home" data-tip="도읍으로(H)">도읍으로</button>
+  </div>
+  <div id="endbar"><button id="endBtn" class="gold" data-act="endTurn">계절 진행</button></div>
+</div>
+
+<div id="sheet" class="hidden"></div>
+<div id="pickbar"></div>
+<div id="title" class="hidden"></div>
+<div id="dlg" class="hidden"></div>
+<div id="toast"></div>
+<div id="tip" class="hidden"></div>
+<div id="loading"><h1>MAPPA MUNDI</h1><p id="loadStep">불러오는 중…</p><div class="spin"></div></div>
+
+<script src="js/util.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/voxel.js"></script>
+<script src="js/models.js"></script>
+<script src="js/terrain.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
