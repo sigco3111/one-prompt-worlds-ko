@@ -390,5 +390,18 @@ window.OPW_GAMES = [
     ai: 'Claude Opus 5.5',
     createdDate: '2026-12-11',
     accent: '#5fc0a8'
+  },
+  {
+    title: '천하대양 ― 1565 전국과 대항해의 세계',
+    genre: '역사 전략 시뮬레이션',
+    description: '1565년 봄. 전국의 일본과 대항해 시대의 유라시아가 한 장의 세계 지도에 나란히 놓인다. 오다·시마즈 등의 다이묘, 명, 오스만 제국, 포르투갈에서 한 가문을 골라 성을 공격하고 교역로를 맺고 소국을 거느리며 천하에서 대양 너머로 넓혀 간다. 무장과 군주에게는 한 사람씩 초상이 있다.',
+    path: 'game28/index.html',
+    thumbnail: 'assets/thumbs/tenka-taiyo-1565.webp',
+    thumbnailSmall: 'assets/thumbs/tenka-taiyo-1565-640.webp',
+    thumbnailAlt: '「천하대양 ― 1565 전국과 대항해의 세계」의 지도. 오른쪽에 크게 그려진 일본 열도가 다이묘별 색으로 나뉘어 성과 깃발이 늘어서 있다. 왼쪽에는 명의 도시가 늘어선 대륙과 조선 반도, 동중국해 너머로 류큐의 슈리가 보인다.',
+    controls: '마우스(키보드 병용)',
+    ai: 'Claude Opus 5.5',
+    createdDate: '2026-12-12',
+    accent: '#d0603e'
   }
 ];

@@ -1,0 +1,117 @@
+// 天下大洋 1565 ― 都市データ（日本・琉球）
+// 列：id, 名前, 経度, 緯度, 所有(勢力id / ind=独立勢力), 人口(万・国力の目安), 城防, 区画数, 特産品, 文化, 面する海域, 初めからある施設
+// 日本の座標は実際の経緯度。data_map.js のレンズ変換で拡大して置く。畿内などは重なりを避けるため少しずらしている。
+(function (G) {
+  const TT = G.TT || (G.TT = {});
+  TT.CITIES_JP = [
+    // 九州
+    ['kagoshima', '우치시로', 130.55, 31.6, 'shimazu', 9, 45, 7, 'sulfur', 'jp', 's_satsuma', 'castle port'],
+    ['izumi', '이즈미', 130.3, 32.02, 'shimazu', 5, 30, 5, '', 'jp', 's_satsuma', ''],
+    ['obi', '오비', 131.35, 31.6, 'ito', 5, 35, 5, 'timber', 'jp', 's_hyuga', ''],
+    ['sadowara', '사도와라', 131.42, 32.1, 'ito', 7, 35, 6, '', 'jp', 's_hyuga', 'castle'],
+    ['hitoyoshi', '히토요시', 130.76, 32.21, 'ind', 5, 40, 5, '', 'jp', '', 'castle'],
+    ['kumamoto', '구마모토', 130.71, 32.8, 'otomo', 9, 35, 6, 'rice', 'jp', 's_goto', ''],
+    ['saga', '사가', 130.3, 33.25, 'ryuzoji', 8, 35, 6, 'rice', 'jp', 's_goto', 'castle'],
+    ['hirado', '히라도', 129.55, 33.37, 'ind', 4, 25, 5, '', 'jp', 's_goto', 'port market'],
+    ['hakata', '하카타', 130.4, 33.62, 'otomo', 10, 35, 7, '', 'jp', 's_genkai', 'port market'],
+    ['funai', '후나이', 131.61, 33.24, 'otomo', 11, 40, 7, '', 'jp', 's_seto', 'castle port temple'],
+    ['moji', '모지', 130.95, 33.9, 'mori', 4, 35, 5, '', 'jp', 's_genkai', 'castle'],
+    ['tsushima', '대마', 129.3, 34.3, 'ind', 2, 25, 5, '', 'jp', 's_tsushima', 'port'],
+    ['tanegashima', '다네가시마', 130.98, 30.65, 'ind', 2, 20, 5, 'iron', 'jp', 's_satsuma', 'smithy port'],
+    // 四国
+    ['okou', '오코', 133.62, 33.6, 'chosokabe', 6, 35, 6, 'timber', 'jp', 's_tosa', 'castle'],
+    ['nakamura', '나카무라', 132.93, 32.99, 'ind', 5, 25, 5, '', 'jp', 's_tosa', 'temple'],
+    ['yuzuki', '유즈키', 132.79, 33.85, 'ind', 7, 30, 6, '', 'jp', 's_seto', 'port'],
+    ['shozui', '쇼즈이', 134.5, 34.12, 'miyoshi', 9, 40, 6, '', 'jp', 's_osaka', 'castle port'],
+    ['sogo', '소고', 134.08, 34.27, 'miyoshi', 7, 30, 6, '', 'jp', 's_seto', ''],
+    // 中国
+    ['yamaguchi', '야마구치', 131.47, 34.18, 'mori', 11, 35, 7, '', 'jp', 's_seto', 'temple market academy'],
+    ['koriyama', '요시다 고리야마', 132.72, 34.67, 'mori', 10, 55, 7, '', 'jp', '', 'castle castle'],
+    ['onomichi', '오노미치', 133.2, 34.41, 'mori', 6, 25, 6, '', 'jp', 's_seto', 'port market'],
+    ['omori', '이와미 긴잔', 132.44, 35.11, 'mori', 5, 35, 5, 'silver', 'jp', 's_sanin', 'castle'],
+    ['matsuyama_b', '빗추 마쓰야마', 133.62, 34.81, 'mori', 7, 45, 6, '', 'jp', '', 'castle'],
+    ['gassan', '갓산 도다', 133.18, 35.36, 'amago', 7, 70, 6, 'iron', 'jp', 's_sanin', 'castle castle'],
+    ['tenjinyama', '덴진야마', 134.13, 34.88, 'urakami', 9, 45, 6, 'sword', 'jp', 's_seto', 'castle'],
+    ['oshio', '히메지', 134.69, 34.84, 'ind', 9, 35, 6, '', 'jp', 's_osaka', 'castle'],
+    ['tottori', '돗토리', 134.23, 35.5, 'yamana', 6, 35, 5, '', 'jp', 's_sanin', ''],
+    ['konosumi', '고노스미', 134.86, 35.52, 'yamana', 7, 40, 6, 'silver', 'jp', 's_sanin', 'castle'],
+    // 畿内とその周辺
+    ['yakami', '야카미', 135.25, 35.05, 'ind', 7, 50, 6, '', 'jp', '', 'castle'],
+    ['kyo', '교토', 135.77, 35.05, 'ashikaga', 15, 25, 9, 'silk tea', 'jp', '', 'temple market workshop'],
+    ['ishiyama', '이시야마 혼간지', 135.45, 34.75, 'honganji', 12, 70, 7, '', 'jp', 's_osaka', 'temple temple castle market'],
+    ['sakai', '사카이', 135.4, 34.42, 'ind', 10, 30, 8, '', 'jp', 's_osaka', 'market port smithy workshop'],
+    ['iimori', '이모리야마', 135.78, 34.62, 'miyoshi', 12, 45, 7, 'rice', 'jp', '', 'castle market'],
+    ['saika', '사이카', 135.2, 34.1, 'ind', 6, 35, 6, 'timber', 'jp', 's_osaka', 'smithy port'],
+    ['kannonji', '간논지', 136.15, 35.13, 'rokkaku', 12, 50, 7, 'rice', 'jp', '', 'castle market'],
+    ['odani', '오다니', 136.27, 35.46, 'asai', 8, 55, 6, '', 'jp', '', 'castle smithy'],
+    ['ichijodani', '이치조다니', 136.4, 36.0, 'asakura', 12, 45, 7, '', 'jp', 's_hokuriku', 'castle temple academy'],
+    ['tsuruga', '쓰루가', 135.95, 35.72, 'asakura', 6, 30, 6, '', 'jp', 's_hokuriku', 'port'],
+    ['obama', '오바마', 135.6, 35.48, 'ind', 5, 25, 5, '', 'jp', 's_hokuriku', 'port'],
+    ['kanazawa', '가나자와', 136.66, 36.56, 'honganji', 10, 40, 7, '', 'jp', 's_hokuriku', 'temple'],
+    ['nanao', '나나오', 136.97, 37.05, 'ind', 7, 55, 6, '', 'jp', 's_hokuriku', 'castle port'],
+    ['toyama', '도야마', 137.21, 36.7, 'ind', 7, 35, 6, 'rice', 'jp', 's_hokuriku', ''],
+    ['sakurabora', '사쿠라보라', 137.25, 35.8, 'ind', 4, 35, 5, 'timber', 'jp', '', ''],
+    // 東海
+    ['inabayama', '이나바야마', 136.72, 35.55, 'saito', 13, 65, 7, 'rice sword', 'jp', '', 'castle castle'],
+    ['komaki', '고마키야마', 136.9, 35.25, 'oda', 14, 40, 8, 'rice', 'jp', '', 'castle market'],
+    ['tsushima_o', '쓰시마', 136.55, 35.05, 'oda', 8, 20, 7, '', 'jp', 's_ise', 'market port'],
+    ['okochi', '오코치', 136.5, 34.52, 'kitabatake', 10, 45, 6, '', 'jp', 's_ise', 'castle'],
+    ['okazaki', '오카자키', 137.25, 34.9, 'matsudaira', 9, 40, 6, '', 'jp', 's_ise', 'castle'],
+    ['hikuma', '히쿠마', 137.73, 34.71, 'imagawa', 8, 35, 6, '', 'jp', 's_enshu', ''],
+    ['sunpu', '순푸', 138.38, 34.98, 'imagawa', 12, 40, 8, 'tea', 'jp', 's_enshu', 'castle market academy'],
+    // 甲信・関東
+    ['kofu', '고후', 138.58, 35.68, 'takeda', 8, 45, 6, 'gold', 'jp', '', 'castle pasture'],
+    ['takato', '다카토', 137.96, 35.83, 'takeda', 6, 45, 5, 'horse', 'jp', '', 'castle'],
+    ['kaizu', '가이즈', 138.18, 36.56, 'takeda', 8, 50, 6, 'horse', 'jp', '', 'castle'],
+    ['umayabashi', '우마야바시', 139.06, 36.39, 'uesugi', 9, 45, 6, '', 'jp', '', 'castle'],
+    ['kasugayama', '가스가야마', 138.25, 37.15, 'uesugi', 11, 60, 7, 'rice', 'jp', 's_hokuriku', 'castle castle'],
+    ['shibata', '시바타', 139.33, 37.95, 'uesugi', 7, 40, 6, '', 'jp', 's_dewa', 'castle'],
+    ['sado', '사도', 138.4, 38.02, 'ind', 4, 25, 5, 'silver', 'jp', 's_hokuriku', 'port'],
+    ['odawara', '오다와라', 139.15, 35.25, 'hojo', 12, 80, 8, '', 'jp', 's_sagami', 'castle castle market'],
+    ['edo', '에도', 139.77, 35.68, 'hojo', 8, 35, 7, '', 'jp', 's_sagami', 'port'],
+    ['kawagoe', '가와고에', 139.4, 36.0, 'hojo', 9, 45, 6, 'rice', 'jp', '', 'castle'],
+    ['sakura', '사쿠라', 140.3, 35.8, 'hojo', 8, 30, 6, '', 'jp', 's_kashima', ''],
+    ['kururi', '구루리', 140.0, 35.15, 'satomi', 7, 40, 6, '', 'jp', 's_sagami', 'castle port'],
+    ['ota', '오타', 140.53, 36.55, 'satake', 9, 45, 6, 'gold', 'jp', 's_kashima', 'castle'],
+    ['utsunomiya', '우쓰노미야', 139.88, 36.56, 'ind', 7, 40, 6, '', 'jp', '', 'castle'],
+    // 奥羽・蝦夷
+    ['kurokawa', '구로카와', 139.93, 37.45, 'ashina', 9, 45, 6, '', 'jp', '', 'castle'],
+    ['yonezawa', '요네자와', 140.15, 37.95, 'date', 8, 40, 6, '', 'jp', '', 'castle'],
+    ['yamagata', '야마가타', 140.3, 38.5, 'mogami', 7, 35, 6, '', 'jp', '', ''],
+    ['osaki', '오사키', 140.95, 38.58, 'ind', 7, 30, 6, 'gold', 'jp', 's_sanriku', ''],
+    ['soma', '소마', 141.0, 37.56, 'ind', 5, 30, 5, 'horse', 'jp', 's_kashima', ''],
+    ['sannohe', '산노헤', 141.26, 40.38, 'nanbu', 7, 40, 6, 'horse', 'jp', 's_sanriku', 'castle pasture'],
+    ['oura', '오우라', 140.4, 40.6, 'nanbu', 4, 25, 5, 'timber', 'jp', 's_tsugaru', ''],
+    ['hiyama', '히야마', 140.03, 40.2, 'ind', 6, 30, 5, 'timber', 'jp', 's_dewa', 'port'],
+    ['matsumae', '마쓰마에', 140.1, 41.43, 'ind', 2, 20, 5, 'fur', 'jp', 's_tsugaru', 'port'],
+    // 琉球
+    ['shuri', '슈리', 127.72, 26.22, 'ryukyu', 6, 35, 6, 'sulfur', 'ry', 's_ryukyu', 'castle port market'],
+    ['amami', '아마미', 129.5, 28.35, 'ryukyu', 2, 15, 4, '', 'ry', 's_ryukyu', ''],
+  ];
+  // レンズの外に置く（琉球・아마미は拡大しない）
+  TT.CITIES_NOLENS = { shuri: true, amami: true };
+
+  // 独立勢力（国衆・自治都市）：都市id → [勢力名, 当主(人物id または 名前), 生年, 統率, 政務, 外交, 特技]
+  TT.INDEP_JP = {
+    hitoyoshi: ['사가라 가문', '사가라 요시하루', 1544, 58, 55, 50, 'fort'],
+    hirado: ['마쓰라 가문', 'takanobu_m'],
+    tsushima: ['소 가문', '소 요시토라', 1532, 40, 62, 70, 'trade'],
+    tanegashima: ['다네가시마 가문', '다네가시마 도키타카', 1528, 45, 60, 55, 'gun'],
+    nakamura: ['도사 이치조 가문', 'kanesada'],
+    yuzuki: ['고노 가문', 'michinao'],
+    oshio: ['고데라 가문', '고데라 마사모토', 1529, 45, 50, 45, ''],
+    yakami: ['하타노 가문', 'hidenaga_h'],
+    sakai: ['사카이 회합중', 'sokyu'],
+    saika: ['사이카 슈', 'magoichi'],
+    obama: ['와카사 다케다 가문', '다케다 요시무네', 1526, 40, 52, 55, ''],
+    nanao: ['노토 하타케야마 가문', '하타케야마 요시쓰나', 1525, 45, 55, 50, ''],
+    toyama: ['진보 가문', 'nagamori'],
+    sakurabora: ['미키 가문', 'yoritsuna'],
+    sado: ['혼마 가문', '혼마 다카스에', 1530, 40, 45, 40, ''],
+    utsunomiya: ['우쓰노미야 가문', '우쓰노미야 히로쓰나', 1545, 50, 52, 48, ''],
+    osaki: ['오사키 가문', '오사키 요시나오', 1517, 42, 50, 50, ''],
+    soma: ['소마 가문', '소마 모리타네', 1529, 66, 50, 45, 'cav'],
+    hiyama: ['안도 가문', '안도 치카스에', 1539, 62, 68, 60, 'trade'],
+    matsumae: ['카키자키 가문', '카키자키 스에히로', 1507, 45, 60, 62, 'trade'],
+  };
+})(typeof window !== 'undefined' ? window : globalThis);

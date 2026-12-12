@@ -1,0 +1,111 @@
+// 天下大洋 1565 ― 勢力データ
+// id: [名前, 略称, 色, 本拠, 文化, 精鋭, 難易度(1易〜5難), 地域, 金, 文物(空白区切り), 船(小型,大型,ガレオン), 紹介]
+// 地域：jp=日本 ea=東アジア・内陸アジア sa=南アジア・東南アジア wa=西アジア・アフリカ eu=ヨーロッパ
+(function (G) {
+  const TT = G.TT || (G.TT = {});
+  const JPT = 'teppo jokamachi';
+  TT.FACTIONS = {
+    // 日本
+    oda: ['오다 가문', '오다', '#d8452f', 'komaki', 'jp', 'samurai', 1, 'jp', 220, JPT, [6, 0, 0], '오와리의 젊은 당주. 동쪽 마쓰다이라와는 동맹, 북쪽 사이토와는 전쟁 중. 교토로 가는 길이 열려 있다.'],
+    saito: ['사이토 가문', '사이토', '#6f8f3a', 'inabayama', 'jp', 'samurai', 4, 'jp', 120, JPT, [0, 0, 0], '미노의 다이묘. 난공불락의 이나바야마를 가졌지만 당주는 젊고 가신의 마음이 떠나가고 있다.'],
+    matsudaira: ['마쓰다이라 가문', '마쓰다이라', '#3b7fc4', 'okazaki', 'jp', 'samurai', 3, 'jp', 110, JPT, [3, 0, 0], '미카와를 막 굳힌 젊은 당주. 오다와 손잡고 이마가와의 옛 영지를 노린다.'],
+    imagawa: ['이마가와 가문', '이마가와', '#9b5fb5', 'sunpu', 'jp', 'samurai', 4, 'jp', 160, JPT, [4, 0, 0], '스루가·도토미의 명문. 오케하자마 이후 기세를 잃어가고 있다.'],
+    takeda: ['다케다 가문', '다케다', '#b3262c', 'kofu', 'jp', 'samurai', 2, 'jp', 160, JPT, [0, 0, 0], '가이의 호랑이. 강한 기병과 명장을 거느리지만 바다가 없다.'],
+    uesugi: ['우에스기 가문', '우에스기', '#2f5d8a', 'kasugayama', 'jp', 'samurai', 2, 'jp', 170, JPT, [4, 0, 0], '에치고의 용. 의를 내걸고 간토로 거듭 출병한다.'],
+    hojo: ['호조 가문', '호조', '#d9a521', 'odawara', 'jp', 'samurai', 2, 'jp', 220, JPT, [6, 0, 0], '간토의 대세력. 오다와라는 천하의 난공불락. 실권은 아직 선대 우지야스에 있다.'],
+    mori: ['모리 가문', '모리', '#2c8c7e', 'koriyama', 'jp', 'samurai', 2, 'jp', 240, JPT, [10, 4, 0], '주고쿠 지방의 패자. 이와미 긴잔과 무라카미 수군을 가지고 아마고를 몰아붙이고 있다.'],
+    amago: ['아마고 가문', '아마고', '#7a5230', 'gassan', 'jp', 'samurai', 5, 'jp', 80, JPT, [0, 0, 0], '갓산 도다 성에 틀어박힌 명문. 모리의 대군에 포위되어 가고 있다.'],
+    urakami: ['우라카미 가문', '우라카미', '#b56a3a', 'tenjinyama', 'jp', 'samurai', 4, 'jp', 100, JPT, [3, 0, 0], '빗젠의 다이묘. 가신 우키타가 세력을 키우고 있다.'],
+    yamana: ['야마나 가문', '야마나', '#8a8f3a', 'konosumi', 'jp', 'samurai', 4, 'jp', 110, JPT, [2, 0, 0], '다지마·이나바의 슈고. 이쿠노의 은광을 가졌다.'],
+    miyoshi: ['미요시 가문', '미요시', '#4f6b9e', 'iimori', 'jp', 'samurai', 3, 'jp', 200, JPT, [8, 2, 0], '기내와 시코쿠를 장악한 천하의 실력자. 젊은 당주를 삼인슈와 마쓰나가가 받친다.'],
+    ashikaga: ['아시카가 장군 가문', '아시카가', '#c7b27a', 'kyo', 'jp', 'samurai', 5, 'jp', 120, JPT, [0, 0, 0], '무로마치 막부의 장군 가문. 권위는 있지만 병력이 적다.'],
+    honganji: ['혼간지', '혼간지', '#7b6aa8', 'ishiyama', 'jp', 'samurai', 3, 'jp', 180, JPT, [4, 0, 0], '일향종의 총본산. 이시야마와 카가에 신도의 큰 힘을 가졌다.'],
+    asai: ['아사이 가문', '아사이', '#3d6e9c', 'odani', 'jp', 'samurai', 3, 'jp', 110, JPT, [0, 0, 0], '기타오미의 젊은 당주. 구니토모의 철포 대장간이 영내에 있다.'],
+    asakura: ['아사쿠라 가문', '아사쿠라', '#5a7f53', 'ichijodani', 'jp', 'samurai', 3, 'jp', 180, JPT, [4, 0, 0], '에치젠의 명문. 이치조다니는 호쿠리쿠의 작은 교토다.'],
+    rokkaku: ['롯카쿠 가문', '롯카쿠', '#a87d4c', 'kannonji', 'jp', 'samurai', 4, 'jp', 150, JPT, [0, 0, 0], '미나미오미의 슈고. 간논지 성하의 자유시장(樂市)으로 알려져 있다.'],
+    kitabatake: ['기타바타케 가문', '기타바타케', '#6c4f8a', 'okochi', 'jp', 'samurai', 4, 'jp', 120, JPT, [5, 1, 0], '이세의 국사 가문. 구키의 수군이 가까이에 있다.'],
+    satake: ['사타케 가문', '사타케', '#4a6fa5', 'ota', 'jp', 'samurai', 3, 'jp', 130, JPT, [2, 0, 0], '히타치의 웅자. 호조와 다투고 금광을 가졌다.'],
+    satomi: ['사토미 가문', '사토미', '#2e7d5b', 'kururi', 'jp', 'samurai', 4, 'jp', 90, JPT, [6, 1, 0], '보소의 다이묘. 수군으로 에도만을 호조와 다툰다.'],
+    date: ['다테 가문', '다테', '#3a3f6e', 'yonezawa', 'jp', 'samurai', 3, 'jp', 110, JPT, [0, 0, 0], '오우의 명문. 후일의 독안룡은 아직 태어난 지 얼마 안 됐다.'],
+    mogami: ['모가미 가문', '모가미', '#8e5d7a', 'yamagata', 'jp', 'samurai', 4, 'jp', 90, JPT, [0, 0, 0], '데와의 다이묘.'],
+    ashina: ['아시나 가문', '아시나', '#5d8a8a', 'kurokawa', 'jp', 'samurai', 3, 'jp', 120, JPT, [0, 0, 0], '아이즈의 웅자. 명군 모리우지가 다스린다.'],
+    nanbu: ['난부 가문', '난부', '#6a7a3a', 'sannohe', 'jp', 'samurai', 4, 'jp', 90, JPT, [2, 0, 0], '무쓰 북부의 다이묘. 명마의 산지를 가졌다.'],
+    shimazu: ['시마즈 가문', '시마즈', '#2b2b2b', 'kagoshima', 'jp', 'samurai', 2, 'jp', 150, JPT, [6, 1, 0], '사쓰마의 다이묘. 용맹한 네 형제가 모였고 남쪽 바다로 열려 있다.'],
+    ito: ['이토 가문', '이토', '#7d6b4a', 'sadowara', 'jp', 'samurai', 4, 'jp', 100, JPT, [3, 0, 0], '휴가의 다이묘. 시마즈와 다툰다.'],
+    otomo: ['오토모 가문', '오토모', '#3a6ea5', 'funai', 'jp', 'samurai', 2, 'jp', 230, JPT, [6, 2, 0], '분고의 다이묘. 하카타를 장악하고 남만과의 교역에 적극적이다.'],
+    ryuzoji: ['류조지 가문', '류조지', '#a33b3b', 'saga', 'jp', 'samurai', 3, 'jp', 100, JPT, [2, 0, 0], '히젠의 곰. 오토모의 밑에서 독립을 노린다.'],
+    chosokabe: ['초소카베 가문', '초소카베', '#5b8c3a', 'okou', 'jp', 'samurai', 3, 'jp', 90, JPT, [3, 0, 0], '도사의 젊은 당주. 이치료구소쿠를 이끌고 시코쿠를 노린다.'],
+    ryukyu: ['류큐 왕국', '류큐', '#c96f9a', 'shuri', 'ry', 'guard', 4, 'jp', 160, 'huoqi', [6, 2, 0], '동아시아와 남해를 잇는 중계 교역의 왕국.'],
+    // 東アジア・内陸アジア
+    ming: ['명', '명', '#e0b12f', 'beijing', 'cn', 'qijia', 3, 'ea', 900, 'huoqi kanryo jiki', [10, 8, 0], '세계 최대의 대국. 북쪽의 몽골과 남쪽의 왜구에 시달리고, 해금으로 백성의 해외 도항을 금하고 있다.'],
+    joseon: ['조선 왕조', '조선', '#4f8fbf', 'hanseong', 'kr', 'guard', 4, 'ea', 260, 'huoqi kanryo', [8, 4, 0], '유교의 왕국. 문치의 나라로 병력은 적지만 판옥선의 수군을 가졌다.'],
+    chahar: ['차하르 부', '차하르', '#8c6b3e', 'chahar', 'mn', 'horsearcher', 4, 'ea', 80, 'kisha yuboku', [0, 0, 0], '몽골 대칸의 직할 부족.'],
+    tumed: ['투메트 부', '투메트', '#b07a2a', 'banshin', 'mn', 'horsearcher', 3, 'ea', 120, 'kisha yuboku', [0, 0, 0], '알탄 칸이 이끄는 최강의 부족. 명의 북변을 해마다 위협한다.'],
+    yarkand: ['야르칸트 칸국', '야르칸트', '#9c7c5a', 'yarkand', 'ca', 'horsearcher', 4, 'ea', 120, 'kisha caravan', [0, 0, 0], '타림 분지의 오아시스 국가.'],
+    kazakh: ['카자흐 칸국', '카자흐', '#5f9ea0', 'sighnaq', 'mn', 'horsearcher', 4, 'ea', 90, 'kisha yuboku', [0, 0, 0], '하크나자르 아래에서 기세를 되찾은 유목의 나라.'],
+    sibir: ['시비리 칸국', '시비리', '#6b8e6b', 'isker', 'mn', 'horsearcher', 5, 'ea', 60, 'kisha yuboku', [0, 0, 0], '서시베리아의 숲과 초원의 나라.'],
+    bukhara: ['부하라 칸국', '부하라', '#2f7f6f', 'bukhara', 'ca', 'horsearcher', 3, 'ea', 180, 'kisha caravan', [0, 0, 0], '샤이반 왕조. 명목상의 당주 아래에서 젊은 압둘라가 실권을 쥔다.'],
+    // 南アジア・東南アジア
+    mughal: ['무굴 제국', '무굴', '#2e8b57', 'agra', 'in', 'rajput', 2, 'sa', 420, 'elephants kapikulu cannon', [0, 0, 0], '젊은 황제 악바르가 북인도를 굳혀가고 있다.'],
+    mewar: ['메와르 왕국', '메와르', '#c0503a', 'chittor', 'in', 'rajput', 5, 'sa', 90, 'elephants', [0, 0, 0], '라지푸트의 자랑스러운 왕국.'],
+    bijapur: ['비자푸르 왕국', '비자푸르', '#3f7f4f', 'bijapur', 'in', 'guard', 3, 'sa', 200, 'elephants cannon', [0, 0, 0], '탈리코타의 승자 중 하나.'],
+    golconda: ['골콘다 왕국', '골콘다', '#7f5f9f', 'golconda', 'in', 'guard', 3, 'sa', 200, 'elephants cannon', [3, 0, 0], '다이아몬드 산지를 가진 왕국.'],
+    ahmadnagar: ['아흐마드나가르 왕국', '아흐마드나가르', '#5f7f2f', 'ahmadnagar', 'in', 'guard', 4, 'sa', 160, 'elephants cannon', [0, 0, 0], '니잠 샤히 왕조.'],
+    vijayanagara: ['비자야나가르 왕국', '비자야나가르', '#d4782f', 'penukonda', 'in', 'guard', 4, 'sa', 220, 'elephants menpu', [0, 0, 0], '탈리코타 패전으로 도읍을 잃은 남인도의 대국.'],
+    bengal: ['벵골(카르라니 왕조)', '벵골', '#4fa36f', 'tanda', 'in', 'guard', 3, 'sa', 220, 'elephants menpu', [4, 0, 0], '풍요로운 벵골을 다스리는 아프간계 왕조.'],
+    toungoo: ['타웅구 왕조', '타웅구', '#c9a227', 'pegu', 'se', 'guard', 2, 'sa', 260, 'elephants cannon koshi', [6, 2, 0], '바인나웅 왕 아래에서 동남아시아 최대의 제국이 되었다.'],
+    ayutthaya: ['아유타야 왕국', '아유타야', '#b84a6a', 'ayutthaya', 'se', 'guard', 4, 'sa', 160, 'elephants koshi', [4, 0, 0], '타웅구 왕조에 복속한 샴의 왕국.'],
+    lanxang: ['란상 왕국', '란상', '#8fa34a', 'vientiane', 'se', 'guard', 4, 'sa', 90, 'elephants', [0, 0, 0], '메콩의 왕국.'],
+    cambodia: ['캄보디아 왕국', '캄보디아', '#4a8fa3', 'lovek', 'se', 'guard', 4, 'sa', 90, 'elephants', [2, 0, 0], '앙코르의 후계 왕국.'],
+    le: ['대월(후레 왕조)', '레', '#cf6a4f', 'thanhhoa', 'se', 'guard', 3, 'sa', 120, 'huoqi', [3, 0, 0], '레 황제를 정검이 받치고, 막과 남북으로 다툰다.'],
+    mac: ['대월(막 왕조)', '막', '#6f4fcf', 'thanglong', 'se', 'guard', 4, 'sa', 130, 'huoqi', [3, 0, 0], '승롱을 장악한 막 왕조.'],
+    aceh: ['아체 왕국', '아체', '#2f6f5f', 'kutaraja', 'ml', 'guard', 3, 'sa', 160, 'koshi noen', [6, 1, 0], '후추의 항구 도시국가. 오스만과 손잡고 말라카의 포르투갈과 다툰다.'],
+    banten: ['반텐 왕국', '반텐', '#9f8f2f', 'banten', 'ml', 'guard', 4, 'sa', 140, 'koshi noen', [4, 0, 0], '자와 서부의 후추 항구.'],
+    brunei: ['브루나이 왕국', '브루나이', '#c7a04f', 'brunei', 'ml', 'guard', 4, 'sa', 110, 'koshi', [4, 1, 0], '보르네오 북안의 교역 국가.'],
+    // 西アジア・アフリカ
+    ottoman: ['오스만 제국', '오스만', '#a8323e', 'istanbul', 'is', 'janissary', 3, 'wa', 800, 'kapikulu tenmon caravan cannon', [14, 8, 0], '장려제 쉴레이만의 만년. 세 대륙에 걸친 대제국.'],
+    safavid: ['사파비 왕조', '사파비', '#1f7a8c', 'qazvin', 'is', 'qizilbash', 3, 'wa', 360, 'tenmon caravan', [0, 0, 0], '시아파의 이란. 오스만과 화의를 맺고 동쪽의 우즈벡에 대비한다.'],
+    crimea: ['크림 칸국', '크림', '#7f9f3f', 'bahcesaray', 'mn', 'horsearcher', 4, 'wa', 90, 'kisha yuboku', [0, 0, 0], '오스만에 복속하는 기마의 나라.'],
+    kartli: ['카르틀리 왕국', '카르틀리', '#8f3f5f', 'tbilisi', 'eu', 'guard', 5, 'wa', 70, '', [0, 0, 0], '캅카스의 기독교 국가.'],
+    saadi: ['사드 왕조', '사드', '#4f7f3f', 'marrakesh', 'is', 'andalusi', 3, 'wa', 220, 'caravan cannon', [3, 0, 0], '모로코의 왕조. 포르투갈의 요새와 대치한다.'],
+    songhai: ['송가이 제국', '송가이', '#c08f3f', 'gao', 'af', 'guard', 4, 'wa', 180, 'caravan', [0, 0, 0], '니제르 강의 황금 제국.'],
+    malta: ['몰타 기사단', '몰타', '#e8e8e8', 'malta', 'eu', 'knight', 5, 'eu', 80, 'cannon starfort', [3, 2, 0], '오스만의 대군을 맞이하는 성 요한 기사단.'],
+    // ヨーロッパ
+    spain: ['스페인', '스페인', '#e2b33a', 'madrid', 'eu', 'tercio', 3, 'eu', 600, 'cannon oceanic galleon', [10, 6, 6], '해가 지지 않는 제국. 신대륙의 은과 이탈리아·네덜란드를 가졌다.'],
+    portugal: ['포르투갈', '포르투갈', '#2a8f6a', 'lisbon', 'eu', 'tercio', 4, 'eu', 360, 'cannon oceanic galleon', [10, 6, 6], '아시아에서 아프리카까지 요새와 상관을 늘어놓은 바다의 제국. 어린 왕을 섭정이 받친다.'],
+    england: ['잉글랜드', '잉글랜드', '#c8102e', 'london', 'eu', 'longbow', 3, 'eu', 260, 'cannon oceanic', [8, 4, 0], '즉위 7년 차의 여왕 엘리자베스.'],
+    scotland: ['스코틀랜드', '스코틀랜드', '#3d4fa3', 'edinburgh', 'eu', 'guard', 4, 'eu', 110, 'cannon', [3, 0, 0], '여왕 메리가 다스리는 북쪽 왕국.'],
+    france: ['프랑스', '프랑스', '#2f4fb3', 'paris', 'eu', 'gendarme', 3, 'eu', 460, 'cannon oceanic', [6, 3, 0], '어린 국왕을 모후 카트린이 받친다. 종교 대립이 나라를 흔든다.'],
+    hre: ['신성 로마 제국(합스부르크 가문)', '합스부르크', '#e8d24a', 'vienna', 'eu', 'landsknecht', 3, 'eu', 360, 'cannon starfort', [0, 0, 0], '황제 막시밀리안 2세. 오스만과 국경에서 마주한다.'],
+    poland: ['폴란드·리투아니아', '폴란드', '#d0506a', 'krakow', 'eu', 'hussar', 3, 'eu', 300, 'cannon', [3, 0, 0], '야기에워 왕조의 마지막 왕. 리보니아를 두고 러시아와 싸운다.'],
+    sweden: ['스웨덴', '스웨덴', '#3a6fd0', 'stockholm', 'eu', 'guard', 4, 'eu', 160, 'cannon', [6, 3, 0], '덴마크와 북방 7년 전쟁 중.'],
+    denmark: ['덴마크=노르웨이', '덴마크', '#b02a3a', 'copenhagen', 'eu', 'landsknecht', 3, 'eu', 220, 'cannon', [8, 4, 0], '외레순 해협의 통행세로 부유한 북쪽 왕국.'],
+    russia: ['러시아 차르국', '러시아', '#5a8a3a', 'moscow', 'ru', 'streltsy', 3, 'eu', 280, 'cannon', [0, 0, 0], '뇌제 이반 4세. 카잔·아스트라한을 합치고 서쪽 리보니아로 나서고 있다.'],
+    venice: ['베네치아 공화국', '베네치아', '#a83a6a', 'venice', 'eu', 'guard', 3, 'eu', 380, 'cannon starfort', [10, 6, 0], '지중해의 상업 공화국. 동지중해에 섬들을 가졌다.'],
+    genoa: ['제노바 공화국', '제노바', '#7a1f2f', 'genoa', 'eu', 'guard', 4, 'eu', 220, 'cannon', [6, 3, 0], '은행가의 공화국. 코르시카에서 반란이 이어진다.'],
+    florence: ['피렌체 공국', '피렌체', '#b0302a', 'florence', 'eu', 'guard', 4, 'eu', 260, 'cannon starfort', [2, 0, 0], '메디치 가문의 코시모 1세가 다스린다.'],
+    papal: ['교황령', '교황령', '#f0e6b0', 'rome', 'eu', 'landsknecht', 4, 'eu', 240, 'cannon', [2, 0, 0], '로마 교황의 나라.'],
+    savoy: ['사보이아 공국', '사보이아', '#4a7ab0', 'turin', 'eu', 'guard', 4, 'eu', 130, 'cannon starfort', [1, 0, 0], '알프스 양쪽에 걸친 공국.'],
+    easthungary: ['동헝가리 왕국', '동헝가리', '#6f9f4f', 'gyulafehervar', 'eu', 'hussar', 4, 'eu', 110, 'cannon', [0, 0, 0], '오스만의 종주 아래 있는 트란실바니아.'],
+  };
+
+  // 勢力の色（独立勢力）
+  TT.INDEP_COLORS = ['#8a8070', '#7a8a78', '#8c7a88', '#78808c', '#8c8470', '#70887c', '#8a7470', '#7c7a90'];
+
+  // 開始時の関係：[a, b, 種類]。ally=同盟、war=交戦、truce=停戦(季)、vassal=aがbに臣従
+  TT.START_REL = [
+    ['oda', 'matsudaira', 'ally'], ['oda', 'saito', 'war'], ['takeda', 'hojo', 'ally'], ['takeda', 'imagawa', 'ally'],
+    ['hojo', 'imagawa', 'ally'], ['takeda', 'uesugi', 'war'], ['uesugi', 'hojo', 'war'], ['satomi', 'hojo', 'war'],
+    ['satake', 'hojo', 'war'], ['mori', 'amago', 'war'], ['mori', 'otomo', 'truce'], ['rokkaku', 'asai', 'war'],
+    ['shimazu', 'ito', 'war'], ['matsudaira', 'imagawa', 'war'], ['uesugi', 'satake', 'ally'],
+    ['ming', 'tumed', 'war'], ['ming', 'chahar', 'war'], ['ayutthaya', 'toungoo', 'vassal'],
+    ['vijayanagara', 'bijapur', 'war'], ['vijayanagara', 'golconda', 'war'], ['vijayanagara', 'ahmadnagar', 'war'],
+    ['mughal', 'mewar', 'war'], ['le', 'mac', 'war'], ['aceh', 'portugal', 'war'], ['toungoo', 'lanxang', 'war'],
+    ['ottoman', 'malta', 'war'], ['ottoman', 'spain', 'war'], ['ottoman', 'portugal', 'war'], ['ottoman', 'hre', 'truce'],
+    ['crimea', 'ottoman', 'vassal'], ['easthungary', 'ottoman', 'vassal'], ['crimea', 'russia', 'war'],
+    ['safavid', 'bukhara', 'war'], ['saadi', 'portugal', 'war'], ['easthungary', 'hre', 'war'],
+    ['sweden', 'denmark', 'war'], ['sweden', 'poland', 'war'], ['denmark', 'poland', 'ally'], ['russia', 'poland', 'war'],
+    ['spain', 'portugal', 'ally'], ['spain', 'malta', 'ally'], ['spain', 'papal', 'ally'], ['spain', 'genoa', 'ally'],
+    ['hre', 'spain', 'ally'], ['france', 'scotland', 'ally'],
+  ];
+})(typeof window !== 'undefined' ? window : globalThis);

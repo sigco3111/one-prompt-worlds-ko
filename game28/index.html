@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>천하대양 ― 1565 전국과 대항해의 세계</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="map"></canvas>
+
+<div id="loading"><div class="lbox"><div class="ltitle">천하대양</div><div class="lmsg">준비하고 있습니다…</div></div></div>
+<div id="title" class="screen hide"></div>
+<div id="select" class="screen hide"><div id="selList"></div><div id="selDetail"></div></div>
+
+<div id="game" class="hide">
+  <div id="top"></div>
+  <div id="side" class="hide"></div>
+  <div id="news" class="hide"></div>
+  <button id="endturn"></button>
+</div>
+<div id="modal" class="modal hide"></div>
+<div id="toasts"></div>
+<div id="tip"></div>
+<noscript>이 게임을 하려면 JavaScript를 활성화해 주세요.</noscript>
+
+<script src="js/data_rules.js"></script>
+<script src="js/data_people_jp.js"></script>
+<script src="js/data_people_world.js"></script>
+<script src="js/data_map_land.js"></script>
+<script src="js/data_map_terrain.js"></script>
+<script src="js/data_cities_jp.js"></script>
+<script src="js/data_cities_asia.js"></script>
+<script src="js/data_cities_west.js"></script>
+<script src="js/data_factions.js"></script>
+<script src="js/data_events.js"></script>
+<script src="js/data_portraits.js"></script>
+<script src="js/geo.js"></script>
+<script src="js/mapgen.js"></script>
+<script src="js/world.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/battle.js"></script>
+<script src="js/diplo.js"></script>
+<script src="js/turn.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ui_dialogs.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
