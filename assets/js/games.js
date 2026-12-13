@@ -418,6 +418,19 @@ window.OPW_GAMES = [
     accent: '#65dce5'
   },
   {
+    title: '돌아가는 길의 마법사',
+    genre: '경로 설계 × 마법 콤보 RPG',
+    description: '밤하늘에서 떨어진 별을 데리러 검은 고양이 노아와 물에 잠긴 유적으로 간다. 마법진을 지날 때마다 음이 하나씩 울린다. 별을 얻어 돌아올 때 선율이 거꾸로 울리고, 쫓아오는 수호자에게 마법이 쏟아진다.',
+    path: 'game33/index.html',
+    thumbnail: 'assets/thumbs/game33.webp',
+    thumbnailSmall: 'assets/thumbs/game33-640.webp',
+    thumbnailAlt: '별이 비치는 호수 위에서 마법사가 형형색색의 마법진을 금빛 선으로 잇는다. 오른쪽에는 별의 보물과 흰 수호자가, 아래에는 귀환 마법의 악보가 있다.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-12',
+    accent: '#ffd676'
+  },
+  {
     title: '등불 용과 땅속 하늘',
     genre: '비행·탐험 액션',
     description: '빨간 목도리를 두른 작은 용이 되어 땅속의 다섯 하늘을 날아보자. 바위째 황금 열매를 부수면 빛이 덩굴을 타고 꽃봉오리로 돌아온다. 커다란 꽃이 피면 그 너머에 누가 있는지 만나 보자.',
