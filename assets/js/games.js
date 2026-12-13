@@ -405,6 +405,20 @@ window.OPW_GAMES = [
     accent: '#d0603e'
   },
   {
+    title: '마을 조각',
+    subtitle: '하늘고래와 골짜기의 종',
+    genre: '마을 배치 퍼즐 × 자동 생산 시뮬레이션',
+    description: '떼어낼 수 없는 시설 조각을 돌려 강이 흐르는 골짜기에 놓자. 배달꾼이 밀을 풍차로, 빵을 집으로 나른다. 마을이 커질수록 안개 너머의 새 땅이 열린다.',
+    path: 'game31/index.html',
+    thumbnail: 'assets/thumbs/game31.webp',
+    thumbnailSmall: 'assets/thumbs/game31-640.webp',
+    thumbnailAlt: '골짜기를 따라 흐르는 강 옆에 빨간 지붕의 집, 밀밭, 풍차, 어부 오두막이 늘어서 있다. 아래는 시설 조각을 파는 하늘고래 시장이다.',
+    controls: '마우스(키보드 병용)',
+    ai: 'Claude Opus 5.5',
+    createdDate: '2026-12-12',
+    accent: '#5fa8a0'
+  },
+  {
     title: '하늘마을 빵집',
     genre: '마을 배치 퍼즐 × 자동 생산 시뮬레이션',
     description: '밀밭과 빵집 조각을 빙글 돌려 구름 위에 마을을 지어 보자. 갓 구운 빵을 배달하는 제비를 따라가며 다음 조각을 어디에 놓을지 골라 보자.',
