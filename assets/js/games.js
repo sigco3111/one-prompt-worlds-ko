@@ -431,6 +431,20 @@ window.OPW_GAMES = [
     accent: '#ffd676'
   },
   {
+    title: 'LAST TRAIN',
+    subtitle: '새벽을 나르는 열차',
+    genre: '열차 편성 × 로그라이트 × 자동 전투',
+    description: '대륙에 남은 마지막 아침을 증기 기관차로 동쪽 등대까지 나르자. 역에서 차량 두 량을 한 조로 뒤집으면 마력이 흐르는 방향이 바뀐다. 한 조를 더 연결할까, 증기를 남기고 출발할까? 기적이 울리면 내가 편성한 열차와 마물의 전투가 시작된다.',
+    path: 'game34/index.html',
+    thumbnail: 'assets/thumbs/game34.webp',
+    thumbnailSmall: 'assets/thumbs/game34-640.webp',
+    thumbnailAlt: '노을빛 호수를 건너는 5량 열차. 청록색으로 빛나는 마법 화로 옆에서 하늘을 나는 마물을 향해 번개가 뻗는다.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-12',
+    accent: '#73e8d5'
+  },
+  {
     title: '등불 용과 땅속 하늘',
     genre: '비행·탐험 액션',
     description: '빨간 목도리를 두른 작은 용이 되어 땅속의 다섯 하늘을 날아보자. 바위째 황금 열매를 부수면 빛이 덩굴을 타고 꽃봉오리로 돌아온다. 커다란 꽃이 피면 그 너머에 누가 있는지 만나 보자.',
