@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102732">
+<title>해천일통: 1582</title>
+<link rel="icon" href="mon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="title">
+<main>
+  <canvas id="terrain" aria-label="성과 가도가 표시된 지도"></canvas>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div id="front" hidden>
+    <div class="intro">
+      <div class="epoch"><span></span>덴쇼 10년<span></span></div>
+      <h1>해천일통<span aria-label="천하포무">포천<br>무하</span></h1>
+      <div class="arabic">1 5 8 2</div>
+      <p>혼노지에는 불길이 일지 않았다.<br>오다 노부나가가 되어 천하를 손에 넣어라.</p>
+      <div id="start"></div>
+    </div>
+    <div class="edition">ONE PROMPT WORLDS / 제29작</div>
+  </div>
+  <div id="loading">지도를 펼치는 중</div>
+  <section id="play" hidden>
+    <header>
+      <button id="objective" data-act="goal" class="plate" title="목표 보기"></button>
+      <button id="stock" data-act="stats" class="plate" title="국력 내역 · +는 월수입"></button>
+    </header>
+    <aside id="actions" class="plate"></aside>
+    <div id="lens"></div>
+    <div id="turn" class="plate"></div>
+    <div id="toast" role="status" hidden></div>
+  </section>
+  <div id="system"></div>
+  <div id="veil" hidden><section id="dialog" aria-modal="true" role="dialog"></section></div>
+</main>
+<script src="rules.js"></script>
+<script src="terrain.js"></script>
+<script src="miniatures.js"></script>
+<script src="column.js"></script>
+<script src="map.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

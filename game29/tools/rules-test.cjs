@@ -1,0 +1,72 @@
+// 通常の入力に対応する注文と、境界条件用の人工的な盤面を分けて検査する。
+const assert=require('node:assert/strict');
+require('../rules.js');
+const R=Realm;
+const s=R.start();
+assert.equal(R.count(s),4);
+assert.equal(R.path(s,9),null);
+assert.equal(R.deal(s,1),null);
+const original=JSON.stringify(s);
+for(const cmd of [['trade',4],['attack',9],['build',4,'market'],['build',3,'camp'],['move',12],['ally',1]]){
+ assert.equal(R.order(s,...cmd),false);
+ assert.equal(JSON.stringify(s),original);
+}
+assert.ok(R.order(s,'build',0,'market'));
+assert.equal(R.income(s).g,118);
+assert.ok(R.order(s,'recruit',12));
+assert.equal(s.n,25000);
+assert.equal(R.order(s,'attack',4),false);
+const food=R.battle(s,4).f;
+assert.ok(R.order(s,'move',1));
+assert.ok(R.battle(s,4).f<food);
+assert.ok(R.next(s));
+assert.ok(R.order(s,'attack',4));
+assert.equal(R.count(s),5);
+assert.equal(R.income(s).g,134);
+const enemy=R.battle(s,12);
+assert.equal(enemy.win,false);
+assert.ok(R.order(s,'attack',12));
+assert.ok(R.battle(s,12).def<enemy.def);
+assert.equal(s.pos,4);
+assert.ok(R.next(s));
+assert.ok(R.order(s,'recruit',12));
+assert.ok(R.battle(s,12).win);
+assert.ok(R.order(s,'attack',12));
+assert.equal(s.pos,12);
+// 人工状態。収入の引き継ぎ、条約・取引・評定、明の増援、枯渇を確認。
+const a=R.start();
+a.land.forEach(l=>l.status='home');a.land[1].build=['camp','market','farm'];
+const jp=R.income(a);
+assert.ok(R.cross(a));
+assert.equal(R.income(a).n,jp.n+5000);
+assert.equal(R.income(a).g,jp.g);
+assert.equal(R.income(a).f,jp.f);
+const test=structuredClone(a);
+test.g=test.f=0;test.n=1000;
+assert.ok(!R.order(test,'attack',1));
+assert.ok(!R.order(test,'trade',1));
+assert.ok(!R.order(test,'recruit',0));
+for(let i=0;i<4;i++)assert.ok(R.next(test));
+assert.ok(R.order(test,'recruit',0));
+assert.ok(R.order(test,'attack',1));
+assert.ok(test.n>=1000);
+a.g=a.f=50000;
+assert.ok(R.order(a,'trade',1));assert.ok(!R.home(a,1));assert.equal(R.income(a).g,jp.g+180);
+const broken=structuredClone(a);
+assert.ok(R.order(broken,'attack',1));assert.equal(R.income(broken).g,jp.g+52);
+assert.ok(R.order(a,'ally',1));assert.equal(R.count(a),2);assert.equal(R.income(a).b,2500);
+assert.ok(!R.order(a,'attack',1));
+assert.ok(R.path(a,16));
+for(const i of [3,2]){
+ assert.ok(R.next(a));assert.ok(R.order(a,'trade',i));assert.ok(R.order(a,'ally',i));
+}
+assert.ok(!R.next(a));assert.ok(R.order(a,'policy',0,'convoy'));
+assert.equal(R.yieldAt(a,1).g,270);
+assert.ok(R.next(a));const target=a.reserve;assert.equal(R.battle(a,target).reserve,32000);
+for(let j=0;j<3;j++)assert.ok(R.next(a));assert.notEqual(a.reserve,target);
+const capital=R.battle(a,9).def;
+a.land[8].status='home';assert.ok(R.battle(a,9).def<capital);
+a.land.forEach((l,i)=>{if(i!==9)l.status='home';});assert.ok(!R.done(a));
+a.land[9].status='home';assert.ok(R.done(a));
+assert.ok(!R.order(a,'recruit',0));assert.ok(!R.next(a));
+console.log('状態遷移と境界条件を確認');

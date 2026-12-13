@@ -405,6 +405,20 @@ window.OPW_GAMES = [
     accent: '#d0603e'
   },
   {
+    title: '해천일통',
+    subtitle: '1582',
+    genre: '디오라마 역사 전략',
+    description: '혼노지에 불길이 일지 않은 1582년. 오다 노부나가가 되어 성 아래 시장을 열고 군대를 모아 일본을 통일하자. 바다를 건넌 뒤에는 교역과 동맹으로도 세력을 넓힐 수 있다.',
+    path: 'game29/index.html',
+    thumbnail: 'assets/thumbs/kaiten-1582.webp',
+    thumbnailSmall: 'assets/thumbs/kaiten-1582-640.webp',
+    thumbnailAlt: '금빛 지붕의 아즈치성을 중심으로 시장, 논밭, 오다군과 히메지·하마마쓰로 이어지는 가도가 보이는 일본 지도.',
+    controls: '마우스',
+    ai: 'GPT-6.3Astra',
+    createdDate: '2026-12-12',
+    accent: '#ffda83'
+  },
+  {
     title: '하늘과 바다의 깃발',
     subtitle: '1582',
     genre: '디오라마 역사 전략 시뮬레이션',

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2=".25" y2="1"><stop stop-color="#fff4b6"/><stop offset="1" stop-color="#dc9f36"/></linearGradient>
+<g id="vine">
+<path d="M-25-34Q-10-52 0-41Q11-51 25-34L21-28Q7-40 0-32Q-10-40-21-28Z"/>
+<path d="M-16-24Q-5-33 0-28Q7-33 16-24L5-10L0-11L-5-10Z"/>
+<path d="M17-21L11-8L23-17Z"/>
+</g></defs>
+<g fill="url(#gold)"><use href="#vine"/><use href="#vine" transform="rotate(72)"/><use href="#vine" transform="rotate(144)"/><use href="#vine" transform="rotate(216)"/><use href="#vine" transform="rotate(288)"/><circle r="7"/></g>
+</svg>

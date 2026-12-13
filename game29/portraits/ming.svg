@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 250" width="200" height="250" role="img" aria-label="만력제" stroke-linejoin="round" stroke-linecap="round">
+<title>만력제</title>
+<defs><linearGradient id="bg" x1="0" x2="1" y1="0" y2=".45"><stop stop-color="#a5372b"/><stop offset=".52" stop-color="#8c211d"/><stop offset="1" stop-color="#641622"/></linearGradient><linearGradient id="fac" x1="0" x2="1" y1="0" y2=".45"><stop stop-color="#e7aa72"/><stop offset=".52" stop-color="#f3c18a"/><stop offset="1" stop-color="#b7704b"/></linearGradient><linearGradient id="cloth" x1="0" x2="1" y1="0" y2=".45"><stop stop-color="#f8b327"/><stop offset=".52" stop-color="#ed9415"/><stop offset="1" stop-color="#ab5315"/></linearGradient><linearGradient id="gold" x1="0" x2="1" y1="0" y2=".45"><stop stop-color="#fff1bb"/><stop offset=".52" stop-color="#e6ac46"/><stop offset="1" stop-color="#b47332"/></linearGradient><linearGradient id="hare" x1="0" x2="1" y1="0" y2=".45"><stop stop-color="#323341"/><stop offset=".52" stop-color="#1e1e2c"/><stop offset="1" stop-color="#161420"/></linearGradient><pattern id="wave" patternUnits="userSpaceOnUse" width="28" height="14"><circle cx="0" cy="0" r="14" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="0" r="11" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="0" r="8" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="0" r="5" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="0" r="2" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="14" cy="7" r="14" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="14" cy="7" r="11" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="14" cy="7" r="8" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="14" cy="7" r="5" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="14" cy="7" r="2" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="14" r="14" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="14" r="11" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="14" r="8" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="14" r="5" fill="none" stroke="#ffe091" stroke-width="0.7"/><circle cx="0" cy="14" r="2" fill="none" stroke="#ffe091" stroke-width="0.7"/></pattern><pattern id="brocade" patternUnits="userSpaceOnUse" width="24" height="14">
+<path d="M0 0L12 7L24 0M0 14L12 7L24 14M0 0V14M12 0V14M0 0L4 7L0 14M24 0L20 7L24 14M4 7H20M12 0L4 7L12 14L20 7Z" fill="none" stroke="#ffdc89" stroke-width="0.85"/></pattern><pattern id="dots" patternUnits="userSpaceOnUse" width="4" height="4">
+<path d="M0 4L4 0" fill="none" stroke="#fbd885" stroke-width="0.7"/></pattern></defs>
+<path d="M0 0H200V250H0Z" fill="url(#bg)"/>
+<path d="M0 0H200V250H0Z" fill="url(#dots)" opacity="0.13"/><ellipse cx="99" cy="104" rx="89" ry="89" fill="#ffdd8a"/><ellipse cx="99" cy="104" rx="93" ry="93" fill="none" stroke="#dfad64" stroke-width="0.9"/><ellipse cx="99" cy="104" rx="96" ry="96" fill="none" stroke="#dfad64" stroke-width="0.4"/>
+<g transform="translate(0 0)" opacity=".58">
+<g transform="translate(5 43)">
+<path d="M-50 0H-12Q-2-1-11-4H-29Q-38-8-29-10H25Q35-6 23-5H12Q3-2 10-1H36Q53 3 35 6H-16Q-27 10-14 11H3Q14 14 4 16H-55Z" fill="#ffe5a3"/></g>
+<g transform="translate(175 117) scale(1.3)">
+<path d="M-50 0H-12Q-2-1-11-4H-29Q-38-8-29-10H25Q35-6 23-5H12Q3-2 10-1H36Q53 3 35 6H-16Q-27 10-14 11H3Q14 14 4 16H-55Z" fill="#ffe5a3"/></g>
+<g transform="translate(196 20) scale(.8)">
+<path d="M-50 0H-12Q-2-1-11-4H-29Q-38-8-29-10H25Q35-6 23-5H12Q3-2 10-1H36Q53 3 35 6H-16Q-27 10-14 11H3Q14 14 4 16H-55Z" fill="#ffe5a3"/></g>
+<g transform="translate(31 140) scale(-1 1)">
+<path d="M-50 0H-12Q-2-1-11-4H-29Q-38-8-29-10H25Q35-6 23-5H12Q3-2 10-1H36Q53 3 35 6H-16Q-27 10-14 11H3Q14 14 4 16H-55Z" fill="#ffe5a3"/></g></g>
+<path d="M0 99L37 78L91 169L145 100L200 165V250H0Z" fill="url(#wave)" opacity="0.23"/>
+<path d="M-3 260L-1 214Q10 194 45 186L67 171H133L155 186Q190 194 201 214L203 260Z" fill="url(#cloth)" stroke="#221b22" stroke-width="2.8"/>
+<path d="M-3 260L-1 214Q10 194 45 186L67 171H133L155 186Q190 194 201 214L203 260Z" fill="url(#wave)" opacity="0.3"/>
+<path d="M65 137H135V181Q100 254 65 181Z" fill="#ac5b3c" stroke="#221b22" stroke-width="2"/>
+<path d="M63 145Q76 186 113 217L95 224Q65 199 54 165Z" fill="#fff6df" stroke="#221b22" stroke-width="2"/>
+<path d="M52 160Q85 211 107 221L96 237L44 184Z" fill="url(#cloth)" stroke="#221b22" stroke-width="2"/>
+<path d="M50 171L100 225M0 215L40 192M35 224L44 209L55 225" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+<g transform="translate(12 223) scale(1.1)"><ellipse cx="0" cy="0" rx="24" ry="24" fill="none" stroke="url(#gold)" stroke-width="1.8"/><ellipse cx="0" cy="0" rx="21" ry="21" fill="none" stroke="#dfad64" stroke-width="1"/>
+<g transform="rotate(0)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(45)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(90)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(135)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(180)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(225)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(270)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(315)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g><ellipse cx="0" cy="0" rx="5" ry="5" fill="url(#gold)"/></g>
+<path d="M29 252L42 219L50 244L56 222L62 253" fill="#101c2b" opacity=".42"/>
+<g transform="translate(200) scale(-1 1)">
+<path d="M63 145Q76 186 113 217L95 224Q65 199 54 165Z" fill="#fff6df" stroke="#221b22" stroke-width="2"/>
+<path d="M52 160Q85 211 107 221L96 237L44 184Z" fill="url(#cloth)" stroke="#221b22" stroke-width="2"/>
+<path d="M50 171L100 225M0 215L40 192M35 224L44 209L55 225" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+<g transform="translate(12 223) scale(1.1)"><ellipse cx="0" cy="0" rx="24" ry="24" fill="none" stroke="url(#gold)" stroke-width="1.8"/><ellipse cx="0" cy="0" rx="21" ry="21" fill="none" stroke="#dfad64" stroke-width="1"/>
+<g transform="rotate(0)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(45)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(90)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(135)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(180)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(225)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(270)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(315)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g><ellipse cx="0" cy="0" rx="5" ry="5" fill="url(#gold)"/></g>
+<path d="M29 252L42 219L50 244L56 222L62 253" fill="#101c2b" opacity=".42"/></g>
+<path d="M107 217L97 214L85 221L99 230Z" fill="url(#cloth)"/>
+<path d="M103 220L92 231" fill="none" stroke="#dfad64" stroke-width="1"/>
+<g transform="translate(100 250) scale(1.1)"><ellipse cx="0" cy="0" rx="24" ry="24" fill="none" stroke="url(#gold)" stroke-width="1.8"/><ellipse cx="0" cy="0" rx="21" ry="21" fill="none" stroke="#dfad64" stroke-width="1"/>
+<g transform="rotate(0)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(45)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(90)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(135)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(180)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(225)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(270)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(315)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g><ellipse cx="0" cy="0" rx="5" ry="5" fill="url(#gold)"/></g>
+<path d="M49 125Q33 70 58 46H142Q167 70 151 125Z" fill="url(#hare)" stroke="#221b22" stroke-width="2"/>
+<g transform="translate(48 124) scale(1.04 1.14)">
+<path d="M5-12Q-6-25-12-13C-17-6-10 2-9 7Q-7 21 1 18L7 14Z" fill="#d48a5d" stroke="#221b22" stroke-width="1.7"/>
+<path d="M4-8Q-1-16-7-13Q-13-10-4-1L-1 10L5 11L1 4L3-3L-3-4Z" fill="#ac5b3c"/>
+<path d="M-9-5Q-12-17-3-13L1-9L-5-7L-1-3L-1 2L3 6Q3 12-2 12" fill="none" stroke="#743b30" stroke-width="1.5"/>
+<path d="M-6 7Q-1 21 3 13Q-2 14-6 7M-12-8Q-13-20 0-16Q-10-16-12-8" fill="#ffe7b7"/></g>
+<g transform="translate(200) scale(-1 1)">
+<g transform="translate(48 124) scale(1.04 1.14)">
+<path d="M5-12Q-6-25-12-13C-17-6-10 2-9 7Q-7 21 1 18L7 14Z" fill="#d48a5d" stroke="#221b22" stroke-width="1.7"/>
+<path d="M4-8Q-1-16-7-13Q-13-10-4-1L-1 10L5 11L1 4L3-3L-3-4Z" fill="#ac5b3c"/>
+<path d="M-9-5Q-12-17-3-13L1-9L-5-7L-1-3L-1 2L3 6Q3 12-2 12" fill="none" stroke="#743b30" stroke-width="1.5"/>
+<path d="M-6 7Q-1 21 3 13Q-2 14-6 7M-12-8Q-13-20 0-16Q-10-16-12-8" fill="#ffe7b7"/></g></g>
+<path d="M53 70Q100 36 148 73L148 101Q157 127 136 152L116 172Q100 178 83 172L66 158Q43 139 50 103Z" fill="url(#fac)" stroke="#221b22" stroke-width="2"/>
+<path d="M54 76L87 81L95 91L68 88L50 98M140 80Q152 93 143 115L129 146L109 167L81 166L69 159L84 174L112 174L140 149L150 129L148 90" fill="#d48a5d"/>
+<path d="M55 82L64 69L132 76L137 86L100 85L80 81M60 112Q68 106 86 115L65 122M115 115L132 110L142 113L134 121M99 102L93 120L96 126L106 123M85 153L111 154L102 160L89 159" fill="#ffe7b7"/>
+<path d="M52 91Q71 82 89 92Q96 102 83 96L70 91L55 94M110 92Q130 82 146 92L139 91L140 94L130 91L113 98Q104 98 110 92" fill="#221b22"/>
+<g transform="translate(76 103) rotate(4) scale(0.9285714285714286 0.89)">
+<path d="M-17-6Q-4-14 17-3Q9-5 1 1L-11 5Z" fill="#ac5b3c"/>
+<path d="M-14-2Q-2-7 13 0Q4 6-6 3Z" fill="#fff6df"/><ellipse cx="1" cy="0" rx="4.65" ry="4.45" fill="#221b22"/><ellipse cx="1" cy="1" rx="2.75" ry="2.6" fill="#110d12"/><ellipse cx="-0.5" cy="-1.4" rx="1.1" ry="1.15" fill="#fff6df"/>
+<path d="M-18-6L-11-5Q0-9 15 0L14 2Q1-4-12 0L-9 2Z" fill="#221b22"/>
+<path d="M-7 3Q2 5 11 1" fill="none" stroke="#664232" stroke-width="1"/>
+<path d="M-12 6Q-3 10 6 5Q3 12-12 6" fill="#ac5b3c"/>
+<path d="M-13-7Q-5-10 9-5" fill="none" stroke="#743b30" stroke-width="1"/></g>
+<g transform="translate(124 103) rotate(-3) scale(-0.9285714285714286 0.88)">
+<path d="M-17-6Q-4-14 17-3Q9-5 1 1L-11 5Z" fill="#ac5b3c"/>
+<path d="M-14-2Q-2-7 13 0Q4 6-6 3Z" fill="#fff6df"/><ellipse cx="1" cy="0" rx="4.65" ry="4.45" fill="#221b22"/><ellipse cx="1" cy="1" rx="2.75" ry="2.6" fill="#110d12"/><ellipse cx="-0.5" cy="-1.4" rx="1.1" ry="1.15" fill="#fff6df"/>
+<path d="M-18-6L-11-5Q0-9 15 0L14 2Q1-4-12 0L-9 2Z" fill="#221b22"/>
+<path d="M-7 3Q2 5 11 1" fill="none" stroke="#664232" stroke-width="1"/>
+<path d="M-12 6Q-3 10 6 5Q3 12-12 6" fill="#ac5b3c"/>
+<path d="M-13-7Q-5-10 9-5" fill="none" stroke="#743b30" stroke-width="1"/></g>
+<path d="M95 101L92 117Q81 120 89 127M105 102L108 117Q119 122 112 126M81 128L75 138M118 128L125 139M71 111L84 112M115 112L128 111" fill="none" stroke="#743b30" stroke-width="1.15"/>
+<path d="M88 125L94 123L101 126L108 123L112 125L101 130" fill="#743b30"/>
+<path d="M81 141L96 137L100 138L105 137L119 141L107 147H93Z" fill="#b75e4b"/>
+<path d="M81 141L98 142L103 142L119 141M91 150H108" fill="none" stroke="#743b30" stroke-width="1.6"/>
+<path d="M94 145H106" fill="none" stroke="#fff6df" stroke-width="1.5"/>
+<path d="M53 103Q43 143 69 164L65 158L81 176L77 166L94 175L92 165L75 156L78 161Q56 142 53 103M98 131Q87 126 78 141L65 166L76 154L72 166L85 141L99 134" fill="url(#hare)"/>
+<path d="M90 132L80 144L75 155M57 139L65 151" fill="none" stroke="#4d5458" stroke-width="1.2"/>
+<g transform="translate(200) scale(-1 1)">
+<path d="M53 103Q43 143 69 164L65 158L81 176L77 166L94 175L92 165L75 156L78 161Q56 142 53 103M98 131Q87 126 78 141L65 166L76 154L72 166L85 141L99 134" fill="url(#hare)"/>
+<path d="M90 132L80 144L75 155M57 139L65 151" fill="none" stroke="#4d5458" stroke-width="1.2"/></g>
+<path d="M83 158L93 155L99 157L108 155L117 160L111 169L118 168L111 200L107 198L104 208L97 202L94 212L87 188L85 194L80 169L89 173" fill="url(#hare)"/>
+<path d="M90 164L94 189M97 164L99 201M108 166L105 195M111 173L110 186" fill="none" stroke="#4d5458" stroke-width="1.4"/>
+<g transform="translate(100 73) scale(1.02 0.97)">
+<path d="M-48 20Q-58 8-52-25L-38-24Q-33-60-8-63Q27-70 39-27L54-28L51 20Z" fill="url(#hare)" stroke="#221b22" stroke-width="2"/>
+<path d="M-52-22Q0-36 53-25M-48 12Q-3-2 49 10M-45-19L-44 7M43-20L42 6" fill="none" stroke="#dfad64" stroke-width="1"/>
+<path d="M-35-27Q-32-56-8-59Q-23-39-20-28M-48-17L-34-22L-36-1L-44 5" fill="#4d5458"/></g>
+<path d="M49 85Q100 73 151 85L149 64Q100 54 51 64Z" fill="url(#hare)" stroke="#221b22" stroke-width="2"/>
+<path d="M53 68Q100 58 148 68M53 78Q100 68 148 78" fill="none" stroke="#4d5458" stroke-width="2"/>
+<path d="M55 43Q25 28 24 56Q29 69 51 67Z" fill="#101c2b" stroke="#221b22" stroke-width="2"/>
+<path d="M49 46Q32 39 31 55L46 63" fill="none" stroke="#4d5458" stroke-width="2"/>
+<g transform="translate(200) scale(-1 1)">
+<path d="M55 43Q25 28 24 56Q29 69 51 67Z" fill="#101c2b" stroke="#221b22" stroke-width="2"/>
+<path d="M49 46Q32 39 31 55L46 63" fill="none" stroke="#4d5458" stroke-width="2"/></g>
+<g transform="translate(100 69) scale(0.47)"><ellipse cx="0" cy="0" rx="24" ry="24" fill="none" stroke="url(#gold)" stroke-width="1.8"/><ellipse cx="0" cy="0" rx="21" ry="21" fill="none" stroke="#dfad64" stroke-width="1"/>
+<g transform="rotate(0)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(45)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(90)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(135)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(180)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(225)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(270)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g>
+<g transform="rotate(315)">
+<path d="M0-20Q8-14 5-6Q5-13 0-15Q-8-10 0-6Q-5-9 0-12Q6-10 0-3Q-13-11 0-20" fill="url(#gold)"/></g><ellipse cx="0" cy="0" rx="5" ry="5" fill="url(#gold)"/></g><ellipse cx="100" cy="69" rx="5" ry="5" fill="#52a299" stroke="#221b22" stroke-width="1.1"/><ellipse cx="98" cy="67" rx="1.5" ry="1.5" fill="#fff6df"/>
+</svg>
