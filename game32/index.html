@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>하늘마을 빵집</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <div id="title">
+    <div id="titleContent">
+      <div class="brand">
+        <div class="sheaves"><svg viewBox="0 0 460 154"><g id="ear"><path d="M100 144Q32 107 38 29" stroke="#fff0b5" fill="none" stroke-width="4"/>
+        <path fill="#ffce4f" stroke="#fff4bf" stroke-width="2" d="M39 41Q19 16 38 3Q54 19 39 41M40 63Q11 57 13 32Q39 39 40 63M40 68Q38 44 64 36Q66 58 40 68M48 88Q18 85 16 63Q44 66 48 88M50 91Q44 63 70 55Q75 74 50 91M66 112Q40 116 28 96Q51 92 66 112M65 111Q56 90 78 76Q85 95 65 111M91 133Q67 144 48 124Q72 117 91 133M89 131Q75 114 95 96Q105 117 89 131"/></g><use href="#ear" transform="translate(460) scale(-1 1)"/></svg></div>
+        <h1><span data-title="하늘마을">하늘마을</span><b data-title="빵집">빵집</b></h1>
+        <div class="ribbon">SKYTOWN BAKERY</div>
+      </div>
+      <div class="titleButtons">
+        <button id="start" class="primary"></button>
+        <button id="choose" class="milky"><i data-icon="map"></i>섬 고르기</button>
+        <button id="guideTitle" class="milky"><i data-icon="book"></i>게임 방법</button>
+      </div>
+    </div>
+  </div>
+  <main id="game" hidden>
+    <canvas id="world" aria-label="하늘마을 건설판. 조각을 고르고 빈 땅을 클릭해 놓으세요."></canvas>
+    <div id="quest" class="paper"></div>
+    <div id="controls">
+      <div class="speeds"><button id="pause" title="시간 멈추기(Space)"><i data-icon="pause"></i></button><button data-speed="1">1×</button><button data-speed="2">2×</button><button data-speed="4">4×</button></div>
+      <button id="guide" class="round" title="게임 방법과 시설 목록"><i data-icon="book"></i></button>
+      <button id="menu" class="round" title="메뉴(Esc)"><i data-icon="menu"></i></button>
+    </div>
+    <aside class="paper" id="rack">
+      <header><i data-icon="blocks"></i><b>건축 조각</b><span id="remaining"></span></header>
+      <div id="pieces"></div>
+      <div class="pageBar"><button id="prev" title="이전 페이지"><i data-icon="left"></i></button><div id="pages"></div><button id="next" title="다음 페이지"><i data-icon="right"></i></button></div>
+      <div class="rackActions"><button id="rotate" class="action"><i data-icon="rotate"></i>회전<kbd>R</kbd></button><button id="cancel" title="선택 해제(Esc)"><i data-icon="close"></i>해제</button></div>
+      <div id="ledger" hidden>
+        <b>주문별 경로 보기</b>
+        <div id="recipes"></div>
+        <div class="legend"><span>노란 선: 배달 가능</span><span>빨간 선: 재료 부족</span></div>
+        <button id="backRack" class="action"><i data-icon="blocks"></i>건축으로 돌아가기</button>
+      </div>
+    </aside>
+    <div class="tools">
+      <button id="routes" class="milky" title="배달 경로 보기(Tab)"><i data-icon="route"></i>배달망</button>
+      <button id="undo" class="milky" title="배치 한 번 되돌리기(Z)"><i data-icon="undo"></i>되돌리기</button>
+      <button id="observe" class="milky" title="마을 구경하기(V)"><i data-icon="eye"></i>구경하기</button>
+    </div>
+    <button id="exitView" class="milky"><i data-icon="left"></i>마을 짓기로 돌아가기</button>
+    <div id="info"></div>
+    <div id="toast" role="status"></div>
+    <button class="primary" id="completed" hidden>섬 기록으로<i data-icon="right"></i></button>
+  </main>
+  <button id="sound" class="round" title="소리 켜기/끄기"></button>
+  <div id="dialog" hidden><section id="sheet" class="paper" role="dialog" aria-modal="true"></section></div>
+  <div id="saveNotice" hidden>이 브라우저에서는 저장할 수 없습니다</div>
+</div>
+<script src="town.js"></script>
+<script src="art.js"></script>
+<script src="audio.js"></script>
+<script src="view.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

@@ -405,6 +405,19 @@ window.OPW_GAMES = [
     accent: '#d0603e'
   },
   {
+    title: '하늘마을 빵집',
+    genre: '마을 배치 퍼즐 × 자동 생산 시뮬레이션',
+    description: '밀밭과 빵집 조각을 빙글 돌려 구름 위에 마을을 지어 보자. 갓 구운 빵을 배달하는 제비를 따라가며 다음 조각을 어디에 놓을지 골라 보자.',
+    path: 'game32/index.html',
+    thumbnail: 'assets/thumbs/game32.webp',
+    thumbnailSmall: 'assets/thumbs/game32-640.webp',
+    thumbnailAlt: '밀밭과 풍차가 늘어선 하늘섬에서 제비가 집집마다 빵을 배달하는 게임 화면.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-12',
+    accent: '#65dce5'
+  },
+  {
     title: '등불 용과 땅속 하늘',
     genre: '비행·탐험 액션',
     description: '빨간 목도리를 두른 작은 용이 되어 땅속의 다섯 하늘을 날아보자. 바위째 황금 열매를 부수면 빛이 덩굴을 타고 꽃봉오리로 돌아온다. 커다란 꽃이 피면 그 너머에 누가 있는지 만나 보자.',
