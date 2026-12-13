@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>하늘과 바다의 깃발: 1582</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <g id="petal" fill="none" stroke="currentColor"><path d="M38 44C-4 11 35-4 50 13C65-4 104 11 62 44" stroke-width="5"/><path d="M42 40Q14 13 48 20M58 40Q86 13 52 20" stroke-width="3"/><path d="M50 43V20" stroke-width="4"/></g>
+  <symbol id="crest" viewBox="-8 -8 116 116"><circle cx="50" cy="50" r="54" fill="none" stroke="currentColor" stroke-width="3"/>
+  <use href="#petal"/><use href="#petal" transform="rotate(72 50 50)"/><use href="#petal" transform="rotate(144 50 50)"/><use href="#petal" transform="rotate(216 50 50)"/><use href="#petal" transform="rotate(288 50 50)"/><circle fill="currentColor" cx="50" cy="50" r="10"/></symbol>
+  <symbol id="coin" viewBox="0 0 32 32"><path fill="#ffda77" fill-rule="evenodd" d="M16 2A14 14 0 1 0 16 30A14 14 0 1 0 16 2M12 12H20V20H12Z"/><circle fill="none" stroke="#bb7c34" cx="16" cy="16" r="11.5"/><path d="M11 11H21V21H11Z" stroke="#bb7c34" fill="none"/></symbol>
+  <symbol id="grain" viewBox="0 0 32 32"><g fill="#f3ce76"><path d="M6 29L21 9 8 31M19 11Q17 5 26 1Q27 10 19 11M16 14Q10 10 16 4Q20 9 16 14M12 19Q5 15 11 8Q16 15 12 19M8 25Q2 21 6 14Q11 19 8 25M18 15Q23 9 30 12Q25 18 18 15M14 21Q19 15 26 19Q20 24 14 21M10 27Q16 21 22 25Q17 30 10 27"/></g></symbol>
+  <symbol id="flag" viewBox="0 0 32 32"><path fill="#a2d6f8" d="M5 2H8V30H5ZM9 4Q14 1 20 4T29 4V19Q24 22 19 19T9 19Z"/><circle fill="#204262" cx="19" cy="11.5" r="4"/></symbol>
+  <symbol id="build" viewBox="0 0 36 36"><g stroke="currentColor" fill="none" stroke-linejoin="round" stroke-width="2"><path d="M2 16Q9 16 18 4Q27 16 34 16L30 19H6ZM8 19V31M28 19V31M5 31H31M14 31V23H22V31M12 12H24"/></g></symbol>
+  <symbol id="recruit" viewBox="0 0 36 36"><g stroke="currentColor" stroke-width="2" fill="none"><path d="M6 22A12 12 0 0 1 30 22M5 21H31L34 30L25 28L23 23H13L11 28L2 30Z"/><path d="M5 4Q17 20 31 4Q26 17 18 18Q9 16 5 4Z" fill="currentColor"/><path d="M13 26L18 31L23 26"/></g></symbol>
+  <symbol id="march" viewBox="0 0 36 36"><path d="M3 20L32 4L21 33L17 19ZM17 19L32 4" stroke="currentColor" stroke-linejoin="round" stroke-width="2.5" fill="none"/></symbol>
+ </defs>
+</svg>
+<canvas id="land" aria-label="디오라마 지도"></canvas>
+<div id="rim"></div>
+<main id="hud" hidden>
+ <header>
+  <button id="banner" data-act="goal"><svg><use href="#crest"/></svg><span><small id="chapter"></small><b id="date"></b></span></button>
+  <button id="funds" data-act="wealth"></button>
+  <div id="utilities"><button data-act="archive" title="사건 기록">군사 기록</button><button data-act="help" title="게임 방법">?</button><button data-act="menu" title="저장과 설정">☰</button></div>
+ </header>
+ <button id="objective" data-act="goal"></button>
+ <section id="selection" class="panel"></section>
+ <div id="notices"></div>
+ <nav>
+   <button id="compass" data-act="north" title="북쪽을 위로"><i>북</i><span></span></button>
+   <button data-act="left" title="왼쪽 회전 Q">↶</button><button data-act="right" title="오른쪽 회전 E">↷</button>
+   <button data-act="in" title="확대">+</button><button data-act="out" title="축소">−</button>
+   <button data-act="all" class="label">전체 지도</button>
+   <button data-act="list" class="label">거점</button>
+ </nav>
+ <div id="next"><button id="foreign" data-act="foreign" hidden>교역·외교</button><button id="turn" data-act="turn">다음 달 <span>❯</span></button></div>
+ <div id="status"></div>
+</main>
+<div id="hint" hidden></div>
+<div id="toast" hidden></div>
+<div id="intro">
+  <div class="brocade"></div>
+  <div class="cover">
+    <div class="era"><span></span><svg><use href="#crest"/></svg>덴쇼 10년<span></span></div>
+    <h1>하늘과 바다의 깃발</h1>
+    <div class="year">1582</div>
+    <p>혼노지에 불은 나지 않았다.<br>오다 노부나가의 깃발을 바다 끝까지.</p>
+    <div id="launch"><p>지도를 펼치는 중…</p></div>
+  </div>
+  <div class="seal">천하<br>포무</div>
+  <div id="mark">디오라마 역사 전략 · 1582</div>
+</div>
+<div id="veil" hidden><article id="modal" class="panel"></article></div>
+<script src="js/geo.js"></script><script src="js/landscape.js"></script>
+<script src="js/miniatures.js"></script><script src="js/era.js"></script>
+<script src="js/world.js"></script><script src="js/game.js"></script>
+<script src="js/sound.js"></script><script src="js/map.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

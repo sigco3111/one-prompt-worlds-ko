@@ -1,0 +1,13 @@
+// tools/geo_build.py で生成。Natural Earth、NOAA ETOPO1 を加工。詳細は GEO.md。
+(() => {
+  'use strict';
+  const atlas = /*地形*/;
+  const types = {'.':'sea', p:'plain', c:'coast', f:'forest', m:'mountain', r:'river'};
+  function create(chapter) {
+    const {w,h,west,north,dx,dy,rows} = atlas[chapter-1];
+    const tiles = Array.from(rows.join(''), (code,i) => ({x:i%w, y:Math.floor(i/w), type:types[code]}));
+    const xy = (lon,lat) => ({x:Math.floor((lon-west)/dx), y:Math.floor((north-lat)/dy)});
+    return {w,h,tiles,xy};
+  }
+  globalThis.Geo = {create, data: world => atlas.find(d => d.w === world.w && d.h === world.h)};
+})();

@@ -405,6 +405,20 @@ window.OPW_GAMES = [
     accent: '#d0603e'
   },
   {
+    title: '하늘과 바다의 깃발',
+    subtitle: '1582',
+    genre: '디오라마 역사 전략 시뮬레이션',
+    description: '혼노지에 불이 나지 않은 덴쇼 10년. 오다 노부나가가 되어 강가에 농지를 일구고 가도에 시장을 세운다. 어디에 군대를 보내고 어느 성을 지킬까? 일본을 통일하면 바다 너머 교역과 외교가 기다린다.',
+    path: 'game30/index.html',
+    thumbnail: 'assets/thumbs/game30.webp',
+    thumbnailSmall: 'assets/thumbs/game30-640.webp',
+    thumbnailAlt: '세토 내해의 섬들이 보이는 디오라마 지도. 파란 화살표가 히메지에서 빗추 다카마쓰로 향하는 오다군의 이동 경로를 표시한다.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-12',
+    accent: '#e3be79'
+  },
+  {
     title: '마을 조각',
     subtitle: '하늘고래와 골짜기의 종',
     genre: '마을 배치 퍼즐 × 자동 생산 시뮬레이션',
