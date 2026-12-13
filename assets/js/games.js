@@ -445,6 +445,19 @@ window.OPW_GAMES = [
     accent: '#73e8d5'
   },
   {
+    title: '별고래 철도',
+    genre: '열차 성장 × 연쇄 퍼즐',
+    description: '길 잃은 별고래와 하늘을 달리는 증기 기관차를 타고 18개 역을 여행하자. 같은 색 광석을 모아 화로에 넣고 별화로를 연쇄 점화하면 한 번에 멀리 달린다. 역에서 장미 온실차나 수족관차를 연결하면 다음에 없앨 색도 달라진다.',
+    path: 'game35/index.html',
+    thumbnail: 'assets/thumbs/game35.webp',
+    thumbnailSmall: 'assets/thumbs/game35-640.webp',
+    thumbnailAlt: '폭포가 흐르는 하늘섬을 뒤로하고 붉은 증기 기관차가 돌다리를 건넌다. 침대차와 수족관차 위로 별무늬 고래가 헤엄친다.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-12',
+    accent: '#77d5ff'
+  },
+  {
     title: '등불 용과 땅속 하늘',
     genre: '비행·탐험 액션',
     description: '빨간 목도리를 두른 작은 용이 되어 땅속의 다섯 하늘을 날아보자. 바위째 황금 열매를 부수면 빛이 덩굴을 타고 꽃봉오리로 돌아온다. 커다란 꽃이 피면 그 너머에 누가 있는지 만나 보자.',
