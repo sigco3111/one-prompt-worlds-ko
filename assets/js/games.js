@@ -471,6 +471,19 @@ window.OPW_GAMES = [
     accent: '#77ffda'
   },
   {
+    title: '바람을 건너는 왕국',
+    genre: '순회 × 마을 건설 시뮬레이션',
+    description: '구름 위에 떠 있는 여섯 명의 마을. 밀밭 다음엔 풍차 빵집으로! 아침에 방문할 곳을 고르고 종을 울리면 일터가 이어져 수확이 늘어난다. 주민의 편지에 답하며 섬을 북적이는 왕국으로 키우자.',
+    path: 'game37/index.html',
+    thumbnail: 'assets/thumbs/game37.webp',
+    thumbnailSmall: 'assets/thumbs/game37-640.webp',
+    thumbnailAlt: '구름 바다에 뜬 초록빛 섬. 종의 광장에서 밀밭과 풍차 빵집으로 난 길과 다리를 따라 주민들이 오간다.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-13',
+    accent: '#85e5bf'
+  },
+  {
     title: '별을 잇는 마녀',
     genre: '마법 연구 슈팅',
     description: '불 다음에 번개. 순서를 바꾸면 어떤 마법이 나올까? 탑 위에서 문양 두 개를 엮고 밤하늘을 향해 시험 발사하자. 발견한 마법을 겹쳐 그림자 무리를 물리치고 네 별자리를 되찾자.',
