@@ -66,6 +66,12 @@
 
   function beyondId(entry, i) { return 'beyond' + beyondNo(entry, i); }
 
+  // Use the published folder number even when a WORLD is temporarily missing.
+  function worldNo(entry, i) {
+    var m = /^game(\d*)$/.exec(folderOf(entry.path));
+    return m ? Number(m[1] || 1) : i + 1;
+  }
+
   /* ---------- shared card parts ---------- */
 
   // card rows (thumb, tags, title, text, foot) are direct children of the card
@@ -157,9 +163,7 @@
 
   function worldCard(game, i) {
     var li = cardShell(game, i);
-    var folder = /^game(\d*)$/.exec(folderOf(game.path));
-    var no = folder ? Number(folder[1] || 1) : i + 1;
-    var thumb = thumbPart(game, i, 'WORLD', no);
+    var thumb = thumbPart(game, i, 'WORLD', worldNo(game, i));
 
     var reworks = reworksOf(folderOf(game.path));
     if (reworks.length) {
@@ -219,7 +223,7 @@
           p.appendChild(document.createTextNode(folder));
           return;
         }
-        var a = el('a', null, 'WORLD ' + pad(idx + 1) + ' ' + games[idx].title);
+        var a = el('a', null, 'WORLD ' + pad(worldNo(games[idx], idx)) + ' ' + games[idx].title);
         a.href = games[idx].path;
         a.setAttribute('aria-label', '원형 「' + fullTitle(games[idx]) + '」 플레이');
         p.appendChild(a);
