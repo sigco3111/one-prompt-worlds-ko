@@ -403,5 +403,18 @@ window.OPW_GAMES = [
     ai: 'Claude Opus 5.5',
     createdDate: '2026-12-12',
     accent: '#d0603e'
+  },
+  {
+    title: '등불 용과 땅속 하늘',
+    genre: '비행·탐험 액션',
+    description: '빨간 목도리를 두른 작은 용이 되어 땅속의 다섯 하늘을 날아보자. 바위째 황금 열매를 부수면 빛이 덩굴을 타고 꽃봉오리로 돌아온다. 커다란 꽃이 피면 그 너머에 누가 있는지 만나 보자.',
+    path: 'game36/index.html',
+    thumbnail: 'assets/thumbs/game36.webp',
+    thumbnailSmall: 'assets/thumbs/game36-640.webp',
+    thumbnailAlt: '거대한 버섯이 빛나는 땅속 숲. 하얀 작은 용이 금빛 궤적을 그리며 바위를 뚫고, 덩굴로 꽃봉오리와 이어진 황금 열매를 향한다.',
+    controls: '마우스 / 키보드',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-13',
+    accent: '#77ffda'
   }
 ];

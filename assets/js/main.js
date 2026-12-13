@@ -157,7 +157,9 @@
 
   function worldCard(game, i) {
     var li = cardShell(game, i);
-    var thumb = thumbPart(game, i, 'WORLD', i + 1);
+    var folder = /^game(\d*)$/.exec(folderOf(game.path));
+    var no = folder ? Number(folder[1] || 1) : i + 1;
+    var thumb = thumbPart(game, i, 'WORLD', no);
 
     var reworks = reworksOf(folderOf(game.path));
     if (reworks.length) {
