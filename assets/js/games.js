@@ -469,5 +469,18 @@ window.OPW_GAMES = [
     ai: 'GPT-6.3 Astra',
     createdDate: '2026-12-13',
     accent: '#77ffda'
+  },
+  {
+    title: '별을 잇는 마녀',
+    genre: '마법 연구 슈팅',
+    description: '불 다음에 번개. 순서를 바꾸면 어떤 마법이 나올까? 탑 위에서 문양 두 개를 엮고 밤하늘을 향해 시험 발사하자. 발견한 마법을 겹쳐 그림자 무리를 물리치고 네 별자리를 되찾자.',
+    path: 'game38/index.html',
+    thumbnail: 'assets/thumbs/game38.webp',
+    thumbnailSmall: 'assets/thumbs/game38-640.webp',
+    thumbnailAlt: '달빛에 떠오른 성과 호수. 탑 위 마녀가 지팡이를 휘두르자 보랏빛 번개가 그림자 사이로 번지며 불꽃이 피어난다.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-13',
+    accent: '#8ff5e5'
   }
 ];
