@@ -537,5 +537,18 @@ window.OPW_GAMES = [
     ai: 'GPT-6.3 Astra',
     createdDate: '2026-12-13',
     accent: '#8ff5e5'
+  },
+  {
+    title: '바다빛 사진관',
+    genre: '수중 촬영 어드벤처',
+    description: '종을 울리면 줄무늬 물고기가 모이고 복어가 통통하게 부푼다. 잠수 고양이 미로와 다섯 바다를 돌며 물속 노래를 따라 나만의 사진첩을 만들자.',
+    path: 'game39/index.html',
+    thumbnail: 'assets/thumbs/game39.webp',
+    thumbnailSmall: 'assets/thumbs/game39-640.webp',
+    thumbnailAlt: '붉은 산호초 앞에서 몸을 부풀린 꽃복어와 모여든 귤무늬 물고기를 초록 프레임에 담고 있다.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-13',
+    accent: '#58d3db'
   }
 ];
