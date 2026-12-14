@@ -550,5 +550,18 @@ window.OPW_GAMES = [
     ai: 'GPT-6.3 Astra',
     createdDate: '2026-12-13',
     accent: '#58d3db'
+  },
+  {
+    title: '별빛의 리베',
+    genre: '주민과 함께 키우는 마을 시뮬레이션',
+    description: '꽃 가까이에 빵집을 열고 싶은 여행 빵 장인 리코. 가게 앞에 꽃을 심고 오솔길을 이으면 다음엔 누가 찾아올까?',
+    path: 'game40/index.html',
+    thumbnail: 'assets/thumbs/game40.webp',
+    thumbnailSmall: 'assets/thumbs/game40-640.webp',
+    thumbnailAlt: '꽃밭에 둘러싸인 빵집과 무지개가 뜬 분수. 붉은 지붕과 풍차가 줄지은 마을에서 리코와 핀이 강 위의 나무다리를 건넌다.',
+    controls: '마우스',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-13',
+    accent: '#ffda7b'
   }
 ];

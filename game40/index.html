@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+ <meta charset="utf-8">
+ <title>별빛의 리베 | ONE PROMPT WORLDS 40</title>
+ <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <canvas id="world" aria-label="별나무의 섬"></canvas>
+ <div id="lines"></div>
+ <section id="title" hidden>
+  <div id="titlepanel">
+   <svg class="crest" viewBox="0 0 280 62" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <path d="M115 27C86 17 54 41 15 31Q65 49 104 33Q72 49 54 47Q92 55 120 40M165 27C194 17 226 41 265 31Q215 49 176 33Q208 49 226 47Q188 55 160 40"/>
+    <g fill="currentColor"><path d="M140 3Q144 24 167 30Q144 34 140 59Q136 34 113 30Q136 24 140 3Z"/><path d="M103 9l3 5 5 2-5 2-3 5-2-5-6-2 6-2zM177 9l2 5 6 2-6 2-2 5-3-5-5-2 5-2zM4 27l3 4-3 4-3-4zM276 27l3 4-3 4-3-4z"/></g>
+    <path d="M140 16L148 30L140 44L132 30Z" fill="#39737a" stroke="#fff6bf"/>
+   </svg>
+   <h1>별빛<span>의</span><br><strong>리베</strong></h1>
+   <div class="subtitle"><i></i>작은 소원이 마을이 된다<i></i></div>
+   <div id="titleactions"></div>
+  </div>
+  <div id="titletools" class="tools"></div>
+  <small>ONE PROMPT WORLDS &nbsp; / &nbsp; 40</small>
+ </section>
+ <section id="hud" hidden>
+  <div id="townbar"></div>
+  <nav id="controls" class="tools"></nav>
+  <aside id="request"></aside>
+  <div id="dock"></div>
+  <div id="advice"></div>
+  <div id="inspect"></div>
+  <button id="restore" class="dark" hidden data-do="quiet"></button>
+ </section>
+ <div id="tooltip" hidden></div>
+ <div id="toast" role="status" hidden></div>
+ <div id="overlay" hidden>
+  <article id="modal" class="paper" role="dialog" aria-modal="true"></article>
+ </div>
+ <script src="town.js"></script>
+ <script src="story.js"></script><script src="visits.js"></script>
+ <script src="architecture.js"></script>
+ <script src="people.js"></script>
+ <script src="music.js"></script>
+ <script src="ink.js"></script>
+ <script src="valley.js"></script>
+ <script src="view.js"></script>
+ <script src="game.js"></script>
+</body>
+</html>
