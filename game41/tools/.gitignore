@@ -1,0 +1,7 @@
+# テスト実行時の一時出力
+*.png
+*.log
+__pycache__/
+qa/
+display/
+phone/

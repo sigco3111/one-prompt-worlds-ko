@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#03091b">
+<title>창섬기 레이발 | ONE PROMPT WORLDS 41</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="screen" aria-label="창섬기 레이발">
+  <canvas id="space" width="1280" height="720" aria-label="레이발 전투 화면"></canvas>
+  <div id="panel">
+    <div id="menu" class="stack">
+      <button id="go" class="primary">출 격<span class="arrow"></span></button>
+      <button id="how"><svg viewBox="0 0 32 24"><path d="M2 4H10L16 7 22 4H30V21H22L16 23 10 21H2ZM16 7V22"/></svg>조작 설명</button>
+    </div>
+    <div id="bar">
+      <button id="audio" aria-label="사운드 전환"><svg viewBox="0 0 32 32"><path class="fill" d="M2 11H8L16 5V27L8 21H2Z"/><path class="on" d="M20 10Q26 16 20 22M24 6Q35 16 24 26"/><path class="off" d="M21 12L29 20M21 20L29 12"/></svg></button>
+      <button id="pause" aria-label="일시 정지" hidden><svg viewBox="0 0 32 32"><path class="fill" d="M8 6H13V26H8ZM19 6H24V26H19Z"/></svg></button>
+    </div>
+    <section id="info" hidden>
+      <div id="read">
+        <h2 id="heading">조작 설명</h2>
+        <p id="story">정전된 주거환 미나토로. 시제기 레이발로 송전교를 지켜라.</p>
+        <div class="row"><b>이동</b><span class="key">방향키 / WASD</span><span class="pad">왼쪽을 드래그</span><span>가까운 적에게 자동 조준·연사</span></div>
+        <div class="row"><b>가속</b><span class="key">Shift / X</span><span class="pad">왼쪽의 「가속」</span><span>이동 방향으로 급가속해 회피</span></div>
+        <div class="row"><b>연섬</b><span class="key">Space / Z</span><span class="pad">오른쪽의 「연섬」</span><span>파란 조준의 적을 한꺼번에 벤다</span></div>
+        <p class="advice">적에게 가까이 가면 조준이 이어진다. 3기 이상의 연섬으로 장갑 회복!</p>
+        <div class="choice"><button id="leave">타이틀로</button><button id="catalog">기체 자료</button><button id="back" class="primary">돌아가기</button></div>
+      </div>
+    </section>
+    <div id="hangar" class="choice" hidden><button id="prev">이전 기체</button><button id="next">다음 기체</button><button id="close" class="primary">돌아가기</button></div>
+    <div id="endmenu" class="choice" hidden><button id="home">타이틀로</button><button id="again" class="primary">재출격</button></div>
+    <div id="touch" hidden><button id="boost">가속</button><button id="slash">연섬</button></div>
+    <div id="turn" hidden><svg viewBox="0 0 80 68"><rect x="12" y="19" width="56" height="30" rx="5"/><path d="M60 31V37M17 9Q57 -7 75 20L75 10M75 20L65 19M63 59Q23 75 5 48L5 58M5 48L15 49"/></svg>가로 방향으로 플레이해 주세요</div>
+  </div>
+</main>
+<script src="./cosmos.js"></script>
+<script src="./hero.js"></script>
+<script src="./logo.js"></script>
+<script src="./foes.js"></script>
+<script src="./sound.js"></script>
+<script src="./battle.js"></script>
+<script src="./render.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>

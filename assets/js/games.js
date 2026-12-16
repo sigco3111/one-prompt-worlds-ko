@@ -563,5 +563,18 @@ window.OPW_GAMES = [
     ai: 'GPT-6.3 Astra',
     createdDate: '2026-12-13',
     accent: '#ffda7b'
+  },
+  {
+    title: '창섬기 레이발',
+    genre: '횡스크롤 슈팅',
+    description: '정전된 주거환 미나토로, 하얀 시제기로 출격. 적의 편대에 뛰어들어 파란 조준이 이어지면 「연섬」! 최대 5기를 한꺼번에 베어 넘기고 반전해 다음 파도를 맞아라.',
+    path: 'game41/index.html',
+    thumbnail: 'assets/thumbs/game41.webp',
+    thumbnailSmall: 'assets/thumbs/game41-640.webp',
+    thumbnailAlt: '「창섬기 레이발」의 타이틀 화면. 행성의 지평선에서 떠오르는 아침 해를 등지고, 하얀 시제기의 청록색 관측창이 빛난다.',
+    controls: '키보드 / 터치',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-15',
+    accent: '#55faff'
   }
 ];
