@@ -4,7 +4,7 @@
 
 "자꾸 하게 되는 게임"의 재미란 무엇인가. 그 구조를 언어화한 게임 디자인 자료를 바탕으로, Claude가 게임의 기획·구현·테스트·개선까지를 자율적으로 진행한 프로젝트입니다. 사람의 지시는 기본적으로 처음의 1프롬프트뿐입니다.
 
-이 저장소는 그렇게 만들어진 브라우저 게임 44작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
+이 저장소는 그렇게 만들어진 브라우저 게임 45작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
 
 ### 목차
 
@@ -26,7 +26,7 @@
 
 ## 한글판에서 바뀐 것
 
-- 게임 44작(WORLDS 41 + BEYOND 3)의 모든 사용자 노출 텍스트를 한국어로 번역
+- 게임 45작(WORLDS 42 + BEYOND 3)의 모든 사용자 노출 텍스트를 한국어로 번역
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
 - 갤러리에 한국어 플레이 캡처를 사용합니다. BEYOND 3작과 REALMFORGE IV, MAPPA MUNDI, 천하대양, 해천일통, 하늘과 바다의 깃발, 마을 조각, 하늘마을 빵집, 돌아가는 길의 마법사, LAST TRAIN, 별고래 철도, 등불 용과 땅속 하늘, 바람을 건너는 왕국, 별을 잇는 마녀, 바다빛 사진관, 별빛의 리베는 원본 화면을 유지했습니다.
@@ -78,6 +78,7 @@
 | 39 | [바다빛 사진관](https://sigco3111.github.io/one-prompt-worlds-ko/game39/index.html) | 수중 촬영 어드벤처 | 마우스 | GPT-6.3 Astra |
 | 40 | [별빛의 리베](https://sigco3111.github.io/one-prompt-worlds-ko/game40/index.html) | 주민과 함께 키우는 마을 시뮬레이션 | 마우스 | GPT-6.3 Astra |
 | 41 | [창섬기 레이발](https://sigco3111.github.io/one-prompt-worlds-ko/game41/index.html) | 횡스크롤 슈팅 | 키보드 / 터치 | GPT-6.3 Astra |
+| 42 | [효환 DAYRING: 사해의 결투](https://sigco3111.github.io/one-prompt-worlds-ko/game42/index.html) | 3D 무기 격투 | 키보드 / 게임패드 | GPT-6.3 Astra |
 
 ## BEYOND ONE PROMPT
 
@@ -127,4 +128,5 @@ WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거�
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game39/index.html"><img src="assets/thumbs/game39-640.webp" alt="바다빛 사진관" width="100%"></a><br>39. 바다빛 사진관</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game40/index.html"><img src="assets/thumbs/game40-640.webp" alt="별빛의 리베" width="100%"></a><br>40. 별빛의 리베</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game41/index.html"><img src="assets/thumbs/game41-640.webp" alt="창섬기 레이발" width="100%"></a><br>41. 창섬기 레이발</td></tr>
+  <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game42/index.html"><img src="assets/thumbs/game42-640.webp" alt="효환 DAYRING: 사해의 결투" width="100%"></a><br>42. 효환 DAYRING: 사해의 결투</td></tr>
 </table>

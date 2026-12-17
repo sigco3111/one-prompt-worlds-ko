@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暁環 ｜ 演武室</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#141725;color:#fff8d7;font:14px "Yu Gothic UI",sans-serif}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+section{position:fixed;top:16px;left:16px;padding:20px;background:#111727ed;width:246px;border-top:2px solid #ffcc7b;box-shadow:0 15px 40px #23113242;max-height:93vh;overflow:auto}
+h1{font:21px serif;margin:0 0 12px;letter-spacing:.15em;color:#ffd790}
+a{color:#85eee5}label{display:block;margin:9px 0}select,button{padding:6px 8px;background:#202b40;color:#fff8e1;font:inherit;border:1px solid #907d68;cursor:pointer}
+select{width:100%}input{accent-color:#e9b96b}input[type=range]{width:100%}small,output{display:block;line-height:1.7;margin:10px 0;color:#dbdfdc}button:hover{background:#164655}
+</style>
+<canvas></canvas>
+<section id="panel">
+<h1>暁環　演武室</h1>
+<select id="who" aria-label="戦士"><option>セナ</option><option>オルド</option></select>
+<label>視点<select id="shot"><option>全身</option><option>顔</option><option>上半身</option><option>対戦距離</option></select></label>
+<label>動作<select id="act"></select></label>
+<label>速度<select id="rate"><option>1</option><option>0.5</option><option>0.25</option><option>0.1</option></select></label>
+<button id="play">停止</button> <button id="next">1 コマ</button> <button id="reset">先頭</button>
+<input type="range" id="scrub" aria-label="コマ" min="0" max="120" value="0">
+<output id="status"></output>
+<label><input type="checkbox" id="line"> 刃・蹴りの判定</label>
+<label><input type="checkbox" id="trail" checked> 残光</label>
+<label><input type="checkbox" id="contact"> 接地と骨格</label>
+<small>ドラッグで回転、ホイールで拡大<br>Space で停止、→ で次のコマ<br>H で操作盤の表示切替</small>
+<a href="index.html">決闘に戻る</a>
+</section>
+<script src="vendor/three.min.js"></script>
+<script src="motion.js"></script>
+<script src="duel.js"></script>
+<script src="heads.js"></script>
+<script src="body.js"></script>
+<script src="stage.js"></script>
+<script src="rig.js"></script>
+<script src="fx.js"></script>
+<script src="preview.js"></script></html>

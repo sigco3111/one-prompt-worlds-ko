@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101123">
+<title>효환 DAYRING | 사해의 결투</title>
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<canvas id="field" aria-label="일식의 제단"></canvas>
+<div id="shade"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="ray"><path d="M0 -40 L-4 -56 L0 -90 L4 -56Z" fill="currentColor"/><path d="M-11 -44L0 -66L11 -44" fill="none" stroke="currentColor"/></g>
+<g id="four"><use href="#ray"/><use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(180)"/><use href="#ray" transform="rotate(270)"/></g>
+<g id="sun"><use href="#four"/><use href="#four" transform="rotate(45) scale(.84)"/>
+<circle r="44" fill="none" stroke="currentColor" stroke-width="2"/><circle r="37" fill="none" stroke="currentColor"/>
+<path fill="currentColor" d="M-29 0Q-4 -5 0 -32Q4 -5 29 0Q4 5 0 32Q-4 5-29 0"/></g>
+</defs></svg>
+<div id="loading">효 환　<span>DAYRING</span></div>
+<main id="home" hidden>
+ <div class="menu">
+  <header>
+    <svg viewBox="-150 -85 300 170" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".6">
+    <circle r="79"/><circle r="75" stroke-dasharray="1.4 4.49"/><circle r="64"/>
+    <path d="M-148 0H148 M-122 -4H122 M-66 -41L0 -80L66 -41L66 41L0 80L-66 41Z"/></g>
+    <use href="#sun" transform="translate(0 -57) scale(.36)"/></svg>
+    <h1>효환</h1>
+    <div class="latin">DAYRING</div>
+    <p>사 해 의 결 투</p>
+  </header>
+  <div id="levels" role="group" aria-label="난이도">
+   <span>난이도</span><button data-level="0">입문</button><button data-level="1">표준</button><button data-level="2">달인</button>
+  </div>
+  <button id="duel" class="gold major">결투 시작 <kbd>Enter</kbd></button>
+  <div class="pair"><button id="drill">연습 <kbd>T</kbd></button><button id="guide">조작 안내 <kbd>?</kbd></button></div>
+ </div>
+ <small id="keyboardNote">플레이에는 키보드 또는 게임패드가 필요합니다</small>
+ <div id="sigil"><svg viewBox="-90 -90 180 180"><use href="#sun"/></svg><span>별을 도는 무희</span><strong>세나</strong><small>SENA</small></div>
+</main>
+<div id="tools" hidden>
+ <button id="sound" title="소리 전환(M)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path fill="currentColor" d="M3 10h4l5-5v14l-5-5H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="cross" d="M16 9l6 6m-6 0l6-6"/></svg></button>
+ <button id="quality" title="화질 부하 전환(Q)">고화질</button>
+</div>
+<div id="hud" hidden>
+ <div class="panel p1">
+   <canvas class="portrait" width="164" height="164"></canvas>
+   <div class="info"><div class="name">세나 <small>SENA</small></div><div class="life"><b></b><i></i></div>
+   <div class="under"><span>1P</span><b></b><b></b></div></div>
+ </div>
+ <div class="panel p2">
+   <canvas class="portrait" width="164" height="164"></canvas>
+   <div class="info"><div class="name">오르도 <small>ORDO</small></div><div class="life"><b></b><i></i></div>
+   <div class="under"><span>CPU</span><b></b><b></b></div></div>
+ </div>
+ <div id="timer"><div id="seconds">60</div><small id="round"></small></div>
+ <div class="notice left"></div><div class="notice right"></div>
+ <div id="controls"><span><kbd>A</kbd><kbd>D</kbd> 전후</span> <span><kbd>W</kbd><kbd>S</kbd> 축 이동</span> <span><kbd>J</kbd> 가로</span> <span><kbd>K</kbd> 세로</span> <span><kbd>L</kbd> 발차기</span> <span><kbd>U</kbd> 대기</span> <span><kbd>Space</kbd> 방어·튕겨내기</span></div>
+ <div id="training" hidden><output id="damage">위력　—</output><button id="pattern"></button> <button id="restart">위치 되돌리기　R</button></div>
+ <button id="pause">중단 <kbd>Esc</kbd></button>
+</div>
+<div id="announcement" hidden></div>
+<div id="intro" hidden><div id="who"></div><button id="skip">건너뛰기 <kbd>Enter</kbd></button></div>
+<main id="result" hidden>
+ <section class="menu">
+ <div class="latin" id="victory">VICTORY</div>
+ <h2 id="winner"></h2>
+ <div id="score"></div>
+ <p id="quote"></p>
+ <button class="gold major" id="again">재대결 <kbd>Enter</kbd></button>
+ <div class="pair"><button id="learn">연습 <kbd>T</kbd></button><button id="leave">타이틀로 <kbd>Esc</kbd></button></div>
+ </section>
+</main>
+<div id="modal" hidden>
+ <article>
+ <h2 id="caption">조작 안내</h2>
+ <div id="manual">
+  <p>세나를 조종해 형 오르도에게 두 번 먼저 이겨라. 체력을 모두 깎거나, 제단에서 상대를 밀어내면 된다. 시간 초과는 남은 체력으로 정해진다.</p>
+  <dl>
+   <dt>A / D</dt><dd>후퇴 / 전진　<span>화살표 키로도 이동 가능</span></dd>
+   <dt>W / S</dt><dd>안쪽 / 앞쪽으로 내디딘다. 길게 누르면 상대 뒤를 돌아감</dd>
+   <dt>J</dt><dd>가로베기로 축 이동을 잡는다. 명중하면 다시 J로 반격 제비</dd>
+   <dt>K</dt><dd>세로베기. 전진과 동시에 누르면 찌르기</dd>
+   <dt>L</dt><dd>근거리 발차기로 가드를 무너뜨린다</dd>
+   <dt>U</dt><dd>대기 「주륜」. 휘두르기는 느리지만 방어를 무너뜨릴 수 있다</dd>
+   <dt>Space</dt><dd>길게 눌러 방어. 칼날이 닿기 직전에 누르면 튕겨내기</dd>
+  </dl>
+  <p class="tip">형이 큰 칼을 머리 위로 치켜들면 W나 S로 축을 벗어나자. 튕겨내기에 성공하면 바로 K로 반격.</p>
+  <small>Esc 중단　H 조작 표시　M 소리　Q 화질　/　연습에서는 Tab으로 상대의 행동을 변경</small>
+ </div>
+ <div id="pauseOptions"><button id="beginAgain">처음부터 <kbd>R</kbd></button><button id="toHome">타이틀로</button></div>
+ <button id="close" class="gold major">닫기</button>
+ </article>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="motion.js"></script>
+<script src="duel.js"></script>
+<script src="heads.js"></script>
+<script src="body.js"></script>
+<script src="stage.js"></script>
+<script src="rig.js"></script>
+<script src="fx.js"></script>
+<script src="music.js"></script>
+<script src="main.js"></script>
+</body></html>

@@ -576,5 +576,19 @@ window.OPW_GAMES = [
     ai: 'GPT-6.3 Astra',
     createdDate: '2026-12-15',
     accent: '#55faff'
+  },
+  {
+    title: '효환 DAYRING',
+    subtitle: '사해의 결투',
+    genre: '3D 무기 격투',
+    description: '사해에 아침을 되찾기 위해, 무희 세나는 형 오르도가 기다리는 제단으로. 머리 위로 치켜든 대도를 옆으로 피하거나, 곡도로 튕겨내라. 찰나의 틈에 파고들어 반격을 결정지어라.',
+    path: 'game42/index.html',
+    thumbnail: 'assets/thumbs/game42.webp',
+    thumbnailSmall: 'assets/thumbs/game42-640.webp',
+    thumbnailAlt: '금환일식을 등지고, 주홍 띠를 휘날린 세나와 흑금의 짐승 가면을 쓴 오르도가 원형 제단에서 칼을 겨누고 마주 선다.',
+    controls: '키보드 / 게임패드',
+    ai: 'GPT-6.3 Astra',
+    createdDate: '2026-12-16',
+    accent: '#ffca76'
   }
 ];
