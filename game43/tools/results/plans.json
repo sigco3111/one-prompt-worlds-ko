@@ -1,0 +1,262 @@
+{
+ "1": {
+  "optimal": {
+   "steps": [
+    {
+     "to": "mikan",
+     "dep": 360,
+     "arr": 416
+    },
+    {
+     "to": "todai",
+     "dep": 416,
+     "arr": 510
+    },
+    {
+     "to": "shiomi",
+     "dep": 510,
+     "arr": 619
+    }
+   ],
+   "main": 2,
+   "side": 2,
+   "finish": 619
+  },
+  "bars": {
+   "steps": [
+    {
+     "to": "todai",
+     "dep": 360,
+     "arr": 424
+    },
+    {
+     "to": "shiomi",
+     "dep": 510,
+     "arr": 619
+    },
+    {
+     "to": "mikan",
+     "dep": 619,
+     "arr": 725
+    },
+    {
+     "to": "shiomi",
+     "dep": 725,
+     "arr": 794
+    }
+   ],
+   "main": 2,
+   "side": 2,
+   "finish": 794
+  }
+ },
+ "2": {
+  "optimal": {
+   "steps": [
+    {
+     "to": "todai",
+     "dep": 360,
+     "arr": 436
+    },
+    {
+     "to": "manabi",
+     "dep": 436,
+     "arr": 725
+    },
+    {
+     "to": "funa",
+     "dep": 725,
+     "arr": 790
+    },
+    {
+     "to": "mikan",
+     "dep": 790,
+     "arr": 930
+    }
+   ],
+   "main": 2,
+   "side": 2,
+   "finish": 930
+  },
+  "bars": {
+   "steps": [
+    {
+     "to": "funa",
+     "dep": 360,
+     "arr": 431
+    },
+    {
+     "to": "todai",
+     "dep": 431,
+     "arr": 736
+    },
+    {
+     "to": "manabi",
+     "dep": 736,
+     "arr": 874
+    },
+    {
+     "to": "mikan",
+     "dep": 874,
+     "arr": 1040
+    }
+   ],
+   "main": 2,
+   "side": 2,
+   "finish": 1040
+  }
+ },
+ "3": {
+  "optimal": {
+   "steps": [
+    {
+     "to": "todai",
+     "dep": 360,
+     "arr": 468
+    },
+    {
+     "to": "shio",
+     "dep": 468,
+     "arr": 574
+    },
+    {
+     "to": "mikan",
+     "dep": 574,
+     "arr": 678
+    },
+    {
+     "to": "manabi",
+     "dep": 678,
+     "arr": 852
+    },
+    {
+     "to": "funa",
+     "dep": 852,
+     "arr": 922
+    }
+   ],
+   "main": 2,
+   "side": 2,
+   "finish": 922
+  },
+  "bars": {
+   "steps": [
+    {
+     "to": "shio",
+     "dep": 360,
+     "arr": 440
+    },
+    {
+     "to": "shiomi",
+     "dep": 440,
+     "arr": 526
+    },
+    {
+     "to": "todai",
+     "dep": 526,
+     "arr": 591
+    },
+    {
+     "to": "shio",
+     "dep": 680,
+     "arr": 751
+    },
+    {
+     "to": "manabi",
+     "dep": 751,
+     "arr": 910
+    },
+    {
+     "to": "mikan",
+     "dep": 910,
+     "arr": 1061
+    }
+   ],
+   "main": 2,
+   "side": 1,
+   "finish": 910
+  }
+ },
+ "4": {
+  "optimal": {
+   "steps": [
+    {
+     "to": "shio",
+     "dep": 360,
+     "arr": 432
+    },
+    {
+     "to": "kitaura",
+     "dep": 480,
+     "arr": 728
+    },
+    {
+     "to": "manabi",
+     "dep": 900,
+     "arr": 1026
+    }
+   ],
+   "main": 2,
+   "side": 2,
+   "finish": 1026
+  },
+  "bars": {
+   "steps": [
+    {
+     "to": "kitaura",
+     "dep": 550,
+     "arr": 728
+    },
+    {
+     "to": "funa",
+     "dep": 900,
+     "arr": 968
+    }
+   ],
+   "main": 2,
+   "side": 0,
+   "finish": 968
+  }
+ },
+ "5": {
+  "optimal": {
+   "steps": [
+    {
+     "to": "shio",
+     "dep": 720,
+     "arr": 779
+    },
+    {
+     "to": "todai",
+     "dep": 779,
+     "arr": 835
+    },
+    {
+     "to": "yashiro",
+     "dep": 835,
+     "arr": 1200
+    }
+   ],
+   "main": 1,
+   "side": 4,
+   "finish": 1200
+  },
+  "bars": {
+   "steps": [
+    {
+     "to": "manabi",
+     "dep": 720,
+     "arr": 767
+    },
+    {
+     "to": "yashiro",
+     "dep": 767,
+     "arr": 940
+    }
+   ],
+   "main": 1,
+   "side": 0,
+   "finish": 940
+  }
+ }
+}

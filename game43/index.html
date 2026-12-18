@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>물때 배달: 나나세 바다와 등불 축제</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d5f7a'/%3E%3Cpath d='M10 40 Q22 30 32 40 T54 40' stroke='%23f6efdf' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M30 12 L30 34 L46 32 Z' fill='%23f6efdf'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div id="ui">
+    <!-- 上の帯 -->
+    <div id="topbar" class="hide">
+      <div id="dayname"><span id="dayno"></span><span id="daytitle"></span></div>
+      <div id="clock"><span id="clocktime">6:00</span><span id="tidestate"></span></div>
+      <div id="topbtns">
+        <button id="b-hint" class="ibtn" title="할아버지의 조언 (H)">조언</button>
+        <button id="b-sound" class="ibtn" title="소리 (M)">소리</button>
+        <button id="b-menu" class="ibtn" title="메뉴 (Esc)">≡</button>
+      </div>
+    </div>
+    <!-- 依頼札 -->
+    <div id="cards" class="hide"></div>
+    <!-- 行動ボタン -->
+    <div id="actions" class="hide">
+      <button id="b-undo" class="abtn sub" title="한 단계 되돌리기 (Z)"><span class="k">Z</span>되돌리기</button>
+      <button id="b-wait" class="abtn sub" title="제자리에서 기다리기"><span class="k">W</span>기다리기</button>
+      <button id="b-go" class="abtn go" title="출항 (Space)"><span class="k">Space</span><b>출항</b><small id="go-sub"></small></button>
+    </div>
+    <button id="b-endday" class="hide">하루 마치기</button>
+    <!-- 案内 -->
+    <div id="guide" class="hide"><div class="who">할아버지</div><div id="guidetext"></div></div>
+    <div id="tooltip" class="hide"></div>
+    <div id="bubbles"></div>
+    <div id="toast" class="hide"></div>
+    <!-- 画面 -->
+    <div id="screen" class="hide"></div>
+  </div>
+</div>
+<script src="js/core.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/days.js"></script>
+<script src="js/story.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/art.js"></script>
+<script src="js/render.js"></script>
+<script src="js/timeline.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

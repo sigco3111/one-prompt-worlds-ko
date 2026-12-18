@@ -590,5 +590,32 @@ window.OPW_GAMES = [
     ai: 'GPT-6.3 Astra',
     createdDate: '2026-12-16',
     accent: '#ffca76'
+  },
+  {
+    title: "물때 배달",
+    subtitle: "나나세 바다와 등불 축제",
+    genre: "물때를 읽는 항로 퍼즐",
+    description: "밀물과 썰물을 읽으며 작은 배로 섬마다 짐을 전하세요. 언제 떠나고 어느 섬부터 들를까요? 등불 축제까지 닷새가 남았습니다.",
+    path: "game43/index.html",
+    thumbnail: "assets/thumbs/game43.webp",
+    thumbnailSmall: "assets/thumbs/game43-640.webp",
+    thumbnailAlt: "푸른 내해에 섬들이 떠 있는 지도 위로 물때 배달 제목이 보이는 원본 타이틀 화면",
+    controls: "마우스 / 키보드",
+    ai: "Claude Opus 5.5",
+    createdDate: "2026-12-18",
+    accent: "#6ec1e4"
+  },
+  {
+    title: "방울여우 야행",
+    genre: "일본풍 턴제 핀볼",
+    description: "달밤을 달리는 흰 여우를 날려 요괴를 물리치고 밤길의 등불을 되찾으세요. 조준을 조금만 바꿔도 한 번의 발사가 연격으로 이어집니다.",
+    path: "game44/index.html",
+    thumbnail: "game44/game44.webp",
+    thumbnailSmall: "game44/game44-640.webp",
+    thumbnailAlt: "보름달과 단풍을 배경으로 금방울을 단 세 꼬리 흰 여우가 밤마을을 뛰어넘는 원본 타이틀 화면",
+    controls: "마우스(키보드 보조)",
+    ai: "GPT-6.3 Astra",
+    createdDate: "2026-12-17",
+    accent: "#ffd983"
   }
 ];
