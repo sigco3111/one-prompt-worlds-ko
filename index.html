@@ -12,7 +12,7 @@
 <meta property="og:description" content="하나의 프롬프트에서, 하나의 플레이할 수 있는 세계로. AI가 스스로 생각하고 만들어 낸 게임 갤러리.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=world-sort-1">
 </head>
 <body>
 <div class="backdrop" aria-hidden="true">
@@ -52,6 +52,14 @@
       <h2 class="gallery-title" id="worlds-heading">WORLDS</h2>
       <span class="gallery-rule" aria-hidden="true"></span>
       <span class="gallery-count" id="world-count" aria-live="polite"></span>
+      <div class="gallery-sort" id="world-sort-control" hidden>
+        <label for="world-sort">정렬</label>
+        <select id="world-sort" aria-controls="cards">
+          <option value="number" selected>작품 번호순</option>
+          <option value="newest">최신 작성일순</option>
+          <option value="oldest">오래된 작성일순</option>
+        </select>
+      </div>
     </div>
 
     <ul class="cards" id="cards"></ul>
@@ -73,6 +81,6 @@
 
 <script src="assets/js/games.js"></script>
 <script src="assets/js/beyond.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=world-sort-1"></script>
 </body>
 </html>

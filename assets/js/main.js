@@ -199,10 +199,34 @@
       list.appendChild(empty);
       return;
     }
-    var frag = document.createDocumentFragment();
-    games.forEach(function (g, i) { frag.appendChild(worldCard(g, i)); });
-    list.appendChild(frag);
+    var cards = games.map(function (game, i) {
+      return { card: worldCard(game, i), date: game.createdDate || '', number: worldNo(game, i), index: i };
+    });
+    var byNumber = function (a, b) { return a.number - b.number || a.index - b.index; };
+    function moveCards(mode) {
+      var ordered = cards.slice().sort(function (a, b) {
+        if (mode === 'number') return byNumber(a, b);
+        if (!a.date || !b.date) return Number(!a.date) - Number(!b.date) || byNumber(a, b);
+        if (a.date === b.date) return byNumber(a, b);
+        var dateOrder = a.date < b.date ? -1 : 1;
+        return mode === 'newest' ? -dateOrder : dateOrder;
+      });
+      var frag = document.createDocumentFragment();
+      ordered.forEach(function (item) { frag.appendChild(item.card); });
+      list.appendChild(frag);
+    }
+    moveCards('number');
     if (count) count.textContent = pad(games.length) + (games.length === 1 ? ' WORLD' : ' WORLDS');
+    var control = document.getElementById('world-sort-control');
+    var sort = document.getElementById('world-sort');
+    if (control && sort) {
+      sort.value = 'number';
+      sort.addEventListener('change', function () {
+        list.classList.add('is-reordered');
+        moveCards(sort.value);
+      });
+      control.hidden = false;
+    }
   }
 
   /* ---------- BEYOND ONE PROMPT (reworks) ---------- */
