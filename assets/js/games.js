@@ -617,5 +617,33 @@ window.OPW_GAMES = [
     ai: "GPT-6.3 Astra",
     createdDate: "2026-12-17",
     accent: "#ffd983"
+  },
+  {
+    title: "한 수 도둑",
+    subtitle: "태엽 시계탑의 열두 시각",
+    genre: "턴제 전술 퍼즐",
+    description: "훔칠 수 있는 건 적의 다음 한 수뿐. 훔친 기술을 쓰고 남겨 둔 공격으로 적끼리 맞히세요. 태엽 인형이 지키는 시계탑에서 빼앗긴 열두 시각을 되찾으세요.",
+    path: "game45/index.html",
+    thumbnail: "assets/thumbs/game45.webp",
+    thumbnailSmall: "assets/thumbs/game45-640.webp",
+    thumbnailAlt: "눈 내리는 달밤, 큰 시계탑 앞 지붕에 실크해트와 붉은 안감의 망토를 입은 괴도가 서 있는 원본 타이틀 화면",
+    controls: "마우스 / 키보드",
+    ai: "Claude Opus 5.5",
+    createdDate: "2026-12-19",
+    accent: "#e9c46a"
+  },
+  {
+    title: "한 수 도둑",
+    subtitle: "검은 고양이는 새벽을 되훔친다",
+    genre: "턴제 전술 퍼즐",
+    description: "포격을 훔칠까요, 그대로 쏘게 둘까요? 태엽 병사의 다음 기술 하나를 훔치고 적의 공격까지 내 편으로 만드세요. 검은 고양이 괴도가 빼앗긴 시간을 되찾으러 시계탑 열두 층을 오릅니다.",
+    path: "game46/index.html",
+    thumbnail: "assets/thumbs/game46.webp",
+    thumbnailSmall: "assets/thumbs/game46-640.webp",
+    thumbnailAlt: "밤거리와 금빛 대형 시계를 배경으로 붉은 스카프를 맨 검은 고양이 괴도가 회중시계를 들고 뛰는 원본 타이틀 화면",
+    controls: "마우스 / 키보드",
+    ai: "GPT-6.3 Astra",
+    createdDate: "2026-12-19",
+    accent: "#ffcf7b"
   }
 ];

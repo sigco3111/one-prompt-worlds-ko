@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d182e">
+  <title>한 수 도둑: 검은 고양이는 새벽을 되훔친다</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="cover" aria-hidden="true"></canvas>
+  <div id="title"></div>
+  <main id="game" hidden>
+    <header>
+      <canvas id="clock" width="160" height="160" aria-hidden="true"></canvas>
+      <div class="floor"><div id="floorNo"></div><h1 id="floorName"></h1></div>
+      <div id="hours"></div>
+      <nav id="nav"></nav>
+    </header>
+    <section id="field" aria-label="시계탑 게임판">
+      <canvas id="board" width="1320" height="1320"></canvas>
+      <div id="cells"></div>
+      <canvas id="effects" width="1500" height="1500" aria-hidden="true"></canvas>
+    </section>
+    <aside class="plate">
+      <div id="stats"></div>
+      <div id="queue"></div>
+      <div id="guide" aria-live="polite"></div>
+      <div id="tools"></div>
+    </aside>
+  </main>
+  <section id="shade" hidden>
+    <div id="dialog" role="dialog" aria-modal="true" class="plate"></div>
+  </section>
+  <div id="notice" role="status"></div>
+  <script src="rules.js"></script>
+  <script src="levels.js"></script>
+  <script src="actors.js"></script>
+  <script src="scenery.js"></script>
+  <script src="morning.js"></script>
+  <script src="audio.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

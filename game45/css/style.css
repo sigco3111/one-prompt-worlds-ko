@@ -1,0 +1,320 @@
+/* 一手泥棒 ― 画面の見た目 */
+html, body {
+  margin: 0; height: 100%; overflow: hidden;
+  background: #04040b;
+  font-family: "Malgun Gothic", "Noto Sans KR", "NanumGothic", sans-serif;
+  color: #efe6d2;
+  -webkit-user-select: none; user-select: none;
+}
+#stage {
+  position: absolute; left: 0; top: 0;
+  width: 1280px; height: 720px;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: #0b0d1f;
+}
+#cv { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; display: block; }
+.hidden { display: none !important; }
+.mincho { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; }
+
+/* ボタン */
+.btn {
+  font: inherit; font-size: 15px;
+  color: #f6ead0;
+  background: linear-gradient(#2c2756, #18152f);
+  border: 1px solid #b8923f;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 230, 170, 0.18);
+  transition: transform 0.06s, background 0.12s, border-color 0.12s;
+  text-align: left;
+}
+.btn:hover { background: linear-gradient(#3b3570, #221d44); border-color: #f3dc8a; }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.38; cursor: default; }
+.btn.primary { background: linear-gradient(#8a2a24, #561510); border-color: #f3dc8a; color: #fff4e0; }
+.btn.primary:hover { background: linear-gradient(#a6352c, #6a1a14); }
+.btn.small { font-size: 13px; padding: 5px 10px; }
+.btn kbd {
+  float: right; margin-left: 10px;
+  font: 11px/18px "Consolas", monospace;
+  color: #d8c48e; background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(216, 196, 142, 0.35); border-radius: 4px; padding: 0 5px;
+}
+
+/* 上段 */
+#top {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 52px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; box-sizing: border-box;
+  background: linear-gradient(rgba(6, 5, 16, 0.92), rgba(6, 5, 16, 0.55));
+  border-bottom: 1px solid rgba(201, 162, 74, 0.35);
+}
+#floorTitle { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 24px; letter-spacing: 0.08em; }
+#ftHour { color: #f3dc8a; margin-right: 14px; }
+#ftName { color: #efe6d2; }
+#topBtns .btn { margin-left: 6px; }
+
+/* 左右の板 */
+.panel {
+  position: absolute;
+  background: rgba(12, 10, 28, 0.84);
+  border: 1px solid rgba(201, 162, 74, 0.5);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(0, 0, 0, 0.4);
+  padding: 12px 14px;
+  box-sizing: border-box;
+}
+#left { left: 14px; top: 66px; width: 262px; height: 566px; display: flex; flex-direction: column; }
+#right { right: 14px; top: 66px; width: 278px; height: 566px; display: flex; flex-direction: column; }
+.lbl { font-size: 12px; color: #c9a24a; letter-spacing: 0.12em; margin-bottom: 4px; }
+.lbl small { color: #9d8f70; letter-spacing: 0; margin-left: 6px; }
+.sec { margin-bottom: 12px; }
+#goal { font-size: 17px; font-weight: bold; color: #fff2d8; }
+#capInfo { margin-top: 4px; font-size: 13px; color: #e0d2b0; }
+.pips { display: inline-flex; gap: 3px; vertical-align: middle; margin-left: 6px; }
+.pip { width: 11px; height: 11px; border-radius: 50%; background: #ff6a55; box-shadow: 0 0 0 1.5px #2a0c0a; }
+.pip.off { background: #3a3040; }
+#thiefHp { display: flex; gap: 8px; }
+.watch {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff7d0, #f3dc8a 45%, #b8923f 80%, #6b4f1d);
+  box-shadow: 0 0 0 2px #3a2a0a, 0 0 10px rgba(255, 211, 107, 0.4);
+  position: relative;
+}
+.watch::after { content: ""; position: absolute; left: 12px; top: 5px; width: 2px; height: 9px; background: #3a2a0a; transform-origin: 1px 8px; transform: rotate(40deg); }
+.watch.off { background: radial-gradient(circle at 35% 35%, #555066, #2c283c 70%); box-shadow: 0 0 0 2px #15121f; }
+.watch.off::after { background: #15121f; }
+#turnInfo { font-size: 15px; }
+#turnInfo b { font-size: 22px; color: #fff2d8; margin-right: 2px; }
+#medals { list-style: none; margin: 0; padding: 0; }
+#medals li { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 5px 0; color: #cfc2a2; }
+.medal {
+  flex: 0 0 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 12px; font-weight: bold;
+  background: #2b2638; color: #6d6580; box-shadow: 0 0 0 1.5px #4d4560;
+}
+.medal.got { background: radial-gradient(circle at 35% 30%, #fff2b0, #e7b93e 55%, #8a6214); color: #3a2604; box-shadow: 0 0 0 1.5px #fff0b0, 0 0 8px rgba(255, 210, 100, 0.6); }
+#medals li.got { color: #fff2d8; }
+#left .btns { margin-top: auto; display: grid; grid-template-columns: 1fr; gap: 7px; }
+
+/* 行動順 */
+#timeline { flex: 0 0 auto; display: flex; flex-direction: column; gap: 6px; }
+.card {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 9px;
+  background: rgba(46, 16, 20, 0.55);
+  border: 1px solid rgba(255, 90, 74, 0.32);
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s, opacity 0.2s;
+  position: relative;
+}
+.card:hover, .card.hov { background: rgba(80, 26, 30, 0.75); border-color: rgba(255, 140, 120, 0.8); }
+.card.sel { border-color: #ffd36b; background: rgba(70, 54, 14, 0.75); box-shadow: 0 0 0 1px #ffd36b; }
+.card.robbed { border-color: #ffd36b; background: rgba(54, 44, 12, 0.7); }
+.card.robbed .tgt { color: #ffd36b; padding-right: 44px; }
+.card .tgt s { color: #a89a70; }
+.card.gone { opacity: 0.55; border-style: dashed; }
+.tlnote { font-size: 11.5px; line-height: 1.5; color: #9d93ad; margin: 4px 2px 0; }
+.card.gone .tgt b { color: #ffd36b; }
+.card.robbed::after {
+  content: "훔침"; position: absolute; right: 8px; top: 50%; transform: translateY(-50%) rotate(-8deg);
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-weight: bold;
+  color: #ffd36b; border: 2px solid #ffd36b; border-radius: 4px; padding: 0 5px; font-size: 14px;
+}
+.card.done { opacity: 0.4; }
+.card.acting { box-shadow: 0 0 0 2px #fff, 0 0 14px rgba(255, 255, 255, 0.4); background: rgba(110, 40, 36, 0.85); }
+.card.skipped { opacity: 0.45; border-color: #ffd36b; }
+.ord {
+  flex: 0 0 22px; height: 22px; border-radius: 50%;
+  background: #1e1a2e; border: 1.5px solid #f3dc8a; color: #f3dc8a;
+  font-size: 13px; font-weight: bold; display: flex; align-items: center; justify-content: center;
+}
+.seal {
+  flex: 0 0 30px; height: 30px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ef6f5f, #c8372d 55%, #7a1c18);
+  box-shadow: 0 0 0 1.5px #5a120e;
+  color: #fff6ea; font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-weight: bold; font-size: 17px;
+  display: flex; align-items: center; justify-content: center;
+}
+.seal.gold { background: radial-gradient(circle at 35% 30%, #ffe9a6, #d9a93a 55%, #7a5a12); color: #3a2a06; box-shadow: 0 0 0 1.5px #5a420e; }
+.cinfo { flex: 1; min-width: 0; line-height: 1.25; }
+.cname { font-size: 13px; color: #f3e6c8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cname .cap { color: #ffd36b; }
+.tgt { font-size: 12px; color: #d8c8a8; }
+.tgt .me { color: #ff8a7a; font-weight: bold; }
+.tgt .capt, #msgText .capt { color: #ffd36b; }
+.arrow { font-size: 15px; color: #ffb3a6; margin-left: 2px; }
+#detail {
+  margin-top: auto; padding: 10px 10px; border-radius: 9px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(201, 162, 74, 0.25);
+  font-size: 13px; line-height: 1.55; color: #e2d6bc; min-height: 120px;
+}
+#detail h4 { margin: 0 0 4px; font-size: 15px; color: #fff0d0; font-weight: bold; display: flex; align-items: center; gap: 8px; }
+#detail .sub { color: #c9a24a; font-size: 12px; }
+#detail p { margin: 4px 0; }
+
+/* 下段の吹き出し */
+#msg {
+  position: absolute; left: 290px; top: 640px; width: 700px; height: 68px;
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(10, 8, 24, 0.88);
+  border: 1px solid rgba(201, 162, 74, 0.45); border-radius: 12px;
+  padding: 0 14px 0 6px; box-sizing: border-box;
+}
+#kochiIcon { width: 56px; height: 56px; flex: 0 0 56px; }
+#msgText { font-size: 15px; line-height: 1.45; color: #f1e6cc; }
+#msgText .warn { color: #ff8a7a; font-weight: bold; }
+#msgText .ok { color: #9fe3b8; }
+#msgText .gold { color: #ffd36b; font-weight: bold; }
+#msgText .dim { color: #a99f8a; font-size: 13px; }
+#banner {
+  position: absolute; left: 0; top: 280px; width: 1280px; text-align: center;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 30px; letter-spacing: 0.3em;
+  color: #ffd7cf; text-shadow: 0 0 18px rgba(255, 80, 60, 0.8), 0 2px 0 #000;
+  pointer-events: none; opacity: 0; transition: opacity 0.15s;
+}
+#banner.on { opacity: 1; }
+
+/* 重ね画面 */
+#ov { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; pointer-events: none; }
+#ov > * { pointer-events: auto; }
+.layer { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.layer.dim { background: rgba(4, 3, 12, 0.62); }
+.box {
+  background: linear-gradient(rgba(22, 18, 44, 0.97), rgba(12, 10, 26, 0.97));
+  border: 1px solid #b8923f; border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(201, 162, 74, 0.08);
+  padding: 26px 32px; box-sizing: border-box; color: #efe6d2;
+}
+.box h2 { margin: 0 0 10px; font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 30px; letter-spacing: 0.12em; color: #f3dc8a; font-weight: bold; }
+.box h3 { margin: 16px 0 6px; font-size: 16px; color: #f3dc8a; }
+.box p { margin: 6px 0; line-height: 1.7; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+.row .btn { text-align: center; min-width: 140px; }
+
+/* タイトル */
+#title {
+  position: absolute; left: 0; top: 0; width: 1280px; height: 720px;
+}
+#title .logo {
+  position: absolute; left: 70px; top: 120px;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+  font-size: 92px; font-weight: bold; letter-spacing: 0.12em;
+  background: linear-gradient(#fff8dc, #f3dc8a 45%, #b8923f 70%, #f3dc8a);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.7)) drop-shadow(0 0 22px rgba(255, 210, 120, 0.25));
+}
+#title .sub { position: absolute; left: 76px; top: 236px; font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 28px; font-weight: bold; letter-spacing: 0.14em; color: #f3dc8a; text-shadow: 0 2px 6px #000, 0 0 14px rgba(255, 210, 120, 0.25); }
+#title .tag { position: absolute; left: 80px; top: 286px; font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 22px; letter-spacing: 0.3em; color: #e8d8b8; text-shadow: 0 2px 6px #000; }
+#title .menu { position: absolute; left: 80px; top: 348px; display: flex; flex-direction: column; gap: 12px; width: 260px; }
+#title .menu .btn { font-size: 18px; padding: 11px 18px; }
+#title .note { position: absolute; left: 80px; bottom: 26px; font-size: 12px; color: #9d93ad; }
+
+/* 会話 */
+.talk {
+  position: absolute; left: 290px; top: 610px; width: 700px; height: 104px;
+  display: flex; gap: 12px; align-items: center;
+  background: linear-gradient(rgba(20, 16, 40, 0.97), rgba(10, 8, 22, 0.97));
+  border: 1px solid #c9a24a; border-radius: 14px;
+  padding: 8px 16px 8px 10px; box-sizing: border-box; cursor: pointer;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.talk canvas { flex: 0 0 86px; width: 86px; height: 86px; border-radius: 10px; background: radial-gradient(circle at 50% 40%, #2c2756, #0e0c1e); box-shadow: inset 0 0 0 1px rgba(201, 162, 74, 0.5); }
+.talk .who { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 15px; color: #f3dc8a; margin-bottom: 2px; font-weight: bold; }
+.talk .say { font-size: 15px; line-height: 1.55; padding-right: 60px; }
+.talk .next { position: absolute; right: 14px; bottom: 5px; font-size: 12px; color: #c9a24a; animation: blink 1.1s infinite; }
+.talk .skip { position: absolute; right: 10px; top: 8px; }
+@keyframes blink { 50% { opacity: 0.3; } }
+
+.floorIntro {
+  position: absolute; left: 0; top: 62px; width: 1280px; text-align: center; pointer-events: none !important;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+  /* 奥の段の背の高い人形（零時など）に重なっても読めるように、題の後ろに暗い帯を敷く */
+  padding: 4px 0 8px;
+  background: linear-gradient(90deg, rgba(12, 9, 22, 0) 22%, rgba(12, 9, 22, 0.82) 36%, rgba(12, 9, 22, 0.82) 64%, rgba(12, 9, 22, 0) 78%);
+}
+.floorIntro .h { font-size: 18px; letter-spacing: 0.5em; color: #f3dc8a; text-shadow: 0 2px 8px #000; }
+.floorIntro .n { font-size: 42px; letter-spacing: 0.2em; color: #fff4dc; text-shadow: 0 3px 0 #000, 0 0 30px rgba(255, 200, 120, 0.4); }
+.fadeio { animation: fadeio 2.4s forwards; }
+@keyframes fadeio { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+/* 刻の奪還 */
+.clear { width: 640px; text-align: center; }
+.clear .num { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 70px; color: #fff2c0; text-shadow: 0 0 24px rgba(255, 210, 110, 0.8); line-height: 1; margin: 4px 0 8px; }
+.clear .line { color: #d8ccb0; font-size: 15px; margin: 6px 0 14px; }
+.stats { display: flex; justify-content: center; gap: 22px; font-size: 15px; margin: 8px 0; }
+.stats b { font-size: 24px; color: #fff2d8; margin: 0 2px; }
+.mrow { display: flex; justify-content: center; gap: 12px; margin: 14px 0 4px; }
+.mcard { width: 180px; padding: 10px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(201, 162, 74, 0.25); font-size: 13px; color: #b7ab90; }
+.mcard .medal { margin: 0 auto 6px; width: 38px; height: 38px; font-size: 17px; }
+.mcard.got { color: #fff2d8; border-color: rgba(255, 211, 107, 0.7); }
+.mcard .new { display: inline-block; margin-top: 4px; font-size: 11px; color: #3a2604; background: #ffd36b; border-radius: 4px; padding: 0 6px; font-weight: bold; }
+
+.lose { width: 520px; text-align: center; }
+.lose h2 { color: #ff9b8a; }
+
+/* 遊び方 */
+.help { width: 960px; max-height: 680px; overflow-y: auto; font-size: 13px; padding-top: 14px !important; }
+.help .helpHead { display: flex; justify-content: space-between; align-items: center; }
+.help .helpHead h2 { margin: 0; }
+.help .helpHead .row { margin: 0; }
+.help h3 { margin: 8px 0 2px; }
+.help p { margin: 2px 0 4px; line-height: 1.6; }
+.help .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 26px; }
+.help .tech { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; }
+.help .tech .seal { flex: 0 0 30px; }
+.help ul { margin: 2px 0; padding-left: 18px; line-height: 1.55; }
+.help kbd { font: 12px "Consolas", monospace; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(216, 196, 142, 0.4); border-radius: 4px; padding: 0 5px; color: #f3dc8a; }
+
+/* 文字盤（階の選択） */
+.dialSel { position: absolute; inset: 0; }
+.dialSel .hbtn {
+  position: absolute; width: 74px; height: 74px; margin: -37px 0 0 -37px; border-radius: 50%;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 24px; font-weight: bold;
+  color: #3a2a12; background: radial-gradient(circle at 40% 35%, #fff8e0, #efe0b8 60%, #c8ad72);
+  border: 2px solid #8a6a2a; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; line-height: 1;
+}
+.dialSel .hbtn:hover { box-shadow: 0 0 0 3px #ffd36b, 0 4px 18px rgba(0, 0, 0, 0.6); }
+.dialSel .hbtn:disabled { background: radial-gradient(circle at 40% 35%, #4a4558, #2a2638); color: #6e6880; border-color: #3a3448; cursor: default; box-shadow: none; }
+.dialSel .hbtn .ms { display: flex; gap: 2px; margin-top: 4px; }
+.dialSel .hbtn .ms i { width: 7px; height: 7px; border-radius: 50%; background: #b8ab8a; display: block; }
+.dialSel .hbtn .ms i.got { background: #d9a03a; box-shadow: 0 0 4px #ffd36b; }
+.dialSel .side { position: absolute; left: 60px; top: 70px; width: 300px; }
+.dialSel .side h2 { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; color: #f3dc8a; font-size: 34px; letter-spacing: 0.15em; margin: 0 0 10px; }
+.dialSel .side p { color: #d8ccb0; line-height: 1.7; font-size: 14px; }
+.dialSel .info { position: absolute; right: 50px; top: 90px; width: 300px; }
+
+/* 物語・結末 */
+.story { position: absolute; left: 50%; bottom: 60px; transform: translateX(-50%); width: 860px; text-align: center; cursor: pointer; }
+.story .txt {
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 25px; line-height: 1.9; color: #fff4dc;
+  text-shadow: 0 2px 10px #000, 0 0 2px #000; min-height: 100px;
+}
+.story .hint { font-size: 13px; color: #c9a24a; margin-top: 8px; animation: blink 1.2s infinite; }
+.story .skip { position: fixed; }
+.card2 {
+  width: 560px; padding: 36px 40px; text-align: center;
+  background: linear-gradient(#f8f0dc, #e9dcbc); color: #2a1c10; border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7), inset 0 0 0 6px #f8f0dc, inset 0 0 0 7px #8a6a2a, inset 0 0 0 10px #f8f0dc, inset 0 0 0 11px #c8372d;
+  font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif;
+}
+.card2 .t1 { font-size: 15px; letter-spacing: 0.5em; color: #8a2a24; }
+.card2 .t2 { font-size: 27px; line-height: 1.8; margin: 18px 0; }
+.card2 .t3 { font-size: 20px; text-align: right; color: #3a2410; }
+.fadein { animation: fadein 0.8s both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.summary { width: 620px; text-align: center; }
+.summary table { margin: 10px auto; border-collapse: collapse; font-size: 14px; }
+.summary td { padding: 3px 12px; border-bottom: 1px solid rgba(201, 162, 74, 0.15); }
+.settings label { display: flex; align-items: center; gap: 12px; margin: 10px 0; font-size: 15px; }
+.settings input[type=range] { width: 220px; }
+.settings select { font: inherit; background: #1a1736; color: #efe6d2; border: 1px solid #b8923f; border-radius: 6px; padding: 3px 8px; }
+.clear .mnote { font-size: 13px; color: #b8ad95; text-align: center; margin: 10px 0 0; }
+.summary .ttl { font-family: "Noto Serif KR", "Nanum Myeongjo", "AppleMyungjo", serif; font-size: 18px; font-weight: bold; letter-spacing: 0.1em; color: #f3dc8a; margin: 16px 0 4px; }
+
+html[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+#title .tag { letter-spacing: .09em; }

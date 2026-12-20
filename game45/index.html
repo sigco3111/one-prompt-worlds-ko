@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한 수 도둑: 태엽 시계탑의 열두 시각</title>
+<meta name="description" content="훔칠 수 있는 건 딱 한 수. 태엽 인형이 지키는 시계탑에서 적의 기술을 훔치고 남은 공격으로 적끼리 맞히는 전술 퍼즐.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1280" height="720"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="top">
+      <div id="floorTitle"><span id="ftHour"></span><span id="ftName"></span></div>
+      <div id="topBtns">
+        <button class="btn small" id="btnHelp" title="플레이 방법">플레이 방법</button>
+        <button class="btn small" id="btnSound" title="소리 전환 (M)">소리: 켬</button>
+        <button class="btn small" id="btnMenu" title="메뉴 (Esc)">메뉴</button>
+      </div>
+    </div>
+
+    <div id="left" class="panel">
+      <div class="sec">
+        <div class="lbl">목표</div>
+        <div id="goal"></div>
+        <div id="capInfo"></div>
+      </div>
+      <div class="sec">
+        <div class="lbl">괴도의 체력</div>
+        <div id="thiefHp"></div>
+      </div>
+      <div class="sec">
+        <div class="lbl">차례</div>
+        <div id="turnInfo"></div>
+      </div>
+      <div class="sec">
+        <div class="lbl">이 층의 훈장</div>
+        <ul id="medals"></ul>
+      </div>
+      <div class="btns">
+        <button class="btn" id="btnWait">넘기기<kbd>Space</kbd></button>
+        <button class="btn" id="btnUndo">한 수 되돌리기<kbd>Z</kbd></button>
+        <button class="btn" id="btnRetry">다시 시작<kbd>R</kbd></button>
+        <button class="btn" id="btnHint">힌트<kbd>H</kbd></button>
+      </div>
+    </div>
+
+    <div id="right" class="panel">
+      <div class="lbl">행동 순서 <small id="tlNote">①부터 차례대로 행동</small></div>
+      <div id="timeline"></div>
+      <div id="detail"></div>
+    </div>
+
+    <div id="msg"><canvas id="kochiIcon" width="96" height="96"></canvas><div id="msgText"></div></div>
+    <div id="banner"></div>
+  </div>
+
+  <div id="ov"></div>
+</div>
+<noscript><p style="color:#fff">플레이하려면 JavaScript를 켜 주세요.</p></noscript>
+<script src="js/rules.js"></script>
+<script src="js/floors.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/view.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
