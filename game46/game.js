@@ -113,7 +113,7 @@ function title(){
  Art.crest($('crest'));Music.scene('title',data.index+1)
 }
 function intro(){
- show('intro',eye('PROLOGUE')+"<h2>아침을 훔친 시계탑</h2>"+
+ show('intro',eye('서막')+"<h2>아침을 훔친 시계탑</h2>"+
  "<p class=\"scene\">시계탑의 왕이 마을의 열두 시간을 훔쳤다.<br>밤은 끝나지 않고 아기 고양이들도 잠에서 깨지 못한다.</p>"+
  "<p class=\"scene\">「훔치는 거라면 내 전문이지.」</p>"+
  "<p>검은 고양이 괴도는 맨손으로 탑을 뛰어오른다.<br><strong>적의 기술을 훔쳐 각 층의 대장을 쓰러뜨리세요.</strong></p>"+
@@ -132,7 +132,7 @@ function help(){
 }
 function map(){
  returnTo=modal;
- show('map',eye('THE CLOCK TOWER')+"<h2>층 선택</h2><div class=\"map\">"+L.map((l,i)=>{
+ show('map',eye('시계탑')+"<h2>층 선택</h2><div class=\"map\">"+L.map((l,i)=>{
    const r=data.record[i],unlocked=available(i);
    return '<button '+(unlocked?'data-cmd="floor-'+i+'"':'disabled')+' class="'+(idx===i?'here':'')+'"><b>'+String(i+1).padStart(2,'0')+'</b>'+
     (unlocked?l.name:icon('lock'))+'<small>'+(r?(r.gold?icon('star',15,'currentColor')+' ':'')+"최단 "+r.steps+"수":unlocked?"미돌파":'')+'</small></button>'
@@ -140,7 +140,7 @@ function map(){
  actions(btn('close',"돌아가기"),cleared(11)?btn('ending',"결말 보기",'gold'):''),'wide',true)
 }
 function menu(){
- show('menu',eye('PAUSE')+"<h2>시계탑 계단참</h2><p>"+(canSave?"현재 진행까지 자동 저장했습니다.":"이 환경에서는 저장할 수 없습니다.")+'</p>'+
+ show('menu',eye('일시 정지')+"<h2>시계탑 계단참</h2><p>"+(canSave?"현재 진행까지 자동 저장했습니다.":"이 환경에서는 저장할 수 없습니다.")+'</p>'+
  actions(btn('backtitle',"타이틀"),btn('map',"층 선택"),btn('close',"계속하기",'gold')),'',true)
 }
 function close(){
@@ -158,7 +158,7 @@ function endText(){
 function ending(){
  mode='end';if(idx===11&&state?.out==='win')data.ended=true;save();$('game').hidden=true;$('title').hidden=true;
  Music.scene('end',12);
- show('end',eye('FIN')+"<h2>좋은 아침이야, 괴도 씨</h2>"+endText()+
+ show('end',eye('끝')+"<h2>좋은 아침이야, 괴도 씨</h2>"+endText()+
  '<div class="medal">'+icon('star',23,'currentColor')+" 금빛 표식 "+count()+' / 12'+(count()===12?" · 시간을 다스리는 괴도":'')+'</div>'+
  actions(btn('backtitle',"타이틀"),btn('map',"층 선택",'gold')),'end')
 }
@@ -190,7 +190,7 @@ function result(){
   const old=data.record[idx]||{},gold=s.turn<=pars[idx]&&s.cross>0;
   data.record[idx]={steps:Math.min(old.steps||Infinity,s.turn),gold:old.gold||gold};save();
   winTime=performance.now();
-  show('win',eye('FLOOR '+String(idx+1).padStart(2,'0')+'  /  12')+'<canvas id="dial" width="320" height="320"></canvas>'+
+  show('win',eye(String(idx+1).padStart(2,'0')+'층  /  12')+'<canvas id="dial" width="320" height="320"></canvas>'+
    "<h2>시간을 되찾았다</h2><p class=\"scene\">"+scenes[idx]+'</p>'+
    "<div class=\"tally\"><span>걸린 수<b>"+s.turn+"</b></span><span>대장에게 맞힌 적 공격<b>"+s.cross+"</b></span><span>피격<b>"+(2-s.units[0].hp)+'</b></span></div>'+
    '<div class="medal '+(gold?'':'dim')+'">'+icon('star',21,gold?'currentColor':'none')+(gold?"금빛 표식 획득":"금빛 표식 조건")+" · 적의 공격을 대장에게 맞히고 "+pars[idx]+"수 이내에 승리</div>"+
@@ -200,7 +200,7 @@ function result(){
  }else{
   const death=state.out==='ko',e=log.at(-1);
   const why=death?e.actor+"번 · "+R.info[state.units[e.actor].kind][0]+"의 「"+R.info[e.kind][1]+"」에 맞아 체력이 다 떨어졌다.":"대장의 남은 체력: "+R.king(s).hp+".";
-  show('lose',eye('REWIND')+'<h2>'+(death?"붙잡힌 괴도":"종이 울렸다")+'</h2><p>'+why+"</p><p>시계를 되돌려 다른 수를 써 보세요.</p>"+
+  show('lose',eye('되돌리기')+'<h2>'+(death?"붙잡힌 괴도":"종이 울렸다")+'</h2><p>'+why+"</p><p>시계를 되돌려 다른 수를 써 보세요.</p>"+
    actions(btn('retry',"다시 시작"),btn('undo',icon('undo')+"한 수 되돌리기",'gold'))+
    btn('replay',"한 수 재생",'plain')+btn('map',"층 선택",'plain'))
  }
@@ -348,7 +348,7 @@ function hint(more=false){
    msg=a?(a.source?a.source+"번의 「"+R.info[a.kind][1]+"」을 훔쳐 "+(a.d===4?"옆의 하늘색 칸에서 ":R.dirs[a.d]+" 쪽으로 ")+"발동해 보세요.":R.dirs[a.d]+" 쪽으로 한 걸음 움직여 보세요."):
    "지금 배치로는 주어진 수 안에 이기기 어렵습니다.<br>한 수씩 돌아가 다른 방법을 써 보세요."
  }
- show('hint',eye('HINT')+'<h2>'+(more?"다음 한 수의 예시":"작전 메모")+'</h2><p>'+msg+'</p>'+
+ show('hint',eye('힌트')+'<h2>'+(more?"다음 한 수의 예시":"작전 메모")+'</h2><p>'+msg+'</p>'+
  actions(more?'':btn('more',"한 수만 보기"),btn('close',"판으로 돌아가기",'gold')),'',true)
 }
 function replay(){

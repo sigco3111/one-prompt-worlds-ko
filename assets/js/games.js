@@ -626,7 +626,7 @@ window.OPW_GAMES = [
     path: "game45/index.html",
     thumbnail: "assets/thumbs/game45.webp",
     thumbnailSmall: "assets/thumbs/game45-640.webp",
-    thumbnailAlt: "눈 내리는 달밤, 큰 시계탑 앞 지붕에 실크해트와 붉은 안감의 망토를 입은 괴도가 서 있는 원본 타이틀 화면",
+    thumbnailAlt: "눈 내리는 달밤, 큰 시계탑 앞 지붕에 괴도가 서 있는 한 수 도둑: 태엽 시계탑의 열두 시각 한국어 타이틀 화면",
     controls: "마우스 / 키보드",
     ai: "Claude Opus 5.5",
     createdDate: "2026-12-19",
@@ -640,10 +640,38 @@ window.OPW_GAMES = [
     path: "game46/index.html",
     thumbnail: "assets/thumbs/game46.webp",
     thumbnailSmall: "assets/thumbs/game46-640.webp",
-    thumbnailAlt: "밤거리와 금빛 대형 시계를 배경으로 붉은 스카프를 맨 검은 고양이 괴도가 회중시계를 들고 뛰는 원본 타이틀 화면",
+    thumbnailAlt: "금빛 대형 시계를 배경으로 검은 고양이 괴도가 뛰는 한 수 도둑: 검은 고양이는 새벽을 되훔친다 한국어 타이틀 화면",
     controls: "마우스 / 키보드",
     ai: "GPT-6.3 Astra",
     createdDate: "2026-12-19",
     accent: "#ffcf7b"
+  },
+  {
+    title: "가계수",
+    subtitle: "나무 그늘을 이어",
+    genre: "육각 지도 탐험·세대 교체",
+    description: "저마다의 특징이 능력이 되는 아이 셋을 안개 낀 황야로 보내세요. 돌아온 아이는 언덕의 나무가 되고, 이웃한 나무의 열매에서 다음 세대가 태어납니다. 누구를 곁에 심을지 정하며 북쪽 끝 샘을 찾아가세요.",
+    path: "game47/index.html",
+    thumbnail: "assets/thumbs/game47.webp",
+    thumbnailSmall: "assets/thumbs/game47-640.webp",
+    thumbnailAlt: "나무들과 새싹 아이가 서 있는 언덕 위 가계수: 나무 그늘을 이어 한국어 타이틀 화면",
+    controls: "마우스",
+    ai: "Claude Opus 5.5",
+    createdDate: "2026-12-19",
+    accent: "#f2c48d"
+  },
+  {
+    title: "가계수",
+    subtitle: "네 그늘에서 다시 만나",
+    genre: "세대 계승·황야 탐험",
+    description: "여행에서 돌아온 아이는 나무가 되고, 그 열매에서 모습을 이어받은 아이가 태어납니다. 새싹 아이 셋을 보내고 옛 동료가 된 나무 그늘에서 쉬어 가세요. 세대를 이어 말라버린 샘을 찾아갑니다.",
+    path: "game48/index.html",
+    thumbnail: "assets/thumbs/game48.webp",
+    thumbnailSmall: "assets/thumbs/game48-640.webp",
+    thumbnailAlt: "빛나는 열매를 단 큰 나무와 새싹 아이 셋이 보이는 가계수: 네 그늘에서 다시 만나 한국어 타이틀 화면",
+    controls: "마우스",
+    ai: "GPT-6.3 Astra",
+    createdDate: "2026-12-19",
+    accent: "#a8e494"
   }
 ];

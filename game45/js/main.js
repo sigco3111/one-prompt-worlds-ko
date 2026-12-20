@@ -946,7 +946,7 @@
     function mc(key, g, label) {
       var got = r.m[key], had = rec.medals[key];
       return '<div class="mcard' + (had ? ' got' : '') + '"><div class="medal' + (had ? ' got' : '') + '">' + g + '</div>' + esc(label) +
-        (r.newly[key] ? '<br><span class="new">NEW</span>' : (got ? "<br><span style=\"color:#9fe3b8\">달성</span>" : (had ? "<br><span style=\"opacity:.7\">획득함</span>" : "<br><span style=\"opacity:.6\">미획득</span>"))) + '</div>';
+        (r.newly[key] ? '<br><span class="new">새 훈장</span>' : (got ? "<br><span style=\"color:#9fe3b8\">달성</span>" : (had ? "<br><span style=\"opacity:.7\">획득함</span>" : "<br><span style=\"opacity:.6\">미획득</span>"))) + '</div>';
     }
     var L = layer('dim', "<div class=\"box clear fadein\"><h2>제" + KANJI[fl.hour] + "시각을 되찾았다!</h2>" +
       '<div class="num mincho">' + ROMAN[fl.hour] + '</div>' +
