@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>발자국 절벽마을: 바람의 목수와 첫 야시장</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="바다를 마주한 큰 절벽에서 주민의 발자국과 상상을 따라 마을을 짓고 절벽 꼭대기에서 첫 야시장을 여는 마을 건설 게임입니다.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<!-- タイトル -->
+<div id="title" class="screen">
+  <div class="tbox">
+    <div class="logo">발자국 절벽마을</div>
+    <div class="sub">바람의 목수와 첫 야시장</div>
+    <div class="tbtns">
+      <button id="btnNew" class="big">처음부터</button>
+      <button id="btnCont" class="big">이어 하기</button>
+      <div id="contInfo" class="cinfo"></div>
+      <button id="btnTitleSet">설정</button>
+    </div>
+    <div class="credit">ONE PROMPT WORLDS · 마우스와 키보드로 플레이하는 PC용 게임</div>
+  </div>
+</div>
+
+<!-- はじめの語り -->
+<div id="intro" class="screen hidden">
+  <div class="ibox">
+    <div class="itext" id="introText"></div>
+    <button id="btnIntro" class="big">절벽마을로</button>
+  </div>
+</div>
+
+<!-- 遊ぶ画面 -->
+<div id="hud" class="hidden">
+  <div id="topL" class="bar">
+    <div id="clock"><span id="dayIcon"></span><span id="dayText">1일째</span><span id="timeText">6:00</span></div>
+    <div id="speed">
+      <button data-sp="0" title="일시 정지 (Space)">❚❚</button>
+      <button data-sp="1" title="보통 (1)">▶</button>
+      <button data-sp="2" title="빠르게 (2)">▶▶</button>
+      <button data-sp="3" title="아주 빠르게 (3)">▶▶▶</button>
+    </div>
+    <div id="resBox" title="자재: 주민의 일·거래·만남으로 얻습니다. 건설에 쓰고, 철거하거나 되돌리면 모두 돌려받습니다."><span class="crate"></span><span id="resText">80</span></div>
+    <div id="popBox" title="주민 수"><span class="pp"></span><span id="popText">15</span></div>
+  </div>
+  <div id="zone"></div>
+  <div id="banner" class="hidden"><div class="bt"></div><div class="bx"></div><button class="bgo">보러 가기</button></div>
+  <div id="topR">
+    <div id="lanterns" class="bar"></div>
+    <div id="menuBtns">
+      <button id="btnTrail" title="발자국 표시 (T)">발자국</button>
+      <button id="btnBook" title="추억 수첩 (B)">추억 수첩</button>
+      <button id="btnPeople" title="주민 목록 (P)">주민</button>
+      <button id="btnHelp" title="플레이 방법 (H)">?</button>
+      <button id="btnSet" title="설정">⚙</button>
+    </div>
+    <div id="lanTip" class="tip hidden"></div>
+  </div>
+  <div id="feed"></div>
+  <div id="hint" class="hidden"><div class="htext"></div><button class="hok">확인</button></div>
+  <div id="panel" class="hidden"></div>
+  <div id="toolbar">
+    <div id="cats"></div>
+    <div id="tools"></div>
+    <div id="ops">
+      <button id="opMove" title="건물 옮기기 (V)">이동</button>
+      <button id="opDel" title="철거 (X). 자재를 모두 돌려받습니다.">철거</button>
+      <button id="opUndo" title="한 단계 되돌리기 (Ctrl+Z)">되돌리기</button>
+    </div>
+  </div>
+  <div id="miniWrap"><canvas id="mini" width="200" height="120"></canvas><div id="miniLabel"></div></div>
+  <div id="tip" class="tip hidden"></div>
+  <div id="gazeBar" class="hidden"></div>
+</div>
+
+<!-- いろいろな窓 -->
+<div id="modal" class="hidden"><div class="mbox"><button class="mclose">×</button><div class="mbody"></div></div></div>
+<div id="ending" class="hidden"><div class="etitle"></div><div class="etext"></div></div>
+<div id="toast" class="hidden"></div>
+
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/story.js"></script>
+<script src="js/save.js"></script>
+<script src="js/art.js"></script>
+<script src="js/art2.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

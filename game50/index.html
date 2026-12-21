@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#193049">
+<title>발자국 절벽마을: 바람의 목수와 별의 야시장</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="바다와 절벽마을"></canvas>
+<section id="opening">
+  <div class="brand">
+    <svg viewBox="0 0 320 52" class="crest" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+      <path d="M142 38Q97 31 81 15T37 10Q31 16 41 16T62 11 M178 38Q223 31 239 15T283 10Q289 16 279 16T258 11 M132 42Q101 39 84 30T44 25 M188 42Q219 39 236 30T276 25"/>
+      <g fill="currentColor" stroke="none"><path d="M160 1Q164 20 180 25Q164 29 160 49Q156 29 140 25Q156 20 160 1 M131 5L134 13L142 16L134 19L131 27L128 19L120 16L128 13 M189 5L192 13L200 16L192 19L189 27L186 19L178 16L186 13 M20 11L24 17L20 23L16 17 M300 11L304 17L300 23L296 17"/></g>
+    </svg>
+    <h1 aria-label="발자국 절벽마을"><span>발자국 </span><strong>절벽마을</strong></h1>
+    <div class="subtitle"><i></i>바람의 목수와 별의 야시장<i></i></div>
+    <div id="startButtons"></div>
+  </div>
+  <button id="titleSound" class="bare"></button>
+</section>
+<main id="hud" hidden>
+  <div id="timeBar" class="panel row"><div id="clockFace"></div><div id="date"></div><button id="pause" title="일시 정지·재개 (Space)"></button><button id="rate" title="시간 속도 (F)">1×</button></div>
+  <div id="menu" class="row">
+    <button id="trails" class="panel" title="발자국 강도 표시 (T)"></button>
+    <button id="book" class="panel" title="추억 수첩과 주민 명부 (B)"></button>
+    <button id="goal" class="panel"></button>
+    <button id="help" class="panel" title="플레이 방법 (H)"></button>
+    <button id="settings" class="panel" title="소리·저장·타이틀"></button>
+  </div>
+  <div id="guide" class="panel" hidden></div>
+  <div id="toast" class="panel" hidden></div>
+  <div id="labels"></div>
+  <aside id="inspector" class="panel" hidden></aside>
+  <div id="mapFrame" class="panel"><button id="region" title="마을 둘러보기 (M)"></button><canvas id="mini" width="156" height="85" title="클릭해 이동"></canvas></div>
+  <div id="toolbelt"><div id="detail" class="panel" hidden></div><div id="tools" class="panel row"></div></div>
+  <div id="zoom" class="panel"><button id="in" title="확대">＋</button><button id="fit" title="전경과 기본 배율 (M)"></button><button id="out" title="축소">−</button></div>
+  <div id="tip" class="panel" hidden></div>
+  <div id="parade" class="panel" hidden></div>
+  <button id="showUI" class="panel" hidden></button>
+</main>
+<div id="veil" hidden><section class="panel" id="dialog"></section></div>
+<script src="town.js"></script>
+<script src="houses.js"></script>
+<script src="people.js"></script>
+<script src="music.js"></script>
+<script src="land.js"></script>
+<script src="view.js"></script>
+<script src="game.js"></script>
+</body></html>

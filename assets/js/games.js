@@ -673,5 +673,33 @@ window.OPW_GAMES = [
     ai: "GPT-6.3 Astra",
     createdDate: "2026-12-19",
     accent: "#a8e494"
+  },
+  {
+    title: "발자국 절벽마을",
+    subtitle: "바람의 목수와 첫 야시장",
+    genre: "절벽 단면 마을 건설",
+    description: "바다 앞 절벽을 옆에서 바라보며 마을을 지으세요. 주민들이 바위를 오르며 남긴 흰 발자국과 눈앞에 그려지는 분필 그림이 단서입니다. 계단과 공방으로 세 일족을 잇고 꼭대기에서 첫 야시장을 여세요.",
+    path: "game49/index.html",
+    thumbnail: "assets/thumbs/game49.webp",
+    thumbnailSmall: "assets/thumbs/game49-640.webp",
+    thumbnailAlt: "해변과 바위 절벽이 보이는 발자국 절벽마을: 바람의 목수와 첫 야시장 한국어 타이틀 화면",
+    controls: "마우스 / 키보드",
+    ai: "Claude Opus 5.5",
+    createdDate: "2026-12-20",
+    accent: "#9cc9e8"
+  },
+  {
+    title: "발자국 절벽마을",
+    subtitle: "바람의 목수와 별의 야시장",
+    genre: "마을 건설 시뮬레이션",
+    description: "어부가 매일 오르는 바위에 계단 하나를 놓으면 발자국이 어디로 이어질까요? 주민의 눈에 떠오르는 흰 그림을 단서로 바닷가 절벽에 마을을 짓고 꼭대기에서 첫 야시장을 여세요.",
+    path: "game50/index.html",
+    thumbnail: "assets/thumbs/game50.webp",
+    thumbnailSmall: "assets/thumbs/game50-640.webp",
+    thumbnailAlt: "푸른 바다의 돛단배, 계단으로 이어진 절벽의 집들과 풍차가 보이는 발자국 절벽마을: 바람의 목수와 별의 야시장 한국어 타이틀 화면",
+    controls: "마우스 (키보드 사용 가능)",
+    ai: "GPT-6.3 Astra",
+    createdDate: "2026-12-20",
+    accent: "#ffcf78"
   }
 ];
