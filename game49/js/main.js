@@ -265,7 +265,7 @@
           const p = plan[M.planK];
           const r = Sim.build(S, p);
           if (r.ok) { log.push('d' + Sim.dayOf(S) + ' ' + (p.type || p.kind)); M.planK++; }
-          else if (!/資材が足りません/.test(r.reason)) { log.push('FAIL ' + (p.type || p.kind) + ' ' + r.reason); M.planK++; }
+          else if (!/^자재가 부족합니다/.test(r.reason)) { log.push('FAIL ' + (p.type || p.kind) + ' ' + r.reason); M.planK++; }
         }
         if (stop === 'market' && S.market.state === 'on') break;
         if (stop === 'ending' && S.flags.ending) break;

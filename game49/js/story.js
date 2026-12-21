@@ -123,7 +123,7 @@
     if (moved) return;
     if (!S.flags.built) {
       S.flags.built = 1;
-      event(S, "바람의 목수가 절벽마을에서 처음으로 " + structName(s) + " 건설을 마쳤습니다.", 'build', structCell(s), { title: "첫 건설" });
+      event(S, "바람의 목수가 절벽마을의 첫 건축물을 지었습니다: " + structName(s) + ".", 'build', structCell(s), { title: "첫 건설" });
     }
     if (s.kind !== 'building' && s.kind !== 'dig' && S.hint && S.hint.id === 'build') setHint(S, 'watch');
     if (s.kind === 'building' && s.type === 'house' && !s.com) note(S, "아직 어느 일족도 이 집까지 올 수 없는 것 같습니다.", 'warn', structCell(s));
