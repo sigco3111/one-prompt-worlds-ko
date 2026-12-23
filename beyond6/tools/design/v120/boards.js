@@ -1,0 +1,37 @@
+// 設計書の盤面と照合用手順のみ。表示番号は持たず、本編には読み込ませない。
+// path は金の例、alt は非金の例。各手の2桁は提供元と向き。
+'use strict';
+module.exports = [
+  {id:'N10',chapter:2,name:'水底の刺繍',limit:4,par:3,
+   cat:22,walls:[11,13],pair:[12,21],
+   enemies:[['hook',4,'2'],['push',20,'10'],['king',2,'',3]],
+   path:'102034',alt:'00103420'},
+  {id:'X21',chapter:2,name:'糸の渡し舟',limit:5,par:4,
+   cat:7,walls:[4,20],pair:[12,14],
+   enemies:[['jump',12,'1'],['gun',2,'23'],['hook',21,'0'],['king',22,'',4]],
+   path:'03024421',alt:'0102020244'},
+  {id:'O07',chapter:3,name:'風渡る丘',limit:3,par:2,
+   cat:14,walls:[8,11,18],
+   enemies:[['jump',10,'21'],['gun',2,'32'],['swap',12,'20'],['king',22,'',3]],
+   path:'0344',alt:'020213'},
+  {id:'X31',chapter:3,name:'雲間の渡し鏡',limit:4,par:3,
+   cat:15,walls:[17,21],
+   enemies:[['echo',22,''],['jump',12,'12'],['swap',2,'21'],['king',24,'',2]],
+   path:'310221',alt:'31003000'},
+  {id:'X32',chapter:3,name:'風向きのカノン',limit:5,par:4,
+   cat:0,walls:[1,16],
+   enemies:[['echo',20,''],['swap',11,'0'],['gun',23,'0'],['king',10,'',4]],
+   path:'22114414',alt:'32123212'},
+  {id:'X41',chapter:4,name:'白い耳の盾',limit:5,par:4,
+   cat:16,walls:[5,19],
+   enemies:[['gun',2,'23'],['jump',22,'03'],['swap',8,'13'],['king',10,'',3]],
+   path:'01003311',alt:'0001331101'},
+  {id:'X42',chapter:4,name:'四つの足音',limit:5,par:4,loan:'crown',
+   cat:23,walls:[6,8],pair:[7,11],
+   enemies:[['push',10,'21'],['jump',9,'23'],['jump',1,'12'],['king',12,'',5]],
+   path:'03001054',alt:'0000135423'},
+  {id:'X43',chapter:4,name:'双子の月鏡',limit:5,par:4,loan:'echo',
+   cat:7,walls:[12,14],pair:[9,18],
+   enemies:[['echo',9,''],['swap',16,'3'],['jump',19,'30'],['king',6,'',5]],
+   path:'23523151',alt:'2344223151'}
+];
