@@ -101,5 +101,23 @@ window.OPW_BEYOND = [
     controls: '터치·마우스·키보드',
     ai: 'Claude Opus 5.5',
     accent: '#ffc94d'
+  },
+  {
+    title: '그림자를 꿰매는 소녀',
+    subtitle: 'SHADOW STITCH',
+    genre: '턴제 판타지 퍼즐',
+    description: '그림자가 없는 소녀 리라가 금바늘로 적의 그림자를 발밑에 꿰맵니다. 적은 잠시 멈추고 리라는 그 기술을 한 번 빌려 쓸 수 있습니다. 검은 고양이 녹스와 함께 왕성을 향하는 4장 30스테이지의 여행입니다.',
+    path: 'beyond6/index.html',
+    basedOn: ['game46'],
+    status: 'released',
+    version: '1.2.1',
+    updatedDate: '2026-12-22',
+    changelog: 'https://github.com/shioa2006-game/ONE_PROMPT_WORLDS/blob/main/beyond6/CHANGELOG.md',
+    thumbnail: 'assets/thumbs/beyond6.webp',
+    thumbnailSmall: 'assets/thumbs/beyond6-640.webp',
+    thumbnailAlt: '한국어 제목 화면. 검은 달 앞에서 금바늘을 든 리라와 검은 고양이 녹스를 빛나는 실이 감쌉니다.',
+    controls: '터치·마우스·키보드',
+    ai: 'GPT-6.3 Astra',
+    accent: '#89ffea'
   }
 ];
