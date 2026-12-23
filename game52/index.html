@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>용뼈 깨우기: 잠든 용의 등을 타고</title>
+<meta name="description" content="땅을 파서 용의 척추를 드러내고, 그 위를 굴러 소리 내며 불을 밝히자. 땅속에서 잠든 용을 깨우는 이야기.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="gl"></canvas>
+  <div id="hud" class="hide">
+    <div id="spine">
+      <div class="sp-head"><span id="spName"></span><span id="spCount"></span></div>
+      <canvas id="spCv" width="1240" height="92"></canvas>
+      <div id="goal"></div>
+    </div>
+    <div id="amber"><canvas id="ambIcon" width="52" height="52"></canvas><b id="ambN">0</b><div id="ambBar"><i></i></div><small id="ambLv"></small></div>
+    <div id="palRow"></div>
+    <div id="keys"></div>
+    <div id="chain"></div>
+    <div id="hint"></div>
+  </div>
+  <div id="card"><small></small><b></b><span></span></div>
+  <div id="toast"></div>
+  <div id="story"></div>
+  <div id="title" class="screen">
+    <canvas id="logo" role="img" aria-label="용뼈 깨우기"></canvas>
+    <p class="subtitle">잠든 용의 등을 타고</p>
+    <p class="sub">땅을 파고 굴러서 뼈를 울리자.<br>땅속에서 잠든 용을 깨우러 가자.</p>
+    <div class="menu" id="titleMenu"></div>
+    <p class="foot">마우스 · 키보드로 플레이 · 소리를 켜는 것을 추천합니다</p>
+  </div>
+  <div id="panel" class="screen hide"></div>
+  <div id="err" class="hide"></div>
+</div>
+<script src="js/util.js"></script>
+<script src="js/text.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/art.js"></script>
+<script src="js/ground.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/view.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/ending.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

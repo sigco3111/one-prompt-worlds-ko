@@ -701,5 +701,19 @@ window.OPW_GAMES = [
     ai: "GPT-6.3 Astra",
     createdDate: "2026-12-20",
     accent: "#ffcf78"
+  },
+  {
+    title: "용뼈 깨우기",
+    subtitle: "잠든 용의 등을 타고",
+    genre: "발굴·구르기 액션",
+    description: "곡괭이로 용의 척추를 찾아낸 뒤 암모나이트 껍데기에 몸을 말고 그 위를 굴러 보세요. 뼈마다 불이 켜지고 서로 다른 음이 납니다. 지하 깊은 곳에서 잠든 용을 깨우세요.",
+    path: "game52/index.html",
+    thumbnail: "assets/thumbs/game52.webp",
+    thumbnailSmall: "assets/thumbs/game52-640.webp",
+    thumbnailAlt: "노을 진 언덕에서 첫 화석을 발굴하고 용의 척추를 발견한 한국어 플레이 화면",
+    controls: "마우스 / 키보드",
+    ai: "Claude Opus 5.6",
+    createdDate: "2026-12-23",
+    accent: "#d8a4e6"
   }
 ];

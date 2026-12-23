@@ -26,7 +26,7 @@
 
 ## 한글판에서 바뀐 것
 
-- 게임 53작(WORLDS 50 + BEYOND 3)의 모든 사용자 노출 텍스트를 한국어로 번역
+- 게임 54작(WORLDS 51 + BEYOND 3)의 모든 사용자 노출 텍스트를 한국어로 번역
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - WORLDS 목록 상단의 정렬 메뉴에서 작품 번호순(기본), 최신 작성일순, 오래된 작성일순을 선택할 수 있습니다.
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
@@ -88,6 +88,7 @@
 | 48 | [가계수: 네 그늘에서 다시 만나](https://sigco3111.github.io/one-prompt-worlds-ko/game48/index.html) | 세대 계승·황야 탐험 | 마우스 | GPT-6.3 Astra |
 | 49 | [발자국 절벽마을: 바람의 목수와 첫 야시장](https://sigco3111.github.io/one-prompt-worlds-ko/game49/index.html) | 절벽 단면 마을 건설 | 마우스 / 키보드 | Claude Opus 5.5 |
 | 50 | [발자국 절벽마을: 바람의 목수와 별의 야시장](https://sigco3111.github.io/one-prompt-worlds-ko/game50/index.html) | 마을 건설 시뮬레이션 | 마우스 (키보드 사용 가능) | GPT-6.3 Astra |
+| 52 | [용뼈 깨우기: 잠든 용의 등을 타고](https://sigco3111.github.io/one-prompt-worlds-ko/game52/index.html) | 발굴·구르기 액션 | 마우스 / 키보드 | Claude Opus 5.6 |
 
 ## BEYOND ONE PROMPT
 
@@ -146,4 +147,5 @@ WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거�
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game48/index.html"><img src="assets/thumbs/game48-640.webp" alt="가계수: 네 그늘에서 다시 만나" width="100%"></a><br>48. 가계수: 네 그늘에서 다시 만나</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game49/index.html"><img src="assets/thumbs/game49-640.webp" alt="발자국 절벽마을: 바람의 목수와 첫 야시장" width="100%"></a><br>49. 발자국 절벽마을: 바람의 목수와 첫 야시장</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game50/index.html"><img src="assets/thumbs/game50-640.webp" alt="발자국 절벽마을: 바람의 목수와 별의 야시장" width="100%"></a><br>50. 발자국 절벽마을: 바람의 목수와 별의 야시장</td></tr>
+  <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game52/index.html"><img src="assets/thumbs/game52-640.webp" alt="용뼈 깨우기: 잠든 용의 등을 타고" width="100%"></a><br>52. 용뼈 깨우기: 잠든 용의 등을 타고</td></tr>
 </table>
