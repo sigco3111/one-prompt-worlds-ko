@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>남은 불씨: 등불지기의 결투</title>
+<meta name="description" content="이름을 태우는 등불지기와 이름을 되찾으려는 검객. 바다 위 등대 꼭대기에서 펼쳐지는 3D 무기 격투.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="ui">
+  <div id="hud" class="off">
+    <div class="side l"><div class="pf"><img alt=""></div><div class="bars"><div class="nm"><b>루체</b><i>LUCE</i><span class="wins"></span></div><div class="hp"><u></u><s></s></div><div class="sub"><div class="fire"><s></s><em>비기</em></div><div class="crack"><s></s></div></div></div></div>
+    <div id="tm"><b>60</b><i>첫째 불꽃</i></div>
+    <div class="side r"><div class="pf"><img alt=""></div><div class="bars"><div class="nm"><b>갈란</b><i>GALAN</i><span class="wins"></span></div><div class="hp"><u></u><s></s></div><div class="sub"><div class="fire"><s></s><em>필살기</em></div><div class="crack"><s></s></div></div></div></div>
+    <div class="combo l"></div><div class="combo r"></div><div class="call l"></div><div class="call r"></div>
+  </div>
+  <div id="ann"></div>
+  <div id="bars"><i></i><i></i></div>
+  <div id="skip" class="off">결정 키로 건너뛰기</div>
+  <div id="line"></div>
+  <div id="prac" class="off"></div>
+  <div id="menu" class="off"></div>
+  <div id="touch" class="off"></div>
+  <div id="load"><h1>남은 불씨</h1><p>등불을 켜는 중</p><div><s></s></div></div>
+</div>
+<script src="dist/model_luce.js"></script>
+<script src="dist/model_galan.js"></script>
+<script src="dist/game.js"></script>
+</body>
+</html>

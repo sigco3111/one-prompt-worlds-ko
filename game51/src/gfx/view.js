@@ -1,0 +1,21 @@
+// 描画の統括：キャラクター・舞台・影・効果・後処理。戦闘とプレビューで共用
+import * as THREE from 'three';
+import { L } from './light.js'; import { Post } from './post.js'; import { Stage } from './stage.js'; import { FX } from './fx.js'; import { FightCam } from './camera.js'; import { CharView } from './charview.js';
+import { lerp, wrapPi, qslerp, vlerp } from '../math.js';
+const LK = ['pel', 'che', 'hed', 'w', 'lh', 'el', 'fin', 'opt', 'ft'];
+export const mixCtrl = (a, b, u) => { const o = {}; for (const k of LK) { const x = a[k], y = b[k]; o[k] = x.map((v, i) => { let d = y[i] - v; if ((k === 'pel' && i === 3) || (k === 'ft' && (i === 3 || i === 8))) { d = (d + 180) % 360; if (d < 0) d += 360; d -= 180; } return v + d * u; }); } o.wq = qslerp(a.wq, b.wq, u); o.lq = qslerp(a.lq, b.lq, u); return o; };
+export const QUALITY = { high: { name: "높음", px: 2, ms: 4, sh: 2048, bloom: 1, max: 2560 }, mid: { name: "중간", px: 1.25, ms: 4, sh: 1536, bloom: 1, max: 1920 }, low: { name: "낮음", px: 0.85, ms: 2, sh: 1024, bloom: 1, max: 1280, coarse: 1 } };
+export class View {
+  constructor(canvas, q = 'high') {
+    this.R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance', stencil: false }); const R = this.R; R.outputColorSpace = THREE.LinearSRGBColorSpace; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.info.autoReset = false; this.scene = new THREE.Scene(); this.fc = new FightCam(); this.cam = this.fc.cam;
+    const s = this.sun = new THREE.DirectionalLight(0xffffff, 1); s.castShadow = true; const c = s.shadow.camera; c.near = 0.1; c.far = 16; s.shadow.bias = -0.0006; s.shadow.normalBias = 0.014; s.shadow.radius = 2.4; this.scene.add(s, s.target); this.stage = new Stage(7.5); this.scene.add(this.stage.g); this.fx = new FX(this.scene); this.chars = []; this.setQuality(q);
+  }
+  setQuality(q) { this.q = q; const Q = this.Q = QUALITY[q]; if (this.post) { this.post.main.dispose(); this.post.b.flat().forEach(t => t.dispose()); } const old = this.post && this.post.mOut.uniforms; this.post = new Post(this.R, { samples: Q.ms }); if (old) for (const k of ['uBlack', 'uExp', 'uSat', 'uGrey']) this.post.mOut.uniforms[k].value = old[k].value; this.post.bloom = !!Q.bloom; this.chars.forEach(c => c.setCoarse(!!Q.coarse)); const sh = this.sun.shadow; sh.mapSize.set(Q.sh, Q.sh); if (sh.map) { sh.map.dispose(); sh.map = null; } this.W = 0; this.resize(); }
+  resize(w = innerWidth, h = innerHeight) { const k = Math.min(devicePixelRatio || 1, 2) * Math.min(1, this.Q.px / Math.max(1, Math.min(devicePixelRatio || 1, 2))) * (this.Q.px < 1 ? this.Q.px : 1); let pw = Math.round(w * k), ph = Math.round(h * k); const m = this.Q.max; if (pw > m) { ph = Math.round(ph * m / pw); pw = m; } pw = Math.max(2, pw); ph = Math.max(2, ph); if (pw === this.W && ph === this.H) return; this.W = pw; this.H = ph; this.R.setPixelRatio(1); this.R.setSize(pw, ph, false); this.post.setSize(pw, ph); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
+  async addChar(who, i) { const v = await CharView.create(who); this.chars[i] = v; v.setCoarse(!!this.Q.coarse); this.scene.add(v.grp); return v; }
+  // 質感の組み立てを並行して済ませ、最初の1枚で待たせない
+  async warm() { const R = this.R; R.setRenderTarget(this.post.main); const jobs = [R.compileAsync(this.scene, this.cam)]; const P = this.post; for (const m of [P.mBright, P.mBlur, P.mOut]) { const s = new THREE.Scene(); s.add(new THREE.Mesh(P.quad.geometry, m)); R.setRenderTarget(null); jobs.push(R.compileAsync(s, P.cam)); } await Promise.all(jobs); }
+  // 主光・縁光はカメラに追従させ、どの角度でも顔が読めるようにする
+  lights(focus) { const a = this.fc.az, r = (x, y, z, o) => { const c = Math.cos(a), s = Math.sin(a), l = Math.hypot(x, y, z); o.set((x * c + z * s) / l, y / l, (-x * s + z * c) / l); }; r(-0.52, 0.74, 0.58, L.uKeyDir.value); r(0.75, 0.35, -0.72, L.uRimA.value); r(-0.80, 0.45, -0.60, L.uRimB.value); const s = this.sun; s.target.position.set(focus[0], 0.9, focus[1]); s.position.copy(s.target.position).addScaledVector(L.uKeyDir.value, 8); const e = focus[2] || 2.2, c = s.shadow.camera; if (Math.abs(c.right - e) > 0.05) { c.left = c.bottom = -e; c.right = c.top = e; c.updateProjectionMatrix(); } }
+  render(dt, focus) { L.uTime.value += dt; this.lights(focus); this.stage.update(dt, this.cam); this.fx.update(dt); this.R.info.reset(); this.post.render(this.scene, this.cam); }
+}

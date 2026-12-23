@@ -4,7 +4,7 @@
 
 "자꾸 하게 되는 게임"의 재미란 무엇인가. 그 구조를 언어화한 게임 디자인 자료를 바탕으로, Claude가 게임의 기획·구현·테스트·개선까지를 자율적으로 진행한 프로젝트입니다. 사람의 지시는 기본적으로 처음의 1프롬프트뿐입니다.
 
-이 저장소는 그렇게 만들어진 브라우저 게임 55작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
+이 저장소는 그렇게 만들어진 브라우저 게임 56작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
 
 ### 목차
 
@@ -26,7 +26,7 @@
 
 ## 한글판에서 바뀐 것
 
-- 게임 55작(WORLDS 51 + BEYOND 4)의 모든 사용자 노출 텍스트를 한국어로 번역
+- 게임 56작(WORLDS 52 + BEYOND 4)의 모든 사용자 노출 텍스트를 한국어로 번역
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - WORLDS 목록 상단의 정렬 메뉴에서 작품 번호순(기본), 최신 작성일순, 오래된 작성일순을 선택할 수 있습니다.
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
@@ -88,6 +88,7 @@
 | 48 | [가계수: 네 그늘에서 다시 만나](https://sigco3111.github.io/one-prompt-worlds-ko/game48/index.html) | 세대 계승·황야 탐험 | 마우스 | GPT-6.3 Astra |
 | 49 | [발자국 절벽마을: 바람의 목수와 첫 야시장](https://sigco3111.github.io/one-prompt-worlds-ko/game49/index.html) | 절벽 단면 마을 건설 | 마우스 / 키보드 | Claude Opus 5.5 |
 | 50 | [발자국 절벽마을: 바람의 목수와 별의 야시장](https://sigco3111.github.io/one-prompt-worlds-ko/game50/index.html) | 마을 건설 시뮬레이션 | 마우스 (키보드 사용 가능) | GPT-6.3 Astra |
+| 51 | [남은 불씨: 등불지기의 결투](https://sigco3111.github.io/one-prompt-worlds-ko/game51/index.html) | 3D 무기 격투 | 키보드 (게임패드 지원) | Claude Opus 5.6 |
 | 52 | [용뼈 깨우기: 잠든 용의 등을 타고](https://sigco3111.github.io/one-prompt-worlds-ko/game52/index.html) | 발굴·구르기 액션 | 마우스 / 키보드 | Claude Opus 5.6 |
 
 ## BEYOND ONE PROMPT
@@ -148,5 +149,6 @@ WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거�
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game48/index.html"><img src="assets/thumbs/game48-640.webp" alt="가계수: 네 그늘에서 다시 만나" width="100%"></a><br>48. 가계수: 네 그늘에서 다시 만나</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game49/index.html"><img src="assets/thumbs/game49-640.webp" alt="발자국 절벽마을: 바람의 목수와 첫 야시장" width="100%"></a><br>49. 발자국 절벽마을: 바람의 목수와 첫 야시장</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game50/index.html"><img src="assets/thumbs/game50-640.webp" alt="발자국 절벽마을: 바람의 목수와 별의 야시장" width="100%"></a><br>50. 발자국 절벽마을: 바람의 목수와 별의 야시장</td></tr>
+  <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game51/index.html"><img src="assets/thumbs/game51-640.webp" alt="남은 불씨: 등불지기의 결투" width="100%"></a><br>51. 남은 불씨: 등불지기의 결투</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game52/index.html"><img src="assets/thumbs/game52-640.webp" alt="용뼈 깨우기: 잠든 용의 등을 타고" width="100%"></a><br>52. 용뼈 깨우기: 잠든 용의 등을 타고</td></tr>
 </table>

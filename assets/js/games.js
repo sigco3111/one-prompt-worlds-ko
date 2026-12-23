@@ -703,6 +703,20 @@ window.OPW_GAMES = [
     accent: "#ffcf78"
   },
   {
+    title: "남은 불씨",
+    subtitle: "등불지기의 결투",
+    genre: "3D 무기 격투",
+    description: "세로로 휘두르면 옆으로 피하고, 가로로 쓸어오면 받아치세요. 곡도를 든 검객 루체가 전투도끼를 휘두르는 등불지기 갈란에게 일대일 결투를 청합니다.",
+    path: "game51/index.html",
+    thumbnail: "assets/thumbs/game51.webp",
+    thumbnailSmall: "assets/thumbs/game51-640.webp",
+    thumbnailAlt: "노을 진 바다 위 등대에서 검객 루체와 등불지기 갈란이 마주 서 있는 한국어 제목 화면",
+    controls: "키보드 (게임패드 지원)",
+    ai: "Claude Opus 5.6",
+    createdDate: "2026-12-22",
+    accent: "#ff9a52"
+  },
+  {
     title: "용뼈 깨우기",
     subtitle: "잠든 용의 등을 타고",
     genre: "발굴·구르기 액션",

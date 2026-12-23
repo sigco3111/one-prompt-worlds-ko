@@ -1,0 +1,15 @@
+{
+  "name": "game51-nagoribi",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bake": "node tools/bake/bake.mjs",
+    "build": "node tools/build.mjs",
+    "test": "node tools/test/pose_check.mjs && node tools/test/bots.mjs 12"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "meshoptimizer": "0.22.0",
+    "three": "0.172.0"
+  }
+}
