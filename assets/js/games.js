@@ -729,5 +729,19 @@ window.OPW_GAMES = [
     ai: "Claude Opus 5.6",
     createdDate: "2026-12-23",
     accent: "#d8a4e6"
+  },
+  {
+    title: "야광도감",
+    subtitle: "빛을 건네는 물고기와, 잠든 거대한 것",
+    genre: "빛을 잇는 심해 탐색",
+    description: "불이 꺼진 바다를 헤엄치는 작은 초롱아귀 새끼 「토모시」. 도와준 물고기는 헤엄친 자취에 줄을 서고, 그 줄이 빛의 도화선이 된다. 줄을 고르게 늘어세우고, 한 번 밝혀라. 빛이 줄을 타고 바다 생물로 옮겨 붙으며, 선화의 바다에 색이 돌아온다.",
+    path: "game53/index.html",
+    thumbnail: "assets/thumbs/game53.webp",
+    thumbnailSmall: "assets/thumbs/game53-640.webp",
+    thumbnailAlt: "선화로 그려진 어두운 바다 동굴에 물고기와 해파리의 줄을 타고 푸르스름한 빛이 퍼지고, 오른쪽에는 색이 돌아온 초록 해초 숲이 보이는 「야광도감」 플레이 화면",
+    controls: "마우스 / 키보드",
+    ai: "Claude Opus 5.6",
+    createdDate: "2026-12-25",
+    accent: "#6fe0d0"
   }
 ];

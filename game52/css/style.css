@@ -95,3 +95,25 @@ html[lang="ko"] {word-break:keep-all;overflow-wrap:break-word}
 #title .subtitle {color:#f7ddad;font-family:"Noto Serif KR","Nanum Myeongjo",Batang,serif;font-weight:700;font-size:1.25rem;letter-spacing:.12em;margin:-.4rem 0 .45rem;text-shadow:0 2px 6px #150d14}
 
 #title .subtitle{width:40rem;text-align:center}
+
+/* 마지막 안내: E 버튼 · 위쪽 목표 · 알의 말풍선 */
+.go{pointer-events:auto;position:relative;display:inline-flex;align-items:center;gap:.5rem;min-width:0;padding:.2rem 1rem .24rem .36rem;font-size:1rem;letter-spacing:.05em;border-width:.1rem;background:linear-gradient(#ffeab8,#f2bd66);box-shadow:0 .16rem 0 #7a4a30;white-space:nowrap}
+.go kbd{display:inline-flex;align-items:center;justify-content:center;width:1.62rem;height:1.5rem;min-width:0;padding:0;font-size:1rem;font-weight:800;background:#fffaf0;color:var(--ink);border:.09rem solid var(--ink);border-radius:.38rem;box-shadow:0 .14rem 0 #8c6a4c}
+.go:after{content:"";position:absolute;inset:-.1rem;border-radius:2rem;box-shadow:0 0 1.1rem .28rem rgba(255,207,112,.8);opacity:.25;pointer-events:none;animation:call 2.6s ease-in-out infinite}
+@keyframes call{50%{opacity:.95}}
+#hud.faint .go,#hud.warm .go{pointer-events:none}
+#goal.last{display:inline-flex;align-items:center;gap:.8rem;padding:.3rem .4rem .34rem 1.1rem;background:rgba(28,14,20,.8);box-shadow:inset 0 0 0 .07rem rgba(255,207,112,.38)}
+#goal.last.near{padding-right:1.1rem}
+#goal.last.calm .go:after,#goal.last.away .go:after{animation:none;opacity:0}
+#goal.last.away{font-size:.9rem;gap:.6rem;background:rgba(28,14,20,.62);box-shadow:none}#goal.last.away .go{font-size:.88rem;padding:.08rem .8rem .12rem .3rem}#goal.last.away .go kbd{width:1.4rem;height:1.28rem;font-size:.86rem}
+#egg{position:absolute;left:0;top:0;padding:.62rem 1.3rem .8rem;text-align:center;white-space:nowrap;border-radius:1.3rem;background:rgba(34,17,26,.86);box-shadow:inset 0 0 0 .08rem rgba(255,207,112,.5),0 .3rem 1.4rem rgba(10,4,8,.55);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#egg.on{opacity:1;visibility:visible;transition:opacity .4s}#egg.cut{transition:none}#egg:not(.on) .go{pointer-events:none}
+#egg p{font-family:"Noto Serif KR","Nanum Myeongjo",Batang,"Yu Mincho","Hiragino Mincho ProN",serif;font-weight:700;letter-spacing:.08em}
+#egg .say{display:none;font-size:1.02rem;line-height:1.7;color:var(--gold)}#egg.has .say{display:block}
+#egg .call{font-size:1.2rem;line-height:1.7;margin-bottom:.4rem}
+#egg .go{font-size:1.06rem}
+#egg .tail{position:absolute;left:50%;top:100%;height:var(--tail,0);width:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;transform:translateX(var(--dx,0))}
+#egg .tail u{display:block;width:.62rem;height:.62rem;border-radius:50%;background:#ffe2a0;box-shadow:0 0 .7rem .16rem rgba(255,207,112,.6);opacity:.9}#egg .tail u:nth-child(2){width:.46rem;height:.46rem;opacity:.8}#egg .tail u:nth-child(3){width:.32rem;height:.32rem;opacity:.7}
+#card.high{top:18.5%}
+#hint small{font-size:.86em;font-weight:600;opacity:.8}
+.left p{font-size:.82rem;font-weight:600;line-height:1.6;color:var(--gold);text-align:center}

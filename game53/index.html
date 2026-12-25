@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>야광도감 ― 빛을 건네는 물고기와, 잠든 거대한 것 ―</title>
+<meta name="description" content="빛이 꺼진 바다를 작은 초롱아귀 새끼가 헤엄친다. 뒤를 잇는 물고기들의 줄이 빛의 도화선이 되는, 연쇄와 탐색의 게임.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23081a2a'/%3E%3Ccircle cx='21' cy='11' r='4' fill='%23ffd98a'/%3E%3Ccircle cx='21' cy='11' r='7.5' fill='none' stroke='%23ffd98a' stroke-opacity='.45'/%3E%3Cpath d='M6 21q6-7 13-1-6 8-13 1l-3 3v-6z' fill='%23d8694a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+<canvas id="sea" aria-label="야광도감 게임 화면"></canvas>
+
+<div id="ui">
+  <div id="hud" class="hidden">
+    <div id="place"><div class="nm"></div><div class="en"></div><div class="bar"><i></i></div><div class="ct"></div></div>
+    <div id="caps"></div>
+    <div id="counts"><span id="cFish" title="줄에 있는 동료"><svg viewBox="0 0 34 18"><path d="M3 9q9-9 19-2 5 2 5 2t-5 2q-10 7-19-2z"/><path d="M27 9l6-5v10z"/><circle cx="9" cy="8" r="1.3"/></svg><b>0</b></span><span id="cJel" class="mate" title="줄에 있는 해파리"><svg viewBox="0 0 20 20"><path d="M2.500 10q0-7.500 7.500-7.500t7.500 7.500q-1.900 1.600-3.750 0-1.850 1.600-3.750 0-1.900 1.600-3.750 0-1.850 1.600-3.750 0z"/><path d="M6 12.500q-1.200 2.400 0 5M10 12.500q1.200 2.400 0 5.500M14 12.500q1.200 2.400 0 5"/></svg><b>0</b></span><span id="cSqu" class="mate" title="줄에 있는 오징어"><svg viewBox="0 0 34 18"><path d="M31 9l-7-5q-9 0-13 3v4q4 3 13 3z"/><path d="M11 7.500L2 5M11 9H1M11 10.500L2 13"/></svg><b>0</b></span><span id="cCry" title="결정. 오른쪽 수만큼 모이면, 줄의 불빛이 멀리까지 닿게 된다"><svg viewBox="0 0 24 24"><path d="M12 1.5l9 5.2v10.6l-9 5.2-9-5.2V6.700z"/><path d="M12 6l5 3v6l-5 3-5-3V9z"/></svg><b>0</b><small id="cNext"></small></span></div>
+    <div id="tools"><button id="bBook" type="button">도감<kbd>Tab</kbd></button><button id="bMenu" type="button">설정<kbd>Esc</kbd></button></div>
+    <div id="hint" role="status"></div>
+    <div id="talk" role="status"></div>
+    <div id="chap" role="status"><div class="no"></div><div class="nm"></div><div class="en"></div><div class="fw"></div></div>
+    <div id="chain"><span class="n"></span><span id="pips" class="pips"></span><span class="t"></span></div>
+    <div id="reach"><b></b><span id="rpips" class="pips"></span><em id="rlamp"></em></div>
+    <div id="arrow"><svg viewBox="0 0 40 40"><path d="M20 4l9 22-9-6-9 6z"/></svg></div>
+    <button id="tFire" type="button">밝히기</button>
+    <button id="skip" type="button">건너뛰기<kbd>Esc</kbd></button>
+  </div>
+  <div id="plate"><div class="no"></div><div class="nm"></div><div class="la"></div><div class="nt"></div></div>
+
+  <div id="title" class="screen">
+    <div class="frame"><i></i><i></i><i></i><i></i></div>
+    <h1><span>야</span><span>광</span><span>도</span><span>감</span></h1>
+    <p class="sub">빛을 건네는 물고기와, 잠든 거대한 것</p>
+    <div class="go"><button id="bGo" type="button">시작하기</button><button id="bNew" type="button" class="quiet">처음부터</button></div>
+    <p class="keys"><span>마우스 쪽으로 <b>헤엄치기</b></span><span>물고기에 겹치면 <b>머무르기</b></span><span>클릭／Space 로 <b>밝히기</b></span><span class="dim">WASD·방향키로도 헤엄칠 수 있습니다　소리가 납니다</span></p>
+  </div>
+
+  <div id="book" class="screen sheet" hidden>
+    <div class="page"><header><h2>도감</h2><nav><button type="button" data-t="life" class="on">생물</button><button type="button" data-t="giant">거대한 것</button><button type="button" data-t="cry">결정</button></nav><button type="button" class="x" data-close>닫기</button></header>
+      <div class="body"><div class="grid"></div><aside><canvas width="520" height="440"></canvas><div class="no"></div><h3></h3><div class="la"></div><p></p><div class="mt"></div></aside></div></div>
+  </div>
+
+  <div id="menu" class="screen sheet" hidden>
+    <div class="page small"><header><h2>설정</h2><button type="button" class="x" data-close>닫기</button></header>
+      <div class="rows">
+        <label>음악<input id="sMusic" type="range" min="0" max="100"></label>
+        <label>효과음<input id="sSfx" type="range" min="0" max="100"></label>
+        <label class="ck"><input id="sMute" type="checkbox">소리 끄기(M)</label>
+        <label class="ck"><input id="sSoft" type="checkbox">빛을 은은하게</label>
+        <label>화질<select id="sQual"><option value="auto">자동</option><option value="1">높음</option><option value="0.75">보통</option><option value="0.55">가볍게</option></select></label>
+      </div>
+      <table><tr><th>헤엄치기</th><td>마우스 쪽으로 ／ WASD·방향키</td></tr><tr><th>밝히기</th><td>클릭 ／ Space ／ Enter</td></tr><tr><th>머무르기</th><td>토모시에 포인터를 겹치기 ／ 오른쪽 버튼·Shift</td></tr><tr><th>도감 열기</th><td>Tab ／ B</td></tr><tr><th>설정·닫기</th><td>Esc ／ P</td></tr></table>
+      <div class="ft"><button type="button" id="bReset" class="quiet">처음부터 다시 하기</button><span id="resetAsk" hidden>기록이 모두 사라집니다. <button type="button" id="bResetYes">지우고 시작하기</button><button type="button" id="bResetNo">그만두기</button></span></div>
+    </div>
+  </div>
+
+  <div id="end" class="screen" hidden>
+    <p class="ln"></p>
+    <dl></dl>
+    <div id="seas"></div><p class="wish"></p>
+    <div class="go"><button id="eBack" type="button">바다로 돌아가기</button><button id="eBook" type="button">도감 열기</button><button id="eNew" type="button" class="quiet">처음부터</button></div>
+  </div>
+  <div id="load"><span>도판을 찍고 있습니다</span><i></i></div>
+  <div id="fatal" hidden></div>
+</div>
+
+<script src="js/util.js"></script><script src="js/species.js"></script><script src="js/world.js"></script><script src="js/maps.js"></script><script src="js/sim.js"></script><script src="js/beasts.js"></script><script src="js/finale.js"></script><script src="js/save.js"></script>
+<script src="js/gl.js"></script><script src="js/pen.js"></script><script src="js/plates.js"></script><script src="js/plates2.js"></script><script src="js/giants.js"></script><script src="js/shaders.js"></script><script src="js/view.js"></script><script src="js/giantview.js"></script>
+<script src="js/audio.js"></script><script src="js/book.js"></script><script src="js/ui.js"></script><script src="js/main.js"></script>
+</body>
+</html>
