@@ -743,5 +743,18 @@ window.OPW_GAMES = [
     ai: "Claude Opus 5.6",
     createdDate: "2026-12-25",
     accent: "#6fe0d0"
+  },
+  {
+    title: "달까지, 물수제비",
+    genre: "물수제비 액션·호수 건너기",
+    description: "달에서 떨어진 토끼가 밤의 호수에서 돌을 던진다. 돌이 물에 닿는 순간에 누르면, 황금 연꽃이 피어나 높이 튀어 오른다. 튄 자취는 그대로 섬으로 건너가는 길이 된다. 도리이를 지나고, 뜬 등롱을 켜서, 이지러진 달을 채워 가자.",
+    path: "game54/index.html",
+    thumbnail: "assets/thumbs/game54.webp",
+    thumbnailSmall: "assets/thumbs/game54-640.webp",
+    thumbnailAlt: "밤의 호수에서 던진 돌이 붉은 도리이를 지나 튀고, 수면에 황금 연꽃과 빛의 고리가 퍼지는 「달까지, 물수제비」 플레이 화면. 하늘에는 반쯤 찬 달이 떠 있다",
+    controls: "마우스 / 키보드",
+    ai: "Claude Opus 5.6",
+    createdDate: "2026-12-25",
+    accent: "#f4dc92"
   }
 ];

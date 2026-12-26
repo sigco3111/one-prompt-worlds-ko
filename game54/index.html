@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>달까지, 물수제비</title>
+<meta name="description" content="돌을 던져 수면을 튕기면, 튄 자리에 빛나는 연꽃이 핀다. 그 길을 건너 달로 돌아가는 토끼의 밤.">
+<meta name="theme-color" content="#0a1226">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c1735'/%3E%3Ccircle cx='16' cy='13' r='8' fill='%23ffeec2'/%3E%3Cpath d='M5 25h22M9 28h14' stroke='%238fd0ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-mode="boot">
+<canvas id="cv" aria-label="밤의 호수"></canvas>
+
+<div id="marks" aria-hidden="true"></div>
+<div id="edge" aria-hidden="true"></div>
+
+<div id="hud" class="lay">
+  <div id="moonbox"><svg id="moonsvg" viewBox="-20 -20 40 40"></svg><div id="moonnum"></div></div>
+  <div id="btns">
+    <button id="btnMap" title="지도(M)">지도</button>
+    <button id="btnMute" title="소리(N)">소리</button>
+    <button id="btnMenu" title="설정(Esc)">설정</button>
+  </div>
+  <div id="count"><b id="countN">0</b><i>跳ね</i></div>
+  <div id="grade"></div>
+  <div id="pops"></div>
+  <div id="result"></div>
+  <div id="bottom">
+    <button id="btnBack" title="섬으로 돌아가기(B)">섬으로 돌아가기</button>
+    <div id="info"><b id="infoName"></b><span id="infoNote"></span></div>
+    <div id="power"><i id="powerF"></i></div>
+    <div id="hand"></div>
+  </div>
+</div>
+
+<div id="hint"></div>
+<div id="place"><b id="placeN"></b><span id="placeS"></span></div>
+<div id="cap"></div>
+
+<div id="talk"><b id="talkWho"></b><p id="talkText"></p><i class="next"></i></div>
+<div id="gift"><div class="ray"></div><div id="giftIcon"></div><b id="giftName"></b><span id="giftNote"></span><em class="tap">押して すすむ</em></div>
+
+<div id="title" class="lay">
+  <h1><span class="t1">月まで、</span><span class="t2">みずきり</span></h1>
+  <p class="sub">跳ねた石のあとが、帰り道になる。</p>
+  <nav>
+    <button id="tCont">つづきから</button>
+    <button id="tNew">はじめから</button>
+    <button id="tOpt">設定</button>
+  </nav>
+</div>
+
+<div id="map" class="panel">
+  <div class="box mapbox">
+    <header><h2>湖の地図</h2><button id="mapClose">とじる</button></header>
+    <canvas id="mapcv"></canvas>
+    <p id="mapnote"></p>
+  </div>
+</div>
+
+<div id="menu" class="panel">
+  <div class="box">
+    <header><h2>設定</h2><button id="mClose">とじる</button></header>
+    <label>音楽<input id="vB" type="range" min="0" max="100"></label>
+    <label>効果音<input id="vS" type="range" min="0" max="100"></label>
+    <label>向きの速さ<input id="vM" type="range" min="40" max="220"></label>
+    <label class="chk">画面が白く光る演出<input id="oF" type="checkbox"></label>
+    <dl>
+      <dt>投げる</dt><dd>長押しして、はなす（マウス / <kbd>Space</kbd>）</dd>
+      <dt>跳ねさせる</dt><dd>石が水にふれる瞬間に押す</dd>
+      <dt>向き・曲げる</dt><dd>マウスを左右へ / <kbd>←</kbd> <kbd>→</kbd></dd>
+      <dt>石をとめる</dt><dd><kbd>↓</kbd> / 右クリック（行きすぎたとき）</dd>
+      <dt>石を選ぶ</dt><dd>ホイール / <kbd>1</kbd>〜<kbd>9</kbd></dd>
+      <dt>地図・島へ戻る・消音</dt><dd><kbd>M</kbd>　<kbd>B</kbd>　<kbd>N</kbd></dd>
+    </dl>
+    <p id="mStat"></p>
+    <button id="mTitle">タイトルへ戻る（自動で保存されます）</button>
+  </div>
+</div>
+
+<div id="end" class="lay">
+  <div class="endbox"><h2>月まで、みずきり</h2><div id="eRows"></div><p id="eNote"></p>
+    <nav><button id="eCont">湖へもどって続ける</button><button id="eAgain">もう一度 月へ</button><button id="eTitle">タイトルへ</button></nav></div>
+</div>
+
+<div id="fade"></div><div id="flash"></div>
+<div id="nogl" hidden><p>このゲームは WebGL2 を使います。<br>Chrome・Edge・Firefox・Safari の新しい版で開いてください。</p></div>
+
+<script src="js/math.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/shaders.js"></script>
+<script src="js/gl.js"></script>
+<script src="js/shapes.js"></script>
+<script src="js/models.js"></script>
+<script src="js/render.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+<script src="js/story.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/debug.js"></script>
+<script>MK.Game.boot();</script>
+</body>
+</html>
