@@ -756,5 +756,18 @@ window.OPW_GAMES = [
     ai: "Claude Opus 5.6",
     createdDate: "2026-12-25",
     accent: "#f4dc92"
+  },
+  {
+    title: "별을 걷는 바다",
+    genre: "별을 둘러싸는 퍼즐",
+    description: "같은 물고기 두 마리를 이으면, 네모난 그물이 살며시 펼쳐진다. 바다에 떨어진 별을 한 번에 걷을까? 아니면 다음 그물에 쓸 물고기를 남길까? 고양이 어부와 다섯 바다를 돌며, 만난 동료를 도감에 모으자.",
+    path: "game55/index.html",
+    thumbnail: "assets/thumbs/game55.webp",
+    thumbnailSmall: "assets/thumbs/game55-640.webp",
+    thumbnailAlt: "보름달과 등대 빛을 등지고 고양이 어부가 작은 배에 타 있고, 수면 아래로 갖가지 색 물고기가 헤엄치는 「별을 걷는 바다」 타이틀 화면",
+    controls: "마우스",
+    ai: "GPT-6.3 Astra",
+    createdDate: "2026-12-25",
+    accent: "#ffdb79"
   }
 ];

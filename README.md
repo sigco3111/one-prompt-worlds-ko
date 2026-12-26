@@ -4,7 +4,7 @@
 
 "자꾸 하게 되는 게임"의 재미란 무엇인가. 그 구조를 언어화한 게임 디자인 자료를 바탕으로, Claude가 게임의 기획·구현·테스트·개선까지를 자율적으로 진행한 프로젝트입니다. 사람의 지시는 기본적으로 처음의 1프롬프트뿐입니다.
 
-이 저장소는 그렇게 만들어진 브라우저 게임 58작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
+이 저장소는 그렇게 만들어진 브라우저 게임 59작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
 
 ### 목차
 
@@ -26,7 +26,7 @@
 
 ## 한글판에서 바뀐 것
 
-- 게임 58작(WORLDS 54 + BEYOND 4)의 모든 사용자 노출 텍스트를 한국어로 번역
+- 게임 59작(WORLDS 55 + BEYOND 4)의 모든 사용자 노출 텍스트를 한국어로 번역
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - WORLDS 목록 상단의 정렬 메뉴에서 작품 번호순(기본), 최신 작성일순, 오래된 작성일순을 선택할 수 있습니다.
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
@@ -92,6 +92,7 @@
 | 52 | [용뼈 깨우기: 잠든 용의 등을 타고](https://sigco3111.github.io/one-prompt-worlds-ko/game52/index.html) | 발굴·구르기 액션 | 마우스 / 키보드 | Claude Opus 5.6 |
 | 53 | [야광도감: 빛을 건네는 물고기와, 잠든 거대한 것](https://sigco3111.github.io/one-prompt-worlds-ko/game53/index.html) | 빛을 잇는 심해 탐색 | 마우스 / 키보드 | Claude Opus 5.6 |
 | 54 | [달까지, 물수제비](https://sigco3111.github.io/one-prompt-worlds-ko/game54/index.html) | 물수제비 액션·호수 건너기 | 마우스 / 키보드 | Claude Opus 5.6 |
+| 55 | [별을 걷는 바다](https://sigco3111.github.io/one-prompt-worlds-ko/game55/index.html) | 별을 둘러싸는 퍼즐 | 마우스 | GPT-6.3 Astra |
 
 ## BEYOND ONE PROMPT
 
@@ -155,4 +156,5 @@ WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거�
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game52/index.html"><img src="assets/thumbs/game52-640.webp" alt="용뼈 깨우기: 잠든 용의 등을 타고" width="100%"></a><br>52. 용뼈 깨우기: 잠든 용의 등을 타고</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game53/index.html"><img src="assets/thumbs/game53-640.webp" alt="야광도감: 빛을 건네는 물고기와, 잠든 거대한 것" width="100%"></a><br>53. 야광도감: 빛을 건네는 물고기와, 잠든 거대한 것</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game54/index.html"><img src="assets/thumbs/game54-640.webp" alt="달까지, 물수제비" width="100%"></a><br>54. 달까지, 물수제비</td></tr>
+  <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game55/index.html"><img src="assets/thumbs/game55-640.webp" alt="별을 걷는 바다" width="100%"></a><br>55. 별을 걷는 바다</td></tr>
 </table>
