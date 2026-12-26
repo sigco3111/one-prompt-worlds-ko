@@ -22,7 +22,7 @@
     <button id="btnMute" title="소리(N)">소리</button>
     <button id="btnMenu" title="설정(Esc)">설정</button>
   </div>
-  <div id="count"><b id="countN">0</b><i>跳ね</i></div>
+  <div id="count"><b id="countN">0</b><i>튐</i></div>
   <div id="grade"></div>
   <div id="pops"></div>
   <div id="result"></div>
@@ -39,21 +39,21 @@
 <div id="cap"></div>
 
 <div id="talk"><b id="talkWho"></b><p id="talkText"></p><i class="next"></i></div>
-<div id="gift"><div class="ray"></div><div id="giftIcon"></div><b id="giftName"></b><span id="giftNote"></span><em class="tap">押して すすむ</em></div>
+<div id="gift"><div class="ray"></div><div id="giftIcon"></div><b id="giftName"></b><span id="giftNote"></span><em class="tap">눌러서 계속</em></div>
 
 <div id="title" class="lay">
-  <h1><span class="t1">月まで、</span><span class="t2">みずきり</span></h1>
-  <p class="sub">跳ねた石のあとが、帰り道になる。</p>
+  <h1><span class="t1">달까지,</span><span class="t2">물수제비</span></h1>
+  <p class="sub">튄 돌의 자취가, 돌아갈 길이 된다.</p>
   <nav>
-    <button id="tCont">つづきから</button>
-    <button id="tNew">はじめから</button>
-    <button id="tOpt">設定</button>
+    <button id="tCont">이어서 하기</button>
+    <button id="tNew">처음부터</button>
+    <button id="tOpt">설정</button>
   </nav>
 </div>
 
 <div id="map" class="panel">
   <div class="box mapbox">
-    <header><h2>湖の地図</h2><button id="mapClose">とじる</button></header>
+    <header><h2>호수의 지도</h2><button id="mapClose">닫기</button></header>
     <canvas id="mapcv"></canvas>
     <p id="mapnote"></p>
   </div>
@@ -61,31 +61,31 @@
 
 <div id="menu" class="panel">
   <div class="box">
-    <header><h2>設定</h2><button id="mClose">とじる</button></header>
-    <label>音楽<input id="vB" type="range" min="0" max="100"></label>
-    <label>効果音<input id="vS" type="range" min="0" max="100"></label>
-    <label>向きの速さ<input id="vM" type="range" min="40" max="220"></label>
-    <label class="chk">画面が白く光る演出<input id="oF" type="checkbox"></label>
+    <header><h2>설정</h2><button id="mClose">닫기</button></header>
+    <label>음악<input id="vB" type="range" min="0" max="100"></label>
+    <label>효과음<input id="vS" type="range" min="0" max="100"></label>
+    <label>방향 전환 속도<input id="vM" type="range" min="40" max="220"></label>
+    <label class="chk">화면이 하얗게 빛나는 연출<input id="oF" type="checkbox"></label>
     <dl>
-      <dt>投げる</dt><dd>長押しして、はなす（マウス / <kbd>Space</kbd>）</dd>
-      <dt>跳ねさせる</dt><dd>石が水にふれる瞬間に押す</dd>
-      <dt>向き・曲げる</dt><dd>マウスを左右へ / <kbd>←</kbd> <kbd>→</kbd></dd>
-      <dt>石をとめる</dt><dd><kbd>↓</kbd> / 右クリック（行きすぎたとき）</dd>
-      <dt>石を選ぶ</dt><dd>ホイール / <kbd>1</kbd>〜<kbd>9</kbd></dd>
-      <dt>地図・島へ戻る・消音</dt><dd><kbd>M</kbd>　<kbd>B</kbd>　<kbd>N</kbd></dd>
+      <dt>던지기</dt><dd>길게 눌렀다 놓는다(마우스 / <kbd>Space</kbd>)</dd>
+      <dt>튕기기</dt><dd>돌이 물에 닿는 순간에 누른다</dd>
+      <dt>방향·휘기</dt><dd>마우스를 좌우로 / <kbd>←</kbd> <kbd>→</kbd></dd>
+      <dt>돌 멈추기</dt><dd><kbd>↓</kbd> / 오른쪽 클릭(지나쳤을 때)</dd>
+      <dt>돌 고르기</dt><dd>휠 / <kbd>1</kbd>~<kbd>9</kbd></dd>
+      <dt>지도·섬으로·음소거</dt><dd><kbd>M</kbd>　<kbd>B</kbd>　<kbd>N</kbd></dd>
     </dl>
     <p id="mStat"></p>
-    <button id="mTitle">タイトルへ戻る（自動で保存されます）</button>
+    <button id="mTitle">타이틀로 돌아가기(자동 저장됩니다)</button>
   </div>
 </div>
 
 <div id="end" class="lay">
-  <div class="endbox"><h2>月まで、みずきり</h2><div id="eRows"></div><p id="eNote"></p>
-    <nav><button id="eCont">湖へもどって続ける</button><button id="eAgain">もう一度 月へ</button><button id="eTitle">タイトルへ</button></nav></div>
+  <div class="endbox"><h2>달까지, 물수제비</h2><div id="eRows"></div><p id="eNote"></p>
+    <nav><button id="eCont">호수로 돌아가 계속하기</button><button id="eAgain">다시 달로</button><button id="eTitle">타이틀로</button></nav></div>
 </div>
 
 <div id="fade"></div><div id="flash"></div>
-<div id="nogl" hidden><p>このゲームは WebGL2 を使います。<br>Chrome・Edge・Firefox・Safari の新しい版で開いてください。</p></div>
+<div id="nogl" hidden><p>이 게임은 WebGL2를 사용합니다.<br>Chrome·Edge·Firefox·Safari 최신 버전으로 열어 주세요.</p></div>
 
 <script src="js/math.js"></script>
 <script src="js/world.js"></script>
