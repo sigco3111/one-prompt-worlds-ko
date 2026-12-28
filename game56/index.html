@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>쥐, 호랑이로 보이다 ― 마음종이 그림자 겨루기 ―</title>
+<meta name="description" content="작은 인형에 등불을 당겨, 호랑이로 보여 준다. 상대의 생각을 키워 배신하는, 일대일 그림자 카드 놀이.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="cv" width="1280" height="720"></canvas>
+  <div id="ui">
+    <section id="duel" hidden>
+      <div id="cntP" class="cnt"><span>코요리</span><b></b></div>
+      <div id="cntO" class="cnt"><b></b><span></span></div>
+      <div id="capP" class="cap"></div>
+      <div id="capO" class="cap"></div>
+      <div id="notes" aria-label="상대의 읽기"></div>
+      <div id="mid">
+        <p id="prompt" aria-live="polite"></p>
+        <div id="hand"></div>
+        <p id="hint"></p>
+      </div>
+      <div id="right">
+        <div id="foe"></div>
+        <div id="acts"></div>
+      </div>
+      <div id="bubble" hidden></div>
+      <div id="banner" hidden></div>
+      <div id="big" hidden></div>
+    </section>
+    <section id="titleUI" hidden>
+      <h1><span>쥐,</span><span>호랑이로 보이다</span></h1>
+      <p id="subtitle">마음종이 그림자 겨루기</p>
+      <div id="titleBtns"></div>
+    </section>
+    <section id="townUI" hidden></section>
+    <section id="endUI" hidden></section>
+    <section id="talk" hidden><b></b><p></p><i>▼</i></section>
+    <button id="skip" hidden>건너뛰기</button>
+    <div id="tools">
+      <button id="bHow" title="놀이 방법">？</button>
+      <button id="bSnd" title="소리 끄기／켜기">소리</button>
+      <button id="bSet" title="설정">설정</button>
+    </div>
+    <section id="over" hidden></section>
+  </div>
+</div>
+<noscript>이 게임은 JavaScript로 움직입니다.</noscript>
+<script src="js/rules.js"></script>
+<script src="js/art.js"></script>
+<script src="js/cast.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/story.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

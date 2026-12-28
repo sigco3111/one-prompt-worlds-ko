@@ -769,5 +769,19 @@ window.OPW_GAMES = [
     ai: "GPT-6.3 Astra",
     createdDate: "2026-12-25",
     accent: "#ffdb79"
+  },
+  {
+    title: "쥐, 호랑이로 보이다",
+    subtitle: "마음종이 그림자 겨루기",
+    genre: "그림자 읽기·카드 놀이",
+    description: "작은 쥐 인형이라도, 등불을 가까이 대면 커다란 호랑이 그림자가 된다. 막에 비치는 것은 상대가 생각한 당신의 모습. 보여 주어 의심하게 할까, 덮어 두고 겁줄까. 키워 온 생각을 마지막 한 판에서 배신하자. 등불을 건 그림자 겨루기로 고갯길 마을을 올라간다.",
+    path: "game56/index.html",
+    thumbnail: "assets/thumbs/game56.webp",
+    thumbnailSmall: "assets/thumbs/game56-640.webp",
+    thumbnailAlt: "밤 강가의 무대에서 작은 쥐 인형 뒤 막에 커다란 호랑이 그림자가 비치고, 맞은편 수달이 「이건 대단한 물건이야」라며 놀라는 「쥐, 호랑이로 보이다」 플레이 화면",
+    controls: "마우스 / 키보드",
+    ai: "Claude Opus 5.6",
+    createdDate: "2026-12-26",
+    accent: "#ff8a5c"
   }
 ];
