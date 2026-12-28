@@ -165,7 +165,7 @@
         if (!g.p && v.mine && v.mine[i]) { ctx.globalAlpha = .34; mini(v.mine[i], x + 22); ctx.globalAlpha = 1; } else mini(g.p, x + 22); /* 伏せた自分の人形は、うっすらと */ mini(g.o, x + 62, true);
         ctx.fillStyle = dark; ctx.font = `700 12px ${GOTHIC}`; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillText(g.win ? (g.win === 'p' ? '＋' : '－') + g.moved : '무승부', x + 42, y + 43);
         if (g.raisedP) { ctx.fillStyle = '#dd4a32'; ctx.beginPath(); ctx.arc(x + 7, y + 7, 3.6, 0, TAU); ctx.fill(); } if (g.raisedO) { ctx.fillStyle = '#2c5fb8'; ctx.beginPath(); ctx.arc(x + 77, y + 7, 3.6, 0, TAU); ctx.fill(); }
-      } else { ctx.fillStyle = cur ? '#4a2014' : 'rgba(255,240,210,.7)'; ctx.font = `600 ${last ? 15 : 17}px ${MINCHO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(last ? '마지막 막 ×2' : '一二三四五六七八九'[i] + '막', x + 42, y + 23); }
+      } else { ctx.fillStyle = cur ? '#4a2014' : 'rgba(255,240,210,.7)'; ctx.font = `600 ${last ? 15 : 17}px ${MINCHO}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(last ? '마지막 막 ×2' : (i+1) + '막', x + 42, y + 23); }
       ctx.restore();
     }
   }
