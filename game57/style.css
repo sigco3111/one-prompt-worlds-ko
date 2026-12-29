@@ -184,3 +184,10 @@ th,td{padding:6px;border-bottom:1px solid #a4845050}
 @keyframes flip{from{transform:scaleX(.07)}}
 @keyframes fly{0%{transform:scale(0)}30%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(160deg) scale(.15);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.burst{display:none}}
+
+/* 한국어판 조판: 제목 폭과 줄바꿈을 한국어 음절에 맞춘다 */
+h1{font-size:86px;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
+.chapter h2{letter-spacing:.03em}
+.ending h2{font-size:64px;letter-spacing:.18em;margin-right:-.18em}
+.cover p{letter-spacing:.06em}
+h2,p,.quote,.tell,.readHint,.sub,.rules p{word-break:keep-all}
