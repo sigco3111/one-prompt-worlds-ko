@@ -154,7 +154,7 @@
       const lastAct = p.act === p.acts; v.act = p.act; v.log = p.log; v.mine = s.truth.map(g => g.p); v.seenP = p.seenP; resetSide(v.p); resetSide(v.o); v.settled = true; v.stake = 0; tween(v, 'stakeA', 0, 200); mood('p', 'calm'); mood('o', 'calm'); tween(v, 'tiltO', 0, 300); Snd.tension(lastAct ? 1 : 0); markRow(null); rush = false;
       /* ---- 人形をえらぶ ---- */
       const leadTxt = p.lead === 'p' ? '당신부터 움직인다' : `${nm}부터 움직인다`;
-      prompt(lastAct ? `<b>마지막 막</b>　걸린 등불 두 배　──　${leadTxt}` : `<b>${p.act+1}막</b>　놓을 인형을 고른다　──　${leadTxt}`);
+      prompt(lastAct ? `<b>마지막 막</b>　걸린 등불 두 배　──　${leadTxt}` : `<b>${p.act}막</b>　놓을 인형을 고른다　──　${leadTxt}`);
       if (lastAct) Snd.se('clap');
       if (opp === 'toro' && !sv.hints.pick) hint('pick', '숫자가 큰 인형이 이긴다. 무엇을 놓았는지는 토로에게 보이지 않는다. 인형은 한 구에 한 번만 쓸 수 있다.');
       else if (lastAct && !sv.hints.last) hint('last', '마지막 막. 남겨 둔 인형과, 키워 온 읽기를 쓸 때.');
@@ -264,7 +264,7 @@
     }
     return '';
   }
-  const whenWord = e => (e.kind === 'rumor' ? '' : e.m !== view.matchNo ? '앞 승부에서' : (e.act+1) + '막에서');
+  const whenWord = e => (e.kind === 'rumor' ? '' : e.m !== view.matchNo ? '앞 승부에서' : e.act + '막에서');
   function creditText(c, opp) {
     const e = c.e, nm = T.names[opp], n = e.rank ? `〈${R.NAMES[e.rank]}〉` : '';
     const head = e.kind === 'rumor' ? `${T.names[e.from]}가 퍼뜨린 소문이, 효과를 냈다` : e.kind === 'seen' ? (e.how === 'show' ? `${whenWord(e)} 보여 준 ${n}이, 효과를 냈다` : `${whenWord(e)} 보인 ${n}이, 효과를 냈다`) : e.kind === 'hidden' ? `${whenWord(e)} 덮어 둔 것이, 효과를 냈다` : e.kind === 'fold' ? `${whenWord(e)} 도망쳐 보인 것이, 효과를 냈다` : `${whenWord(e)} 도망치지 않은 것이, 효과를 냈다`;
@@ -302,7 +302,7 @@
   }
   const portrait = (f, o) => S.portrait(f, o, T.faces[f][0], T.names[o === 'ookage' && sv.cleared ? 'himushi' : o]);
   function truthTable(s, nm) {
-    const t = el('table', 'truth'), rows = [el('tr', '', '<th></th>' + s.truth.map(g => `<th>${g.act === s.pub.acts ? '마지막' : (g.act+1) + '막'}</th>`).join(''))];
+    const t = el('table', 'truth'), rows = [el('tr', '', '<th></th>' + s.truth.map(g => `<th>${g.act === s.pub.acts ? '마지막' : g.act + '막'}</th>`).join(''))];
     for (const [k, lab] of [['p', '코요리'], ['o', nm]]) { const tr = el('tr', '', `<th>${lab}</th>`); for (const g of s.truth) { const td = el('td'); td.append(mini(g[k], '#3a2016')); td.append(document.createTextNode(g[k])); td.title = R.NAMES[g[k]]; tr.append(td); } rows.push(tr); }
     const tr = el('tr', '', '<th>등불</th>' + s.truth.map(g => `<td style="color:${g.win === 'p' ? '#1e6f60' : g.win ? '#6a5a86' : '#8a6a4a'}">${g.win ? (g.win === 'p' ? '＋' : '－') + g.moved : '무승부'}</td>`).join('')); rows.push(tr); rows.forEach(r => t.append(r));
     return t;
@@ -317,7 +317,7 @@
     const tricks = s.truth.filter(g => g.folder === 'o' && g.p < g.o).length, cr = s.truth.filter(g => g.credit).length;
     const face = won ? faceOf(s) : 0, txt = el('div', 'txt');
     if (won) { const pic = el('div', 'pic turn'); pic.append(portrait(face, opp)); box.append(pic); }
-    txt.append(el('h2', '', won ? `<small style="display:block;font-size:17px;color:#9a2f1c">승리　${L.p} 대 ${L.o}${L.p === L.o ? '　──　같은 수면 도전한 쪽이 이긴다' : ''}</small>${T.faces[face][0]}` : `${nm}의 승리`)); const early = s.pub.act < s.pub.acts ? `${s.pub.act+1}막에서, ${won ? nm : '당신'}의 등불이 다했다.` : '';
+    txt.append(el('h2', '', won ? `<small style="display:block;font-size:17px;color:#9a2f1c">승리　${L.p} 대 ${L.o}${L.p === L.o ? '　──　같은 수면 도전한 쪽이 이긴다' : ''}</small>${T.faces[face][0]}` : `${nm}의 승리`)); const early = s.pub.act < s.pub.acts ? `${s.pub.act}막에서, ${won ? nm : '당신'}의 등불이 다했다.` : '';
     txt.append(el('p', '', won ? `${early ? early + '<br>' : ''}${nm}가 그린, 당신의 견해 그림.<br>${T.faces[face][1]}` : `${early || `등불은 ${L.p} 대 ${L.o}.`}${T.lose[opp]}<br><b>다음 승부에서도, ${nm}는 지금의 읽기를 기억한다.</b>${sv.lost[opp] <= 4 ? '<br>마을 사람이 등불 하나를 빌려주었다.' : ''}`));
     txt.append(el('p', '', `<b style="font-size:14.5px;color:#9a2f1c">정체 공개</b>　<span style="font-size:14px">${tricks ? `약한 인형으로 내린 막 ${tricks}` : ''}${tricks && cr ? '　／　' : ''}${cr ? `심은 읽기가 통한 막 ${cr}` : ''}${!tricks && !cr ? '덮어 둔 인형도 모두 보여 드립니다' : ''}</span>`)); txt.append(truthTable(s, nm)); box.append(txt); sh.append(box);
     return new Promise(res => { sh.append(btns(won ? [['ok', '견해 그림을 받는다']] : [['again', '한 판 더'], ['town', '마을로 돌아간다', 1]], id => { closeOver(); res(id); })); over(sh); Snd.se(won ? 'win' : 'lose'); });
