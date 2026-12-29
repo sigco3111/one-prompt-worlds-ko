@@ -783,5 +783,19 @@ window.OPW_GAMES = [
     ai: "Claude Opus 5.6",
     createdDate: "2026-12-26",
     accent: "#ff8a5c"
+  },
+  {
+    title: "여우불 야행",
+    subtitle: "KITSUNEBI EXPRESS",
+    genre: "허풍 카드 승부",
+    description: "밤 기차에서 만나는 네 사람과 일대일 패 승부. 상대가 내리면 그 한 장을 보여 줄까, 엎어 둘까. 일부러 버릇을 외우게 해 두고, 마지막 한 판에서 읽기를 배신하자.",
+    path: "game57/index.html",
+    thumbnail: "assets/thumbs/game57.webp",
+    thumbnailSmall: "assets/thumbs/game57-640.webp",
+    thumbnailAlt: "달밤 차창을 배경으로 빨간 스카프를 두른 여우 차장이 그림패 세 장을 펼쳐 보이는 「여우불 야행」 표제 화면",
+    controls: "마우스 / 키보드",
+    ai: "GPT-6.3 Astra",
+    createdDate: "2026-12-26",
+    accent: "#ffcf72"
   }
 ];
