@@ -66,7 +66,7 @@ header{height:56px;display:flex;align-items:center;padding:0 24px;background:lin
 .eyebrow small{letter-spacing:.05em;font-size:16px}
 .chapter h2{font-size:48px;letter-spacing:.08em;margin:4px 0 13px}
 .chapter p{font-size:20px;line-height:1.8}
-.chapter .quote{color:#ffda8d;font:bold 24px/1.7 var(--min);margin:14px 0}
+.chapter .quote{color:#ffda8d;font:bold 22px/1.7 var(--min);margin:14px 0}
 .tell{font-size:17px;line-height:1.5;color:#cef3e4;margin-top:17px}
 .tell b{color:var(--teal);font-weight:700;margin-right:8px}
 .chapterBtn,.chapter .row{margin-top:29px;width:495px;letter-spacing:.1em}
