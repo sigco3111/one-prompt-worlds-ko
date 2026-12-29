@@ -95,7 +95,7 @@
     const num=['첫','두','세','네'][s.id];
     return '<header><span class="brand">'+icon('fox')+'여우불 야행</span>'+
       '<div class="route">'+Array.from({length:4},(_,i)=>'<i class="'+(i<s.id?'passed':i===s.id?'here':'')+'"></i>').join('')+'</div>'+
-      '<span class="location">'+num+'번째 자리　'+c().stop+'</span>'+
+      '<span class="location">'+num+' 번째 자리　'+c().stop+'</span>'+
       (s.scene==='table'?'<span class="round">'+(s.short?'단기 재대결　':'')+(s.over?'연장　':'')+'<b>'+s.n+'</b> / '+s.limit+' 판</span>':'')+
       '<div class="top">'+(s.scene==='table'?small('history','chart','대국 기록',true):'')+
       small('help','book','놀이 방법',true)+audioBtn()+small('menu','menu','메뉴')+'</div></header>';
@@ -110,7 +110,7 @@
     View.set({big:true,id:s.id,mood:intro?'idle':'smile'});
     const headline=intro?c().title:lost?'한 판 더?':'검표 도장 획득';
     return header()+'<section class="chapter enter">'+
-      '<div class="eyebrow">'+p().role+'　'+p().name+' <small>（'+p().kana+'）</small></div>'+
+      '<div class="eyebrow">'+p().role+'　'+p().name+'</div>'+
       '<h2>'+headline+'</h2>'+
       (intro?'<p>'+c().opening+'</p><p class="quote">'+c().hello+'</p>'+
         '<div class="tell"><b>치는 법</b> '+c().tell+'</div>':
@@ -118,7 +118,7 @@
         '<p class="quote">'+(lost?c().lost:c().farewell)+'</p>'+
         (lost?'<p>단기 재대결은 상대의 읽기를 이어받아,\n점수를 처음부터 다시 해 6판으로 결판.</p>':'<p>'+c().story+'</p>'))+
       (lost?'<div class="row">'+btn('retry','같은 자리 처음부터','dark')+btn('short','단기 재대결 '+icon('next'),'gold')+'</div>':
-        btn('next',(intro?p().rounds+'판 이기면 승리':s.id===3?'종착역으로':'다음 자리로')+icon('next'),'gold chapterBtn'))+
+        btn('next',(intro?p().rounds+'판 승부 · 우세하면 승리':s.id===3?'종착역으로':'다음 자리로')+icon('next'),'gold chapterBtn'))+
       '</section><div class="ticketWrap">'+stamps()+'</div>';
   }
   function ending(){
@@ -170,7 +170,7 @@
     const o=s.outcome;
     const value=(i)=>'<div class="score s'+i+(o?.winner===i?' scored':'')+'"><span>'+(i===0?'당신':p().name)+'</span><b>'+s.score[i]+'</b>점'+
       (o?.winner===i?'<strong>+'+o.pts+'</strong>':'')+'</div>';
-    return '<div class="scores">'+value(0)+'<div class="pot"><i></i><b>'+(o&&o.fold!==null?s.down:s.stake)+'</b> '+(o&&o.fold!==null?'점 결판':'점 승부')+'</div>'+value(1)+'</div>';
+    return '<div class="scores">'+value(0)+'<div class="pot"><i></i><b>'+(o&&o.fold!==null?s.down:s.stake)+'</b>'+(o&&o.fold!==null?'점 결판':'점 승부')+'</div>'+value(1)+'</div>';
   }
   const canvas=rank=>'<canvas width="64" height="92" data-card="'+rank+'" aria-label="'+(rank||'엎어 둔 패')+'"></canvas>';
   function tableCards(){
@@ -179,7 +179,7 @@
       return '<div class="hand">'+s.hand.map((r,i)=>btn('card'+i,canvas(r),
         'card'+(i===s.choice?' selected':'')+(s.phase==='pick'?' deal':''),
         'data-rank="'+r+'" aria-pressed="'+(i===s.choice)+'" aria-label="패 '+r+' 고르기" style="--i:'+i+'"')).join('')+'</div>'+
-        '<div class="handNote">당신의 패 <strong>'+s.hand.length+' 장</strong><i></i>'+(s.n===s.limit?'마지막 판·동점이면 연장':s.hand.length===1?'다음 판에 3장 보충':'돌릴 때 1~3과 7~9가 각 1장 이상')+'</div>';
+        '<div class="handNote">당신의 패 <strong>'+s.hand.length+'장</strong><i></i>'+(s.n===s.limit?'마지막 판·동점이면 연장':s.hand.length===1?'다음 판에 3장 보충':'돌릴 때 1~3과 7~9가 각 1장 이상')+'</div>';
     }
     const played=s.hand[s.choice],enemy=o?.enemy,win=o?.winner;
     const rest=s.hand.filter((_,i)=>i!==s.choice);
