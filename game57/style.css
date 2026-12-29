@@ -68,7 +68,7 @@ header{height:56px;display:flex;align-items:center;padding:0 24px;background:lin
 .chapter p{font-size:20px;line-height:1.8}
 .chapter .quote{color:#ffda8d;font:bold 24px/1.7 var(--min);margin:14px 0}
 .tell{font-size:17px;line-height:1.5;color:#cef3e4;margin-top:17px}
-.tell b{color:var(--teal);border:1px solid;border-radius:3px;padding:2px 7px;margin-right:6px}
+.tell b{color:var(--teal);font-weight:700;margin-right:8px}
 .chapterBtn,.chapter .row{margin-top:29px;width:495px;letter-spacing:.1em}
 .ticketWrap{position:absolute;bottom:25px;left:82px}
 .ticket{display:flex;font-family:var(--min);align-items:center;gap:19px;justify-content:center;width:500px;height:90px;background:linear-gradient(110deg,#dbab70,#ffebaf 50%,#e6ba79);color:#552d1d;box-shadow:inset 0 0 0 5px #f4cf91,inset 0 0 0 7px #af8052,0 6px #1c121c91;clip-path:polygon(0 0,100% 0,100% 39%,98.5% 50%,100% 61%,100% 100%,0 100%,0 61%,1.5% 50%,0 39%)}
@@ -190,4 +190,4 @@ h1{font-size:86px;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
 .chapter h2{letter-spacing:.03em}
 .ending h2{font-size:64px;letter-spacing:.18em;margin-right:-.18em}
 .cover p{letter-spacing:0;font-size:21px;line-height:1.6;padding:0 12px}
-h2,p,.quote,.tell,.readHint,.sub,.rules p{word-break:keep-all}
+h2,p,.quote,.tell,.readHint,.sub,.rules p{word-break:keep-all;text-wrap:pretty}
