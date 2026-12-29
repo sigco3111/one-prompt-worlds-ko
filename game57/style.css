@@ -189,5 +189,5 @@ th,td{padding:6px;border-bottom:1px solid #a4845050}
 h1{font-size:86px;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
 .chapter h2{letter-spacing:.03em}
 .ending h2{font-size:64px;letter-spacing:.18em;margin-right:-.18em}
-.cover p{letter-spacing:.06em}
+.cover p{letter-spacing:0;font-size:21px;line-height:1.6;padding:0 12px}
 h2,p,.quote,.tell,.readHint,.sub,.rules p{word-break:keep-all}
