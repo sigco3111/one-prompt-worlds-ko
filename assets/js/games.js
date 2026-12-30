@@ -797,5 +797,19 @@ window.OPW_GAMES = [
     ai: "GPT-6.3 Astra",
     createdDate: "2026-12-26",
     accent: "#ffcf72"
+  },
+  {
+    title: "있잖아, 보탐",
+    subtitle: "― 산 사람에게, 한마디. ―",
+    genre: "모르는 말로 노는 퍼즐",
+    description: "언덕 너머 거대한 사람에게 뿔피리로, 뜻을 모르는 골짜기 말을 불어 본다. 돌아오는 건 정답도 오답도 아니라 「말한 그대로」. 따라 하고, 한 마디만 바꿔서 다음에 어떻게 되는지 확인해 보자.",
+    path: "game58/index.html",
+    thumbnail: "assets/thumbs/game58.webp",
+    thumbnailSmall: "assets/thumbs/game58-640.webp",
+    thumbnailAlt: "풀 언덕 너머로 숲을 머리처럼 이고 있는 산같이 큰 얼굴이 내다보고, 빨간 두건을 쓴 아이가 뿔피리로 「가트 라 티오」를 부는 「있잖아, 보탐」 플레이 화면",
+    controls: "마우스 / 키보드",
+    ai: "Claude Opus 5.6",
+    createdDate: "2026-12-26",
+    accent: "#a9cf7c"
   }
 ];

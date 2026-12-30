@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>있잖아, 보탐</title>
+<meta name="description" content="산처럼 거대한 상대에게 모르는 말로 말을 건다. 듣고, 따라 하고, 조합해서 노는 말의 모험.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='19' rx='13' ry='12' fill='%23b79683'/%3E%3Cpath d='M2 15Q3 3 16 3t14 12Q16 7 2 15' fill='%237d9a5c'/%3E%3Ccircle cx='11' cy='18' r='2.6' fill='%233a2c35'/%3E%3Ccircle cx='21' cy='18' r='2.6' fill='%233a2c35'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="root">
+  <canvas id="stage" width="1280" height="720"></canvas>
+
+  <div id="hud">
+    <div id="goal" class="off"></div>
+    <div id="topbtn">
+      <button id="bRestart" title="이 장면을 처음부터 다시 보기">다시 보기</button>
+      <button id="bMenu" title="메뉴(Esc)">메뉴</button>
+    </div>
+    <div id="narr" class="off"></div>
+    <button id="bGo" class="off"></button>
+    <div id="skd" class="off"><canvas width="132" height="104"></canvas><span>スケッチ</span></div>
+  </div>
+
+  <section id="oth" class="off" aria-label="말 본보기"></section>
+  <button id="othTab" class="off" title="본보기 열기(O)">본보기 ▾</button>
+
+  <div id="panel" class="off">
+    <div id="left">
+      <button id="bNote" title="말 노트(N)"><svg viewBox="0 0 40 34"><path d="M20 7C15 3 8 3 3 5v23c5-2 12-2 17 2 5-4 12-4 17-2V5c-5-2-12-2-17 2z" fill="#fff6df" stroke="#7b5240" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 7v23M7 11c3-1 6-1 9 1M7 17c3-1 6-1 9 1M24 12c3-2 6-2 9-1M24 18c3-2 6-2 9-1" stroke="#b58a6c" stroke-width="2" fill="none" stroke-linecap="round"/></svg><b>말 노트</b></button>
+      <button id="bHint" title="할머니의 목소리(H)"><b>힌트</b></button>
+    </div>
+    <div id="mid">
+      <div id="line">
+        <button id="bUndo" title="한 단계 전으로 되돌리기(Z)">되돌리기</button>
+        <div id="slots"></div>
+        <button id="bClear" title="문장 지우기(Delete)">지우기</button>
+      </div>
+      <div id="tiles"></div>
+    </div>
+    <button id="bBlow" title="뿔피리 불기(Enter)"><svg viewBox="0 0 90 70"><path d="M84 40C62 44 44 36 33 12L6 26c10 28 44 40 78 26z" fill="#e2a83f" stroke="#7b4a26" stroke-width="3.4" stroke-linejoin="round"/><ellipse cx="19.5" cy="18.5" rx="16" ry="7.4" transform="rotate(-27 19.5 18.5)" fill="#6b3e22" stroke="#7b4a26" stroke-width="3"/><path d="M50 38l-5 14M66 45l-1 12" stroke="#b97f2a" stroke-width="4" stroke-linecap="round"/></svg><b>불기</b></button>
+  </div>
+  <div id="coach" class="off"></div>
+  <div id="hint" class="off"><button class="hx">닫기</button><div class="ht"><i>힌트</i><em>할머니의 목소리</em></div><p></p><div class="hn"><button class="hp">◂ 이전 힌트</button><span class="hd"></span><button class="hq">다음 힌트 ▸</button></div></div>
+
+  <div id="title" class="off">
+    <h1><span>있잖아,</span>보탐</h1>
+    <p class="sub">산 사람에게, 한마디.</p>
+    <div class="btns"></div>
+    <p class="foot">마우스로 놀 수 있어요. 소리를 켜면 더 즐거워요.</p>
+  </div>
+  <div id="ov" class="off"><div id="sheet"></div></div>
+  <div id="letter" class="off"></div>
+  <div id="end" class="off"></div>
+  <div id="wipe"><span></span></div>
+</div>
+<script src="js/lang.js"></script>
+<script src="js/world.js"></script>
+<script src="js/art.js"></script>
+<script src="js/giant.js"></script>
+<script src="js/bg.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/otehon.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script src="js/scenes.js"></script>
+<script>G.boot();</script>
+</body>
+</html>
