@@ -811,5 +811,18 @@ window.OPW_GAMES = [
     ai: "Claude Opus 5.6",
     createdDate: "2026-12-26",
     accent: "#a9cf7c"
+  },
+  {
+    title: "구름 위의 말 편지",
+    genre: "말의 추리 퍼즐",
+    description: "구름 위 섬들에 편지를 배달하는 새내기 우편배달부의 첫 일. 선배 제비의 목소리에 바람의 아이들이 사뿐히 응답한다. 방금 한 말을 하나만 바꾸면 이번엔 어떤 일이 일어날까?",
+    path: "game59/index.html",
+    thumbnail: "assets/thumbs/game59.webp",
+    thumbnailSmall: "assets/thumbs/game59-640.webp",
+    thumbnailAlt: "파란 하늘과 구름 바다에 떠 있는 우체국 옆을 빨간 모자를 쓴 제비와 세 가지 색 바람의 아이들이 나는 「구름 위의 말 편지」 표제 화면",
+    controls: "마우스 / 키보드",
+    ai: "GPT-6.3 Astra",
+    createdDate: "2026-12-26",
+    accent: "#73d8ff"
   }
 ];

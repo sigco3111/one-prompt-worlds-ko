@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#3187b3">
+  <title>구름 위의 말 편지</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <canvas id="world" width="1600" height="900" aria-label="구름 위의 섬과 바람의 아이들"></canvas>
+  <div id="title">
+    <div id="logo" aria-label="구름 위의 말 편지">
+      <div class="kumo"><i>구</i><i>름</i><i>위</i><i>의</i></div>
+      <div class="koto"><i>말</i><i>편</i><i>지</i></div>
+    </div>
+    <div id="launch"></div>
+  </div>
+  <div id="play" hidden>
+    <div id="head">
+      <div id="route"><span id="number"></span><strong id="stop"></strong></div>
+      <p id="aim"></p>
+    </div>
+    <div id="goals"></div>
+    <div id="bubble"></div>
+    <div id="caption" aria-live="polite"></div>
+    <div id="desk" class="paper">
+      <div id="toolbar"></div>
+      <div id="words"></div>
+    </div>
+    <div id="cinema" hidden class="paper"></div>
+    <div id="reward" hidden class="paper"></div>
+  </div>
+  <div id="ending" hidden></div>
+  <nav id="nav"></nav>
+  <dialog id="modal" class="paper"></dialog>
+</main>
+<script src="language.js"></script>
+<script src="stops.js"></script>
+<script src="sky.js"></script>
+<script src="characters.js"></script>
+<script src="art.js"></script>
+<script src="sound.js"></script>
+<script src="game.js"></script>
+</body></html>
