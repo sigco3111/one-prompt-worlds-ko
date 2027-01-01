@@ -69,7 +69,7 @@
   // ---------------- 表紙 ----------------
   UI.showTitle = () => {
     UI.closeAll(); UI.clearBubbles(); const had = KM.loadSave(); UI.onTitle = true; KM.busy = false; KM.stage.over = null; KM.stage.A = {}; if (!KM.S) { KM.S = KM.newState(); KM.fillDrops(KM.S); } KM.stage.show('title'); if (KM.au) KM.au.play('title'); const o = $('title'); if (o) o.remove(); const t = el('div', '', '', $('top')); t.id = 'title';
-    t.innerHTML = '<div id="logo"><small>만질 수 있는 그림연극 마법학교 모험</small><h1>빌린 것 마법과,<br><em>별이 없는 하늘</em></h1><div class="sub">― 시작의 권 ―</div></div><div id="tbtn"></div><div id="cp">ONE PROMPT WORLDS ／ 企画・制作：Claude Opus 5.6</div>'; const b = $('tbtn'), start = async cont => { sfx('chime'); t.remove(); UI.onTitle = false; cont ? await KM.resume(had) : await KM.story.prologue(); };
+    t.innerHTML = '<div id="logo"><small>만질 수 있는 그림연극 마법학교 모험</small><h1>빌린 것 마법과,<br><em>별이 없는 하늘</em></h1><div class="sub">― 시작의 권 ―</div></div><div id="tbtn"></div><div id="cp">ONE PROMPT WORLDS ／ 기획・제작：Claude Opus 5.6</div>'; const b = $('tbtn'), start = async cont => { sfx('chime'); t.remove(); UI.onTitle = false; cont ? await KM.resume(had) : await KM.story.prologue(); };
     if (had) tap(el('button', 'btn', '이어서 하기', b), () => start(true)); tap(el('button', 'btn' + (had ? ' sub' : ''), '처음부터', b), () => { if (!had) return start(false); const m = UI.sheet('opts', '<h2>처음부터?</h2><p style="text-align:center">지금 모험 기록은 덮어씌워집니다.</p><div class="btns"></div>', { x: true }), z = m.s.querySelector('.btns'); tap(el('button', 'btn sub', '그만두기', z), () => m.end()); tap(el('button', 'btn red', '처음부터 모험하기', z), () => { m.end(); start(false); }); }); tap(el('button', 'btn sub', '설정', b), () => UI.openOpts()); UI.layout();
   };
 
