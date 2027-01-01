@@ -824,5 +824,19 @@ window.OPW_GAMES = [
     ai: "GPT-6.3 Astra",
     createdDate: "2026-12-26",
     accent: "#73d8ff"
+  },
+  {
+    title: "빌린 것 마법과, 별이 없는 하늘",
+    subtitle: "― 시작의 권 ―",
+    genre: "마법학교 모험",
+    description: "마법은 「만들지 않고, 옮길 뿐」. 빛과 온기를 저쪽에서 이쪽으로. 말을 늘어놓아 외우면 주문이 그 자리에서 한국어가 된다. 배운 규칙 하나를 떠올리는 대로 시험해 보며, 신입생 노에와 함께 구름에 뜬 학교와 마을을 누벼 보자.",
+    path: "game60/index.html",
+    thumbnail: "assets/thumbs/game60.webp",
+    thumbnailSmall: "assets/thumbs/game60-640.webp",
+    thumbnailAlt: "마법학교 교실에서 신입생 노에가 교탁의 램프 빛을 개구리에게 옮기려 하고, 수염 난 선생님과 두 동급생이 지켜보는 「빌린 것 마법과, 별이 없는 하늘」 플레이 화면",
+    controls: "마우스 / 터치",
+    ai: "Claude Opus 5.6",
+    createdDate: "2026-12-27",
+    accent: "#ffd98a"
   }
 ];

@@ -4,7 +4,7 @@
 
 "자꾸 하게 되는 게임"의 재미란 무엇인가. 그 구조를 언어화한 게임 디자인 자료를 바탕으로, Claude가 게임의 기획·구현·테스트·개선까지를 자율적으로 진행한 프로젝트입니다. 사람의 지시는 기본적으로 처음의 1프롬프트뿐입니다.
 
-이 저장소는 그렇게 만들어진 브라우저 게임 63작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
+이 저장소는 그렇게 만들어진 브라우저 게임 64작과, 그것들을 모아 플레이할 수 있는 갤러리 사이트의 **한국어 번역판**입니다.
 
 ### 목차
 
@@ -26,7 +26,7 @@
 
 ## 한글판에서 바뀐 것
 
-- 게임 63작(WORLDS 59 + BEYOND 4)의 모든 사용자 노출 텍스트를 한국어로 번역
+- 게임 64작(WORLDS 60 + BEYOND 4)의 모든 사용자 노출 텍스트를 한국어로 번역
 - 갤러리 사이트(타이틀·카드·소개문) 한국어화
 - WORLDS 목록 상단의 정렬 메뉴에서 작품 번호순(기본), 최신 작성일순, 오래된 작성일순을 선택할 수 있습니다.
 - 한국어 폰트 우선 지정 및 한국어 줄바꿈 개선(공백 단위 줄바꿈)
@@ -97,6 +97,7 @@
 | 57 | [여우불 야행: KITSUNEBI EXPRESS](https://sigco3111.github.io/one-prompt-worlds-ko/game57/index.html) | 허풍 카드 승부 | 마우스 / 키보드 | GPT-6.3 Astra |
 | 58 | [있잖아, 보탐: 산 사람에게, 한마디](https://sigco3111.github.io/one-prompt-worlds-ko/game58/index.html) | 모르는 말로 노는 퍼즐 | 마우스 / 키보드 | Claude Opus 5.6 |
 | 59 | [구름 위의 말 편지](https://sigco3111.github.io/one-prompt-worlds-ko/game59/index.html) | 말의 추리 퍼즐 | 마우스 / 키보드 | GPT-6.3 Astra |
+| 60 | [빌린 것 마법과, 별이 없는 하늘: 시작의 권](https://sigco3111.github.io/one-prompt-worlds-ko/game60/index.html) | 마법학교 모험 | 마우스 / 터치 | Claude Opus 5.6 |
 
 ## BEYOND ONE PROMPT
 
@@ -165,4 +166,5 @@ WORLDS 중에서 유망한 작품을 골라, 사람과 Claude가 개선을 거�
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game57/index.html"><img src="assets/thumbs/game57-640.webp" alt="여우불 야행" width="100%"></a><br>57. 여우불 야행: KITSUNEBI EXPRESS</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game58/index.html"><img src="assets/thumbs/game58-640.webp" alt="있잖아, 보탐" width="100%"></a><br>58. 있잖아, 보탐: 산 사람에게, 한마디</td></tr>
   <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game59/index.html"><img src="assets/thumbs/game59-640.webp" alt="구름 위의 말 편지" width="100%"></a><br>59. 구름 위의 말 편지</td></tr>
+  <tr><td><a href="https://sigco3111.github.io/one-prompt-worlds-ko/game60/index.html"><img src="assets/thumbs/game60-640.webp" alt="빌린 것 마법과, 별이 없는 하늘" width="100%"></a><br>60. 빌린 것 마법과, 별이 없는 하늘: 시작의 권</td></tr>
 </table>
