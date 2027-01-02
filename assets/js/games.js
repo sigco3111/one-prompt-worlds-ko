@@ -838,5 +838,19 @@ window.OPW_GAMES = [
     ai: "Claude Opus 5.6",
     createdDate: "2026-12-27",
     accent: "#ffd98a"
+  },
+  {
+    title: "하늘 엮기의 마법학교",
+    subtitle: "구름바다 우편의 시작",
+    genre: "마법학교 모험",
+    description: "매일 아침 우체통으로 돌아오는, 받는 사람이 없는 편지. 신입생 리카와 함께 마법의 말을 조합해, 그림 속 사람과 물건에 주문을 걸어 보자. 배달고양이 피피와 함께 구름바다 너머로.",
+    path: "game61/index.html",
+    thumbnail: "assets/thumbs/game61.webp",
+    thumbnailSmall: "assets/thumbs/game61-640.webp",
+    thumbnailAlt: "구름바다에 떠 있는 마법학교를 배경으로 신입생 리카와 배달고양이 피피가 나란히 선 「하늘 엮기의 마법학교」 표제 화면",
+    controls: "마우스 / 터치",
+    ai: "GPT-6.3 Astra",
+    createdDate: "2026-12-27",
+    accent: "#79e1d0"
   }
 ];
